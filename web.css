@@ -6,3 +6,17 @@
     font-size: 12px; line-height: 1.4; pointer-events: none; }
 .web-foot { position: fixed; left: 0; right: 0; bottom: 0; text-align: center; font-size: 11px; line-height: 15px;
     color: var(--muted); opacity: .8; pointer-events: none; z-index: 5; }
+/* Sample history banner (Home, Progress, My voice) and the 3-2-1 before a simulated run. */
+.web-sample { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 9px 14px; border-radius: 14px;
+    background: var(--panel2); border: 1px dashed var(--line); font-size: 13px; color: var(--muted); flex-shrink: 0; }
+.web-sample .web-sample-t { flex: 1 1 260px; }
+.web-sample button { padding: 5px 12px; font-size: 13px; }
+.web-tag { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--warn);
+    border: 1px solid currentColor; border-radius: 999px; padding: 1px 8px; }
+.web-count { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: color-mix(in srgb, var(--bg) 55%, transparent); pointer-events: none; }
+.web-count b { font-size: 150px; line-height: 1; color: var(--teal-text); font-variant-numeric: tabular-nums; animation: web-pop .7s ease-out; }
+.web-count span { font-size: 16px; color: var(--muted); margin-top: 6px; }
+@keyframes web-pop { from { transform: scale(1.35); opacity: .3; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .web-count b { animation: none; } }
+@media (max-width: 900px) { .preview::before { left: 8%; right: 8%; top: 52%; font-size: 11px; } }

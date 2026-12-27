@@ -819,3 +819,24 @@ body:not([data-step=result]) #v-ex .prep { flex-shrink: 1; min-height: 0; overfl
     .hello p { display: none; }
     .sub span { font-size: 12px; }
 }
+
+/* Narrow windows (600-900 px wide, e.g. a side panel): the top bar fits without cutting the
+   settings button (button labels turn into icons, still read out), the side column narrows, and
+   on a result the Start/Stop bar sits under the result instead of covering its buttons. */
+.top .tab, .top button.pill { white-space: nowrap; flex-shrink: 0; }
+@media (max-width: 900px) {
+    .app { padding-left: 14px; padding-right: 14px; }
+    .top { gap: 6px; }
+    .brand { font-size: 20px; gap: 7px; padding: 4px 2px; }
+    .brand .ic { width: 22px; height: 22px; }
+    .tabs { margin-left: 2px; gap: 2px; }
+    .tab { padding: 7px 10px; }
+    #btn-settings .lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    #btn-settings { padding: 8px 10px; }
+    .ex-body { grid-template-columns: clamp(190px, 30vw, 330px) minmax(0, 1fr); gap: 12px; }
+    .ex-head { gap: 10px; flex-wrap: wrap; }
+    .steps li { padding: 5px 10px; }
+    body[data-step=result] #v-ex .actions { position: static; }
+    .framing { font-size: 11px; left: 22px; right: 22px; }
+}
+@media (max-width: 700px) { .brand span { display: none; } }
