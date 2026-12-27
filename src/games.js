@@ -3,6 +3,7 @@
 'use strict';
 const { drawSky } = require('./flight');
 const { drawBird } = require('./bird');
+const { inhales } = require('./analysis');
 
 function setup(canvas) {
     const dpr = window.devicePixelRatio || 1, w = canvas.clientWidth, h = canvas.clientHeight;
@@ -22,11 +23,84 @@ function breathLift(chest, now, calib) {
     return Math.max(0, Math.min(1, (seg.at(-1) - lo) / range));
 }
 
-// The slow-breathing guide: 0..1 over one cycle of inMs up and outMs down, eased.
+const ease = (f) => 0.5 - 0.5 * Math.cos(Math.PI * Math.max(0, Math.min(1, f)));
+// The slow-breathing guide: 0..1 over one cycle of inMs up and outMs down, eased (the experiment's pacer).
 function paceAt(el, inMs, outMs) {
     const cyc = inMs + outMs, x = ((el % cyc) + cyc) % cyc;
-    const ease = (f) => 0.5 - 0.5 * Math.cos(Math.PI * Math.max(0, Math.min(1, f)));
     return x < inMs ? ease(x / inMs) : 1 - ease((x - inMs) / outMs);
+}
+
+// ---------------------------------------------------------------- the Kite's cloud path
+// Slow paced breathing ("resonance breathing", HRV biofeedback: Lehrer & Gevirtz 2014) aims at about
+// 6 breaths a minute, where most adults' heart rhythm swings the most (individual best rates lie at
+// about 4.5-7/min; Lehrer et al. 2003 step down 6.5 -> 4.5). Going straight from a usual 10-16/min to
+// 6/min is hard, so the guide starts at the person's own quiet rate and slows gradually (never faster
+// than their own). A longer out than in is felt as more relaxing (Van Diest et al. 2014; its effect on
+// HRV is mixed, Meehan & Shaffer 2024), and a real breath rests a moment at the bottom. The height asks
+// for a breath somewhat deeper than a quiet one (in units of their own quiet breath), growing a little
+// as the breaths get slower, as real slow breaths do.
+const PACE = { toBpm: 6, minBpm: 6, maxBpm: 14, fallbackBpm: 10, rampShare: 0.6, inShare: 0.38, restShare: 0.12,
+    depthMin: 1.25, depthMax: 2, tol: 0.5, lagMs: 700, leadMs: 300 };
+/** Breaths for the paced part: [{t0, bpm, inMs, outMs, restMs, depth}], from the own rate down to 6/min. */
+function paceSchedule(ownBpm, totalMs) {
+    const from = Math.max(PACE.minBpm, Math.min(PACE.maxBpm, Number.isFinite(ownBpm) && ownBpm > 0 ? ownBpm : PACE.fallbackBpm));
+    const to = Math.min(PACE.toBpm, from), ramp = PACE.rampShare * totalMs, cycles = [];
+    let t = 0;
+    while (true) {
+        const bpm = from + (to - from) * Math.min(1, t / ramp), P = 60000 / bpm;
+        if (cycles.length && t + P / 2 > totalMs) break; // ends near totalMs, on a whole breath
+        const depth = Math.max(PACE.depthMin, Math.min(PACE.depthMax, PACE.depthMin * Math.sqrt(from / bpm)));
+        cycles.push({ t0: t, bpm: +bpm.toFixed(2), inMs: P * PACE.inShare, outMs: P * (1 - PACE.inShare - PACE.restShare), restMs: P * PACE.restShare, depth: +depth.toFixed(2) });
+        t += P;
+    }
+    return { from, to, cycles, endMs: t };
+}
+/** Where the guide is at `el` ms into the paced part: part in|out|rest, ms left in it, value 0..1 (x depth = height). */
+function paceState(sched, el) {
+    const cs = sched.cycles;
+    if (el < 0) return { i: 0, part: 'rest', left: -el, value: 0, depth: cs[0].depth, bpm: cs[0].bpm };
+    let i = cs.length - 1;
+    while (i > 0 && cs[i].t0 > el) i--;
+    const c = cs[i], x = el - c.t0;
+    const base = { i, depth: c.depth, bpm: c.bpm };
+    if (x < c.inMs) return { ...base, part: 'in', left: c.inMs - x, value: ease(x / c.inMs) };
+    // Out: quicker at first, then slower (like a passive breath out), still smooth at the top.
+    if (x < c.inMs + c.outMs) { const f = (x - c.inMs) / c.outMs; return { ...base, part: 'out', left: c.inMs + c.outMs - x, value: 1 - ease(f ** 0.75) }; }
+    return { ...base, part: 'rest', left: Math.max(0, c.inMs + c.outMs + c.restMs - x), value: 0 };
+}
+/** The guide's height at `el`, in quiet-breath units. */
+const paceHeight = (sched, el) => { const s = paceState(sched, el); return s.value * s.depth; };
+/**
+ * Quiet breathing in [from, to): the size of one quiet breath (trace units, median trough -> peak)
+ * and the rate (breaths a minute, from the gaps between peaks). Nulls when unclear.
+ */
+function quietBreathing(chest, from, to, sign = 1) {
+    const pts = chest.filter((p) => p.t >= from && p.t < to && p.s !== false).map((p) => ({ t: p.t, v: sign * p.v }));
+    if (pts.length < 60) return { amp: null, bpm: null };
+    const vs = pts.map((p) => p.v).sort((a, b) => a - b), q = (f) => vs[Math.floor(f * (vs.length - 1))];
+    const cyc = inhales(pts, 0.25 * (q(0.9) - q(0.1)));
+    const med = (a) => { const s = [...a].sort((x, y) => x - y); return s.length ? s[s.length >> 1] : null; };
+    const gaps = cyc.slice(1).map((c, k) => c.t1 - cyc[k].t1).filter((g) => g > 1500 && g < 20000);
+    return { amp: cyc.length >= 3 ? med(cyc.map((c) => c.amp)) : null, bpm: gaps.length >= 2 ? +(60000 / med(gaps)).toFixed(1) : null };
+}
+/**
+ * How far in you are breathing during the paced part, in quiet-breath units above the bottom of your
+ * recent breaths (the lowest smoothed point over the last 12 s or 1.5 breaths). Null without data.
+ */
+function paceLift(chest, now, unit, sign = 1, cycMs = 10000) {
+    const win = Math.max(12000, 1.5 * cycMs);
+    const seg = chest.filter((p) => p.t >= now - win).map((p) => sign * p.v);
+    if (seg.length < 20 || !(unit > 0)) return null;
+    const k = 8, sm = [];
+    let s = 0;
+    for (let i = 0; i < seg.length; i++) { s += seg[i]; if (i >= k) s -= seg[i - k]; if (i >= k - 1) sm.push(s / k); }
+    return (sm.at(-1) - Math.min(...sm)) / unit;
+}
+/** On the path: within the tolerance of the guide now or a moment before/after (a breath follows a little late). */
+function onPacePath(sched, el, lift, tol = PACE.tol) {
+    if (lift == null) return null;
+    for (let d = -PACE.lagMs; d <= PACE.leadMs; d += 100) if (Math.abs(lift - paceHeight(sched, el + d)) <= tol) return true;
+    return false;
 }
 
 // The kite: a diamond with a cross, a ribbon tail with bows that waves in the wind.
@@ -78,13 +152,16 @@ function drawBalloonGame(canvas, st) {
     const Yl = (l) => bottom - (bottom - top) * l, X = (t) => bx + ((t - st.now) / 1000) * pps;
     let onPath = null;
     if (st.guide) {
-        // The cloud path: a soft white road the kite should stay on.
+        // The cloud path: a soft white road the kite should stay on, as wide as the tolerance
+        // (st.tol, in the same 0..1 units; at least the old 64 px road).
         ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
         const path = () => { ctx.beginPath(); for (let t = st.now - 3500; t <= st.now + 8000; t += 80) { const x = X(t), y = Yl(st.guide(t)); if (t === st.now - 3500) ctx.moveTo(x, y); else ctx.lineTo(x, y); } };
-        path(); ctx.strokeStyle = 'rgba(255,255,255,.75)'; ctx.lineWidth = 64; ctx.stroke();
+        const tolPx = st.tol != null ? 2 * st.tol * (bottom - top) : 64;
+        path(); ctx.strokeStyle = 'rgba(255,255,255,.4)'; ctx.lineWidth = Math.max(64, tolPx); ctx.stroke();
+        path(); ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 40; ctx.stroke();
         path(); ctx.strokeStyle = 'rgba(20,163,139,.35)'; ctx.lineWidth = 2; ctx.setLineDash([6, 10]); ctx.stroke();
         ctx.restore();
-        if (st.lift != null) onPath = Math.abs(st.lift - st.guide(st.now)) <= 0.22;
+        if (st.lift != null) onPath = st.onPath != null ? st.onPath : Math.abs(st.lift - st.guide(st.now)) <= 0.22;
     }
     // Where the kite has been: your own breath, drawn as a line behind it.
     if (st.trail.length > 2) {
@@ -107,4 +184,4 @@ function drawBalloonGame(canvas, st) {
 
 const pathStars = (share) => (share == null ? null : share >= 0.7 ? 3 : share >= 0.45 ? 2 : 1);
 
-module.exports = { breathLift, paceAt, drawBalloonGame, pathStars, setup, drawKite };
+module.exports = { breathLift, paceAt, PACE, paceSchedule, paceState, paceHeight, quietBreathing, paceLift, onPacePath, drawBalloonGame, pathStars, setup, drawKite };

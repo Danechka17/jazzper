@@ -243,6 +243,36 @@ function cleanPlan(p) {
     };
 }
 
+// ---- helpers for showing a plan at a glance (no DOM)
+/** The first sentence of a model text. A full stop inside a number (1.9 s) is not an end. */
+function firstSentence(t) {
+    const s = String(t || '').trim(), m = s.match(/^[\s\S]*?[.!?…](?=\s|$)/);
+    return m ? m[0] : s;
+}
+/** The number that matters in a short text, with its unit, never cut: "1.9 seconds", "0 cents", "40%". */
+function keyNumber(t) {
+    const m = String(t || '').match(/[−-]?\d+(?:[.,]\d+)?(?:\s*(?:→|->|to)\s*[−-]?\d+(?:[.,]\d+)?)?\s*(?:%|cents?\b|seconds?\b|s\b|min(?:utes?)?\b|tries\b|times\b|days?\b|notes?\b|phrases?\b|bpm\b)?/);
+    return m ? m[0].trim() : '';
+}
+/** A short model name: "models/Qwen3-4B-Instruct-2507-Q4_K_M.gguf" → "Qwen3-4B"; Claude models → "Claude". */
+function shortModel(m) {
+    const s = String(m || '').split(/[\\/]/).pop().replace(/\.gguf$/i, '');
+    if (!s || s === 'test') return '';
+    if (/claude/i.test(s)) return 'Claude';
+    const parts = [];
+    for (const x of s.split(/[-_]/)) { if (/^(instruct|chat|it|q\d.*|f16|bf16|\d{4}|gguf|k|m|s)$/i.test(x) || (parts.length && /^v?\d+$/.test(x))) break; parts.push(x); }
+    return (parts.join('-') || s).slice(0, 24);
+}
+/** The metric over time: its value after each of the last records, equal neighbours merged. */
+function trail(data, metric, n = 12) {
+    const M = METRICS[metric];
+    if (!M) return [];
+    const ts = [...new Set([...notesOf(data), ...(data.songs || []), ...(data.checkups || [])].map(when).filter((t) => t > 0))].sort((a, b) => a - b).slice(-40);
+    const out = [];
+    for (const t of ts) { const v = M.get(data, 0, t + 1); if (v != null && v !== out.at(-1)) out.push(v); }
+    return out.slice(-n);
+}
+
 const SYSTEM = `You are the vocal coach inside Jazzper, a singing practice app. The singer sees your answer on the "My voice" page.
 You get a digest of their practice: skill levels from a check-up (hear, match, move, hold, breath; levels 0-3 = just starting, getting there, good, very good), repeated habits the app found, a body and voice map (links between breathing, calm, pulse, warm-up and how long notes stay in tune), finished A/B experiments, metrics, and the last plan with a measured review of whether it helped.
 Write a short, warm, concrete plan in plain English for someone who is not a musician.
@@ -254,4 +284,4 @@ Write a short, warm, concrete plan in plain English for someone who is not a mus
 - Pick the focus metric that best shows progress on your main advice.
 - No medical claims. Kind and encouraging, never vague. Keep every text field to one or two sentences.`;
 
-module.exports = { digest, offlineCoach, review, reviewText, cleanPlan, METRICS, EXERCISES, EX_NAME, EXPERIMENTS, PLAN_SCHEMA, SYSTEM };
+module.exports = { digest, offlineCoach, review, reviewText, cleanPlan, firstSentence, keyNumber, shortModel, trail, METRICS, EXERCISES, EX_NAME, EXPERIMENTS, PLAN_SCHEMA, SYSTEM };

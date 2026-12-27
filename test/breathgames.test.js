@@ -1,7 +1,7 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert');
-const { makeGame, roundStars, gameStars, foldSemis } = require('../src/breathgames');
+const { makeGame, roundStars, gameStars, foldSemis, dandelionLevelAfter, dandelionFull, DANDELION_LEVELS, DANDELION_START } = require('../src/breathgames');
 
 // Feed a game 20 ms frames from a sound function until it is done (or time runs out).
 function play(kind, sound, opt = {}) {
@@ -11,11 +11,13 @@ function play(kind, sound, opt = {}) {
 }
 const quiet = { db: -62, f0: null };
 
-test('dandelion: five blows of about 6 s give three stars', () => {
+test('dandelion: blows of about 6 s give three stars at level 2; then the level asks for 7 s', () => {
     const g = play('dandelion', (g, t) => (g.phase === 'out' && t - g.phaseStart > 500 && t - g.phaseStart < 6600 ? { db: -35, f0: null } : quiet));
     assert.equal(g.rounds.length, 5);
     for (const r of g.rounds) assert.ok(Math.abs(r.sec - 6) < 0.6, String(r.sec));
-    assert.equal(g.summary().stars, 3);
+    assert.deepEqual(g.rounds.slice(0, 2).map((r) => r.stars), [3, 3]);
+    assert.equal(g.rounds[2].full, 7); // two clear heads: the third asks for 7 s
+    assert.ok(g.rounds.slice(2).every((r) => r.stars === (r.sec >= r.full - 0.05 ? 3 : 2)));
 });
 
 test('dandelion: no blow heard counts as unheard, no stars', () => {
@@ -78,4 +80,34 @@ test('dandelion: a camera with no stable frames changes nothing', () => {
     const g = makeGame({ kind: 'dandelion', base: 55, calib: { sign: 1, tidalAmp: 1 } });
     for (let t = 0; t < 400000 && !g.done; t += 20) { if (t % 40 === 0) g.chest(t, Math.sin(t / 900), false); g.feed(t, -62, null); }
     assert.ok(g.rounds.every((r) => r.unheard), JSON.stringify(g.rounds));
+});
+
+test('dandelion level: two clear heads in a row go up, two misses go down, within bounds', () => {
+    let st = {};
+    assert.equal(dandelionLevelAfter(st, { unheard: true }).level, DANDELION_START); // old data: no level yet
+    assert.equal(dandelionFull(DANDELION_START), 6);
+    st = dandelionLevelAfter(st, { sec: 6 }); assert.deepEqual(st, { level: 2, run: 1, change: 0 });
+    st = dandelionLevelAfter(st, { sec: 5.5 }); assert.deepEqual(st, { level: 3, run: 0, change: 1 }); // 5.5 >= 90 % of 6
+    st = dandelionLevelAfter(st, { sec: 5 }); assert.equal(st.run, 0); // between: neither
+    st = dandelionLevelAfter(st, { sec: 3 }); st = dandelionLevelAfter(st, { unheard: true }); assert.equal(st.run, -1); // unheard does not count
+    st = dandelionLevelAfter(st, { sec: 2 }); assert.deepEqual(st, { level: 2, run: 0, change: -1 });
+    // Bounds.
+    let top = { level: DANDELION_LEVELS.length, run: 5 };
+    top = dandelionLevelAfter(top, { sec: 20 }); assert.equal(top.level, DANDELION_LEVELS.length);
+    let low = { level: 1, run: -3 };
+    low = dandelionLevelAfter(low, { sec: 0.5 }); assert.equal(low.level, 1);
+    assert.equal(dandelionLevelAfter({ level: 99, run: 'x' }, { unheard: true }).level, DANDELION_START);
+});
+
+test('dandelion level: the game asks for more after clear heads, keeps the level in the summary and stars follow the target', () => {
+    const seen = [];
+    const g = play('dandelion', (g, t) => (g.phase === 'out' && t - g.phaseStart > 500 && t - g.phaseStart < 500 + 1000 * g.full + 200 ? { db: -35, f0: null } : quiet), { onLevel: (s) => seen.push(s.level) });
+    // Always blows the whole head: 2 -> 3 after round 2, 3 -> 4 after round 4.
+    assert.deepEqual(g.rounds.map((r) => r.full), [6, 6, 7, 7, 8]);
+    assert.deepEqual(seen, [2, 3, 3, 4, 4]);
+    assert.deepEqual(g.summary().level, { from: 2, to: 4 });
+    assert.ok(g.rounds.every((r) => r.stars === 3));
+    // Seeds: the whole head flies only at the level's target.
+    assert.equal(roundStars('dandelion', { sec: 6, full: 8 }), 2);
+    assert.equal(roundStars('dandelion', { sec: 6 }), 3); // old rounds without a target: 6 s
 });

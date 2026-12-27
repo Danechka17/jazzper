@@ -218,6 +218,30 @@ Claude, add an Anthropic API key from <https://platform.claude.com> to the same 
 would be sent and asks once before sending them (model `claude-opus-5-6`, which needs the
 organization's standard 30-day data retention). `VOCAL_LAB_COACH_FAKE=1` gives a canned answer for tests.
 
+**The coach agent (a model on your own computer, optional).** *My voice → Your coach → Ask the coach agent* runs a
+small agent: a local model calls seven read-only tools over your stored numbers (`src/agent/tools.js`: voice profile,
+recent long notes, recent songs, breathing tests, calm-down results, this week against last week, last plan review),
+writes a plan, and a verifier (`src/agent/verify.js`) checks every number and claim in it against what the tools
+returned, including the unit a number is given in. A plan that fails is sent back once with the failed words quoted;
+if it fails again, Jazzper's own rule-based plan is shown. The same loop runs with Claude when a key exists.
+The model is any OpenAI-compatible server on this machine (default `http://127.0.0.1:8081/v1`, set
+`VOCAL_LAB_LLM_URL` to change it), for example llama.cpp:
+`llama-server -m Qwen3-4B-Instruct-2507-Q4_K_M.gguf --port 8081 --jinja -ngl 99 -c 16384`. Only localhost is used
+unless `VOCAL_LAB_LLM_REMOTE=1`. Without a server, a `.gguf` file in `~/.jazzper/models/` runs in-process through
+`node-llama-cpp` (an optional dependency).
+
+**Sentry Agent Tracing (off unless you set it up).** With `SENTRY_DSN=...` in `.env`, a coach run that the singer
+allowed (a box in the consent panel, off by default) is sent as one trace: `gen_ai.invoke_agent` (one coach run), with
+`gen_ai.chat` (one model call: model, input, cached and output tokens, time to first token, latency, cost),
+`gen_ai.execute_tool` (one tool call) and `gen_ai.decide` (the verifier's six yes/no answers) below it. A rejected
+plan, a call to a tool that does not exist and a fall-back to the rules each raise a warning issue that carries only a
+kind and a field name. Only numbers and timings go out: no audio, no video, no raw signals, and no prompts or answers
+unless `VOCAL_LAB_SENTRY_CONTENT=1` is set for a developer run on throwaway data. `VOCAL_LAB_SENTRY_DRYRUN=<file>`
+writes the envelopes to a file instead of sending them.
+Batch runs without a window: `node tools/coach-cases.cjs --out cases.json [--owner study-data.json]` turns stored data
+into numbers-only cases, `node tools/coach-run.cjs cases.json --repeat 2 --profile v2 --out runs.jsonl` runs them
+(`--profile v1` is the first version, kept for comparison) and `node tools/coach-report.cjs runs.jsonl` sums them up.
+
 ### Developer modes
 
 - `VOCAL_LAB_FAKE=1 npm start`: synthetic breathing, pulse, HRV, EDA and synthetic singing

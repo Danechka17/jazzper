@@ -82,3 +82,20 @@ test('every session has a warm-up and a main exercise, never the same one twice'
     for (const p of [offlineCoach(digest({ attempts }, now)), offlineCoach(digest({ attempts: [] }, now))])
         for (const s of p.sessions) assert.ok(s.exercises.length >= 2, JSON.stringify(s));
 });
+
+test('the plan at a glance: first sentence, key number, short model name, metric trail', () => {
+    const { firstSentence, keyNumber, shortModel, trail } = require('../src/coach');
+    assert.equal(firstSentence('A breath of 1.9 seconds helps. Then sing.'), 'A breath of 1.9 seconds helps.');
+    assert.equal(firstSentence('No full stop here'), 'No full stop here');
+    assert.equal(keyNumber('A deeper breath before the note (1.9 seconds) is linked'), '1.9 seconds');
+    assert.equal(keyNumber('wobble at 0 cents on recent days'), '0 cents');
+    assert.equal(keyNumber('went 2.1 → 3.4 s'), '2.1 → 3.4 s');
+    assert.equal(keyNumber('no numbers'), '');
+    assert.equal(shortModel('models/Qwen3-4B-Instruct-2507-Q4_K_M.gguf'), 'Qwen3-4B');
+    assert.equal(shortModel('claude-opus-5-5'), 'Claude');
+    assert.equal(shortModel('test'), '');
+    const attempts = [];
+    for (let i = 0; i < 8; i++) attempts.push(note(i, 3 + i * 0.5, -40, 8 - i));
+    const t = trail({ attempts }, 'hold');
+    assert.ok(t.length >= 3 && t.at(-1) > t[0], JSON.stringify(t));
+});

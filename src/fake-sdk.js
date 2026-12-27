@@ -9,7 +9,8 @@ class FakeSDK {
     emit(ev, ...a) { if (this.h[ev]) this.h[ev](...a); }
     async start() {
         this.emit('processingStatus', ProcessingStatus.kStarting);
-        const t0 = Date.now();
+        // __vlFakeFast (the web demo): the breathing counts as found at once, as after a finished warm-up.
+        const t0 = Date.now() - (window.__vlFakeFast ? 60000 : 0);
         this.timer = setInterval(() => {
             const now = Date.now(), pts = [], low = [];
             for (let t = now - 100; t < now; t += 33) {

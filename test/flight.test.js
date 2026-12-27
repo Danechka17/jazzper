@@ -53,3 +53,49 @@ test('song follower: a singer drifting flat and changing tempo stays followed; a
     sing(69 - 5.6); sing(67 - 5.6); sing(72 - 5.6);
     assert.ok(f.got.some((g) => g.i === 11), JSON.stringify(f.got.map((g) => g.i)));
 });
+
+const { voiceCentre, startShift, writtenKey, keyName } = require('../src/flight');
+const { SONGS } = require('../src/songbook');
+test('song key: the singer\'s centre from the check-up, else recent singing, else A3', () => {
+    assert.deepStrictEqual(voiceCentre({}), { midi: 57, from: 'default' });
+    const hz = (m) => 440 * 2 ** ((m - 69) / 12);
+    const song = { result: { ok: true }, audio: Array.from({ length: 40 }, (_, i) => ({ t: i, f0: i % 5 ? hz(64 + (i % 3)) : null })) };
+    const att = (m) => ({ result: { ok: true, targetMidi: m } });
+    assert.deepStrictEqual(voiceCentre({ songs: [song], attempts: [att(64), att(66)] }), { midi: 65, from: 'recent' });
+    assert.strictEqual(voiceCentre({ attempts: [att(48), att(50), att(52)] }).midi, 50);
+    // Sung back in the check-up: target + cents, and an octave off counts where it was really sung.
+    const cu = { match: [{ target: 60, cents: -20, octave: 0 }, { target: 62, cents: 10, octave: -1 }, { target: 64, cents: null }, { target: 57, cents: 0, octave: 0 }] };
+    const c = voiceCentre({ checkups: [cu], attempts: [att(70)] });
+    assert.strictEqual(c.from, 'checkup'); assert.ok(Math.abs(c.midi - 57) < 1e-9, String(c.midi));
+});
+test('song key: the melody moves in whole semitones so its middle sits at the singer\'s centre, octave included', () => {
+    const hb = SONGS.find((s) => /birthday|good morning/i.test(s.title)) || SONGS[0];
+    const notes = hb.notes.map(([t, d, midi]) => ({ t, d, midi }));
+    const med = (sh) => { const s = notes.map((n) => n.midi + sh).sort((a, b) => a - b); return s[s.length >> 1]; };
+    for (const centre of [45, 50.4, 57, 64, 69.6]) {
+        const sh = startShift(notes, centre);
+        assert.ok(Number.isInteger(sh));
+        assert.ok(Math.abs(med(sh) - centre) <= 1, `${centre}: ${sh}`);
+    }
+    assert.ok(startShift(notes, 69) - startShift(notes, 45) >= 23); // a low and a high voice: two octaves apart
+    assert.strictEqual(startShift([], 60), 0);
+});
+test('song key: written key and its name once moved', () => {
+    const ode = SONGS.find((s) => s.id === 'ode').notes.map(([t, d, midi]) => ({ t, d, midi }));
+    const k = writtenKey(ode);
+    assert.deepStrictEqual(k, { tonic: 0, mode: 'major' });
+    assert.strictEqual(keyName(k, 2), 'D major');
+    assert.strictEqual(keyName(k, -3), 'A major');
+    assert.strictEqual(keyName(k, 14.2), 'D major');
+    assert.deepStrictEqual(writtenKey([{ t: 0, midi: 62 }, { t: 1, midi: 67 }]), { tonic: 7, mode: 'major' });
+});
+test('song follower: berries start in the preset key; the first held note sets the key', () => {
+    const notes = [64, 64, 65, 67, 67, 65, 64, 62].map((midi, i) => ({ t: i * 0.6, midi }));
+    const f = makeFollower(notes, { shift: -7 });
+    assert.strictEqual(f.at(0), 57); assert.strictEqual(f.at(3), 60); assert.strictEqual(f.key(), -7);
+    let t = 0;
+    for (let k = 0; k < 300; k += 20) f.feed(t += 20, 58.6);
+    assert.ok(Math.abs(f.shift + 5.4) < 1e-9, String(f.shift));
+    assert.strictEqual(f.key(), -5); assert.strictEqual(f.at(1), 58.6);
+    assert.deepStrictEqual(f.got.map((g) => g.i), [0]);
+});

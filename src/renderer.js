@@ -7,7 +7,7 @@ const {
 const { decodeMetrics } = require('@smartspectra/node-sdk/messages');
 const { detectPitch, midiName, hzToMidi, midiToHz } = require('./pitch');
 const { parseMidi, monophonic, pickMelodyTrack, noteName } = require('./melody');
-const { airSigns, notOneNote, analyseAttempt, calibrate, breathCheck, bellyChest, chestOnlyBelly, pearson, calmSummary, inhaleZone, zoneVerdict, analyseSong, compareConditions, blockPlan, measuredInhale } = require('./analysis');
+const { airSigns, airRisk, typicalNoteS, notOneNote, analyseAttempt, calibrate, breathCheck, bellyChest, chestOnlyBelly, pearson, calmSummary, inhaleZone, zoneVerdict, analyseSong, compareConditions, blockPlan, measuredInhale } = require('./analysis');
 const { drawTimeline, drawProgress, drawLivePitch, drawRunPitch, PALETTE, colors } = require('./timeline');
 // Button text lives in a .lbl span next to the icon, so changing the text keeps the icon.
 const setLabel = (id, html) => { const b = $(id), l = b && b.querySelector('.lbl'); if (l) l.innerHTML = html; else if (b) b.innerHTML = html; };
@@ -15,13 +15,15 @@ const store = require('./store');
 const { FakeSDK } = require('./fake-sdk');
 const { beep, chime, tone, mascot, celebrate } = require('./cheer');
 const { SONGS, asMelody } = require('./songbook');
-const { breathLift, paceAt, drawBalloonGame, pathStars } = require('./games');
-const { makeGame, drawGame, GAME_INFO, ISLAND_S, BUOY_S } = require('./breathgames');
+const { songGrid, takeaway: songTakeaway, trend: songTrend } = require('./breathmap');
+const { breathLift, paceSchedule, paceState, paceHeight, quietBreathing, paceLift, onPacePath, PACE, drawBalloonGame, pathStars } = require('./games');
+const { makeGame, drawGame, GAME_INFO, ISLAND_S, BUOY_S, DANDELION_LEVELS, dandelionFull } = require('./breathgames');
 const { makeCheckup, drawCheckup } = require('./checkup');
 const { LEVELS: VALLEY, levelById, makeValley, drawValley } = require('./birdvalley');
 const { passport, bodyMap, LEVELS } = require('./profile');
-const { digest, offlineCoach, review, reviewText, METRICS, EX_NAME } = require('./coach');
-const { STAIRS, flightStars, ringsFor, starsText, drawSky, drawRing, drawSling, drawBerry, makeFollower } = require('./flight');
+const { digest, offlineCoach, review, reviewText, firstSentence, keyNumber, shortModel, trail, METRICS, EX_NAME } = require('./coach');
+const { extractNumbers } = require('./agent/tools');
+const { STAIRS, flightStars, ringsFor, starsText, drawSky, drawRing, drawSling, drawBerry, makeFollower, voiceCentre, startShift, writtenKey, keyName, FOLLOW_TOL, HOLD_MS } = require('./flight');
 const { mountFeather } = require('./feather');
 const { setupInputs, preference, devicesFor, automaticMic, micConstraints, cameraConstraints } = require('./inputs');
 const { fmt, sgn, ICON, icon, ND, stat, tuneWord, spreadWord, steadyWord, breathSize, camWord, moveWord } = require('./words');
@@ -85,6 +87,15 @@ const dlog = (...a) => { if (config.debug) console.log(...a); };
 const WARMUP_MS = 10000;          // breathing trace settles ~10 s after the camera starts
 const CAMERA_READY_HOLD_MS = 3000, CAMERA_WAIT_MAX_MS = 60000; // a test starts after 3 s of good framing (or after 60 s anyway)
 const IDLE_STOP_MS = 120000;      // stop the camera after 2 idle minutes (saves credits)
+// Getting ready, one estimate everywhere: the camera starts in a few seconds, the SDK marks the
+// breathing stable after about 40 s of sitting still (its confidence is averaged over 30 s), and
+// learning the quiet breath takes 22 s (14 s quiet, then one big breath).
+const CAMERA_ON_S = 3, FIND_BREATH_S = 40, CALIB_S = 22, CALIB_QUIET_S = 14;
+const findLeftS = (now) => Math.ceil(FIND_BREATH_S - (firstChestAt == null ? 0 : Math.max(0, now - firstChestAt)) / 1000); // 0 or less: overdue
+// "then 22 s to learn your quiet breath", when this exercise still needs it.
+const thenCalib = () => (needCalib() ? `, then ${CALIB_S} s to learn your quiet breath` : '');
+// The web demo (src/web-shim.js) may relabel the main button and the guide; the desktop app has no such hook.
+const demo = () => window.__vlDemo || null;
 let firstChestAt = null;
 let lastActivity = Date.now();
 let stickyCoach = null;           // a message that survives refreshButtons() until the next action
@@ -290,7 +301,7 @@ async function startCameraNow() {
     if (config.fake) {
         sdk = new FakeSDK();
         sdk.on('processingStatus', (st) => { sdkRunning = st === ProcessingStatus.kRunning; if (sdkRunning && netRetries) { netRetries = 0; showError(''); } $('sdk-status').textContent = sdkRunning ? 'FAKE SDK · measuring' : 'fake'; $('sdk-status').className = 'badge warn'; setLabel('btn-camera', 'Stop camera'); refreshButtons(); });
-        sdk.on('validationStatus', () => { lastValid = 'Ok'; validLog.push({ t: Date.now(), name: 'Ok' }); validSince = validSince ?? Date.now(); updateCameraLine(); });
+        sdk.on('validationStatus', () => { const t = Date.now() - (window.__vlFakeFast ? 60000 : 0); lastValid = 'Ok'; validLog.push({ t, name: 'Ok' }); validSince = validSince ?? t; updateCameraLine(); }); // __vlFakeFast: framed all along, as after a warm-up
         sdk.on('metrics', onMetrics);
         sdk.on('error', onSdkError);
         firstChestAt = null; lastActivity = Date.now();
@@ -454,6 +465,9 @@ function startFakeMic() {
         if (mode === 'game' && modeInfo.g) ({ f0, db } = modeInfo.g.fake(t));
         if (mode === 'checkup' && modeInfo.cu) ({ f0, db } = modeInfo.cu.fake(t));
         if (mode === 'valley' && modeInfo.v) ({ f0, db } = modeInfo.v.fake(t));
+        // Tests and demo clips: a scripted voice (return {f0, db}, or nothing for the default).
+        const sv = typeof window.__vlFakeVoice === 'function' ? window.__vlFakeVoice(t, mode, modeInfo) : null;
+        if (sv) ({ f0, db } = sv);
         live.audio.push({ t, f0, db });
         trim(live.audio, t);
         $('ro-note').textContent = f0 ? midiName(hzToMidi(f0)) : '—';
@@ -511,7 +525,7 @@ function cameraState(now = Date.now()) {
     if (lastValid && lastValid !== 'Ok') return { ready: false, reason: lastValid, text: (standing ? FIX_STANDING[lastValid] : null) || VALID_TEXT[lastValid] || lastValid, cls: lastValid === 'CameraTuning' ? 'warn' : 'err' };
     if (stableSince == null) {
         const on = firstChestAt == null ? 0 : now - firstChestAt;
-        if (on < 30000) return { ready: false, reason: 'Warming', text: `Camera is tuning in to your breathing: ${standing ? 'stand' : 'sit'} still and don’t talk for about 40 s… ${Math.ceil((40000 - on) / 1000)} s`, cls: 'warn' };
+        if (on < FIND_BREATH_S * 1000) return { ready: false, reason: 'Warming', text: `Camera is tuning in to your breathing: ${standing ? 'stand' : 'sit'} still and don’t talk · about ${Math.max(1, findLeftS(now))} s`, cls: 'warn' };
         return { ready: false, reason: 'LowConfidence', text: `Still tuning in: keep still and quiet${standing ? '' : ', upper chest in view'}. Moving or talking restarts the wait.`, cls: 'warn' };
     }
     return { ready: true, text: 'Ready to measure your breathing ✓', cls: 'ok' };
@@ -615,6 +629,7 @@ let coachKey = '';
 let feather = null;
 function setCoach(text, cls = '', sub = '') {
     feather = null;
+    if (demo()?.coach) [text, sub] = demo().coach(text, sub, view);
     if (!sub) {
         const m = /^(.{6,60}?)(?: · |\. |: )(.+)$/.exec(text);
         if (m) { text = m[1]; sub = m[2]; }
@@ -632,7 +647,7 @@ function cameraGuide(st, now, task = '', listeningNow = false) {
     const framed = !lastValid || lastValid === 'Ok';
     const warming = framed && (listeningNow || !shown) && (st.reason === 'Warming' || st.reason === 'LowConfidence');
     const elapsed = firstChestAt == null ? 0 : Math.max(0, now - firstChestAt);
-    if (warming && feather) return feather(elapsed, standing || view === 'belly', EX[view].act === 'Sing', task);
+    if (warming && feather) return feather(elapsed, standing || view === 'belly', EX[view].act === 'Sing', task, findLeftS(now), thenCalib());
     const found = stableSince != null;
     const tick = (ok, now, label) => `<span class="ck ${ok ? 'ok' : now ? 'now' : ''}">${ok ? icon('check') : '<i></i>'}${label}</span>`;
     const checks = `<div class="coach-checks">${tick(true, false, 'Camera on')}${tick(framed, !framed, 'You are in the frame')}${tick(found, framed && !found, found ? 'Breathing found' : 'Breathing')}</div>`;
@@ -641,9 +656,9 @@ function cameraGuide(st, now, task = '', listeningNow = false) {
     if (warming) {
         coachKey = '';
         feather = mountFeather($('coach'), checks);
-        return feather(elapsed, standing || view === 'belly', EX[view].act === 'Sing', task);
+        return feather(elapsed, standing || view === 'belly', EX[view].act === 'Sing', task, findLeftS(now), thenCalib());
     }
-    const sub = st.reason === 'Warming' ? `The camera is finding your breathing · about ${Math.max(1, Math.ceil((40000 - elapsed) / 1000))} s. Please don’t talk for now.`
+    const sub = st.reason === 'Warming' ? `The camera is finding your breathing · about ${Math.max(1, findLeftS(now))} s${thenCalib()}. Please don’t talk for now.`
         : 'Still finding your breathing: moving or talking restarts the wait.';
     return setCoach(`${standing ? 'Stand' : 'Sit'} still and quiet for a moment`, 'breathe', `${sub}${checks}`);
 }
@@ -664,13 +679,14 @@ function updateGuide(now) {
     if (mode !== 'idle' || exp) return;
     if (stickyCoach) return setCoach(stickyCoach.text, stickyCoach.cls, stickyCoach.sub || '');
     if (!sdkRunning) return setCoach(sdk ? 'Turning the camera on…' : 'Turn on the camera to begin', '',
-        sdk ? 'It takes 10–20 s. Meanwhile, sit so your face and upper chest fit in the frame on the left.' : 'Press the button below.');
+        sdk ? `You can start in about ${CAMERA_ON_S + FIND_BREATH_S + (needCalib() ? CALIB_S : 0)} s: about ${FIND_BREATH_S} s while the camera finds your breathing${thenCalib()}. Meanwhile, sit so your face and upper chest fit in the frame on the left.`
+            : `Then about ${FIND_BREATH_S} s while it finds your breathing${thenCalib()}.`);
     const st = cameraState(now);
     // The microphone games need no camera: say so instead of asking to sit still for it.
     if (!st.ready && EX[view].game && stepNow() === 'prepare') return setCoach('Ready when you are', 'go', 'This game listens to your voice only, so you can start right away.');
     if (!st.ready) return cameraGuide(st, now);
     if (needCalib()) return setCoach('First: let Jazzper learn your quiet breath', 'breathe',
-        'Press the button below (or space), sit still and breathe normally for 22 s. At the beep, take one big breath in and let it go.');
+        `Press the button below (or space), sit still and breathe normally. At the beep (after ${CALIB_QUIET_S} s), take one big breath in and let it go. ${CALIB_S} s in all.`);
     if (stepNow() === 'result') return setCoach(view === 'note' ? 'Sing more?' : 'Your result is below', 'go',
         view === 'note' ? 'Press “Sing more” (space) and keep singing. Your result is below.' : 'Press the button to go again.');
     const [t, sub] = READY_GUIDE[view] || ['Ready when you are', 'Press the button below.'];
@@ -777,7 +793,7 @@ function stairBandAfter(onS) {
     if (nb !== b) { data.stairsBand = nb; data.stairsRun = 0; }
     return nb === b ? 0 : nb < b ? 1 : -1;
 }
-const calibStale = () => !!data.calib && Date.now() - data.calib.at > CALIB_STALE_MS;
+const calibStale = () => !!data.calib && !demo()?.calibFresh && Date.now() - data.calib.at > CALIB_STALE_MS;
 const needCalib = () => !!EX[view]?.calib && (!data.calib || (calibStale() && !calibSkip));
 const RUNNING = ['valley', 'checkup', 'game', 'armed', 'singing', 'recovering', 'song', 'checking', 'calming', 'expPrep', 'settling', 'pacing', 'resting'];
 function stepNow() {
@@ -786,6 +802,10 @@ function stepNow() {
     if (RUNNING.includes(mode) || exp || listening) return 'do';
     return shown ? 'result' : 'prepare';
 }
+// Take, song and experiment numbers count your own records; the web demo's sample history
+// (records marked sample) keeps its own numbers and says so.
+const nextNo = (list) => ((list || []).filter((r) => !r.sample).at(-1)?.n || 0) + 1;
+const no = (r) => (r.sample ? `${r.n} · sample` : `${r.n}`);
 const whenText = (t) => {
     const d = new Date(t), today = new Date().toDateString() === d.toDateString();
     return (today ? 'today ' : `${d.toLocaleDateString([], { month: 'short', day: 'numeric' })}, `) + d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
@@ -857,7 +877,7 @@ function primary() {
     if (mode === 'calibrating') return { label: 'Learning your quiet breath…', disabled: true };
     // On a result, "again" first goes back to Get ready, where the quiet breath is learned if needed.
     if (needCalib() && mode === 'idle' && !exp && shown && stepNow() === 'result') return { label: 'Try again', act: () => { clearResult(); selectedId = null; selectedSongId = null; selectedExpId = null; refreshButtons(); } };
-    if (needCalib() && mode === 'idle' && !exp) return { label: 'Learn my quiet breath · 22 s', act: startCalibration };
+    if (needCalib() && mode === 'idle' && !exp) return { label: `Learn my quiet breath · ${CALIB_S} s`, act: startCalibration };
     const again = shown && stepNow() === 'result';
     const SP = ' <kbd>space</kbd>';
     switch (view) {
@@ -927,7 +947,7 @@ function refreshButtons() {
     } else $('calib-status').textContent = 'not learned yet';
     if (!EX[view]) { renderHome(); return; }
     $('ex-title').textContent = EX[view].title;
-    $('step-do').textContent = EX[view].act;
+    $('step-do').textContent = demo()?.act ? demo().act(EX[view].act) : EX[view].act;
     for (const li of document.querySelectorAll('.steps li')) li.className = li.dataset.s === step ? 'on' : (['prepare', 'do', 'result'].indexOf(li.dataset.s) < ['prepare', 'do', 'result'].indexOf(step) ? 'done' : '');
     // Step 1
     $('prep').hidden = step !== 'prepare';
@@ -961,8 +981,8 @@ function refreshButtons() {
     const cl = $('calib-line');
     if (!EX[view].calib) cl.innerHTML = '';
     else if (mode === 'calibrating') cl.innerHTML = '<b>Learning your quiet breath:</b> sit still and breathe normally… at the beep, take one big breath in and let it go.';
-    else if (needCalib()) cl.innerHTML = '<b>First, Jazzper learns your quiet breath</b> (22 s): sit still, breathe normally, and at the beep take one big breath. Every breath is then measured against your own quiet one.'
-        + (data.calib ? ` <span class="muted">Your last one is from ${whenText(data.calib.at)}; light and clothes may be different now.</span> <button class="link" id="calib-skip">use that one</button>` : '');
+    else if (needCalib()) cl.innerHTML = `<b>First, Jazzper learns your quiet breath</b> (${CALIB_S} s): sit still, breathe normally, and at the beep take one big breath. Every breath is then measured against your own quiet one.`
+        + (data.calib ? ` <span class="muted">Your last one is from ${whenText(data.calib.at)}; light and clothes may be different now.</span> <button class="link" id="calib-skip">use that one and start now</button>` : '');
     else if (data.calib.quality?.ok === false) cl.innerHTML = `<span class="warn-text">Quiet breath learned ${whenText(data.calib.at)}, but the camera did not catch it clearly</span> <button class="link" id="calib-redo">learn again</button>`;
     else cl.innerHTML = `<span class="ok-text">✓ Quiet breath learned ${whenText(data.calib.at)}</span> <button class="link" id="calib-redo">learn again</button>`;
     if ($('calib-skip')) $('calib-skip').onclick = () => { calibSkip = true; refreshButtons(); };
@@ -976,6 +996,7 @@ function refreshButtons() {
     if (shown) $('more').hidden = !(step === 'result' || (listening && mode === 'armed')) || (!$('result-more').innerHTML && $('more').querySelector('.timeline-wrap').hidden);
     // The one button
     primaryNow = primary();
+    if (demo()?.primary) primaryNow = demo().primary(primaryNow, { view, mode, step }) || primaryNow;
     const key = `${primaryNow.label}|${!!primaryNow.disabled}|${!!primaryNow.rec}`;
     if (key !== uiKey) {
         uiKey = key;
@@ -1013,7 +1034,7 @@ function renderHome() {
     const last = ok.at(-1);
     $('last-note').innerHTML = best ? `Your record: <b>${fmt(inTuneOf(best))} s</b> in tune${last && last !== best ? ` · last: ${fmt(inTuneOf(last))} s` : ''}` : 'Not tried yet';
     const sg = (data.songs || []).filter((x) => x.result.ok).at(-1);
-    $('last-song').innerHTML = sg ? `${sg.title ? esc(sg.title) : `Song ${sg.n}`}: <b>${sg.result.cleanN} of ${sg.result.phrases.length}</b> phrases clean to the end` : 'Not tried yet';
+    $('last-song').innerHTML = sg ? `${sg.title ? esc(sg.title) : `Song ${no(sg)}`}: <b>${sg.result.cleanN} of ${sg.result.phrases.length}</b> phrases clean to the end` : 'Not tried yet';
     const calm = (data.checks || []).filter((c) => c.kind === 'calm').at(-1);
     const cu = (data.checkups || []).at(-1);
     $('last-valley').innerHTML = data.valley ? `${VALLEY.reduce((x, l) => x + (data.valley.best[l.id] || 0), 0)} of ${VALLEY.length * 3} stars` : 'Not tried yet';
@@ -1134,8 +1155,8 @@ function startBreathCheck(kind = 'check') {
 }
 
 // ---------------------------------------------------------------- before you perform
-// Rest (>= 45 s, until HRV has a stable value, max 120 s) -> 90 s paced breathing at 6/min
-// (in 4 s, out 6 s) -> 60 s rest. Snapshots of pulse, HRV, EDA proxy and breathing rate are
+// Rest (>= 45 s, until HRV has a stable value, max 120 s) -> 90 s paced breathing that starts at
+// the person's own quiet rate and slows to 6/min (games.js paceSchedule) -> 60 s rest. Snapshots of pulse, HRV, EDA proxy and breathing rate are
 // taken at the end of each block and compared with the person's own "before".
 const CALM = { baseMinMs: 45000, baseMaxMs: 120000, paceMs: 90000, afterMs: 60000, inMs: 4000, outMs: 6000 };
 const cm = (k) => CALM[k] * (window.__vlCalmScale || 1); // developer tests can shorten the blocks
@@ -1205,19 +1226,22 @@ function tickCalm(now) {
         if ((el >= cm('baseMinMs') && hrvOk) || el >= cm('baseMaxMs')) {
             modeInfo.snaps.before = calmSnap(now);
             modeInfo.baseMs = el;
+            modeInfo.pace = calmPacePlan(now);
+            dlog('[vocal-lab] calm pace', JSON.stringify({ ...modeInfo.pace.info, cycles: modeInfo.pace.sched.cycles.length }));
             setCalmPhase('pace', now);
         }
         return;
     }
     if (modeInfo.phase === 'pace') {
-        const cyc = cm('inMs') + cm('outMs'), inCycle = el % cyc, breathIn = inCycle < cm('inMs');
-        const step = `${Math.floor(el / cyc)}-${breathIn}`;
+        const P = modeInfo.pace, ps = paceState(P.sched, el), breathIn = ps.part === 'in';
+        const step = `${ps.i}-${breathIn}`;
         if (step !== modeInfo.step) { modeInfo.step = step; chime(breathIn ? 523 : 392, 900, 0.08); }
-        setCoach('Calm down · 2 of 3: follow the cloud path with your breath.', 'breathe');
-        const left = Math.ceil((breathIn ? cm('inMs') - inCycle : cyc - inCycle) / 1000);
-        if (breathIn) bigCue(`Breathe in · ${left}`, 'slowly, through the nose: the kite rises along the cloud path', 'belly');
-        else bigCue(`Breathe out · ${left}`, 'long and gentle: let the kite sink with the path', 'chest');
-        if (el >= cm('paceMs')) { modeInfo.snaps.during = calmSnap(now); setCalmPhase('after', now); chime(659, 1200); }
+        setCoach(`Calm down · 2 of 3: follow the cloud path with your breath · now ${Math.round(ps.bpm)} breaths a minute, slowing to ${P.sched.to}.`, 'breathe');
+        // The short rest at the bottom counts as the end of the breath out.
+        const c = P.sched.cycles[ps.i], left = Math.max(1, Math.ceil((breathIn ? ps.left : c.t0 + c.inMs + c.outMs + c.restMs - el) / 1000));
+        if (breathIn) bigCue(`Breathe in · ${left}`, 'gently, through the nose: a little deeper than usual, the kite rises along the cloud path', 'belly');
+        else bigCue(`Breathe out · ${left}`, ps.part === 'rest' ? 'and rest a moment at the bottom' : 'slow and soft: let the kite sink with the path', 'chest');
+        if (el >= P.sched.endMs) { modeInfo.snaps.during = calmSnap(now); setCalmPhase('after', now); chime(659, 1200); }
         return;
     }
     if (modeInfo.phase === 'after') {
@@ -1226,15 +1250,37 @@ function tickCalm(now) {
         if (el >= cm('afterMs')) finishCalm(now);
     }
 }
-// The kite: your breath (camera) lifts it; in the slow part the cloud path shows 4 s up, 6 s down.
+// The paced part, planned from the quiet first minute: the person's own rate (the SDK's estimate,
+// else the trace's own breaths) and the size of one quiet breath (the trace, else the calibration).
+function calmPacePlan(now) {
+    const from = modeInfo.calmFrom ?? now - cm('baseMinMs'), sign = data.calib?.sign || 1;
+    const q = quietBreathing(live.chest, from + 5000, now, sign);
+    const brs = live.br.filter((p) => p.t >= from && p.c >= 45).map((p) => p.v).sort((a, b) => a - b);
+    const sdkBpm = brs.length >= 3 ? brs[brs.length >> 1] : null;
+    const own = sdkBpm ?? q.bpm;
+    let unit = q.amp || data.calib?.tidalAmp || null;
+    if (!unit) { const vs = live.chest.filter((p) => p.t >= now - 30000).map((p) => sign * p.v); if (vs.length > 30) unit = (Math.max(...vs) - Math.min(...vs)) / 3; }
+    const sched = paceSchedule(own, cm('paceMs'));
+    return { sched, unit, sign, info: { own: own ?? null, ownFrom: sdkBpm != null ? 'sdk' : q.bpm != null ? 'trace' : 'none', from: sched.from, to: sched.to, unit: unit ?? null, unitFrom: q.amp ? 'quiet' : data.calib?.tidalAmp ? 'calib' : 'range' } };
+}
+// Pace-phase heights are in quiet-breath units; the screen shows 0..PACE_VIEW of them.
+const PACE_VIEW = 2.4;
+// The kite: your breath (camera) lifts it; in the slow part it follows the cloud path (games.js paceSchedule).
 function calmGame(now) {
-    const mi = modeInfo, lift = mi.phase === 'wait' ? null : breathLift(live.chest, now, data.calib);
-    mi.lift = lift == null ? mi.lift ?? null : (mi.lift ?? lift) + (lift - (mi.lift ?? lift)) * 0.2;
+    const mi = modeInfo, pace = mi.phase === 'pace' && mi.pace?.unit;
+    const el = now - mi.phaseStart, cyc = pace ? 60000 / paceState(mi.pace.sched, el).bpm : 10000;
+    const lift = mi.phase === 'wait' ? null : pace ? paceLift(live.chest, now, mi.pace.unit, mi.pace.sign, cyc) : breathLift(live.chest, now, data.calib);
+    const shown = lift == null ? null : pace ? Math.max(-0.1, Math.min(1.15, lift / PACE_VIEW)) : lift;
+    if (pace && lift != null) mi.units = (mi.units ?? lift) + (lift - (mi.units ?? lift)) * 0.2;
+    mi.lift = shown == null ? mi.lift ?? null : (mi.lift ?? shown) + (shown - (mi.lift ?? shown)) * 0.2;
     if (mi.lift != null && (!mi.trail.length || now - mi.trail.at(-1).t > 80)) { mi.trail.push({ t: now, lift: mi.lift }); while (mi.trail[0].t < now - 4500) mi.trail.shift(); }
-    const pace = mi.phase === 'pace';
+    // Without a quiet-breath size (no trace yet) the path keeps the same shape and pace on the kite's
+    // own 0..1 scale.
+    const guide = pace ? (t) => paceHeight(mi.pace.sched, t - mi.phaseStart) / PACE_VIEW
+        : mi.phase === 'pace' ? (t) => 0.8 * paceState(mi.pace.sched, t - mi.phaseStart).value : null;
     const on = drawBalloonGame($('game'), { now, phase: mi.phase, lift: mi.phase === 'wait' ? null : mi.lift, trail: mi.trail, progress: calmDone(now),
-        guide: pace ? (t) => paceAt(t - mi.phaseStart, cm('inMs'), cm('outMs')) : null });
-    if (pace && on != null) { mi.path.n++; if (on) mi.path.in++; }
+        guide, tol: pace ? PACE.tol / PACE_VIEW : null, onPath: pace ? onPacePath(mi.pace.sched, el, mi.units ?? null) : null });
+    if (mi.phase === 'pace' && on != null) { mi.path.n++; if (on) mi.path.in++; }
 }
 // ---------------------------------------------------------------- Breath Island games
 // Dandelion, Sailboat and Slide: microphone games (see breathgames.js). Each takes about a minute.
@@ -1245,7 +1291,11 @@ function startGame(kind) {
     document.activeElement?.blur?.();
     mode = 'game';
     const base = kind === 'slide' ? Math.max(48, suggestedNote() - 3) : undefined;
-    modeInfo = { start: Date.now(), g: makeGame({ kind, base, sound: tone, scale: window.__vlGameScale || 1, calib: data.calib }) };
+    // Dandelion by level (breathgames.js): the level and its run of clear heads or misses are kept in
+    // the saved data after each round (old data has none: level 2, a full head at 6 s).
+    const level = kind === 'dandelion' ? { level: data.dandelionLevel, run: data.dandelionRun } : undefined;
+    const onLevel = kind === 'dandelion' ? (s) => { data.dandelionLevel = s.level; data.dandelionRun = s.run; store.save(data); } : undefined;
+    modeInfo = { start: Date.now(), g: makeGame({ kind, base, sound: tone, scale: window.__vlGameScale || 1, calib: data.calib, level, onLevel }) };
     dlog('[vocal-lab] game start', kind, base ?? '');
     refreshButtons();
 }
@@ -1263,7 +1313,7 @@ function tickGame(now) {
 }
 function finishGame(now) {
     const g = modeInfo.g, sum = g.summary();
-    (data.checks = data.checks || []).push({ kind: g.kind, at: new Date().toISOString(), rounds: sum.rounds, stars: sum.stars, base: g.kind === 'slide' ? g.base : undefined });
+    (data.checks = data.checks || []).push({ kind: g.kind, at: new Date().toISOString(), rounds: sum.rounds, stars: sum.stars, base: g.kind === 'slide' ? g.base : undefined, level: sum.level });
     store.save(data);
     dlog('[vocal-lab] game', JSON.stringify(sum));
     bigCue(null);
@@ -1285,7 +1335,9 @@ function renderGame(c) {
         const camLine = camR.length ? ` The camera saw your chest go down in ${camR.length} of ${R.length} blows${rise.length ? `, after a breath in about ${fmt(rise.reduce((x, y) => x + y, 0) / rise.length, 1)}× a quiet breath` : ''}.` : '';
         line = (R.some((r) => r.unheard) ? (sdkRunning ? 'Some blows were too quiet for the microphone and the camera did not see the chest go down: blow toward the laptop, and keep the upper chest in view.' : 'Some blows were too quiet for the microphone: blow toward the laptop, from about an arm’s length.') : med >= 6 ? 'Long and slow: just what calms the body. The out-breath was much longer than the in-breath.' : 'Try to make the blow longer and softer than the sniffs: the long out-breath is what calms.') + camLine;
         tip = 'A few minutes of this a day is a good habit. Press <b>Play again</b> for more breaths.';
-        chips = R.map((r, i) => `<span class="flight">${i + 1} · ${r.unheard ? '—' : fmt(r.sec, 1) + ' s'} ${'★'.repeat(r.stars)}</span>`);
+        const lv = c.level;
+        if (lv?.to) line += ` <span class="muted">Level ${lv.to} of ${DANDELION_LEVELS.length}${lv.to > lv.from ? ` (up from ${lv.from}) ✓` : lv.to < lv.from ? ` (down from ${lv.from}, a little easier)` : ''}: next time a full head takes ${dandelionFull(lv.to)} s.</span>`;
+        chips = R.map((r, i) => `<span class="flight">${i + 1} · ${r.unheard ? '—' : fmt(r.sec, 1) + ' s'}${r.full ? ` of ${r.full}` : ''} ${'★'.repeat(r.stars)}</span>`);
     } else if (kind === 'sail') {
         const b = best('sec'), st = R.filter((r) => r.steady != null).map((r) => r.steady);
         head = b >= ISLAND_S ? `Reached the island: <b>${fmt(b, 1)} s</b> of hiss` : b >= BUOY_S ? `Past the buoy: <b>${fmt(b, 1)} s</b> of hiss` : `Longest hiss: <b>${fmt(b, 1)} s</b>`;
@@ -1449,7 +1501,7 @@ const EXP_FOR = { calm: 'calm', deep: 'belly' };
 function renderMe() {
     const pp = passport(data), cu = (data.checkups || []).at(-1);
     $('me-passport').innerHTML = `<div class="card-title">${icon('target')}<span>Vocal passport</span></div>`
-        + `<div class="muted small">${cu ? `Check-up ${whenText(cu.at)} · long notes and songs up to now` : 'From your long notes and songs. The check-up adds hearing, matching and moving.'}</div>`
+        + `<div class="muted small">${cu ? `Check-up ${whenText(cu.at)}${cu.sample ? ' (sample)' : ''} · long notes and songs up to now${data.checkups.some((c) => c.sample) || data.attempts.some((x) => x.sample) ? ', sample history included' : ''}` : 'From your long notes and songs. The check-up adds hearing, matching and moving.'}</div>`
         + passportHtml(pp)
         + `<div class="me-act"><button class="primary small-btn" data-me-go="checkup">${cu ? 'Check-up again' : 'Do the check-up'} · 4 min</button></div>`;
     $('me-habits').innerHTML = `<div class="card-title">${icon('breath')}<span>Habits Jazzper noticed</span></div>`
@@ -1491,56 +1543,109 @@ function renderMap() {
 // ---------------------------------------------------------------- the coach
 // A plan from the singer's own numbers: offline rules always, Claude's deeper look on request.
 // Claude gets only the digest shown under "What is sent", after the singer agrees once.
-let coachClaude = false, coachBusy = false, coachShowSend = false, coachErr = '';
-window.vocalLab.coachStatus?.().then((s) => { coachClaude = !!s?.claude; if (view === 'me') renderCoach(); }).catch(() => {});
+let coachClaude = false, coachLocal = false, coachTrace = false, coachBusy = false, coachShowSend = null, coachErr = '', coachNote = '', coachProgress = '';
+window.vocalLab.coachStatus?.().then((s) => { coachClaude = !!s?.claude; coachLocal = !!s?.local; coachTrace = !!s?.trace; if (view === 'me') renderCoach(); }).catch(() => {});
+window.vocalLab.onCoachProgress?.((m) => { coachProgress = m; if (coachBusy && view === 'me') renderCoach(); });
 function keepPlan(plan, source, model) {
     const M = METRICS[plan.focus.metric];
     (data.coach = data.coach || []).push({ at: new Date().toISOString(), source, model: model || undefined, plan, baseline: M.get(data) });
     data.coach = data.coach.slice(-12);
     store.save(data);
 }
-function planHtml(entry) {
+const EX_ICON = { note: 'note', song: 'music', calm: 'leaf', dandelion: 'sprout', sail: 'breath', slide: 'slope', valley: 'wave', checkup: 'target', belly: 'breath' };
+function sparkSvg(vals, verdict) {
+    if (vals.length < 2) return '';
+    const W = 96, H = 28, lo = Math.min(...vals), hi = Math.max(...vals), k = hi > lo ? (H - 8) / (hi - lo) : 0;
+    const pts = vals.map((v, i) => [4 + i * (W - 8) / (vals.length - 1), hi > lo ? 4 + (hi - v) * k : H / 2]);
+    const [x, y] = pts.at(-1);
+    return `<svg class="co-spark ${verdict || ''}" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><polyline points="${pts.map((q) => q.map((n) => n.toFixed(1)).join(',')).join(' ')}"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.2"/></svg>`;
+}
+function byLine(entry) {
+    if (entry.source === 'claude') return 'AI coach · Claude, with tools';
+    if (entry.source === 'agent') return `AI coach · ${esc(shortModel(entry.model) || 'local model')}, on this computer`;
+    return 'Jazzper’s own rules';
+}
+function planHtml(entry, reviewLine) {
     const p = entry.plan, M = METRICS[p.focus.metric];
-    const r = review(data, entry);
-    const prog = r && r.verdict !== 'too-early' ? `<span class="co-v ${r.verdict}">${r.before} → ${r.after} ${esc(M.unit)}</span>` : '<span class="co-v">measuring</span>';
-    const sessions = p.sessions.map((s, i) => `<div class="co-s"><div class="co-sn">${i + 1}</div><div><b>${esc(s.title)}</b>`
-        + s.exercises.map((x) => `<div class="co-x"><button class="link" data-me-go="${x.exercise}">${esc(EX_NAME[x.exercise])} →</button> <span class="muted">${x.minutes} min</span>${x.how ? ` · ${esc(x.how)}` : ''}</div>`).join('')
-        + '</div></div>').join('');
-    const pats = p.patterns.length ? `<div class="co-k">What stands out</div>${p.patterns.map((x) => `<div class="co-p"><b>${esc(x.title)}</b>${x.evidence ? ` <span class="muted">· ${esc(x.evidence)}</span>` : ''}${x.why ? `<div>${esc(x.why)}</div>` : ''}</div>`).join('')}` : '';
-    const ex = p.experiment.preset !== 'none' ? `<div class="co-k">Test it</div><div>${esc(p.experiment.why)} <button class="link" data-exp="${p.experiment.preset}">Start the experiment →</button></div>` : '';
-    return `<div class="co-head"><div class="co-sum">${esc(p.summary)}</div><div class="muted small">${entry.source === 'claude' ? 'By Claude' : 'By Jazzper'} · ${whenText(entry.at)}</div></div>`
-        + (p.review ? `<div class="co-rev">${esc(p.review)}</div>` : '')
-        + `<div class="co-focus"><span class="co-k">Focus</span> <b>${esc(M.name)}</b> ${prog}<div class="muted">${esc(p.focus.reason)}</div></div>`
-        + `<div class="co-k">Your next sessions</div><div class="co-ss">${sessions}</div>${pats}${ex}`;
+    const r = review(data, entry), now = M.get(data), lowGood = M.better === 'down';
+    const dir = r && r.verdict !== 'too-early' ? r.verdict : '';
+    const chip = dir ? `<span class="co-v ${dir}">${icon(dir === 'better' ? (lowGood ? 'down' : 'up') : dir === 'worse' ? (lowGood ? 'up' : 'down') : 'same')}${r.before} → ${r.after} ${esc(M.unit)}</span>`
+        : `<span class="co-v">${now != null ? `now ${now} ${esc(M.unit)} · ` : ''}measuring</span>`;
+    const head = firstSentence(p.summary), rest = p.summary.slice(head.length).trim();
+    const maxMin = Math.max(...p.sessions.flatMap((s) => s.exercises.map((x) => x.minutes)), 1);
+    const sessions = p.sessions.map((s, i) => {
+        const total = s.exercises.reduce((t, x) => t + x.minutes, 0);
+        return `<div class="co-s"><div class="co-sh"><span class="co-sn">${i + 1}</span><b class="co-cl1" title="${esc(s.title)}">${esc(s.title)}</b><span class="co-tot">${icon('clock')}${total} min</span></div>`
+            + s.exercises.map((x) => `<div class="co-x"><div class="co-xr">${icon(EX_ICON[x.exercise] || 'note')}<button class="link co-xn" data-me-go="${x.exercise}">${esc(EX_NAME[x.exercise])} →</button>`
+                + `<span class="co-bar"><i style="width:${Math.round(100 * x.minutes / maxMin)}%"></i></span><span class="co-min">${x.minutes} min</span></div>`
+                + (x.how ? `<details class="co-how"><summary class="co-cl1">${esc(x.how)}</summary></details>` : '') + '</div>').join('')
+            + '</div>';
+    }).join('');
+    const pat = (x) => { const n = keyNumber(x.evidence) || keyNumber(x.why);
+        return `<details class="co-pat"><summary><b>${esc(x.title)}</b>${n ? `<span class="co-num">${esc(n)}</span>` : ''}</summary>${x.evidence ? `<div>${esc(x.evidence)}</div>` : ''}${x.why ? `<div class="muted">${esc(x.why)}</div>` : ''}</details>`; };
+    const more = p.patterns.slice(2);
+    const pats = p.patterns.length ? `<div class="co-k">What stands out</div><div class="co-pats">${p.patterns.slice(0, 2).map(pat).join('')}`
+        + (more.length ? `<details class="co-pat co-more"><summary>+${more.length} more</summary>${more.map((x) => `<div><b>${esc(x.title)}</b>${x.evidence ? ` <span class="muted">· ${esc(x.evidence)}</span>` : ''}</div>`).join('')}</details>` : '') + '</div>' : '';
+    const ex = p.experiment.preset !== 'none' ? `<div class="co-exp">${icon('flask')}<span class="co-cl1" title="${esc(p.experiment.why)}"><b>Test it:</b> ${esc(p.experiment.why || 'an A/B experiment shows what really helps you.')}</span><button class="link" data-exp="${p.experiment.preset}">Start the experiment →</button></div>` : '';
+    const rv = p.review || reviewLine;
+    return `<div class="co-sum" title="${esc(p.summary)}">${esc(head)}</div>`
+        + (rv ? `<div class="co-rev ${dir}">${icon(dir === 'worse' ? 'alert' : dir === 'better' ? 'check' : 'clock')}<span class="co-cl2" title="${esc(rv)}">${esc(rv)}</span></div>` : '')
+        + `<div class="co-focus"><span class="co-fi">${icon('target')}</span><div class="co-ft"><span class="co-k">Focus</span><b>${esc(M.name)}</b>`
+        + (p.focus.reason ? `<div class="muted co-cl1" title="${esc(p.focus.reason)}">${esc(p.focus.reason)}</div>` : '') + `</div>`
+        + `<div class="co-fv">${sparkSvg(trail(data, p.focus.metric), dir)}${chip}</div></div>`
+        + `<div class="co-k">Your next sessions <span class="co-kn">· ${p.sessions.length} × about ${Math.round(p.sessions.reduce((t, s) => t + s.exercises.reduce((u, x) => u + x.minutes, 0), 0) / p.sessions.length)} min</span></div><div class="co-ss">${sessions}</div>${pats}${ex}`
+        + (rest ? `<!--rest-->${esc(rest)}<!--/rest-->` : '');
 }
 function renderCoach() {
     const el = $('me-coach'), last = (data.coach || []).at(-1);
     const r = last ? review(data, last) : null;
-    const claudeBtn = coachClaude ? `<button class="small-btn" id="co-claude" ${coachBusy ? 'disabled' : ''}>${coachBusy ? 'Claude is looking…' : 'Ask Claude for a deeper look'}</button>` : '';
-    const send = coachShowSend ? `<div class="co-send"><b>Send these numbers to Claude?</b><div class="muted">Only the numbers below go to Anthropic’s API: skill levels, habits, map links, experiment results and your practice counts. No audio, no video, no name. Claude answers with a plan; nothing else is kept there by Jazzper.</div>`
-        + `<details><summary>What is sent</summary><pre class="co-pre">${esc(JSON.stringify(digest(data), null, 1))}</pre></details>`
-        + '<div class="me-act"><button class="primary small-btn" id="co-yes">Send and make my plan</button> <button class="small-btn" id="co-no">Not now</button></div></div>' : '';
-    el.innerHTML = `<div class="card-title">${icon('sparkle')}<span>Your coach</span></div>`
-        + (last ? planHtml(last) : `<div class="muted">Jazzper reads your passport, habits, map and experiments and makes a plan for your next sessions. Later it checks whether the plan helped and changes it.</div>`)
-        + (r && r.verdict !== 'too-early' && !last.plan.review ? `<div class="co-rev">${esc(reviewText(r))}</div>` : '')
-        + `<div class="me-act co-btns"><button class="primary small-btn" id="co-make">${last ? 'New plan' : 'Make my plan'}</button> ${claudeBtn}</div>${send}`
+    const busyTxt = coachProgress ? coachProgress[0].toUpperCase() + coachProgress.slice(1) + '…' : 'Looking…';
+    const btn = (id, label) => `<button class="small-btn" id="${id}" ${coachBusy ? 'disabled' : ''}>${coachBusy ? busyTxt : label}</button>`;
+    const buttons = (coachLocal ? btn('co-local', 'Ask the coach agent (on this computer)') : '') + (coachClaude ? ' ' + btn('co-claude', 'Ask Claude for a deeper look') : '');
+    const send = coachShowSend ? (() => {
+        const claude = coachShowSend === 'claude';
+        return `<div class="co-send"><b>${claude ? 'Send these numbers to Claude?' : 'Let the coach agent read your numbers?'}</b>`
+            + `<div class="muted">${claude ? 'Only the numbers below go to Anthropic’s API, and only the ones the agent asks for through its tools: skill levels, habits, map links, results of long notes, breathing tests and calm-downs, and your practice counts. No audio, no video, no name.'
+                : 'The agent runs on this computer. It reads only the numbers below through read-only tools; nothing leaves the computer.'} Before the plan is shown, Jazzper checks every number in it against these tools’ answers.</div>`
+            + `<details><summary>What the agent can read</summary><pre class="co-pre">${esc(JSON.stringify(digest(data), null, 1))}</pre></details>`
+            + (coachTrace ? `<label class="check"><input type="checkbox" id="co-trace" ${data.coachTrace ? 'checked' : ''}> Also send anonymous timings and token counts of this run to the developer (Sentry): model name, steps, tool names, seconds. Never audio, video, signals or your numbers.</label>` : '')
+            + `<div class="me-act"><button class="primary small-btn" id="co-yes">${claude ? 'Send and make my plan' : 'Make my plan'}</button> <button class="small-btn" id="co-no">Not now</button></div></div>`;
+    })() : '';
+    let plan = last ? planHtml(last, r && r.verdict !== 'too-early' ? reviewText(r) : '') : '', rest = '';
+    plan = plan.replace(/<!--rest-->([\s\S]*)<!--\/rest-->/, (_, t) => { rest = t; return ''; });
+    const meta = [rest ? `<div><b>The coach’s note:</b> ${rest}</div>` : '', coachNote ? `<div>${esc(coachNote)}</div>` : '',
+        data.coachConsent ? '<div>You agreed to let the coach agent read your numbers (and Claude, if you used it). <button class="link" id="co-forget">Stop sending</button></div>' : '',
+        '<div>Jazzper checks every number in a plan against your own records before showing it.</div>'].join('');
+    el.innerHTML = `<div class="co-top"><div class="card-title">${icon('sparkle')}<span>Your coach</span></div>${last ? `<span class="co-by">${byLine(last)} · ${whenText(last.at)}</span>` : ''}</div>`
+        + (last ? plan : `<div class="muted">Jazzper reads your passport, habits, map and experiments and makes a plan for your next sessions. Later it checks whether the plan helped and changes it.</div>`)
+        + `<div class="me-act co-btns"><button class="primary small-btn" id="co-make">${last ? 'New plan' : 'Make my plan'}</button> ${buttons}</div>${send}`
         + (coachErr ? `<div class="co-err">${esc(coachErr)} Jazzper’s own plan works without it.</div>` : '')
-        + (data.coachConsent ? '<div class="muted small">You agreed to send numbers to Claude. <button class="link" id="co-forget">Stop sending</button></div>' : '')
-        + '<div class="muted small">A coach for practice, not a doctor or a teacher’s verdict.</div>';
+        + `<details class="co-meta"${coachNote ? ' open' : ''}><summary>A coach for practice, not a doctor or a teacher’s verdict · how this plan was made</summary>${meta}</details>`;
     wireMeGo(el);
     for (const b of el.querySelectorAll('[data-exp]')) b.onclick = () => { go('exp'); const x = document.querySelector(`input[name=exp-preset][value=${b.dataset.exp}]`); if (x) { x.checked = true; x.dispatchEvent(new Event('change', { bubbles: true })); } };
-    $('co-make').onclick = () => { coachErr = ''; keepPlan(offlineCoach(digest(data)), 'jazzper'); renderCoach(); };
-    if ($('co-claude')) $('co-claude').onclick = () => { if (data.coachConsent) askClaude(); else { coachShowSend = true; renderCoach(); } };
-    if ($('co-yes')) $('co-yes').onclick = () => { data.coachConsent = { at: new Date().toISOString() }; store.save(data); coachShowSend = false; askClaude(); };
-    if ($('co-no')) $('co-no').onclick = () => { coachShowSend = false; renderCoach(); };
-    if ($('co-forget')) $('co-forget').onclick = () => { delete data.coachConsent; store.save(data); renderCoach(); };
+    $('co-make').onclick = () => { coachErr = ''; coachNote = ''; keepPlan(offlineCoach(digest(data)), 'jazzper'); renderCoach(); };
+    const ask = (which) => () => { if (data.coachConsent?.[which]) askAgent(which); else { coachShowSend = which; renderCoach(); } };
+    if ($('co-local')) $('co-local').onclick = ask('local');
+    if ($('co-claude')) $('co-claude').onclick = ask('claude');
+    if ($('co-yes')) $('co-yes').onclick = () => {
+        const which = coachShowSend;
+        data.coachConsent = { ...(typeof data.coachConsent === 'object' ? data.coachConsent : {}), [which]: new Date().toISOString() };
+        if ($('co-trace')) data.coachTrace = $('co-trace').checked;
+        store.save(data); coachShowSend = null; askAgent(which);
+    };
+    if ($('co-no')) $('co-no').onclick = () => { coachShowSend = null; renderCoach(); };
+    if ($('co-forget')) $('co-forget').onclick = () => { delete data.coachConsent; delete data.coachTrace; store.save(data); renderCoach(); };
 }
-async function askClaude() {
-    coachBusy = true; coachErr = ''; renderCoach();
+async function askAgent(which) {
+    coachBusy = true; coachErr = ''; coachNote = ''; coachProgress = ''; renderCoach();
     let res;
-    try { res = await window.vocalLab.coachAsk(digest(data)); } catch { res = { ok: false, error: 'Could not reach Claude.' }; }
+    try { res = await window.vocalLab.coachAsk(digest(data), extractNumbers(data), { backend: which, trace: !!data.coachTrace && coachTrace }); } catch { res = { ok: false, error: 'Could not reach the coach agent.' }; }
     coachBusy = false;
-    if (res?.ok && res.plan) keepPlan(res.plan, 'claude', res.model); else coachErr = res?.error || 'No answer.';
+    if (res?.ok && res.plan) {
+        keepPlan(res.plan, res.fellBack ? 'jazzper' : res.source, res.model);
+        if (res.fellBack) coachErr = res.failure === 'verifier' ? 'The agent’s plan did not pass the number check twice, so Jazzper’s own plan is shown.' : 'The agent stopped before it finished.';
+        else if (res.run) coachNote = `The agent looked at ${res.run.tools.length} things (${[...new Set(res.run.tools)].map((t) => t.replace(/^get_|_/g, (m) => (m === '_' ? ' ' : ''))).join(', ')}) in ${Math.round(res.run.ms / 1000)} s${res.run.rejected ? '; the number check sent one draft back' : ''}.`;
+    } else coachErr = res?.error || 'No answer.';
     if (view === 'me') renderCoach();
 }
 // ---------------------------------------------------------------- sing like yourself
@@ -1572,13 +1677,13 @@ async function hearSongStart() {
     const mel = melodyFor({ title: $('prep-song').value.trim() });
     if (!mel || !mel.notes.length) return;
     const t0 = mel.notes[0].t, first = mel.notes.filter((n) => n.t - t0 < 5).slice(0, 7);
-    const ms = [...mel.notes.slice(0, 12).map((n) => n.midi)].sort((a, b) => a - b), med = ms[ms.length >> 1];
-    const shift = Math.round(suggestedNote() - med);
+    const shift = startShift(mel.notes, voiceCentre(data).midi); // the same key the berries start in
     await primeOwn(first.map((n) => n.midi + shift));
     let own = 0;
     first.forEach((n) => setTimeout(() => { if (hearNote(n.midi + shift, Math.min(900, Math.max(250, n.d * 1000))) === 'own') own++; }, (n.t - t0) * 1000));
     const end = (first.at(-1).t - t0) * 1000 + 400;
-    setTimeout(() => { $('song-hear-st').textContent = own ? `in your own voice (${own} of ${first.length} notes) · sing it in any key` : 'sing it in any key and tempo'; }, end);
+    const kn = keyName(writtenKey(mel.notes), shift);
+    setTimeout(() => { $('song-hear-st').textContent = (own ? `in your own voice (${own} of ${first.length} notes)` : `in ${kn}, your key`) + ' · or sing it in any key'; }, end);
 }
 // The start note: your own voice where you have one within 3 semitones, else a tone.
 function hearNote(midi, ms) {
@@ -1633,7 +1738,7 @@ function finishCalm(now) {
     sn.after = calmSnap(now);
     const sum = calmSummary(sn.before, sn.after);
     const pth = modeInfo.path.n > 50 ? +(modeInfo.path.in / modeInfo.path.n).toFixed(2) : undefined; // share of the slow part on the cloud path
-    (data.checks = data.checks || []).push({ kind: 'calm', at: new Date().toISOString(), snaps: sn, result: sum, feelBefore: calmFeel ?? undefined, path: pth });
+    (data.checks = data.checks || []).push({ kind: 'calm', at: new Date().toISOString(), snaps: sn, result: sum, feelBefore: calmFeel ?? undefined, path: pth, pace: modeInfo.pace?.info });
     calmFeel = null;
     data.lastCalmAt = now;
     store.save(data);
@@ -1680,7 +1785,7 @@ function renderCalm(sn, sum, check) {
     showResult('calm', [
         check?.path != null ? starsHtml(pathStars(check.path)) : '',
         `<div class="r-head"><div class="r-big">${icon('leaf', 'big-ic')}${sum.settled ? 'Calmer than at the start ✓' : 'About the same as at the start'}</div><div class="r-sub muted">Calm down · ${whenText(check?.at || Date.now())}</div></div>`,
-        check?.path != null ? `<div class="r-line">On the cloud path <b>${Math.round(100 * check.path)} %</b> of the slow part</div>` : '',
+        check?.path != null ? `<div class="r-line">On the cloud path <b>${Math.round(100 * check.path)} %</b> of the slow part${check.pace?.from ? ` · the path slowed from your own ${Math.round(check.pace.from)} to ${Math.round(check.pace.to)} breaths a minute` : ''}</div>` : '',
         rows.length ? `<div class="ba-list">${rows.join('')}</div>` : '<div class="r-line muted">The camera could not follow your pulse well enough this time: not enough data.</div>',
         sum.settled ? '' : '<div class="r-line muted">That is fine before singing: a little alertness helps, and the body varies from day to day.</div>',
         `<div id="feel-after" class="feel">${feel || feelAsk(check)}</div>`,
@@ -1724,7 +1829,7 @@ function openExpDialog() {
 function startExperiment(key, labels) {
     const pr = EXP_PRESETS[key];
     exp = {
-        id: `e${Date.now()}`, n: ((data.experiments || []).at(-1)?.n || 0) + 1, preset: key, createdAt: new Date().toISOString(),
+        id: `e${Date.now()}`, n: nextNo(data.experiments), preset: key, createdAt: new Date().toISOString(),
         title: key === 'custom' ? `${labels.A} vs ${labels.B}` : pr.title,
         labels: key === 'custom' ? labels : { A: pr.A, B: pr.B },
         plan: blockPlan(EXP_BLOCKS), notesPerBlock: EXP_NOTES_PER_BLOCK, block: 0, noteInBlock: 0, attemptIds: [], done: false,
@@ -1862,7 +1967,7 @@ function renderExperiment(e) {
         + '<div class="r-tip"><b>Next:</b> run it once more on another day. If it shows up again, it really works for you.</div>';
     else main = `<div class="r-line">${say(LA)[0].toUpperCase() + say(LA).slice(1)}, your notes lasted ${fmt(Math.abs(len.diff))} s ${len.diff >= 0 ? 'longer' : 'shorter'} on average than ${say(LB)}: <b>too small to tell yet</b>.</div>`
         + '<div class="r-tip"><b>Next:</b> try another round, on another day. A real difference shows up again.</div>';
-    showResult('exp', `<div class="r-head"><div class="r-big small">${e.title}</div><div class="r-sub muted">Experiment ${e.n} · ${whenText(e.createdAt)}${e.done ? '' : ' · stopped early'}</div></div>${main}`, [
+    showResult('exp', `<div class="r-head"><div class="r-big small">${e.title}</div><div class="r-sub muted">Experiment ${no(e)} · ${whenText(e.createdAt)}${e.done ? '' : ' · stopped early'}</div></div>${main}`, [
         `<div class="muted song-sub">A = ${LA} · B = ${LB} · block order ${e.plan.join(' ')}</div>`,
         `<table class="phrases"><tr><th></th><th>A: ${LA}</th><th>B: ${LB}</th><th>A − B (range)</th><th></th></tr>${rows.map((r) => r.row).join('')}</table>`,
         '<details class="cam-details"><summary>How this is worked out</summary>Blocks of notes ran in random order, so tiredness or warming up over the session '
@@ -1889,7 +1994,14 @@ function startSong() {
     modeInfo = { start: Date.now(), voicedAny: false, lastVoiced: null, marks: [], breaths: [], sung: [] };
     // Song Forest: the song's notes become berries that wait for you (see makeFollower).
     const mel = data.lastSongTitle && melodyFor({ title: data.lastSongTitle });
-    modeInfo.follow = mel && mel.notes.length >= 4 ? makeFollower(mel.notes.map((n) => ({ t: n.t, midi: n.midi }))) : null;
+    // They start in a key that suits this singer (voiceCentre); the first held note then sets the key.
+    if (mel && mel.notes.length >= 4) {
+        const c = voiceCentre(data), shift = startShift(mel.notes, c.midi);
+        modeInfo.follow = makeFollower(mel.notes.map((n) => ({ t: n.t, midi: n.midi })), { shift });
+        modeInfo.wkey = writtenKey(mel.notes); modeInfo.keyFrom = c.from;
+        modeInfo.songMid = mel.notes.map((n) => n.midi + shift).sort((a, b) => a - b)[mel.notes.length >> 1];
+        modeInfo.popsSeen = 0; modeInfo.pops = [];
+    } else modeInfo.follow = null;
     hop = null;
     recStart(micStream);
     beep(880, 150);
@@ -1924,7 +2036,7 @@ function finishSong() {
     const end = Date.now(), t0 = modeInfo.start - 9000;
     const song = {
         id: `s${end}`,
-        n: ((data.songs || []).at(-1)?.n || 0) + 1,
+        n: nextNo(data.songs),
         createdAt: new Date().toISOString(),
         audio: slice(live.audio, t0, end).map((p) => ({ t: p.t, f0: p.f0 && +p.f0.toFixed(2), db: +p.db.toFixed(1) })),
         chest: slice(live.chest, t0, end),
@@ -2005,7 +2117,7 @@ function renderSongs() {
         const r = sg.result, d = document.createElement('div');
         d.className = 'att' + (sg.id === selectedSongId ? ' sel' : '');
         d.style.setProperty('--c', '#6150D0');
-        d.innerHTML = `<span class="t">♪ ${sg.title ? esc(sg.title) : `Song ${sg.n}`}</span><span class="muted">${whenText(sg.createdAt)}</span>`
+        d.innerHTML = `<span class="t">♪ ${sg.title ? esc(sg.title) : `Song ${no(sg)}`}</span><span class="muted">${whenText(sg.createdAt)}</span>`
             + `<span class="m">${r.ok ? `clean to the end ${r.cleanN} of ${r.phrases.length} · ${fmt(r.durS, 0)} s` : r.reason}</span>`;
         d.onclick = () => openItem('song', sg);
         list.prepend(d);
@@ -2092,7 +2204,7 @@ function wireSongTools(sg) {
 const starsHtml = (n) => `<div class="r-stars" role="img" aria-label="${n} of 3 stars">${[0, 1, 2].map((k) => `<svg class="st ${k < n ? 'on' : 'off'}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .6-4.5 4 1.3 6-5.4-3.1-5.4 3.1 1.3-6-4.5-4 6-.6z"/></svg>`).join('')}</div>`;
 function renderSong(sg) {
     const r = sg.result;
-    const title = `<div class="r-sub muted">${sg.title ? esc(sg.title) : `Song ${sg.n}`} · ${whenText(sg.createdAt)}</div>`;
+    const title = `<div class="r-sub muted">${sg.title ? esc(sg.title) : `Song ${no(sg)}`} · ${whenText(sg.createdAt)}</div>`;
     if (!r.ok) { showResult('song', `<div class="r-head"><div class="r-big small">No singing found</div>${title}</div><div class="r-line">Sing at least one phrase of a second or longer, then press Finish.</div>` + songTools(sg)); wireSongTools(sg); return; }
     const ph = r.phrases, n = ph.length;
     const list = (a) => (a.length === 1 ? `phrase ${a[0]}` : `phrases ${a.slice(0, -1).join(', ')} and ${a.at(-1)}`);
@@ -2123,7 +2235,7 @@ function renderSong(sg) {
         : (() => {
             const now = r.cleanN / n, then = bs.result.cleanN / bs.result.phrases.length;
             const head = now > then + 1e-9 ? '<b class="ok-text">Your best yet ✓</b>' : 'Your best so far';
-            return `<div class="vs">${head}: song ${bs.n}, ${bs.result.cleanN} of ${bs.result.phrases.length} clean${bs.result.outOfAir.length ? `, ran short ×${bs.result.outOfAir.length}` : ''}. This time: ${r.cleanN} of ${n}${r.outOfAir.length ? `, ran short ×${r.outOfAir.length}` : ''}.</div>`;
+            return `<div class="vs">${head}: song ${no(bs)}, ${bs.result.cleanN} of ${bs.result.phrases.length} clean${bs.result.outOfAir.length ? `, ran short ×${bs.result.outOfAir.length}` : ''}. This time: ${r.cleanN} of ${n}${r.outOfAir.length ? `, ran short ×${r.outOfAir.length}` : ''}.</div>`;
         })();
     const keyLine = r.ref?.ok ? `Notes checked against the melody file${r.ref.shift || r.ref.octave ? ` (moved ${describeShift(r.ref.shift + 12 * r.ref.octave)} to your key)` : ''}.`
         : r.key ? `No melody file: notes checked against the key you sang in, most likely <b>${r.key.name}</b>.${offKey.length ? ` Held notes outside that key in ${list(offKey.map((p) => p.i))} (${[...new Set(offKey.flatMap((p) => p.offKey))].join(', ')}): a wrong note, or a blue note on purpose.` : ''}`
@@ -2161,8 +2273,9 @@ function renderSong(sg) {
         camWarn,
         `<div class="r-tip"><b>Next time:</b> ${tip}</div>`,
         '<canvas id="breathmap" class="breathmap" title="Click a phrase to see it"></canvas>',
-        `<div class="hill-legend muted"><span>one hill per phrase</span><span><i class="hl-b"></i>breath before it</span><span><i class="hl-air"></i>out of air</span>${r.ref?.ok || tune.length ? '<span><i class="hl-note"></i>off the notes</span>' : ''}</div>`,
+        `<div class="hill-legend muted"><span>one hill per phrase: as wide as it lasted</span><span><i class="bm-sw s-clean"></i>clean to the end</span><span><i class="bm-sw s-air"></i>out of air</span>${r.ref?.ok ? '<span><i class="bm-sw s-note"></i>wrong note</span>' : ''}<span><i class="bm-sw s-tune"></i>off pitch</span><span><i class="hl-b"></i>breath before it</span><span><i class="hl-late"></i>breath came late</span></div>`,
         '<div id="phrase-info" class="phrase-info muted">Click a phrase above to see it.</div>',
+        acrossHtml(sg),
         listenBtn(sg.id),
         songTools(sg),
     ].join(''), [
@@ -2180,13 +2293,52 @@ function renderSong(sg) {
     ].join(''), true);
     wireSongTools(sg);
     wireListen();
+    const showPhrase = (i) => {
+        const p = ph.find((q) => q.i === i);
+        if (!p) return;
+        drawBreathMap($('breathmap'), sg, i);
+        $('phrase-info').innerHTML = phraseInfo(sg, p);
+        for (const c of document.querySelectorAll('.bm-cell.cur')) c.classList.toggle('sel', c.dataset.ph.split(',').map(Number).includes(i));
+    };
     drawBreathMap($('breathmap'), sg);
     $('breathmap').onclick = (e) => {
         const cv = e.currentTarget, x = e.offsetX, hit = (cv._hits || []).find((h) => x >= h.x0 && x <= h.x1);
-        if (!hit) return;
-        drawBreathMap(cv, sg, hit.p.i);
-        $('phrase-info').innerHTML = phraseInfo(sg, hit.p);
+        if (hit) showPhrase(hit.p.i);
     };
+    // Across attempts: a cell of this attempt shows its phrase here; another attempt's cell opens it.
+    for (const c of document.querySelectorAll('.bm-cell[data-ph]')) c.onclick = () => {
+        const i = Number(c.dataset.ph.split(',')[0]);
+        if (c.dataset.id === sg.id) showPhrase(i);
+        else { const other = songById(c.dataset.id); if (other) { songSel = i; openItem('song', other); } }
+    };
+    if (songSel != null) { const i = songSel; songSel = null; showPhrase(i); $('breathmap').scrollIntoView({ block: 'nearest' }); }
+}
+// Phrase to show once a song result opens (a click in the across-attempts map of another attempt).
+let songSel = null;
+const CELL_WORD = { clean: 'clean to the end', air: 'ran out of air', note: 'wrong note', tune: 'off pitch', joined: 'sung in one breath with the phrase next to it' };
+// The breath map across your attempts at this song: phrase x attempt, coloured by how it ended.
+function acrossHtml(sg) {
+    if (!sg.title) return '';
+    const same = (data.songs || []).filter((x) => x.result?.ok && songKey(x.title) === songKey(sg.title));
+    const upto = same.slice(0, same.indexOf(sg) + 1); // this attempt and the ones before it
+    const g = songGrid(upto.length >= 2 ? upto : same);
+    if (!g) return `<div class="bm-across"><div class="bm-head"><b>Across your attempts</b></div><div class="muted">Sing “${esc(sg.title)}” once more to see, phrase by phrase, where the air runs short and whether it gets better.</div></div>`;
+    const tk = songTakeaway(g), tr = songTrend(g);
+    const head = g.cols.map((c) => `<div class="bm-col${c.id === sg.id ? ' cur' : ''}" title="${esc(whenText(c.createdAt))}${c.sample ? ' · sample' : ''}">${c.sample ? 's' : '#'}${c.n}</div>`).join('');
+    const body = g.rows.map((row, j) => `<div class="bm-row${tk?.row === j ? ' hot' : ''}">${row.i}</div>` + g.cols.map((c, k) => {
+        const x = g.cells[j][k], cur = c.id === sg.id;
+        const tip = `Song #${no(c)}, phrase ${row.i}: ${CELL_WORD[x.state]}${x.split ? ', with an extra breath inside it' : ''}${x.late ? ', the breath before it came late' : ''}${x.phrases.length ? ' · click to see it' : ''}`;
+        return `<button type="button" class="bm-cell s-${x.state}${x.late ? ' late' : ''}${x.split ? ' split' : ''}${cur ? ' cur' : ''}" ${x.phrases.length ? `data-ph="${x.phrases.join(',')}" data-id="${c.id}"` : 'disabled'} title="${esc(tip)}" aria-label="${esc(tip)}"></button>`;
+    }).join('')).join('');
+    const trendTxt = tr ? `Clean phrases: ${tr.first.clean} of ${tr.first.of} in #${no(tr.first)} → ${tr.latest.clean} of ${tr.latest.of} in #${no(tr.latest)}`
+        + (tr.dir === 'up' ? ' <span class="ok-text">getting better ✓</span>' : tr.dir === 'down' ? ' · fewer than before' : ' · about the same') : '';
+    return `<div class="bm-across">`
+        + `<div class="bm-head"><b>Across your attempts</b> <span class="muted">· “${esc(sg.title)}”, ${g.cols.length} attempts · rows: phrases as in #${g.refN}${g.how === 'position' ? ', matched by where they fall in the song' : g.how === 'mixed' ? ', matched by the melody where it could be' : ', matched by the melody'}</span></div>`
+        + (tk ? `<div class="bm-take k-${tk.kind}">${icon(tk.kind === 'clean' ? 'check' : 'sparkle')} ${esc(tk.text)}</div>` : '')
+        + `<div class="bm-grid" style="--cols:${g.cols.length}"><div class="bm-corner muted">phrase</div>${head}${body}</div>`
+        + `<div class="hill-legend muted"><span><i class="bm-sw s-clean"></i>clean</span><span><i class="bm-sw s-air"></i>out of air</span><span><i class="bm-sw s-note"></i>wrong note</span><span><i class="bm-sw s-tune"></i>off pitch</span><span><i class="bm-sw s-joined"></i>one breath with the next</span><span><i class="bm-sw late"></i>breath came late</span><span><i class="bm-sw split"></i>extra breath inside</span></div>`
+        + (trendTxt ? `<div class="bm-trend muted">${trendTxt}</div>` : '')
+        + '</div>';
 }
 function phraseInfo(sg, p) {
     const r = sg.result, z = inhaleZone(data.attempts, sg.calib?.at), v = p.breathX != null ? zoneVerdict(p.breathX, z) : null;
@@ -2205,43 +2357,63 @@ function marksLine(r) {
 }
 
 // The journey report: one hill per phrase, as wide as the phrase and as high as it was long.
-// Green: sung to the end; orange: ran out of air; pink: off the notes. Above each hill, the breath
-// before it (when the camera saw it). Click a hill to see that phrase.
+// Fill: how it ended (the same colours as the map across attempts: clean, out of air, wrong note,
+// off pitch). Above each hill, the breath before it (camera, when it saw it; warm = smaller than the
+// breaths before your best notes) and its size; a warm notch at the foot where the breath came late
+// (a pause under 0.6 s). Seconds along the bottom. Click a hill to see that phrase.
+const HILL = {
+    day: { clean: ['#CDEFE4', '#14A38B'], air: ['#FBDDBF', '#E07B2A'], note: ['#F6CFE1', '#C2367A'], tune: ['#E2DDFA', '#6150D0'] },
+    night: { clean: ['#1E5547', '#3FD1B5'], air: ['#5E3C1E', '#F2A04B'], note: ['#552840', '#F07AB0'], tune: ['#35305E', '#B3A7FF'] },
+};
 function drawBreathMap(cv, sg, sel = null) {
     const r = sg.result, ph = r.phrases;
-    const dpr = window.devicePixelRatio || 1, W = cv.clientWidth || 600, H = 170;
+    const dpr = window.devicePixelRatio || 1, W = cv.clientWidth || 600, H = 196;
     cv.width = W * dpr; cv.height = H * dpr; cv.style.height = `${H}px`;
     const g = cv.getContext('2d');
     g.scale(dpr, dpr);
-    const night = document.documentElement.dataset.theme === 'night';
+    const night = document.documentElement.dataset.theme === 'night', pal = HILL[night ? 'night' : 'day'];
     const t0 = ph[0].onset - 900, t1 = ph.at(-1).offset + 500;
-    const X = (t) => 12 + ((W - 24) * (t - t0)) / (t1 - t0);
-    const base = H - 24, maxLen = Math.max(...ph.map((p) => p.lenS), 1), Hh = (len) => 26 + (base - 62) * Math.min(1, len / maxLen);
+    const X = (t) => 14 + ((W - 28) * (t - t0)) / (t1 - t0);
+    const top0 = 44, base = H - 34, maxLen = Math.max(...ph.map((p) => p.lenS), 1), Hh = (len) => 22 + (base - top0 - 22) * Math.min(1, len / maxLen);
     const zone = inhaleZone(data.attempts, sg.calib?.at), maxB = Math.max(3, zone.ready ? zone.hi * 1.2 : 0);
     const K = colors();
-    g.fillStyle = night ? '#1B3F38' : '#A9E2D2'; g.globalAlpha = 0.35; g.fillRect(0, base, W, H - base); g.globalAlpha = 1;
+    // Ground and seconds from the first phrase.
+    g.fillStyle = night ? '#1B3F38' : '#A9E2D2'; g.globalAlpha = 0.35; g.fillRect(0, base, W, 6); g.globalAlpha = 1;
+    g.font = '10.5px system-ui'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    const durS = (ph.at(-1).offset - ph[0].onset) / 1000, step = durS > 60 ? 15 : durS > 30 ? 10 : 5;
+    for (let s = 0; s <= durS + 0.01; s += step) {
+        const x = X(ph[0].onset + s * 1000);
+        g.strokeStyle = K.grid; g.lineWidth = 1; g.beginPath(); g.moveTo(x, base + 6); g.lineTo(x, base + 10); g.stroke();
+        g.fillStyle = K.text; g.fillText(`${s} s`, x, base + 24);
+    }
     cv._hits = [];
-    g.font = '600 12px system-ui'; g.textAlign = 'center'; g.textBaseline = 'middle';
     for (const p of ph) {
         const x0 = X(p.onset), x1 = Math.max(X(p.offset), x0 + 18), hh = Hh(p.lenS), top = base - hh;
-        const kind = p.issues.includes('air') ? 'air' : p.issues.length ? 'note' : 'ok';
-        const fill = kind === 'air' ? (night ? '#6B4421' : '#F7D2AE') : kind === 'note' ? (night ? '#5E2A44' : '#F2C4DA') : (night ? '#23604F' : '#BFE9DC');
-        const line = kind === 'air' ? K.warm : kind === 'note' ? '#C2367A' : K.chest;
-        const rad = Math.min(16, (x1 - x0) / 2);
+        const kind = p.issues.includes('air') ? 'air' : p.issues.includes('note') ? 'note' : p.issues.includes('tune') ? 'tune' : 'clean';
+        const [fill, line] = pal[kind];
+        const rad = Math.min(14, (x1 - x0) / 2);
         g.beginPath(); g.moveTo(x0, base); g.lineTo(x0, top + rad); g.quadraticCurveTo(x0, top, x0 + rad, top);
         g.lineTo(x1 - rad, top); g.quadraticCurveTo(x1, top, x1, top + rad); g.lineTo(x1, base); g.closePath();
         g.fillStyle = fill; g.fill();
         g.lineWidth = p.i === sel ? 3 : 1.5; g.strokeStyle = p.i === sel ? K.ink : line; g.stroke();
+        // Out of air: the last stretch of the hill is shaded, where the voice gave out.
+        if (kind === 'air' && x1 - x0 > 24) { g.save(); g.clip(); g.fillStyle = line; g.globalAlpha = 0.28; g.fillRect(x1 - Math.min(18, (x1 - x0) * 0.25), top, 20, hh); g.restore(); }
         const bn = (p.refNotes || []).length, label = bn ? `${p.refNotes.filter((x) => x.verdict !== 'wrong').length}/${bn}` : `${fmt(p.lenS)} s`;
-        if (x1 - x0 >= 30 && hh >= 30) { g.fillStyle = K.ink; g.fillText(label, (x0 + x1) / 2, top + Math.min(hh / 2, 18)); }
-        g.fillStyle = K.text; g.font = '11px system-ui'; g.fillText(String(p.i), (x0 + x1) / 2, base + 12); g.font = '600 12px system-ui';
+        g.font = '600 12px system-ui';
+        if (x1 - x0 >= 30 && hh >= 30) { g.fillStyle = K.ink; g.fillText(label, (x0 + x1) / 2, top + Math.min(hh / 2, 17)); }
+        g.font = '600 11px system-ui'; g.fillStyle = p.i === sel ? K.ink : K.text; g.fillText(String(p.i), (x0 + x1) / 2, base + 12 - 2);
         if (p.breathX != null) {
-            const bx = x0, by = 14, rr = 7, fr = Math.min(1, p.breathX / maxB), low = zone.ready && p.breathX < zone.lo;
+            const bx = x0, by = 14, rr = 8, fr = Math.min(1, p.breathX / maxB), low = zone.ready && p.breathX < zone.lo;
             g.lineWidth = 2; g.strokeStyle = low ? K.warm : K.chest; g.beginPath(); g.arc(bx, by, rr, 0, 2 * Math.PI); g.stroke();
             g.save(); g.beginPath(); g.arc(bx, by, rr - 1.5, 0, 2 * Math.PI); g.clip();
             g.fillStyle = low ? K.warm : K.chest; g.fillRect(bx - rr, by + rr - 2 * rr * fr, 2 * rr, 2 * rr * fr); g.restore();
+            g.font = '10px system-ui'; g.fillStyle = K.text; g.fillText(`${fmt(p.breathX)}×`, bx, by + rr + 9);
         }
-        if (p.marked) { g.fillStyle = K.ink; g.fillText('✋', x1 - 6, top - 10); }
+        if (p.gapS != null && p.gapS < 0.6) {
+            // Breath came late: a small warm notch at the foot of the hill.
+            g.fillStyle = K.warm; g.beginPath(); g.moveTo(x0 - 6, base + 1); g.lineTo(x0 + 6, base + 1); g.lineTo(x0, base - 8); g.closePath(); g.fill();
+        }
+        if (p.marked) { g.font = '600 12px system-ui'; g.fillStyle = K.ink; g.fillText('✋', x1 - 6, top - 10); }
         cv._hits.push({ x0: x0 - 6, x1: x1 + 2, p });
     }
     g.textAlign = 'left';
@@ -2605,12 +2777,12 @@ function tick(now, voiced, hz = null) {
     }
     if (mode === 'calibrating') {
         const el = (now - modeInfo.start) / 1000;
-        if (el < 14) setCoach(`Breathe normally… ${Math.ceil(14 - el)} · at the beep, take one BIG breath`, 'breathe');
-        else if (el < 22) {
+        if (el < CALIB_QUIET_S) setCoach(`Breathe normally… ${Math.ceil(CALIB_QUIET_S - el)} · at the beep, take one BIG breath`, 'breathe');
+        else if (el < CALIB_S) {
             if (!modeInfo.promptAt) { modeInfo.promptAt = now; beep(1175, 300); }
             setCoach('Now one BIG breath in… and let it go.', 'breathe');
         } else {
-            const c = calibrate(live.chest, { quietFrom: modeInfo.start + 2000, quietTo: modeInfo.start + 14000, inhalePromptAt: modeInfo.promptAt });
+            const c = calibrate(live.chest, { quietFrom: modeInfo.start + 2000, quietTo: modeInfo.start + CALIB_QUIET_S * 1000, inhalePromptAt: modeInfo.promptAt });
             mode = 'idle';
             lastActivity = now;
             dlog('[vocal-lab] calibration quality', JSON.stringify(c.quality));
@@ -2787,7 +2959,7 @@ function finishAttempt(endAt = null) {
     const t0 = Math.min(onset - 9000, modeInfo.start - 2000);
     const att = {
         id: `a${Date.now()}`,
-        n: (data.attempts.at(-1)?.n || 0) + 1,
+        n: nextNo(data.attempts),
         createdAt: new Date().toISOString(),
         exercise: $('exercise').value.trim() || 'Long tone',
         targetMidi: modeInfo.live ? modeInfo.live.target : currentTarget(),
@@ -2890,14 +3062,14 @@ function vsLine(att) {
     if (!bs) return `<div class="vs muted">Your first take on ${nm}: it becomes your record to beat.</div>`;
     const b = bs.result, d = inTune(att) - inTune(bs);
     const br = a.breath?.prepDepthX != null && b.breath?.prepDepthX != null ? ` · breath in ${fmt(a.breath.prepDepthX)}× now, ${fmt(b.breath.prepDepthX)}× then` : '';
-    if (d >= 0.3) return `<div class="vs"><b class="ok-text">New record on ${nm} ✓</b> in tune ${fmt(inTune(att))} s, ${fmt(d)} s more than your previous best (take ${bs.n}, dashed on the timeline)${br}.</div>`;
-    return `<div class="vs">Your best on ${nm}: take ${bs.n}, in tune ${fmt(inTune(bs))} s (dashed on the timeline). This take: ${Math.abs(d) < 0.3 ? 'as good' : `${fmt(-d)} s short of it`}${br}.</div>`;
+    if (d >= 0.3) return `<div class="vs"><b class="ok-text">New record on ${nm} ✓</b> in tune ${fmt(inTune(att))} s, ${fmt(d)} s more than your previous best (take ${no(bs)}, dashed on the timeline)${br}.</div>`;
+    return `<div class="vs">Your best on ${nm}: take ${no(bs)}, in tune ${fmt(inTune(bs))} s (dashed on the timeline). This take: ${Math.abs(d) < 0.3 ? 'as good' : `${fmt(-d)} s short of it`}${br}.</div>`;
 }
 function deltaS(att) {
     const bs = bestOf(att);
     if (!bs) return '';
     const d = inTune(att) - inTune(bs);
-    return `<span class="d${Math.abs(d) < 0.3 ? ' same' : d < 0 ? ' down' : ''}">${d >= 0 ? '+' : '−'}${fmt(Math.abs(d))} s vs your best (take ${bs.n})</span>`;
+    return `<span class="d${Math.abs(d) < 0.3 ? ' same' : d < 0 ? ' down' : ''}">${d >= 0 ? '+' : '−'}${fmt(Math.abs(d))} s vs your best (take ${no(bs)})</span>`;
 }
 // What the pitch did, in words, and the likely reason: lost late (last 30 % of the note) points to
 // the air running out; lost early or off from the start is about the note itself.
@@ -2946,13 +3118,13 @@ function compareLine(att) {
     const prev = data.attempts.slice(0, data.attempts.indexOf(att)).filter((a) => a.result.ok && groupOf(a) === groupOf(att)).at(-1);
     if (!bs) return `Your first long note on ${nm}: now it is the one to beat.`;
     const d = inTune(att) - inTune(bs);
-    if (d >= 0.3) return `<b class="ok-text">New record on ${nm} ✓</b> ${fmt(d)} s longer than your best before (take ${bs.n}).`;
+    if (d >= 0.3) return `<b class="ok-text">New record on ${nm} ✓</b> ${fmt(d)} s longer than your best before (take ${no(bs)}).`;
     const last = prev && prev !== bs ? ` · last time ${fmt(inTune(prev))} s` : '';
     const today = new Date(att.createdAt).toDateString();
     const first = data.attempts.find((a) => a.result.ok && groupOf(a) === groupOf(att) && new Date(a.createdAt).toDateString() === today);
     const gain = first && first !== att ? inTune(att) - inTune(first) : 0;
     const warm = gain >= 0.3 ? `<br><span class="ok-text">${icon('sparkle')} ${fmt(gain)} s longer than your first try today</span>` : '';
-    return `Your record on ${nm}: <b>${fmt(inTune(bs))} s</b> (take ${bs.n})${last}.${warm}`;
+    return `Your record on ${nm}: <b>${fmt(inTune(bs))} s</b> (take ${no(bs)})${last}.${warm}`;
 }
 function renderResult(att, fresh = false) {
     if (!att) { clearResult(); refreshButtons(); return; }
@@ -2961,7 +3133,7 @@ function renderResult(att, fresh = false) {
         if (bs && inTune(att) - inTune(bs) >= 0.3) celebrate('New best!', `${fmt(inTune(att))} s in tune on ${groupName(att)}`);
     }
     const r = att.result;
-    const head = `<div class="r-sub muted">Long Flight · ${r.targetMidi != null ? (att.targetMidi != null ? midiName(r.targetMidi) : `any note (${midiName(r.targetMidi)})`) : 'any note'} · take ${att.n} · ${whenText(att.createdAt)}</div>`;
+    const head = `<div class="r-sub muted">Long Flight · ${r.targetMidi != null ? (att.targetMidi != null ? midiName(r.targetMidi) : `any note (${midiName(r.targetMidi)})`) : 'any note'} · take ${no(att)} · ${whenText(att.createdAt)}</div>`;
     if (!r.ok) { showResult('att', `<div class="r-head"><div class="r-big small">No long note found</div>${head}</div><div class="r-tip"><b>Next time:</b> breathe in, then sing one steady “ah” for at least 2 seconds.</div>`); return; }
     const p = r.pitch, b = r.breath, pu = r.pulse;
     const cam = r.camera || { status: 'unknown' };
@@ -3041,7 +3213,7 @@ function renderAttempts() {
         const d = document.createElement('div');
         d.className = 'att' + (a.id === selectedId ? ' sel' : '') + (a.id === prevId ? ' prev' : '');
         d.style.setProperty('--c', PALETTE[i % PALETTE.length]);
-        d.innerHTML = `<span class="t">${a.targetMidi != null ? midiName(a.targetMidi) : 'Any note'} <span class="muted">#${a.n}</span></span>
+        d.innerHTML = `<span class="t">${a.targetMidi != null ? midiName(a.targetMidi) : 'Any note'} <span class="muted">#${no(a)}</span></span>
             <span class="muted">${whenText(a.createdAt)}</span>
             <span class="m">${attemptLine(a)}</span>`;
         d.onclick = () => openItem('att', a);
@@ -3061,7 +3233,7 @@ function renderProgress() {
     const fa = current() || ok.at(-1), focus = fa ? groupOf(fa) : null;
     const items = ok.map((a) => {
         const z = measuredInhale(a) ? zoneVerdict(a.result.breath.prepDepthX, inhaleZone(data.attempts.filter((b) => b.id !== a.id), a.calib?.at)) : null;
-        return { id: a.id, n: a.n, inTune: inTune(a), len: a.result.phraseS, zone: z || (measuredInhale(a) ? 'unknown' : null), focus: groupOf(a) === focus, sel: a.id === selectedId };
+        return { id: a.id, n: a.n, sample: a.sample, inTune: inTune(a), len: a.result.phraseS, zone: z || (measuredInhale(a) ? 'unknown' : null), focus: groupOf(a) === focus, sel: a.id === selectedId };
     });
     // A measured breath before the zone exists counts as "in" colour-wise only when a zone exists.
     for (const it of items) if (it.zone === 'unknown') it.zone = null;
@@ -3110,7 +3282,7 @@ function renderRecords() {
     const w = weekStats();
     const card = (ic, k, v, sub, extra = '') => `<div class="rec card"><div class="k">${icon(ic)}${k}</div><div class="v">${v}</div><div class="s muted">${sub}</div>${extra}</div>`;
     el.innerHTML = card('trophy', 'Longest note in tune', best ? `${fmt(inTune(best))} s` : '—', best ? `${groupName(best)} · ${whenText(best.createdAt)}${gain >= 0.3 ? ` · <span class="ok-text">+${fmt(gain)} s this week</span>` : ''}` : 'sing a long note')
-        + card('music', 'Song phrases clean to the end', bs ? `${bs.result.cleanN} of ${bs.result.phrases.length}` : '—', bs ? (bs.title ? esc(bs.title) : `Song ${bs.n}`) : 'sing a song')
+        + card('music', 'Song phrases clean to the end', bs ? `${bs.result.cleanN} of ${bs.result.phrases.length}` : '—', bs ? (bs.title ? esc(bs.title) : `Song ${no(bs)}`) : 'sing a song')
         + card('sprout', 'This week', `${w.days} practice day${w.days === 1 ? '' : 's'}`, w.seconds < 60 ? `${w.seconds} s of singing` : `${w.minutes} min of singing`, garden());
     $('pr-week').textContent = '';
 }
@@ -3146,6 +3318,7 @@ const LG = (cls, color, text) => `<span><i class="${cls}" style="${color ? `back
 
 function drawLive(now) {
     const L = modeInfo.live;
+    $('live-key').hidden = !(view === 'song' && mode === 'song' && modeInfo.follow);
     if (view === 'song') {
         const singing = mode === 'song';
         $('live-k').textContent = singing ? 'Singing' : 'Song';
@@ -3296,6 +3469,17 @@ function songScene(now) {
         for (const x of f.missed) if (x.t >= now - SONG_BACK_MS) drawBerry(ctx, X(x.t), Y(f.at(x.i, mid)), 'missed');
         for (const x of f.got) if (x.t >= now - SONG_BACK_MS) drawBerry(ctx, X(x.t), Y(f.at(x.i, mid)), 'got');
         got = f.got.length;
+        // The pick moment: a small burst where the berry was and a soft tick (short, under the
+        // follower's hold time, so the microphone cannot take it for a note).
+        if (got > (mi.popsSeen ?? 0)) {
+            for (const x of f.got.slice(mi.popsSeen ?? 0)) mi.pops.push({ x, at: now });
+            mi.popsSeen = got; chime(1760, 70, 0.045);
+        }
+        mi.pops = (mi.pops || []).filter((p) => now - p.at < 520);
+        for (const p of mi.pops) berryPop(ctx, X(p.x.t), Y(f.at(p.x.i, mid)), (now - p.at) / 520);
+        const kn = keyName(mi.wkey, f.key() ?? 0);
+        $('live-key').textContent = kn ? `Your key: ${kn}` : '';
+        $('live-key').title = f.shift == null ? (mi.keyFrom === 'checkup' ? 'Chosen from your check-up notes; your first note sets it' : mi.keyFrom === 'recent' ? 'Chosen from your recent singing; your first note sets it' : 'A middle key to start; your first note sets it') : 'Set by your first note';
         // The next ones wait ahead, spaced as in the song; they glide up when you pick one.
         const p0 = f.notes[Math.min(f.ptr, f.notes.length - 1)].t;
         mi.berryOff = mi.berryOff == null ? p0 : mi.berryOff + (p0 - mi.berryOff) * 0.15;
@@ -3324,15 +3508,27 @@ function songScene(now) {
         drawBird(ctx, x, y, size, { puff: mi.puff, t: now });
     } else drawBird(ctx, x, y, size, { flying: true, t: now });
     $('live-legend').textContent = f ? (resting && mi.voicedAny ? 'rest on the branch and breathe in · the next berry is waiting'
-        : 'sing each berry’s note to pick it · your own key and tempo') : 'your voice, note by note · breathe where you normally would';
+        : `A berry counts when you hold its note for ${(HOLD_MS / 1000).toFixed(2)} s, within ${FOLLOW_TOL} of a semitone (any octave) · your tempo`) : 'your voice, note by note · breathe where you normally would';
+}
+// A berry just picked: a ring that opens and fades, and six specks flying out. k: 0 → 1.
+function berryPop(ctx, x, y, k) {
+    ctx.save();
+    const e = 1 - (1 - k) ** 2;
+    ctx.globalAlpha = 1 - k;
+    ctx.strokeStyle = '#21A36E'; ctx.lineWidth = 3 * (1 - k) + 1;
+    ctx.beginPath(); ctx.arc(x, y, 12 + 18 * e, 0, 2 * Math.PI); ctx.stroke();
+    ctx.fillStyle = '#F2B33D';
+    for (let j = 0; j < 6; j++) { const a = j * Math.PI / 3 + 0.4, r = 14 + 22 * e; ctx.beginPath(); ctx.arc(x + r * Math.cos(a), y + r * Math.sin(a), 3 * (1 - k) + 1, 0, 2 * Math.PI); ctx.fill(); }
+    ctx.restore();
 }
 // A ring's half height: the in-tune band with room around it for the bird.
 function ringRy(g, c, L) { const half = L.half || 30; return Math.max(22, Math.min(54, (g.Y(c - half) - g.Y(c + half)) / 2 + 16)); }
 // ---- the bird on the live note screen
 // Before the note it sits on a branch and puffs up with your breath in (camera); in your zone it
 // glows and chimes once: ready. While you sing it flies at the head of your pitch line, towards a
-// flag at your record; past it, a cheer. When your voice fades or sinks (microphone, see airSigns)
-// it gets tired, as a hint to end the note gently. Returns a line for under the graph, or null.
+// flag at your record; past it, a cheer. When the air predictor says the note is about to end (time
+// against your recent long notes, a fading or shaky voice, and the camera chest trace when it is valid:
+// airRisk) it gets tired, as a hint to end the note gently. Returns a line for under the graph, or null.
 const BIRD_AHEAD_MS = 2500;
 function birdScene(g, now, L, pts, singing) {
     const { ctx, X, Y, h } = g, size = Math.min(64, h * 0.26), xNow = X(now);
@@ -3367,10 +3563,17 @@ function birdScene(g, now, L, pts, singing) {
             : ready ? 'this breath is like the ones before your best notes ✓' : 'the bird puffs up with your breath in · it lights up at the breath before your best notes';
     }
     if (!singing || !modeInfo.onset) return null;
-    // Air signs are rechecked every 0.25 s and must hold for 0.4 s before the bird gets tired.
+    // The air predictor (see airRisk) is rechecked every 0.25 s and must stay high for 0.4 s before the
+    // bird gets tired. Its camera part counts only while the framing has been Ok for 80 % of the note.
     if (mode === 'singing' && (!L.airAt || now - L.airAt >= 250)) {
         L.airAt = now;
-        const a = airSigns(live.audio, modeInfo.onset, now);
+        if (L.typLenS == null) L.typLenS = typicalNoteS(data.attempts);
+        L.camN = (L.camN || 0) + 1;
+        if (sdkRunning && lastValid === 'Ok') L.camOkN = (L.camOkN || 0) + 1;
+        const cameraOk = !!data.calib?.tidalAmp && (L.camOkN || 0) / L.camN >= 0.8;
+        const a = airRisk(live.audio, live.chest, modeInfo.onset, now, { typLenS: L.typLenS, calib: data.calib, cameraOk })
+            || airSigns(live.audio, modeInfo.onset, now);
+        L.air = a;
         L.lowSince = a?.low ? (L.lowSince ?? now) : null;
         if (L.lowSince && now - L.lowSince >= 400 && !L.tiredAt) L.tiredAt = now;
     }
@@ -3426,7 +3629,7 @@ function birdScene(g, now, L, pts, singing) {
     drawBird(ctx, fx, y, size, { flying: mode === 'singing', tired, tilt, t: now });
     if (mode === 'recovering') return 'nice. breathe normally for a moment…';
     if (L.beatAt && now - L.beatAt < 3000) return 'new record ✓ keep going if it still feels easy';
-    if (tired) return 'your voice is fading: the air is running low. End the note gently, no squeezing';
+    if (tired) return 'the air is running low: end the note gently, no squeezing';
     if (stairs) return `green ring: a second within ±${L.half || 30} cents of the note · grey: not on it yet · keep singing, rings keep coming`;
     return L.lostAt != null ? 'out of the band now: you can end the note, or find it again' : null;
 }
@@ -3451,7 +3654,7 @@ function frame() {
                 pitchLabel: 'song · cents from nearest note',
             });
             const K = colors();
-            setLegend(`s${sg.id}${document.documentElement.dataset.theme}`, LG('', K.pitch, `Song ${sg.n}: pitch`) + LG('', K.chest, 'breath') + LG('', K.level, 'voice level'));
+            setLegend(`s${sg.id}${document.documentElement.dataset.theme}`, LG('', K.pitch, `Song ${no(sg)}: pitch`) + LG('', K.chest, 'breath') + LG('', K.level, 'voice level'));
         } else if (shown === 'att' && att && att.result.ok) {
             const r = att.result;
             const t0 = att.audio[0]?.t ?? 0, t1 = att.audio.at(-1)?.t ?? 1;
@@ -3465,8 +3668,8 @@ function frame() {
                     : { center: r.pitch.startCents, half: att.band ?? 30, label: 'Your pitch · the light band = in tune around where you started' }) : null,
                 prev: pv ? { data: pv, shift: r.onset - pv.result.onset, targetMidi: pv.result.targetMidi, sign: pv.calib?.sign ?? data.calib?.sign } : null,
             });
-            setLegend(`a${att.id}${pv?.id}${document.documentElement.dataset.theme}`, LG('', K.pitch, `Take ${att.n}: pitch`) + LG('', K.chest, 'breath') + LG('', K.level, 'voice level')
-                + (pv ? LG('dash', '', `Take ${pv.n}, your best on ${groupName(att)}, lined up at note-on`) : ''));
+            setLegend(`a${att.id}${pv?.id}${document.documentElement.dataset.theme}`, LG('', K.pitch, `Take ${no(att)}: pitch`) + LG('', K.chest, 'breath') + LG('', K.level, 'voice level')
+                + (pv ? LG('dash', '', `Take ${no(pv)}, your best on ${groupName(att)}, lined up at note-on`) : ''));
         }
     }
     updateGauge(now);
@@ -3506,7 +3709,7 @@ function deleteAll() {
     selectedId = null;
     btn.dataset.confirm = ''; setLabel('btn-delete', 'Delete all my data');
     renderAttempts(); renderResult(null); refreshButtons();
-    $('calib-status').textContent = 'Not calibrated yet. Takes 22 s.';
+    $('calib-status').textContent = `Not calibrated yet. Takes ${CALIB_S} s.`;
 }
 
 async function init() {

@@ -217,7 +217,16 @@ function drawProgress(canvas, items, { focusName = '' } = {}) {
     }
     ctx.textAlign = 'center';
     const step = Math.max(1, Math.ceil(items.length / 12));
-    items.forEach((it, k) => { if (k % step === 0 || k === items.length - 1) ctx.fillText(`#${it.n}`, X(k), h - 6); });
+    // Sample takes (web demo) are labelled s1, s2…; a thin line marks where your own takes begin.
+    items.forEach((it, k) => { if (k % step === 0 || k === items.length - 1) ctx.fillText(`${it.sample ? 's' : '#'}${it.n}`, X(k), h - 6); });
+    const own = items.findIndex((it) => !it.sample);
+    if (own > 0) {
+        const x = (X(own - 1) + X(own)) / 2;
+        ctx.strokeStyle = C.grid; ctx.lineWidth = 1; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.moveTo(x + 0.5, T); ctx.lineTo(x + 0.5, h - B); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = C.text;
+        if (w - R - x > 76) { ctx.textAlign = 'left'; ctx.fillText('your takes →', x + 4, h - B - 5); }
+        ctx.textAlign = 'right'; ctx.fillText('← sample', x - 4, h - B - 5);
+    }
     ctx.textAlign = 'left';
     // Record on the focus note: running best, drawn as steps.
     ctx.strokeStyle = C.ink; ctx.lineWidth = 1.2; ctx.setLineDash([5, 3]); ctx.beginPath();

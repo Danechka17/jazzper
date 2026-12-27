@@ -24,7 +24,8 @@ function birdColors() {
 
 /**
  * Draw the bird with its centre at (x, y), `size` px tall.
- * st: { puff 0..1 (breath in), glow (breath in your zone), flying, tired, tilt (radians), t (ms) }
+ * st: { puff 0..1 (breath in), glow (breath in your zone), flying, tired, tilt (radians), t (ms),
+ *       headUp 0..1 (the head tips up, as when blowing), beakOpen 0..1 }
  */
 function drawBird(ctx, x, y, size, st) {
     if (!P) return;
@@ -51,6 +52,10 @@ function drawBird(ctx, x, y, size, st) {
     const flap = st.flying ? (st.tired ? 0.35 + 0.25 * Math.sin(t * 5) : -0.15 + 0.6 * Math.sin(t * 12)) : 0;
     ctx.save(); ctx.translate(44 + 6 * p, 38 + 2 * p); ctx.rotate(-flap - 0.25 * p); ctx.translate(-44, -38);
     ctx.fillStyle = c.wing; ctx.fill(P.wing); ctx.restore();
+    // The head (tuft, cheek, eye, beak) tips up around the body's centre.
+    const hu = Math.max(0, Math.min(1, st.headUp || 0)), bo = Math.max(0, Math.min(1, st.beakOpen || 0));
+    ctx.save();
+    if (hu) { ctx.translate(HEAD_PIVOT[0], HEAD_PIVOT[1]); ctx.rotate(HEAD_UP_RAD * hu); ctx.translate(-HEAD_PIVOT[0], -HEAD_PIVOT[1]); }
     ctx.save(); ctx.translate(0, -7 * p); ctx.strokeStyle = c.wing; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.stroke(P.tuft); ctx.restore();
     ctx.fillStyle = '#FF9C8F'; ctx.globalAlpha = 0.8; ctx.beginPath(); ctx.arc(26 - 2 * p, 45, 3.5 * (1 + 0.5 * p), 0, 2 * Math.PI); ctx.fill(); ctx.globalAlpha = 1;
     // Eye: blinks now and then; half closed when tired.
@@ -60,12 +65,26 @@ function drawBird(ctx, x, y, size, st) {
     if (blink || st.tired) { ctx.beginPath(); ctx.ellipse(30, 35.5, 3.6, st.tired && !blink ? 1.8 : 0.8, 0, 0, 2 * Math.PI); ctx.fill(); }
     else { ctx.beginPath(); ctx.arc(30, 35, 3.6, 0, 2 * Math.PI); ctx.fill(); ctx.fillStyle = '#FFF'; ctx.beginPath(); ctx.arc(31.2, 33.8, 1.2, 0, 2 * Math.PI); ctx.fill(); }
     ctx.restore();
-    // Beak: opens a little while singing.
-    ctx.save(); ctx.translate(-5 * p, 0); ctx.fillStyle = '#F2A65A'; ctx.fill(P.beak);
+    // Beak: opens a little while singing; beakOpen parts it into a small round "o" (blowing).
+    ctx.save(); ctx.translate(-5 * p, 0); ctx.fillStyle = '#F2A65A';
+    if (bo) { ctx.save(); ctx.translate(17, 39); ctx.rotate(0.22 * bo); ctx.translate(-17, -39); ctx.fill(P.beak); ctx.restore(); }
+    else ctx.fill(P.beak);
     if (st.flying) { ctx.beginPath(); ctx.moveTo(17, 41); ctx.lineTo(9, 44 + 2 * Math.sin(t * 9)); ctx.lineTo(17, 44); ctx.closePath(); ctx.fill(); }
+    else if (bo) { ctx.beginPath(); ctx.moveTo(17, 41); ctx.lineTo(10, 43 + 3 * bo); ctx.lineTo(17, 44.5); ctx.closePath(); ctx.fill(); }
     ctx.restore();
+    ctx.restore(); // head
     if (!st.flying) { ctx.save(); ctx.translate(0, 8 * p); ctx.strokeStyle = '#F2A65A'; ctx.lineWidth = 2.4; ctx.stroke(P.feet); ctx.restore(); }
     ctx.restore();
+}
+
+const HEAD_PIVOT = [38, 42], HEAD_UP_RAD = 0.3;
+// Where the beak's mouth is on screen for drawBird(ctx, x, y, size, st): the point the air leaves from.
+function beakAt(x, y, size, st) {
+    const p = Math.max(0, Math.min(1, st.puff || 0)), k = size / 72 * (1 + 0.18 * p), a = HEAD_UP_RAD * Math.max(0, Math.min(1, st.headUp || 0));
+    let bx = 8 - 5 * p - HEAD_PIVOT[0], by = 40 - HEAD_PIVOT[1];
+    [bx, by] = [bx * Math.cos(a) - by * Math.sin(a) + HEAD_PIVOT[0] - 40, bx * Math.sin(a) + by * Math.cos(a) + HEAD_PIVOT[1] - 42];
+    const sx = -k * bx, sy = k * by, r = st.tilt || 0;
+    return [x + sx * Math.cos(r) - sy * Math.sin(r), y + sx * Math.sin(r) + sy * Math.cos(r)];
 }
 
 // The record to beat: a little flag on a pole, gold once you have passed it.
@@ -100,4 +119,4 @@ function drawNotes(ctx, notes, X, now) {
 // How far below the centre the feet reach, for a bird of `size` px puffed up by `puff` (to put the branch there).
 const feetBelow = (size, puff = 0) => (25 + 8 * puff) / 72 * size * (1 + 0.18 * puff);
 
-module.exports = { drawBird, drawFlag, drawNotes, feetBelow };
+module.exports = { drawBird, beakAt, drawFlag, drawNotes, feetBelow };

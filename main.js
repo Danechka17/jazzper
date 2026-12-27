@@ -131,38 +131,77 @@ function findClaudeKey() {
     return process.env[name] || readKeyFrom(path.join(__dirname, '.env'), name) || readKeyFrom(path.join(os.homedir(), '.jazzper.env'), name)
         || readKeyFrom(path.join(app.getPath('userData'), '.env'), name) || null;
 }
-ipcMain.handle('vocal-lab:coach-status', () => ({ claude: !!findClaudeKey() || process.env.VOCAL_LAB_COACH_FAKE === '1' }));
-let coachBusy = false;
-ipcMain.handle('vocal-lab:coach-ask', async (e, dg) => {
-    const { PLAN_SCHEMA, SYSTEM, cleanPlan, offlineCoach } = require('./src/coach');
+const findKey = (name) => process.env[name] || readKeyFrom(path.join(__dirname, '.env'), name) || readKeyFrom(path.join(os.homedir(), '.jazzper.env'), name)
+    || readKeyFrom(path.join(app.getPath('userData'), '.env'), name) || null;
+// Tracing (Sentry Agent Tracing) exists only when SENTRY_DSN is set, and only runs the singer ticked the box for are traced.
+const traceAvailable = () => !!findKey('SENTRY_DSN') || !!process.env.VOCAL_LAB_SENTRY_DRYRUN;
+const { findModel, localBackend } = require('./src/agent/llm-local');
+// The default model: an OpenAI-compatible server on this machine (llama.cpp's llama-server, LM Studio, Ollama...).
+const llmUrl = () => findKey('VOCAL_LAB_LLM_URL') || require('./src/agent/llm-openai').DEFAULT_URL;
+async function localServer() {
+    const url = llmUrl();
+    if (!/^https?:\/\/(127\.0\.0\.1|localhost|\[::1\])[:/]/.test(url) && findKey('VOCAL_LAB_LLM_REMOTE') !== '1') return null; // numbers stay on this machine unless asked otherwise
+    const b = require('./src/agent/llm-openai').openaiBackend({ url });
+    return (await b.info()).ok ? b : null;
+}
+ipcMain.handle('vocal-lab:coach-status', async () => ({
+    claude: !!findClaudeKey() || process.env.VOCAL_LAB_COACH_FAKE === '1',
+    local: !!(await localServer()) || !!findModel(app.getPath('userData')),
+    trace: traceAvailable(),
+}));
+let coachBusy = false, local = null, localIdle = null;
+function localModel() {
+    const file = findModel(app.getPath('userData'));
+    if (!file) return null;
+    if (!local || local.file !== file) { local?.backend.close(); local = { file, backend: localBackend({ modelPath: file }) }; }
+    clearTimeout(localIdle);
+    localIdle = setTimeout(() => { local?.backend.close(); local = null; }, 180000); // give the memory back after 3 quiet minutes
+    localIdle.unref?.();
+    return local.backend;
+}
+app.on('before-quit', () => { clearTimeout(localIdle); local?.backend.close(); });
+function makeTracer(on) {
+    if (!on || !traceAvailable()) return require('./src/agent/trace').NOOP;
+    try {
+        return require('./src/agent/trace').initTracing({ dsn: findKey('SENTRY_DSN'), content: process.env.VOCAL_LAB_SENTRY_CONTENT === '1',
+            release: `jazzper@${app.getVersion()}`, environment: process.env.VOCAL_LAB_SENTRY_ENV || (process.env.VOCAL_LAB_FAKE === '1' ? 'fake-data' : 'production') }) || require('./src/agent/trace').NOOP;
+    } catch (err) { console.error('tracing off:', err?.message); return require('./src/agent/trace').NOOP; }
+}
+// The coach agent: a model with read-only tools over the singer's own numbers, a verifier, Jazzper's rules as the fallback.
+// `numbers` come from the page (extractNumbers: only numbers); `opts` = { backend: 'local' | 'claude', trace: boolean }.
+ipcMain.handle('vocal-lab:coach-ask', async (e, dg, numbers, opts) => {
+    const { cleanPlan, offlineCoach } = require('./src/coach');
     const text = JSON.stringify(dg ?? null);
     if (!dg || typeof dg !== 'object' || text.length > 60000) return { ok: false, error: 'The digest looks wrong.' };
-    // Tests: a canned answer in the same shape, so the page can be checked without a key.
-    if (process.env.VOCAL_LAB_COACH_FAKE === '1') { await new Promise((r) => setTimeout(r, 800)); return { ok: true, plan: cleanPlan({ ...offlineCoach(dg), summary: 'Claude (test answer): ' + offlineCoach(dg).summary }), model: 'test' }; }
-    const apiKey = findClaudeKey();
-    if (!apiKey) return { ok: false, error: 'No ANTHROPIC_API_KEY found.' };
+    // Tests: a canned answer in the same shape, so the page can be checked without a model or a key.
+    if (process.env.VOCAL_LAB_COACH_FAKE === '1') { await new Promise((r) => setTimeout(r, 800)); return { ok: true, plan: cleanPlan({ ...offlineCoach(dg), summary: 'Claude (test answer): ' + offlineCoach(dg).summary }), model: 'test', source: 'claude' }; }
+    if (!numbers || typeof numbers !== 'object' || !numbers.profile || JSON.stringify(numbers).length > 400000) return { ok: false, error: 'The numbers look wrong.' };
     if (coachBusy) return { ok: false, error: 'Already asking.' };
-    coachBusy = true;
-    try {
+    const wantClaude = opts?.backend === 'claude';
+    let backend;
+    if (wantClaude) {
+        const apiKey = findClaudeKey();
+        if (!apiKey) return { ok: false, error: 'No ANTHROPIC_API_KEY found.' };
         const Anthropic = require('@anthropic-ai/sdk');
-        const client = new (Anthropic.default || Anthropic)({ apiKey, timeout: 120000, maxRetries: 2 });
-        const res = await client.beta.messages.create({
-            model: 'claude-opus-5-6',
-            max_tokens: 16000,
-            betas: ['server-side-fallback-2026-07-01'],
-            fallbacks: 'default',
-            output_config: { effort: 'medium', format: { type: 'json_schema', schema: PLAN_SCHEMA } },
-            system: SYSTEM,
-            messages: [{ role: 'user', content: `Here is my practice digest as JSON. Make my plan.\n\n${text}` }],
-        });
-        if (res.stop_reason !== 'end_turn') return { ok: false, error: res.stop_reason === 'refusal' ? 'Claude declined this request.' : `No usable answer (${res.stop_reason}).` };
-        const last = res.content.filter((b) => b.type === 'text').at(-1);
-        let plan = null;
-        try { plan = cleanPlan(JSON.parse(last?.text || 'null')); } catch { plan = null; }
-        return plan ? { ok: true, plan, model: res.model } : { ok: false, error: 'The answer did not fit the plan format.' };
+        backend = require('./src/agent/llm-claude').claudeBackend({ client: new (Anthropic.default || Anthropic)({ apiKey, timeout: 120000, maxRetries: 2 }) });
+    } else {
+        backend = (await localServer()) || localModel();
+        if (!backend) return { ok: false, error: 'No local model found (no server at ' + llmUrl() + ' and no model file).' };
+    }
+    coachBusy = true;
+    const tracer = makeTracer(opts?.trace === true);
+    try {
+        const { runCoachAgent } = require('./src/agent/agent');
+        const r = await runCoachAgent({ numbers, backend, tracer, onProgress: (m) => { try { e.sender.send('vocal-lab:coach-progress', m); } catch { /* window closed */ } } });
+        await tracer.flush();
+        const st = r.stats;
+        // Developer log of one run (numbers and timings only), for measuring the agent.
+        if (process.env.VOCAL_LAB_COACH_LOG) { try { fs.appendFileSync(process.env.VOCAL_LAB_COACH_LOG, JSON.stringify({ at: new Date().toISOString(), backend: r.backend, model: r.model, source: r.source, fellBack: r.fellBack, failure: r.failure, traced: tracer.enabled, stats: st, plan: r.plan }) + '\n'); } catch { /* log only */ } }
+        return { ok: true, plan: r.plan, model: r.model, source: wantClaude ? 'claude' : 'agent', fellBack: r.fellBack, failure: r.failure,
+            run: { steps: st.steps, tools: st.toolCalls.map((t) => t.name), rejected: st.rejections.length, tokens: st.usage, ms: st.totalMs, traced: tracer.enabled } };
     } catch (err) {
-        const status = err?.status ? ` (${err.status})` : '';
-        return { ok: false, error: `Could not reach Claude${status}.` };
+        tracer.capture(err); await tracer.flush();
+        return { ok: false, error: 'The coach could not finish.' };
     } finally { coachBusy = false; }
 });
 // Developer self-test: VOCAL_LAB_TEST_VIDEO=/path/clip.mp4 feeds a file instead of the camera.

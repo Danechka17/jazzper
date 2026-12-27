@@ -4,6 +4,8 @@
 // is still heard and measured by renderer.js and analysis.js.
 'use strict';
 
+const { detectKey, NAMES } = require('./melody');
+
 // Five-note stairs from your note, up and back down: do re mi fa sol fa mi re do.
 const STAIRS = [0, 2, 4, 5, 7, 5, 4, 2, 0];
 
@@ -119,9 +121,13 @@ function drawBerry(ctx, x, y, state, t = 0) {
 // the singer's tuning; a note sung can match the next one or two ahead (repeated notes often merge);
 // and when three notes in a row match nothing, it looks for where the singer really is (the last
 // three notes sung, as a shape, against the next few in the song) and moves there, key and place.
-const FOLLOW_TOL = 0.9, ANCHOR_TOL = 1.05, ANCHOR_AHEAD = 8;
-function makeFollower(notes) {
-    const f = { notes, ptr: 0, shift: null, got: [], missed: [], hold: null, mism: [], recent: [] };
+// A berry counts when a pitch is held HOLD_MS (steady within half a semitone) and lands within
+// FOLLOW_TOL semitones of it, in any octave.
+const FOLLOW_TOL = 0.9, ANCHOR_TOL = 1.05, ANCHOR_AHEAD = 8, HOLD_MS = 150;
+// opts.shift: the key to show the berries in before the first note (semitones from the written
+// key, see startShift). The first held note then sets the key from what was really sung.
+function makeFollower(notes, opts = {}) {
+    const f = { notes, ptr: 0, shift: null, preset: Number.isFinite(opts.shift) ? opts.shift : null, got: [], missed: [], hold: null, mism: [], recent: [] };
     const fold = (x) => x - 12 * Math.round(x / 12);
     const diff = (m, i) => fold(m - (notes[i].midi + f.shift));
     const take = (i, t, m) => {
@@ -165,7 +171,7 @@ function makeFollower(notes) {
         if (m == null || !Number.isFinite(m)) { f.hold = null; return; }
         if (!f.hold || Math.abs(m - f.hold.m) > 0.5) f.hold = { m, since: t, used: false };
         else f.hold.m += (m - f.hold.m) * 0.2;
-        if (!f.hold.used && t - f.hold.since >= 150) { f.hold.used = true; judge(f.hold.m, t); }
+        if (!f.hold.used && t - f.hold.since >= HOLD_MS) { f.hold.used = true; judge(f.hold.m, t); }
     };
     // The singer's tempo against the song's: seconds sung per second written, from the last few
     // notes picked one after another (1 = as written, 1.3 = slower). Used to space the berries ahead.
@@ -181,10 +187,49 @@ function makeFollower(notes) {
     };
     // Where note i sits for this singer: in their key, in the octave nearest `near`.
     f.at = (i, near) => {
-        const m = notes[i].midi + (f.shift ?? (near != null ? near - notes[f.ptr < notes.length ? f.ptr : 0].midi : 0));
+        const m = notes[i].midi + (f.shift ?? f.preset ?? (near != null ? near - notes[f.ptr < notes.length ? f.ptr : 0].midi : 0));
         return near == null ? m : m - 12 * Math.round((m - near) / 12);
     };
+    // The key the berries are in now, in whole semitones from the written key.
+    f.key = () => (f.shift ?? f.preset) == null ? null : Math.round(f.shift ?? f.preset);
     return f;
 }
 
-module.exports = { makeFollower, drawBerry, STAIRS, flightStars, ringsFor, starsText, drawSky, drawRing, drawSling };
+// ---- Song Forest: the starting key for this singer.
+const DEFAULT_CENTRE = 57; // A3: between a low and a high voice, as for the Long Flight start note
+const med = (a) => { const s = [...a].sort((x, y) => x - y), n = s.length; return n ? (n % 2 ? s[n >> 1] : (s[n / 2 - 1] + s[n / 2]) / 2) : null; };
+const hzToMidi = (hz) => 69 + 12 * Math.log2(hz / 440);
+// Where this singer sings comfortably (MIDI): the notes sung back in the last check-up (the voice
+// passport), else recent singing (the middle of each of the last three songs and the last twelve
+// Long Flight notes), else A3. Returns { midi, from: 'checkup' | 'recent' | 'default' }.
+function voiceCentre(data = {}) {
+    const cu = (data.checkups || []).at(-1);
+    const back = (cu?.match || []).filter((m) => Number.isFinite(m.cents) && Number.isFinite(m.target)).map((m) => m.target + m.cents / 100 + 12 * (m.octave || 0));
+    if (back.length >= 3) return { midi: med(back), from: 'checkup' };
+    const vals = [];
+    for (const s of (data.songs || []).filter((x) => x.result?.ok && Array.isArray(x.audio)).slice(-3)) {
+        const f = s.audio.filter((p) => p.f0 > 50 && p.f0 < 1500).map((p) => hzToMidi(p.f0));
+        if (f.length >= 20) vals.push(med(f));
+    }
+    for (const a of (data.attempts || []).filter((x) => x.result?.ok && Number.isFinite(x.result.targetMidi)).slice(-12)) vals.push(a.result.targetMidi);
+    if (vals.length) return { midi: med(vals), from: 'recent' };
+    return { midi: DEFAULT_CENTRE, from: 'default' };
+}
+// The whole-semitone shift that puts the middle of the melody (its median note) nearest the
+// singer's centre: this also picks the octave.
+function startShift(notes, centre) {
+    const m = med(notes.map((n) => n.midi));
+    return m == null || !Number.isFinite(centre) ? 0 : Math.round(centre - m);
+}
+// The written key of a melody ({ tonic, mode }), from its notes weighted by length; a short tune
+// (under 8 notes) is taken to be in the major key of its last note.
+function writtenKey(notes) {
+    const k = detectKey(notes.map((n) => ({ m: n.midi, t0: n.t * 1000, t1: (n.t + (n.d || 0.4)) * 1000 })));
+    return k ? { tonic: k.tonic, mode: k.mode } : notes.length ? { tonic: ((Math.round(notes.at(-1).midi) % 12) + 12) % 12, mode: 'major' } : null;
+}
+// The key's name once moved by `shift` semitones: 'D major'.
+function keyName(key, shift = 0) {
+    return key ? `${NAMES[(((key.tonic + Math.round(shift)) % 12) + 12) % 12]} ${key.mode}` : null;
+}
+
+module.exports = { makeFollower, voiceCentre, startShift, writtenKey, keyName, FOLLOW_TOL, HOLD_MS, drawBerry, STAIRS, flightStars, ringsFor, starsText, drawSky, drawRing, drawSling };

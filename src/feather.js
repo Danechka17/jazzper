@@ -52,9 +52,9 @@ function mountFeather(el, checks) {
         if (event.detail) button.blur();
     };
     button.onkeydown = (event) => { if (event.code === 'Space') event.stopPropagation(); };
-    return (elapsed, standing, singing, task) => {
-        const left = Math.ceil((40000 - elapsed) / 1000);
-        const timing = left > 0 ? `Finding your breath · about ${left} s` : 'Still finding your breath · keep still and quiet';
+    // left: seconds until the breath is found (the app's one estimate); then: what follows, e.g. ", then 22 s to learn your quiet breath".
+    return (elapsed, standing, singing, task, left = Math.ceil((40000 - elapsed) / 1000), then = '') => {
+        const timing = left > 0 ? `Finding your breath · about ${left} s${then}` : 'Still finding your breath · keep still and quiet';
         const heading = standing ? 'Let’s stand still together.' : 'Let’s sit still together.';
         const message = task ? `${timing} · ${task} starts automatically` : timing;
         if (title.textContent !== heading) title.textContent = heading;

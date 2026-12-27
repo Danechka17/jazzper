@@ -5,7 +5,7 @@
 // Each game is a small state machine fed with microphone frames (every 20 ms); draw() paints it.
 'use strict';
 const { drawSky } = require('./flight');
-const { drawBird } = require('./bird');
+const { drawBird, beakAt } = require('./bird');
 const { setup } = require('./games');
 
 const median = (a) => { if (!a.length) return null; const s = [...a].sort((x, y) => x - y); return s[s.length >> 1]; };
@@ -31,7 +31,25 @@ const GAME_INFO = {
     sail: { rounds: 3, title: 'Sailboat' },
     slide: { rounds: 4, title: 'Slide' },
 };
-const SEEDS = 36, SEED_FULL_S = 6; // all seeds fly after a 6 s blow (as long as 3 stars ask)
+const SEEDS = 36, SEED_FULL_S = 6; // all seeds fly after a 6 s blow (as long as 3 stars ask), at level 2
+// Dandelion by level, like the stairs rings: the blow that clears the whole head gets longer as the
+// player gets better (a calming out-breath is usually 4-8 s; 10 s is a long, well-controlled one).
+// Two rounds in a row with the head (nearly) blown clear go one level up; two clear misses in a row
+// (less than 60 % of the target) go one level down. A round the bird did not hear does not count.
+const DANDELION_LEVELS = [5, 6, 7, 8, 10], DANDELION_START = 2;
+const dandelionFull = (level) => DANDELION_LEVELS[Math.max(1, Math.min(DANDELION_LEVELS.length, level || DANDELION_START)) - 1];
+function dandelionLevelAfter(st, r) {
+    const n = DANDELION_LEVELS.length;
+    let level = Number.isInteger(st?.level) && st.level >= 1 && st.level <= n ? st.level : DANDELION_START, run = Number.isInteger(st?.run) ? st.run : 0;
+    if (r.unheard) return { level, run, change: 0 };
+    const full = dandelionFull(level), good = r.sec >= 0.9 * full, miss = r.sec < 0.6 * full;
+    run = good ? Math.max(0, run) + 1 : miss ? Math.min(0, run) - 1 : 0;
+    let change = 0;
+    if (run >= 2 && level < n) { level++; change = 1; }
+    else if (run <= -2 && level > 1) { level--; change = -1; }
+    if (change) run = 0;
+    return { level, run, change };
+}
 const ISLAND_S = 20, BUOY_S = 12;  // the sailboat reaches the buoy at 12 s of hiss and the island at 20 s
 // Slide: slower hills that grow (3, 4, 5, then 7 semitones), and a forgiving judge: within 2
 // semitones of the hill, and up to 0.6 s late or early (a voice follows a moving line a little behind).
@@ -39,7 +57,7 @@ const ISLAND_S = 20, BUOY_S = 12;  // the sailboat reaches the buoy at 12 s of h
 const HILL_MS = 5000, HILL_GAP_MS = 2600, HILL_AMP = [3, 4, 5, 7], ON_HILL = 2, HILL_LAG_MS = 600, HILL_START_MS = 500;
 
 function roundStars(kind, r) {
-    if (kind === 'dandelion') return r.sec >= 6 ? 3 : r.sec >= 4 ? 2 : r.sec >= 1 ? 1 : 0;
+    if (kind === 'dandelion') { const f = r.full || SEED_FULL_S; return r.sec >= f - 0.05 ? 3 : r.sec >= (2 * f) / 3 - 0.05 ? 2 : r.sec >= 1 ? 1 : 0; }
     if (kind === 'sail') return r.sec >= ISLAND_S ? 3 : r.sec >= BUOY_S ? 2 : r.sec >= 3 ? 1 : 0;
     return r.share >= 0.6 ? 3 : r.share >= 0.35 ? 2 : r.share >= 0.1 ? 1 : 0;
 }
@@ -78,9 +96,16 @@ function makeGame(o) {
     const kind = o.kind, sc = o.scale || 1, info = GAME_INFO[kind], cam = makeChest(o.calib);
     const g = { kind, phase: 'ready', phaseStart: null, round: 0, rounds: [], air: kind === 'dandelion' ? makeAir(6, 4) : makeAir(), done: false,
         lift: null, seeds: [], wob: 0, trail: [], base: o.base ?? 55, cur: null, t: 0 };
+    if (kind === 'dandelion') { const s0 = dandelionLevelAfter(o.level || {}, { unheard: true }); g.level = s0.level; g.run = s0.run; g.levelFrom = s0.level; g.full = dandelionFull(g.level); g.levelChange = 0; }
     const set = (ph, t) => { g.phase = ph; g.phaseStart = t; };
     const el = (t) => t - g.phaseStart;
     const endRound = (t, r) => {
+        if (kind === 'dandelion') {
+            r.level = g.level; r.full = g.full;
+            const nx = dandelionLevelAfter({ level: g.level, run: g.run }, r);
+            g.level = nx.level; g.run = nx.run; g.levelChange = nx.change; g.full = dandelionFull(g.level);
+            o.onLevel?.({ level: g.level, run: g.run, change: nx.change });
+        }
         r.stars = roundStars(kind, r);
         g.rounds.push(r); g.cur = null; g.round++;
         o.sound?.(r.stars >= 2 ? 784 : 659, 500, 0.08);
@@ -99,7 +124,7 @@ function makeGame(o) {
         return x >= 0 && x <= 1 ? g.base + HILL_AMP[i] * Math.sin(Math.PI * x) ** 2 : null;
     };
     g.feed = (t, db, f0) => {
-        g.t = t;
+        g.t = t; g.db = db;
         if (g.phaseStart == null) g.phaseStart = t;
         const on = g.phase === 'ready' ? false : g.air.feed(t, db);
         if (g.phase === 'ready') {
@@ -161,7 +186,7 @@ function makeGame(o) {
             if (c.from != null) {
                 const sec = ((blowing ? t : c.lastOn ?? t) - c.from) / 1000;
                 c.sec = sec;
-                if (kind === 'dandelion') while (g.seeds.length < Math.min(SEEDS, Math.floor((sec * SEEDS) / SEED_FULL_S))) g.seeds.push(t);
+                if (kind === 'dandelion') while (g.seeds.length < Math.min(SEEDS, Math.floor((sec * SEEDS) / g.full))) g.seeds.push(t);
                 if (kind === 'sail' && on) {
                     c.dbs.push(db); if (c.dbs.length > 100) c.dbs.shift();
                     const mean = c.dbs.reduce((x, y) => x + y, 0) / c.dbs.length;
@@ -185,8 +210,9 @@ function makeGame(o) {
         if (kind === 'dandelion') {
             const seen = g.camOn() && (g.rise ?? 0) >= 0.4 ? ' · the camera sees your chest rise ✓' : '';
             if (g.phase === 'in') return [g.sniff2 ? 'and sniff once more · 2' : 'Sniff in through the nose · 1', `Breath ${n}: two short sniffs, the second tops the lungs up${seen}`, 'belly'];
-            if (g.phase === 'out') return g.cur?.from == null ? ['Now blow out slowly: “ffff”', 'through slightly closed lips, no voice, like cooling hot tea', 'chest'] : [`“ffff” · ${Math.floor(g.cur.sec || 0)} s`, g.cur.cam ? 'slow and long, no voice: the camera sees your chest go down ✓' : 'slow and long, no voice: 6 s blows the whole head', 'chest'];
-            return ['Breathe normally', 'a new dandelion grows…', ''];
+            if (g.phase === 'out') return g.cur?.from == null ? ['Now blow out slowly: “ffff”', 'through slightly closed lips, no voice, like cooling hot tea', 'chest'] : [`“ffff” · ${Math.floor(g.cur.sec || 0)} s`, g.cur.cam ? 'slow and long, no voice: the camera sees your chest go down ✓' : `slow and long, no voice: ${g.full} s blows the whole head`, 'chest'];
+            const lv = g.levelChange > 0 ? `Level ${g.level}: well blown, the next head needs ${g.full} s` : g.levelChange < 0 ? `Level ${g.level}: a little easier, ${g.full} s for the next head` : 'a new dandelion grows…';
+            return ['Breathe normally', lv, ''];
         }
         if (kind === 'sail') {
             if (g.phase === 'in') return ['Breathe in low and wide', `Crossing ${n}: belly and ribs out, shoulders still`, 'belly'];
@@ -197,7 +223,7 @@ function makeGame(o) {
         if (p != null) return [g.onPath ? 'Sliding along the hill ✓' : 'Glide up and back down', 'on a straw, a lip trill “brrr” or a soft “woo”', 'belly'];
         return [`Hill ${n}`, 'hear the start note, then glide up the hill and back down with it', ''];
     };
-    g.summary = () => ({ kind, rounds: g.rounds, stars: gameStars(kind, g.rounds) });
+    g.summary = () => ({ kind, rounds: g.rounds, stars: gameStars(kind, g.rounds), ...(kind === 'dandelion' ? { level: { from: g.levelFrom, to: g.level } } : {}) });
     // Developer fake microphone: what a good player would sound like.
     g.fake = (t) => {
         if (kind === 'slide') { const p = g.path(t); return p == null ? { db: -65, f0: null } : { db: -28, f0: 440 * 2 ** ((p + 0.3 - 69) / 12) }; }
@@ -233,8 +259,35 @@ function drawSeed(ctx, x, y, s) {
     for (let k = -2; k <= 2; k++) { ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + k * 3 * s, y - 5 * s); ctx.stroke(); }
     ctx.fillStyle = '#B59B6A'; ctx.beginPath(); ctx.arc(x, y + 11 * s, 1.6, 0, 2 * Math.PI); ctx.fill();
 }
+// The breath: a few thin, faint, wavy wisps that start a little in front of the beak, drift toward
+// the dandelion with a slight wobble and fade in and out on the way. No band, no arrow: the motion
+// and the seeds lifting show where the air goes. k: 0..1 how strong the blow is (stays subtle).
+function drawWisps(ctx, [x0, y0], [x1, y1], t, k, vis = 1) {
+    const dx = x1 - x0, dy = y1 - y0, len = Math.hypot(dx, dy) || 1, ux = dx / len, uy = dy / len, nx = -uy, ny = ux;
+    const N = 5, life = 2600; // ms for one wisp to travel from the beak to the head
+    ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    for (let i = 0; i < N; i++) {
+        const u = ((t / life + i / N + 0.13 * Math.sin(i * 7.3)) % 1 + 1) % 1; // where along the way
+        const along = 14 + u * (len - 14), side = 9 * Math.sin(i * 2.4 + t / 900) + 5 * Math.sin(u * 5 + i);
+        const seg = 26 + 16 * k, amp = 2 + 1.5 * k, alpha = (0.12 + 0.2 * k) * Math.sin(Math.PI * u) * vis;
+        if (alpha < 0.01) continue;
+        ctx.strokeStyle = `rgba(255,255,255,${alpha.toFixed(3)})`; ctx.lineWidth = 1.2 + 0.6 * k;
+        ctx.beginPath();
+        for (let s = 0; s <= 12; s++) {
+            const f = s / 12, a = along - seg / 2 + f * seg, wv = amp * Math.sin(f * 2 * Math.PI * 1.3 + t / 220 + i) * Math.sin(Math.PI * f);
+            const px = x0 + ux * a + nx * (side + wv), py = y0 + uy * a + ny * (side + wv) - 10 * Math.sin(Math.PI * a / len);
+            if (s) ctx.lineTo(px, py); else ctx.moveTo(px, py);
+        }
+        ctx.stroke();
+    }
+    ctx.restore();
+}
 function roundDots(ctx, w, g, t) {
     const n = GAME_INFO[g.kind].rounds, r = 9, gap = 30, x0 = w - 30 - (n - 1) * gap, y = 30;
+    if (g.level) { // Dandelion: a quiet "Level 3 · 7 s" under the dots
+        ctx.save(); ctx.font = '600 12px -apple-system, system-ui, sans-serif'; ctx.textAlign = 'right'; ctx.textBaseline = 'top';
+        ctx.fillStyle = 'rgba(20,70,62,.55)'; ctx.fillText(`Level ${g.level} · ${g.full} s`, w - 21, y + 16); ctx.restore();
+    }
     for (let i = 0; i < n; i++) {
         const done = g.rounds[i], now = i === g.round && !g.done;
         ctx.beginPath(); ctx.arc(x0 + i * gap, y, r + (now ? 2 + Math.sin(t / 200) : 0), 0, 2 * Math.PI);
@@ -260,30 +313,20 @@ function drawDandelionGame(ctx, w, h, g, t) {
         const a = (k / SEEDS) * 2 * Math.PI, sx = dx + 46 * Math.cos(a), sy = headY + 46 * Math.sin(a);
         drawSeed(ctx, sx + age * (60 + (k % 5) * 14), sy - age * (22 + (k % 3) * 10) + 10 * Math.sin(age * 2 + k), 1);
     });
-    // The bird: puffs up while you sniff in, blows (wind lines) while you blow.
-    const puff = g.phase === 'in' ? (g.lift ?? clamp01(((t - g.phaseStart) / 3200) * 1.1)) : g.phase === 'out' && !out ? 0.9 : 0.15;
+    // The bird: puffs up while you sniff in; while you blow it lifts its head, opens its beak, slowly
+    // empties, and a few faint wisps of air drift from the beak toward the dandelion.
+    const sec = g.cur?.sec || 0;
+    const puff = g.phase === 'in' ? (g.lift ?? clamp01(((t - g.phaseStart) / 3200) * 1.1)) : g.phase === 'out' ? (out ? 0.15 + 0.75 * clamp01(1 - sec / g.full) : 0.9) : 0.15;
     const bx = w * 0.3, by = groundY - 50;
-    drawBird(ctx, bx, by, 86, { t, puff, glow: out });
-    if (out) {
-        // The breath: a stream of puffs from the beak along a gentle curve right into the head,
-        // with a soft guide line under it, so it is clear where the air goes.
-        const x0 = bx + 46, y0 = by - 14, x1 = dx - 52, y1 = headY + 6, cx = (x0 + x1) / 2, cy = Math.min(y0, y1) - 40;
-        const at = (u) => [(1 - u) ** 2 * x0 + 2 * (1 - u) * u * cx + u * u * x1, (1 - u) ** 2 * y0 + 2 * (1 - u) * u * cy + u * u * y1];
-        ctx.save(); ctx.lineCap = 'round';
-        ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 16; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo(cx, cy, x1, y1); ctx.stroke();
-        for (let k = 0; k < 6; k++) {
-            const u = (t / 900 + k / 6) % 1, [px, py] = at(u), [qx, qy] = at(Math.min(1, u + 0.06));
-            for (const off of [-7, 0, 7]) {
-                ctx.strokeStyle = `rgba(255,255,255,${0.95 - 0.35 * Math.abs(off) / 7})`; ctx.lineWidth = off ? 2 : 3;
-                ctx.beginPath(); ctx.moveTo(px, py + off); ctx.lineTo(qx, qy + off); ctx.stroke();
-            }
-        }
-        // A small arrowhead at the head: the air arrives here.
-        const [ax, ay] = at(0.97), [bx2, by2] = at(1), ang = Math.atan2(by2 - ay, bx2 - ax);
-        ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.beginPath(); ctx.moveTo(bx2, by2);
-        ctx.lineTo(bx2 - 14 * Math.cos(ang - 0.5), by2 - 14 * Math.sin(ang - 0.5)); ctx.lineTo(bx2 - 14 * Math.cos(ang + 0.5), by2 - 14 * Math.sin(ang + 0.5)); ctx.closePath(); ctx.fill();
-        ctx.restore();
-    }
+    // The head goes up and down smoothly (about a third of a second), not in one jump.
+    g.headUp = (g.headUp || 0) + ((out ? 1 : 0) - (g.headUp || 0)) * 0.12;
+    const bst = { t, puff, glow: out, headUp: g.headUp, beakOpen: g.headUp, tilt: -0.1 * g.headUp };
+    drawBird(ctx, bx, by, 86, bst);
+    // How strong the blow is, for the wisps (0..1): the microphone over the room, or a steady 0.4 for
+    // a quiet blow only the camera sees. Smoothed so the air does not flicker.
+    const airNow = out ? (g.air.floor != null && g.db != null && g.db > g.air.floor + 4 ? clamp01((g.db - g.air.floor - 4) / 16) : 0.4) : 0;
+    g.airK = (g.airK || 0) + (airNow - (g.airK || 0)) * 0.08;
+    if (g.airK > 0.02) drawWisps(ctx, beakAt(bx, by, 86, bst), [dx - 40, headY + 4], t, g.airK, g.headUp);
     roundDots(ctx, w, g, t);
     void sky;
 }
@@ -361,4 +404,4 @@ function drawGame(canvas, g, t) {
     else drawSlideGame(ctx, w, h, g, t);
 }
 
-module.exports = { makeGame, drawGame, makeAir, roundStars, gameStars, GAME_INFO, foldSemis, ISLAND_S, BUOY_S };
+module.exports = { makeGame, drawGame, makeAir, roundStars, gameStars, GAME_INFO, foldSemis, ISLAND_S, BUOY_S, DANDELION_LEVELS, DANDELION_START, dandelionFull, dandelionLevelAfter };

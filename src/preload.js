@@ -16,5 +16,6 @@ contextBridge.exposeInMainWorld('vocalLab', {
     voiceRead: (midi) => ipcRenderer.invoke('vocal-lab:voice-read', midi),
     voiceDelete: (midi) => ipcRenderer.invoke('vocal-lab:voice-delete', midi),
     coachStatus: () => ipcRenderer.invoke('vocal-lab:coach-status'),
-    coachAsk: (digest) => ipcRenderer.invoke('vocal-lab:coach-ask', digest),
+    coachAsk: (digest, numbers, opts) => ipcRenderer.invoke('vocal-lab:coach-ask', digest, numbers, opts),
+    onCoachProgress: (fn) => ipcRenderer.on('vocal-lab:coach-progress', (e, m) => fn(String(m).slice(0, 80))),
 });

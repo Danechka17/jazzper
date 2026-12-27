@@ -809,7 +809,7 @@ function analyseSong(att, calib, melody = null) {
         if (q.outOfAir) q.issues.push('air');
         if (ref?.ok) {
             q.refNotes = ref.notes.filter((x) => { const c = (x.t0 + x.t1) / 2; return c >= q.onset && c <= q.offset; })
-                .map((x) => ({ want: x.want, sung: x.sung, errCents: x.errCents, verdict: noteVerdict(x.errCents, x.mostlyOff) }));
+                .map((x) => ({ k: x.i, want: x.want, sung: x.sung, errCents: x.errCents, verdict: noteVerdict(x.errCents, x.mostlyOff) }));
             // Both notes are named in the singer's own register (the file may be another voice, an
             // octave or two away; tracker octave errors are folded away).
             q.wrong = q.refNotes.filter((x) => x.verdict === 'wrong').map((x) => {
@@ -934,6 +934,91 @@ function airSigns(audio, onset, now, { dropDb = 5, sagCents = 30 } = {}) {
 }
 
 /**
+ * Typical note length for the air predictor: the median of your last five long notes (at least
+ * `minS` seconds; short tries and false starts say nothing about your air), 8 s until there are 3.
+ * Notes in time order, oldest first.
+ */
+function typicalNoteS(attempts, { minS = 4 } = {}) {
+    const lens = attempts.filter((a) => a.result?.ok && a.result.phraseS >= minS).map((a) => a.result.phraseS);
+    return lens.length >= 3 ? median(lens.slice(-5)) : 8;
+}
+
+const meanAbsDiff = (a) => { let s = 0; for (let i = 1; i < a.length; i++) s += Math.abs(a[i] - a[i - 1]); return a.length > 1 ? s / (a.length - 1) : NaN; };
+function slopePerS(pts) {
+    const n = pts.length; if (n < 5) return NaN;
+    const mt = pts.reduce((s, p) => s + p.t, 0) / n, mv = pts.reduce((s, p) => s + p.v, 0) / n;
+    let sxy = 0, sxx = 0; for (const p of pts) { sxy += (p.t - mt) * (p.v - mv); sxx += (p.t - mt) ** 2; }
+    return sxx ? (sxy / sxx) * 1000 : NaN;
+}
+const AIR_CAM_LAG_MS = 300; // the newest camera points are left out: they may still be settling
+
+/**
+ * Features for the air predictor at time `now` of a note that began at `onset` (all causal).
+ * Microphone: dbDrop (dB below the steady start, last 0.8 s), sag (cents flat), shimmer (log ratio of
+ * frame-to-frame level change, last 0.8 s vs the steady start), dbFromPeak (dB below the loudest
+ * half-second so far). Time: tRel = seconds held / your typical note (typicalNoteS).
+ * Camera (only if `calib.tidalAmp` and a chest trace): spentX = how far the chest has come down since
+ * the inhale peak around note-on, in quiet breaths. Returns null while it cannot tell (as airSigns).
+ */
+function airFeatures(audio, chest, onset, now, { typLenS = 8, calib = null } = {}) {
+    if (now - onset < 3000) return null;
+    const steady = [], last = [], since = [];
+    for (let i = audio.length - 1; i >= 0; i--) {
+        const p = audio[i];
+        if (p.t < onset + 700) break;
+        if (!p.f0 || p.t > now) continue;
+        since.push(p);
+        if (p.t > now - 800) last.push(p);
+        if (p.t <= onset + 2500) steady.push(p);
+    }
+    if (steady.length < 20 || last.length < 15) return null;
+    steady.reverse(); last.reverse(); since.reverse();
+    const sDb = steady.map((p) => p.db), lDb = last.map((p) => p.db);
+    const dbDrop = median(sDb) - median(lDb);
+    const sag = -1200 * Math.log2(median(last.map((p) => p.f0)) / median(steady.map((p) => p.f0)));
+    const shimmer = Math.log((meanAbsDiff(lDb) + 0.05) / (meanAbsDiff(sDb) + 0.05));
+    const sm = [];
+    for (let k = 0; k + 10 <= since.length; k += 5) sm.push(median(since.slice(k, k + 10).map((p) => p.db)));
+    const dbFromPeak = sm.length ? Math.max(...sm) - median(lDb) : 0;
+    const f = { dbDrop, sag, shimmer, dbFromPeak, tRel: (now - onset) / 1000 / Math.max(1, typLenS), spentX: null };
+    const amp = calib?.tidalAmp, sign = calib?.sign || 1;
+    if (amp && chest && chest.length) {
+        let peak = -Infinity, nPre = 0;
+        for (const p of chest) if (p.t >= onset - 1500 && p.t <= onset + 400) { nPre++; peak = Math.max(peak, sign * p.v); }
+        const lastT = chest[chest.length - 1].t, end = Math.min(now - AIR_CAM_LAG_MS, lastT);
+        const win = end >= now - 1500 ? chest.filter((p) => p.t <= end && p.t >= end - 1500) : [];
+        if (nPre >= 5 && win.length >= 30) f.spentX = (peak - median(win.slice(-8).map((p) => sign * p.v))) / amp;
+    }
+    return f;
+}
+
+/*
+ * Air predictor: chance that the note ends within 2 s. Logistic models fitted on 71 long notes
+ * (>= 4 s) of the main singer, scored every 0.25 s (research_tools/airpred/REPORT.md). Validated
+ * leave-one-day-out: AUC 0.69 (95 % CI 0.63-0.77) against 0.58 (0.52-0.64) for airSigns alone;
+ * warned 0.5-4 s before the end in 37 of 71 notes (airSigns: 16). Most of the gain is the time term:
+ * seconds held / typical note alone scores 0.70; the voice and chest terms add no measurable AUC but
+ * fewer too-early warnings (16 vs 21). The camera model is used only while the chest trace is valid;
+ * otherwise the microphone model. Weights are in raw units.
+ */
+const AIR_MODEL = {
+    mic: { b: -1.6115, w: { tRel: 1.1210, dbDrop: 0.04137, shimmer: 0.3619, dbFromPeak: -0.03450 } },
+    cam: { b: -2.1550, w: { tRel: 1.5545, dbDrop: 0.06158, shimmer: 0.4199, dbFromPeak: -0.04842, spentX: 0.18609 } },
+    threshold: 0.275,
+};
+const clip50 = (v) => Math.max(-50, Math.min(50, Number.isFinite(v) ? v : 0));
+function airRisk(audio, chest, onset, now, { typLenS = 8, calib = null, cameraOk = false, model = AIR_MODEL } = {}) {
+    const f = airFeatures(audio, chest, onset, now, { typLenS, calib: cameraOk ? calib : null });
+    if (!f) return null;
+    const useCam = cameraOk && f.spentX != null;
+    const m = useCam ? model.cam : model.mic;
+    let z = m.b;
+    for (const [k, w] of Object.entries(m.w)) z += w * clip50(f[k]);
+    const p = 1 / (1 + Math.exp(-z));
+    return { p, low: p >= model.threshold, camera: useCam, features: f };
+}
+
+/**
  * Is a sound one long note, or something else (a short sound, talking, a run of notes)? Used when
  * Jazzper listens without a button: only one steady note of at least `minS` seconds is counted.
  * Returns null for a note, or a short reason it was not counted.
@@ -956,7 +1041,7 @@ function notOneNote(audio, onset, offset, { minS = 1.5, maxSpreadCents = 150, mi
 }
 
 module.exports = {
-    airSigns, notOneNote,
+    airSigns, airFeatures, airRisk, typicalNoteS, AIR_MODEL, notOneNote,
     median, mean, std, quantile, valueAt, movingAverage,
     findPhrase, autoTarget, pitchMetrics, vibrato, bellyChest, chestOnlyBelly, calibrate, inhales, breathCheck, breathMetrics, pulseMetrics,
     analyseAttempt, pearson, measureQuality, coordination, calmSummary, songPhrases, analyseSong, compareConditions, blockPlan, inhaleZone, zoneVerdict, measuredInhale,

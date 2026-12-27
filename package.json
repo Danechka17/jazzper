@@ -5,12 +5,15 @@
   "author": "Danechka17",
   "repository": "github:Danechka17/jazzper",
   "homepage": "https://github.com/Danechka17/jazzper",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "description": "See the breath behind your note: a singing practice lab that lines up your pitch with your breathing, measured by the laptop camera with the Presage SmartSpectra SDK.",
   "main": "main.js",
   "license": "MIT",
   "scripts": {
     "build": "esbuild src/renderer.js --bundle --outfile=dist/renderer.bundle.js --platform=browser --format=iife --log-level=warning && esbuild src/preload.js --bundle --outfile=dist/preload.bundle.js --platform=node --format=cjs --external:electron --log-level=warning",
+    "build:web": "node tools/build-web.mjs",
     "start": "npm run build && electron .",
     "test": "node --test test/*.test.js",
     "dist:mac": "npm run build && electron-builder --mac dmg --arm64",
@@ -18,6 +21,7 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.25.0",
+    "@sentry/node": "^11.28.0",
     "@smartspectra/node-sdk": "3.5.0"
   },
   "devDependencies": {
@@ -41,6 +45,7 @@
       "dist/**",
       "src/coach.js",
       "src/profile.js",
+      "src/agent/**",
       "package.json",
       "node_modules/**",
       "!node_modules/@smartspectra/node-sdk-*/**",
@@ -86,5 +91,8 @@
       ]
     },
     "asar": true
+  },
+  "optionalDependencies": {
+    "node-llama-cpp": "^3.22.5"
   }
 }

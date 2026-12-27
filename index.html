@@ -186,6 +186,7 @@
                 <div class="live-top">
                     <div><div class="live-k" id="live-k">In tune</div><div class="live-sec" id="live-sec">0.0 s</div></div>
                     <div class="live-rings"><span class="live-k" id="live-rings-k">Rings</span><span id="live-rings">0</span></div>
+                    <div class="live-key" id="live-key" hidden></div>
                     <div class="live-note"><span class="live-k">Note</span><span id="ro-note">—</span><span class="live-goal" id="live-goal"></span></div>
                 </div>
                 <div class="live-bar" id="live-bar"><div class="live-fill" id="live-fill"></div><div class="live-rec" id="live-rec" hidden><span id="live-rec-t"></span></div></div>
@@ -277,7 +278,8 @@
             <li><b>Camera</b> → the Presage SmartSpectra SDK measures your chest breathing movement, pulse and whether you are vocalising. Frames are processed <b>on this computer</b>; no video is recorded or uploaded.</li>
             <li><b>Microphone</b> → Jazzper measures pitch and loudness in this window. To let you <b>listen back</b>, the sound of your last few takes is kept <b>in memory only</b>: it is never saved to disk or sent anywhere, and it is gone when you close Jazzper. Only the numbers (pitch, level) are saved.</li>
             <li><b>What is saved</b>: your attempts as numbers (pitch curve, breathing curve, pulse) in this app's local storage. Export or delete them any time.</li>
-            <li><b>What leaves the computer</b>: the SDK checks your Presage API key online and counts measurement time. SDK telemetry is <b>switched off</b>. No AI analysis runs unless you ask for it: the coach can send a summary of your numbers (no audio, no video, no name) to Claude, and shows it to you first.</li>
+            <li><b>What leaves the computer</b>: the SDK checks your Presage API key online and counts measurement time. SDK telemetry is <b>switched off</b>. No AI analysis runs unless you ask for it: the coach can send a summary of your numbers (no audio, no video, no name) to Claude, and shows it to you first. The coach can also run as a small agent with a model <b>on this computer</b>; then nothing leaves it.</li>
+            <li><b>Tracing (only if this build has it)</b>: if the developer set a Sentry address and you tick the box in the coach, the timings and token counts of one coach run (model name, steps, tool names, seconds) are sent to Sentry. Never audio, video, camera or microphone signals, or the content of your numbers. Off by default; you can untick it any time.</li>
             <li>This is a practice tool, not a medical device. Numbers describe your attempts; they do not diagnose anything.</li>
         </ul>
         <p class="muted">The camera runs only while the green badge says so, and you can stop it any time.</p>

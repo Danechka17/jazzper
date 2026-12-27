@@ -346,6 +346,58 @@ test('airSigns: a fading or sinking voice late in the note, not a steady one', (
     assert.ok(s.low && Math.abs(s.sagCents + 40) < 1, JSON.stringify(s));
 });
 
+test('typicalNoteS: median of the last five notes of at least 4 s, 8 s until there are three', () => {
+    const { typicalNoteS } = require('../src/analysis');
+    const at = (...s) => s.map((x) => ({ result: { ok: true, phraseS: x } }));
+    assert.strictEqual(typicalNoteS([]), 8);
+    assert.strictEqual(typicalNoteS(at(10, 2, 12)), 8, 'only two long notes');
+    assert.strictEqual(typicalNoteS(at(20, 20, 6, 2.5, 7, 3, 8, 9, 10)), 8, 'last five long: 20 6 7 8 9 10 -> 6 7 8 9 10');
+    assert.strictEqual(typicalNoteS([...at(5, 6, 7), { result: { ok: false } }]), 6);
+});
+
+// 50 frames/s microphone, 30 points/s chest; the chest rises into the note, then comes down by `fallX`.
+function airNote({ lenMs = 10000, fade = 0, shaky = false, fallX = 0, amp = 1 } = {}) {
+    const audio = [], chest = [];
+    for (let t = -3000; t <= lenMs; t += 20) {
+        const on = t >= 0;
+        const late = Math.max(0, (t - 0.6 * lenMs) / (0.4 * lenMs));
+        audio.push({ t, f0: on ? 220 : null, db: on ? -20 - fade * late + (shaky && late > 0 ? ((t / 20) % 2 ? 2 : -2) : 0) : -70 });
+    }
+    for (let t = -3000; t <= lenMs; t += 33) {
+        const v = t < -1500 ? 0 : t < 0 ? 3 * (t + 1500) / 1500 : 3 - fallX * Math.min(1, t / lenMs);
+        chest.push({ t, v: v * amp });
+    }
+    return { audio, chest };
+}
+
+test('airRisk: rises as you near your usual length, with a fading voice, and with the chest coming down', () => {
+    const { airRisk, AIR_MODEL } = require('../src/analysis');
+    const calib = { tidalAmp: 1, sign: 1 };
+    const n = airNote();
+    assert.strictEqual(airRisk(n.audio, n.chest, 0, 2500, { typLenS: 8 }), null, 'too early to tell');
+    const early = airRisk(n.audio, n.chest, 0, 3500, { typLenS: 8 }), late = airRisk(n.audio, n.chest, 0, 9900, { typLenS: 8 });
+    assert.ok(late.p > early.p && !early.low && late.low, JSON.stringify({ e: early.p, l: late.p, thr: AIR_MODEL.threshold }));
+    assert.ok(airRisk(n.audio, n.chest, 0, 9900, { typLenS: 20 }).p < late.p, 'a singer who usually holds 20 s is not near the end');
+    const f = airNote({ fade: 8, shaky: true });
+    assert.ok(airRisk(f.audio, f.chest, 0, 7000, { typLenS: 20 }).p > airRisk(n.audio, n.chest, 0, 7000, { typLenS: 20 }).p, 'fading, shaky voice');
+    // Camera: used only when the caller says the trace is valid; more chest descent, higher risk.
+    const c0 = airNote({ fallX: 0 }), c4 = airNote({ fallX: 6 });
+    const noCam = airRisk(c4.audio, c4.chest, 0, 7000, { typLenS: 10, calib, cameraOk: false });
+    assert.strictEqual(noCam.camera, false);
+    assert.strictEqual(noCam.features.spentX, null, 'the camera trace is not read without cameraOk');
+    const a = airRisk(c0.audio, c0.chest, 0, 7000, { typLenS: 10, calib, cameraOk: true });
+    const b = airRisk(c4.audio, c4.chest, 0, 7000, { typLenS: 10, calib, cameraOk: true });
+    assert.ok(a.camera && b.camera && b.features.spentX > a.features.spentX + 3 && b.p > a.p, JSON.stringify({ a: a.features, b: b.features }));
+    // In quiet-breath units: the same descent with a trace twice as large is the same air.
+    const big = airNote({ fallX: 6, amp: 2 });
+    const bb = airRisk(big.audio, big.chest, 0, 7000, { typLenS: 10, calib: { tidalAmp: 2, sign: 1 }, cameraOk: true });
+    assert.ok(Math.abs(bb.p - b.p) < 1e-9);
+    // No calibration or a stale trace (camera stopped): the microphone model.
+    assert.strictEqual(airRisk(c4.audio, c4.chest, 0, 7000, { typLenS: 10, calib: null, cameraOk: true }).camera, false);
+    const stale = c4.chest.filter((p) => p.t < 4000);
+    assert.strictEqual(airRisk(c4.audio, stale, 0, 7000, { typLenS: 10, calib, cameraOk: true }).camera, false);
+});
+
 test('a take that also holds the end of the previous, longer note analyses the new note', () => {
     const audio = [];
     for (let t = 0; t <= 16000; t += 20) {
