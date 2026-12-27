@@ -747,3 +747,75 @@ i.bm-sw.late::before { left: 2px; bottom: 1px; border-left-width: 4px; border-ri
 .sl-ck.now { color: var(--err); }
 #bigcue.setup .big-main { font-size: 56px; } #bigcue.setup .big-sub { font-size: 26px; } #bigcue.setup { gap: 12px; padding: 22px; }
 #bigcue .sc[hidden] { display: none; }
+
+/* ---- Fit the window (backlog 14): no scrolling on the exercise pages at laptop sizes.
+   --fit-chrome: app padding, top bar, exercise header and the gaps between them. While getting
+   ready and while doing the exercise the page is exactly one window tall: the side column narrows
+   with the window height, the live graph and the game area take whatever height is left, and the
+   Start/Stop button stays at the bottom. Results may be long: they scroll, the button stays in view. */
+:root { --fit-chrome: 145px; }
+.ex-body { grid-template-columns: clamp(232px, calc((100dvh - var(--fit-chrome)) * .44), 330px) minmax(0, 1fr); }
+body:not([data-step=result]) #v-ex .ex-body { height: calc(100dvh - var(--fit-chrome)); min-height: 360px; }
+body:not([data-step=result]) #v-ex .ex-main { height: 100%; }
+body:not([data-step=result]) #v-ex .live { flex: 1 1 auto; min-height: 0; }
+body:not([data-step=result]) #v-ex #live-pitch { flex: 1 1 0; min-height: 110px; height: auto; max-height: 420px; }
+body:not([data-step=result]) #v-ex #bigcue { flex: 1 1 auto; min-height: 0; }
+body:not([data-step=result]) #v-ex #bigcue.game { min-height: 0; }
+body:not([data-step=result]) #v-ex .prep { flex-shrink: 1; min-height: 0; overflow-y: auto; }
+#v-ex .actions { position: sticky; bottom: 0; z-index: 3; background: var(--bg); margin-top: auto; padding-top: 2px; }
+.g-ring { width: min(210px, 78%); }
+
+/* Home: three tasks, then two, then the breathing exercises in one wide card. */
+@media (min-width: 1100px) {
+    .tasks { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .tasks > .task { grid-column: span 2; }
+    .tasks > .task[data-go=checkup], .tasks > .task[data-go=exp] { grid-column: span 3; }
+    .tasks > .task.breath { grid-column: 1 / -1; order: 1; }
+    .task.breath .task-subs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+
+/* Short windows (a 13-14" laptop): smaller type and paddings. */
+@media (max-height: 960px) {
+    :root { --fit-chrome: 148px; }
+    .app { padding: 10px 20px 12px; gap: 10px; }
+    .view { gap: 12px; }
+    .coach { min-height: 0; padding: 11px 18px 11px 12px; gap: 12px; }
+    .coach .coach-bird { flex-basis: 52px; height: 48px; } .coach .coach-bird .bird { width: 52px; height: 48px; }
+    .coach .coach-t { font-size: 21px; }
+    .coach .coach-s { font-size: 14.5px; margin-top: 3px; }
+    .ex-main { gap: 10px; } .ex-side { gap: 10px; }
+    .live { padding: 12px 18px; gap: 8px; }
+    .live-sec { font-size: 42px; }
+    .live-bar { margin: 2px 0 18px; }
+    .prep { padding: 16px 20px; gap: 10px; }
+    .prep-text { font-size: 16px; }
+    button.primary.big { padding: 13px 24px; font-size: 18px; }
+    .devices { padding: 10px; gap: 6px; } .dev { padding: 6px 10px; } .dev-ic { flex-basis: 28px; height: 28px; }
+    .gauge { padding: 10px 14px; } .g-val { font-size: 38px; }
+    .g-ring { width: min(180px, 74%); }
+    .gauge .g-text { font-size: 12.5px; padding: 4px 12px; }
+    #bigcue { padding: 20px; gap: 12px; } #bigcue.game { padding-top: 18px; }
+    #bigcue .big-main { font-size: 44px; } #bigcue .big-sub { font-size: 20px; } #bigcue .big-fix { font-size: 22px; }
+    #bigcue.game .big-main { font-size: 36px; } #bigcue.game .big-sub { font-size: 17px; }
+    .hello h1 { font-size: 26px; margin: 4px 0 2px; } .hello p { font-size: 14px; }
+    .today { padding: 12px 18px; } .today.first { padding: 16px 20px; }
+    .task { padding: 13px 16px; gap: 4px; } .task-d { font-size: 13px; }
+    .tagline { display: none; }
+}
+@media (max-height: 820px) {
+    :root { --fit-chrome: 128px; }
+    .tasks { gap: 10px; }
+    .app { padding: 8px 18px 10px; gap: 8px; }
+    .ex-head h2 { font-size: 20px; }
+    .coach .coach-t { font-size: 19px; }
+    .coach .coach-s { font-size: 13.5px; line-height: 1.35; }
+    .live-sec { font-size: 34px; }
+    .live-bar { height: 12px; margin: 0 0 16px; }
+    .dev-title { display: none; }
+    .g-ring { width: min(150px, 66%); }
+    .gauge .g-scale { display: none; }
+    button.primary.big { padding: 11px 22px; font-size: 17px; border-radius: 16px; }
+    .hello .bird-slot { display: none; }
+    .hello p { display: none; }
+    .sub span { font-size: 12px; }
+}
