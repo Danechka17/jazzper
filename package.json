@@ -1,0 +1,90 @@
+{
+  "name": "vocal-lab",
+  "version": "0.1.0",
+  "private": true,
+  "author": "Danechka17",
+  "repository": "github:Danechka17/jazzper",
+  "homepage": "https://github.com/Danechka17/jazzper",
+  "engines": { "node": ">=22" },
+  "description": "See the breath behind your note: a singing practice lab that lines up your pitch with your breathing, measured by the laptop camera with the Presage SmartSpectra SDK.",
+  "main": "main.js",
+  "license": "MIT",
+  "scripts": {
+    "build": "esbuild src/renderer.js --bundle --outfile=dist/renderer.bundle.js --platform=browser --format=iife --log-level=warning && esbuild src/preload.js --bundle --outfile=dist/preload.bundle.js --platform=node --format=cjs --external:electron --log-level=warning",
+    "start": "npm run build && electron .",
+    "test": "node --test test/*.test.js",
+    "dist:mac": "npm run build && electron-builder --mac dmg --arm64",
+    "e2e": "node tools/e2e.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "@smartspectra/node-sdk": "3.5.0"
+  },
+  "devDependencies": {
+    "electron": "43.8.1",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.25.0"
+  },
+  "allowScripts": {
+    "esbuild@0.25.12": true,
+    "koffi@2.16.4": true,
+    "protobufjs@7.6.6": true,
+    "electron-winstaller": false
+  },
+  "build": {
+    "appId": "io.github.danechka17.jazzper",
+    "productName": "Jazzper",
+    "files": [
+      "main.js",
+      "index.html",
+      "styles.css",
+      "dist/**",
+      "src/coach.js",
+      "src/profile.js",
+      "package.json",
+      "node_modules/**",
+      "!node_modules/@smartspectra/node-sdk-*/**",
+      "!node_modules/@smartspectra/node-sdk/samples/**",
+      "!node_modules/@smartspectra/node-sdk/test/**",
+      "!node_modules/@smartspectra/node-sdk/prebuilds/**"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "mac": {
+      "target": "dmg",
+      "category": "public.app-category.music",
+      "identity": null,
+      "hardenedRuntime": false,
+      "extendInfo": {
+        "NSCameraUsageDescription": "Jazzper uses the camera (Presage SmartSpectra, on this computer) to follow your chest breathing and pulse.",
+        "NSMicrophoneUsageDescription": "Jazzper uses the microphone to measure the pitch and loudness of your voice. No audio is recorded."
+      },
+      "extraResources": [
+        {
+          "from": "node_modules/@smartspectra/node-sdk-darwin-${arch}/",
+          "to": "smartspectra"
+        }
+      ]
+    },
+    "win": {
+      "target": "nsis",
+      "extraResources": [
+        {
+          "from": "node_modules/@smartspectra/node-sdk-win32-${arch}/",
+          "to": "smartspectra"
+        }
+      ]
+    },
+    "linux": {
+      "target": "AppImage",
+      "extraResources": [
+        {
+          "from": "node_modules/@smartspectra/node-sdk-linux-${arch}/",
+          "to": "smartspectra"
+        }
+      ]
+    },
+    "asar": true
+  }
+}

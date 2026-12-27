@@ -1,0 +1,81 @@
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert');
+const { makeGame, roundStars, gameStars, foldSemis } = require('../src/breathgames');
+
+// Feed a game 20 ms frames from a sound function until it is done (or time runs out).
+function play(kind, sound, opt = {}) {
+    const g = makeGame({ kind, base: 55, ...opt });
+    for (let t = 0; t < 400000 && !g.done; t += 20) { const s = sound(g, t); g.feed(t, s.db, s.f0); }
+    return g;
+}
+const quiet = { db: -62, f0: null };
+
+test('dandelion: five blows of about 6 s give three stars', () => {
+    const g = play('dandelion', (g, t) => (g.phase === 'out' && t - g.phaseStart > 500 && t - g.phaseStart < 6600 ? { db: -35, f0: null } : quiet));
+    assert.equal(g.rounds.length, 5);
+    for (const r of g.rounds) assert.ok(Math.abs(r.sec - 6) < 0.6, String(r.sec));
+    assert.equal(g.summary().stars, 3);
+});
+
+test('dandelion: no blow heard counts as unheard, no stars', () => {
+    const g = play('dandelion', () => quiet);
+    assert.equal(g.rounds.length, 5);
+    assert.ok(g.rounds.every((r) => r.unheard && r.sec === 0));
+    assert.equal(g.summary().stars, 0);
+});
+
+test('sailboat: the best crossing counts; an even hiss is steady', () => {
+    let k = 0;
+    const g = play('sail', (g, t) => {
+        if (g.phase !== 'hiss') return quiet;
+        const el = t - g.phaseStart, len = [8000, 21000, 13000][g.round];
+        return el > 400 && el < 400 + len ? { db: -30, f0: null } : quiet;
+    });
+    void k;
+    assert.equal(g.rounds.length, 3);
+    assert.deepEqual(g.rounds.map((r) => r.stars), [1, 3, 2]);
+    assert.equal(g.summary().stars, 3);
+    assert.ok(g.rounds.every((r) => r.steady >= 0.9));
+});
+
+test('slide: singing the hills an octave up counts; silence does not', () => {
+    const good = play('slide', (g, t) => { const p = g.path(t); return p == null ? quiet : { db: -28, f0: 440 * 2 ** ((p + 12.4 - 69) / 12) }; });
+    assert.equal(good.rounds.length, 4);
+    assert.ok(good.rounds.every((r) => r.share > 0.9));
+    assert.equal(good.summary().stars, 3);
+    const none = play('slide', () => quiet);
+    assert.equal(none.summary().stars, 0);
+});
+
+test('stars and octave folding', () => {
+    assert.equal(roundStars('dandelion', { sec: 4.2 }), 2);
+    assert.equal(roundStars('sail', { sec: 12 }), 2);
+    assert.equal(gameStars('dandelion', [{ sec: 6 }, { sec: 2 }, { sec: 7 }]), 3);
+    assert.equal(foldSemis(12.4).toFixed(1), '0.4');
+    assert.equal(foldSemis(-11).toFixed(0), '1');
+});
+
+test('slide: a glide half a second late and a little off still counts', () => {
+    const g = play('slide', (g, t) => { const p = g.path(t - 500); return p == null ? quiet : { db: -28, f0: 440 * 2 ** ((p - 1.6 - 69) / 12) }; });
+    assert.ok(g.rounds.every((r) => r.share >= 0.6), JSON.stringify(g.rounds));
+});
+
+test('dandelion with the camera: a slow exhale the microphone cannot hear still blows the seeds', () => {
+    const g = makeGame({ kind: 'dandelion', base: 55, calib: { sign: 1, tidalAmp: 1 } });
+    let v = 0, outAt = null;
+    for (let t = 0; t < 400000 && !g.done; t += 20) {
+        if (g.phase === 'in') { v = Math.min(3, v + 0.02); outAt = null; }           // the chest rises ~3 breaths
+        else if (g.phase === 'out') { outAt = outAt ?? t; const e = t - outAt; v = e > 300 && e < 6300 ? 3 - (3 * (e - 300)) / 6000 : v; } // falls over 6 s
+        else v += (0 - v) * 0.01;
+        if (t % 40 === 0) g.chest(t, v + 0.01 * Math.sin(t / 50), true);
+        g.feed(t, -62, null);                                                        // the microphone hears nothing
+    }
+    assert.ok(g.rounds.every((r) => r.by === 'camera' && r.sec >= 5 && r.inRise >= 2), JSON.stringify(g.rounds));
+});
+
+test('dandelion: a camera with no stable frames changes nothing', () => {
+    const g = makeGame({ kind: 'dandelion', base: 55, calib: { sign: 1, tidalAmp: 1 } });
+    for (let t = 0; t < 400000 && !g.done; t += 20) { if (t % 40 === 0) g.chest(t, Math.sin(t / 900), false); g.feed(t, -62, null); }
+    assert.ok(g.rounds.every((r) => r.unheard), JSON.stringify(g.rounds));
+});

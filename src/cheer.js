@@ -1,0 +1,67 @@
+// Sounds (a beep for cues, a soft bell) and the bird that cheers a new record.
+'use strict';
+
+function beep(freq = 880, ms = 180) {
+    try {
+        const ctx = new AudioContext(), o = ctx.createOscillator(), g = ctx.createGain();
+        o.frequency.value = freq; g.gain.value = 0.15; o.connect(g).connect(ctx.destination);
+        o.start(); o.stop(ctx.currentTime + ms / 1000); o.onended = () => ctx.close();
+    } catch { /* no audio output */ }
+}
+
+// A soft bell: a sine with its octave, quick attack, slow fade (gentler than beep()).
+function chime(freq = 660, ms = 900, vol = 0.12) {
+    try {
+        const ctx = new AudioContext(), g = ctx.createGain(), t = ctx.currentTime;
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + ms / 1000);
+        g.connect(ctx.destination);
+        for (const [f, v] of [[freq, 1], [freq * 2, 0.25]]) {
+            const o = ctx.createOscillator(), og = ctx.createGain();
+            o.type = 'sine'; o.frequency.value = f; og.gain.value = v; o.connect(og).connect(g); o.start(t); o.stop(t + ms / 1000);
+        }
+        setTimeout(() => ctx.close(), ms + 200);
+    } catch { /* no audio output */ }
+}
+// A reference note to sing back: a soft sine with a little of its octave, gentle start and end.
+function tone(freq, ms = 900, vol = 0.14) {
+    try {
+        const ctx = new AudioContext(), g = ctx.createGain(), t = ctx.currentTime, end = t + ms / 1000;
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.06);
+        g.gain.setValueAtTime(vol, end - 0.2); g.gain.exponentialRampToValueAtTime(0.0001, end);
+        g.connect(ctx.destination);
+        for (const [f, v] of [[freq, 1], [freq * 2, 0.15]]) {
+            const o = ctx.createOscillator(), og = ctx.createGain();
+            o.type = 'sine'; o.frequency.value = f; og.gain.value = v; o.connect(og).connect(g); o.start(t); o.stop(end);
+        }
+        setTimeout(() => ctx.close(), ms + 300);
+    } catch { /* no audio output */ }
+}
+// The little bird that sings along: simple round shapes, drawn in the theme colours.
+function mascot(cls = '') {
+    return `<svg class="bird ${cls}" width="80" height="72" viewBox="0 0 80 72" aria-hidden="true">
+        <path class="b-tail" d="M58 40q16-2 18 10q-10 0-16-4z"/>
+        <ellipse class="b-body" cx="38" cy="42" rx="24" ry="21"/>
+        <ellipse class="b-belly" cx="40" cy="49" rx="13" ry="11"/>
+        <path class="b-wing" d="M44 38q12 0 12 12q-10 2-14-6z"/>
+        <path class="b-tuft" d="M34 22q0-9 7-11M38 22q4-7 10-7"/>
+        <circle class="b-cheek" cx="27" cy="44" r="3.5"/>
+        <circle class="b-eye" cx="30" cy="35" r="3.6"/><circle class="b-shine" cx="31.2" cy="33.8" r="1.2"/>
+        <path class="b-beak" d="M17 38l-9-2l9 7z"/>
+        <path class="b-feet" d="M33 62v5M43 62v5M30 67h6M40 67h6"/>
+    </svg>`;
+}
+// A short cheer for a real milestone (a new record): the bird pops up and sings a few notes.
+function celebrate(title, sub = '') {
+    let el = document.getElementById('cheer');
+    if (!el) { el = document.createElement('div'); el.id = 'cheer'; document.body.appendChild(el); }
+    const notes = Array.from({ length: 7 }, (_, i) => `<span class="fly n${i}">${'♪♫♩♬'[i % 4]}</span>`).join('');
+    const dots = Array.from({ length: 10 }, (_, i) => `<i class="spark s${i}"></i>`).join('');
+    el.innerHTML = `<div class="cheer-box">${mascot('sing')}<div class="cheer-t">${title}</div>${sub ? `<div class="cheer-s">${sub}</div>` : ''}${notes}${dots}</div>`;
+    el.className = 'on';
+    [523, 659, 784].forEach((f, i) => setTimeout(() => chime(f, 700, 0.09), i * 140));
+    clearTimeout(celebrate.t);
+    celebrate.t = setTimeout(() => { el.className = ''; }, 2600);
+    el.onclick = () => { el.className = ''; };
+}
+
+module.exports = { beep, chime, tone, mascot, celebrate };

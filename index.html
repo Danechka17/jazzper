@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy"
+          content="default-src 'self'; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:; media-src 'self' file: blob: mediastream:; img-src 'self' data: blob:;">
+    <title>Jazzper</title>
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body data-view="home" data-step="prepare">
+<div class="app">
+<header class="top">
+    <button id="nav-home" class="brand" title="Home"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg><span>Jazzper</span></button>
+    <nav class="tabs">
+        <button id="tab-home" class="tab" data-go="home">Practice</button>
+        <button id="tab-progress" class="tab" data-go="progress">Progress</button>
+        <button id="tab-me" class="tab" data-go="me">My voice</button>
+    </nav>
+    <div class="grow"></div>
+    <span id="sdk-status" class="badge">camera off</span>
+    <button id="btn-camera" class="pill"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6.5" width="13" height="11" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3"/></svg><span class="lbl">Start camera</span></button>
+    <button id="btn-theme" class="pill icon" title="Switch day / night"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span class="lbl">Night</span></button>
+    <button id="btn-settings" class="pill" title="Settings: camera, microphone, your data and privacy"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span class="lbl">Settings</span></button>
+</header>
+<div id="error-banner" class="error-banner" hidden></div>
+
+<!-- Home: one suggestion for today and four tasks -->
+<section id="v-home" class="view">
+    <div class="hello">
+        <div class="bird-slot"></div>
+        <h1>What shall we practise?</h1>
+        <p class="muted">Jazzper listens to your voice and watches your breathing through the camera, so it can tell you <b>why</b> a note went wrong.</p>
+    </div>
+    <div class="today card">
+        <div><div class="today-k" id="today-k">Today</div><div class="today-t" id="today-text">Warm up with a few long notes, then sing your song.</div></div>
+        <button id="today-go" class="primary">Start with a long note</button>
+    </div>
+    <div class="tasks">
+        <button class="task" data-go="note">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2-5 3 10 2-5h7"/></svg>
+            <span class="task-t">Long Flight</span>
+            <span class="task-d">Breathe in to pull the sling, sing one long “ah” to fly through the rings. Stars for each flight.</span>
+            <span class="task-last" id="last-note"></span>
+        </button>
+        <button class="task" data-go="valley">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18c3-6 6-9 9-9s6 3 9 9"/><circle cx="12" cy="6" r="2"/></svg>
+            <span class="task-t">Bird Valley</span>
+            <span class="task-d">Your voice flies the bird: higher notes climb, a long note flies far. Land in the nest. 8 levels.</span>
+            <span class="task-last" id="last-valley"></span>
+        </button>
+        <button class="task" data-go="song">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+            <span class="task-t">Song Forest</span>
+            <span class="task-d">Pick a song and fly it: pick the berries on its notes, rest on a branch to breathe. Each phrase: was the breath enough?</span>
+            <span class="task-last" id="last-song"></span>
+        </button>
+        <div class="task breath">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h10a3 3 0 1 0-3-3"/><path d="M3 13h14a3 3 0 1 1-3 3"/><path d="M3 17h6"/></svg>
+            <span class="task-t">Breathing</span>
+            <span class="task-d">Short guided exercises with the camera.</span>
+            <span class="task-subs">
+                <button class="sub" data-go="calm"><b>Kite · Calm down</b><span>3 min: your breath lifts the kite</span></button>
+                <button class="sub" data-go="dandelion"><b>Dandelion · Calming sigh</b><span>1 min: blow the seeds away</span></button>
+                <button class="sub" data-go="sail"><b>Sailboat · Long hiss</b><span>1–2 min: an even “sss” sails the boat</span></button>
+                <button class="sub" data-go="slide"><b>Slide · Voice glides</b><span>30 s: glide your voice over the hills</span></button>
+                <button class="sub" data-go="belly"><b>Belly or chest?</b><span>2.5 min standing: which one moves</span></button>
+                <button class="sub" data-go="check"><b>Camera check</b><span>1 min: does the camera see your breathing</span></button>
+            </span>
+            <span class="task-last" id="last-breath"></span>
+        </div>
+        <button class="task" data-go="checkup">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>
+            <span class="task-t">Bird’s check-up</span>
+            <span class="task-d">4 min: hear, match and move. Your vocal passport: what you do well, and the habits to work on.</span>
+            <span class="task-last" id="last-checkup"></span>
+        </button>
+        <button class="task" data-go="exp">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5.5 9.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7.5 15h9"/></svg>
+            <span class="task-t">My experiment</span>
+            <span class="task-d">Find out what works for you: does slow breathing, or a belly breath, give you longer notes?</span>
+            <span class="task-last" id="last-exp"></span>
+        </button>
+    </div>
+    <p class="tagline muted">see the breath behind your note</p>
+</section>
+
+<!-- One exercise: get ready, do it, see the result -->
+<section id="v-ex" class="view" hidden>
+    <div class="ex-head">
+        <button id="btn-back" class="ghost">← Back</button>
+        <h2 id="ex-title">Long note</h2><span id="ex-block" class="ex-block" hidden></span>
+        <ol class="steps"><li data-s="prepare">Get ready</li><li data-s="do" id="step-do">Sing</li><li data-s="result">Result</li></ol>
+    </div>
+    <div class="ex-body">
+        <div class="ex-side">
+            <div class="preview">
+                <video id="preview" autoplay playsinline muted></video>
+                <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+                <div class="framing">Face <b>and upper chest</b> in view</div>
+                <div id="validation" class="hint">Camera is off.</div>
+            </div>
+            <div class="meter card" title="Microphone: this bar moves when it hears you"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><div class="meter-bar"><div id="mic-meter"></div></div></div>
+            <!-- While you get ready: which camera watches you and which microphone hears you -->
+            <div id="devices" class="devices card">
+                <div class="dev-title">Who watches and listens</div>
+                <label class="dev">
+                    <span class="dev-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6.5" width="13" height="11" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3"/></svg></span>
+                    <span class="dev-txt"><span class="dev-k">Camera</span><select id="camera-quick" data-device="camera" aria-label="Camera"><option value="">Automatic</option></select></span>
+                    <svg class="ic dev-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>
+                </label>
+                <label class="dev">
+                    <span class="dev-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></span>
+                    <span class="dev-txt"><span class="dev-k">Microphone</span><select id="mic-quick" data-device="mic" aria-label="Microphone"><option value="">Automatic</option></select></span>
+                    <svg class="ic dev-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>
+                </label>
+                <div class="dev-hint" data-device-hint="short" role="status"></div>
+            </div>
+            <div id="gauge" class="gauge card" hidden title="How big your breath in is right now, compared with your quiet breath. The light band: the breath before your best notes.">
+                <div class="g-head"><span>Breath in</span></div>
+                <svg class="g-ring" viewBox="0 0 200 172" aria-hidden="true">
+                    <circle class="g-track" cx="100" cy="100" r="80" transform="rotate(135 100 100)"/>
+                    <circle class="g-zone" cx="100" cy="100" r="80" transform="rotate(135 100 100)"/>
+                    <circle class="g-fill" cx="100" cy="100" r="80" transform="rotate(135 100 100)"/>
+                    <text class="g-val" id="g-val" x="100" y="108" text-anchor="middle">—</text>
+                    <text class="g-unit" x="100" y="134" text-anchor="middle">breath in, right now</text>
+                </svg>
+                <div class="g-text" id="g-text"></div>
+                <div class="g-scale muted"><span>quiet</span><span id="g-max">deep</span></div>
+            </div>
+        </div>
+        <div class="ex-main">
+            <div id="coach" class="coach">Getting the camera ready…</div>
+            <!-- Big cue for guided breathing and the standing test, readable from 2 m -->
+            <div id="bigcue" hidden><canvas id="game" class="game-cv" hidden></canvas><div class="cu-ans" id="cu-ans" hidden><button class="cu-b" data-a="up" aria-label="Higher">↑ Higher</button><button class="cu-b" data-a="down" aria-label="Lower">↓ Lower</button></div><div class="pacer" id="pacer" hidden></div>
+                <svg id="ring" class="ring" viewBox="0 0 200 200" hidden aria-hidden="true"><circle class="r-track" cx="100" cy="100" r="94"/><circle class="r-fill" cx="100" cy="100" r="94" transform="rotate(-90 100 100)"/></svg>
+                <div id="setup-live" class="setup-live" hidden><div class="sl-cam"><video id="big-preview" autoplay playsinline muted></video><i class="sl-head"></i><i class="sl-waist"></i></div><div class="sl-checks" id="sl-checks"></div></div><div class="big-main"></div><div class="big-sub"></div>
+                <div id="scales" class="scales" hidden><div class="sc"><div class="sc-bar"><i id="sc-belly"></i></div><span>Belly</span></div><div class="sc"><div class="sc-bar"><i id="sc-chest"></i></div><span>Chest</span></div></div>
+                <div class="big-fix"></div></div>
+
+            <!-- Step 1: get ready -->
+            <div id="prep" class="card prep">
+                <p id="prep-text" class="prep-text"></p>
+                <div id="opt-note" class="opt opt-note" hidden>
+                    <div class="picks" role="radiogroup" aria-label="What do you want to practise?">
+                        <button type="button" class="pick" role="radio" data-task="free"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c3-6 6 6 9 0s6 6 9 0"/></svg><b>Free flight</b><span>any comfortable note</span></button>
+                        <button type="button" class="pick" role="radio" data-task="one"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg><b>One note</b><span>hit it and hold it</span></button>
+                        <button type="button" class="pick" role="radio" data-task="stairs"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19h4v-4h4v-4h4V7h4"/></svg><b>Five-note stairs</b><span>do re mi fa sol and back</span></button>
+                    </div>
+                    <div class="pick-note" id="pick-note"><label><span id="pick-note-k">Note</span> <select id="target"></select></label><button type="button" id="hear-note" class="mini ghost">▶ Hear it</button><span class="muted" id="pick-note-hint"></span></div>
+                    <div id="band-line" class="band-line"></div>
+                </div>
+                <div id="opt-calm" class="opt feel" hidden></div>
+                <div id="opt-song" class="opt opt-song" hidden>
+                    <div class="song-k">What will you sing?</div>
+                    <div class="song-picks" id="song-picks" role="radiogroup" aria-label="What will you sing?"></div>
+                    <div class="song-hear" id="song-hear" hidden><button type="button" class="mini ghost" id="song-hear-b">▶ Hear how it starts</button> <span class="muted" id="song-hear-st"></span></div>
+                    <div class="song-note muted">Old tunes, free for anyone to sing and share. Sing in your own key and tempo.</div>
+                    <div class="own-song" id="own-song" hidden>
+                        <label>Song <input type="text" id="prep-song" list="prep-song-names" placeholder="its name, e.g. Autumn Leaves · verse" maxlength="60"></label><datalist id="prep-song-names"></datalist>
+                        <button type="button" class="mini" id="prep-mel">Add its notes (MIDI file)…</button><span class="muted" id="prep-mel-st"></span>
+                    </div>
+                </div>
+                <div id="opt-valley" class="opt opt-valley" hidden></div>
+                <div id="opt-belly" class="opt-belly" hidden></div>
+                <div id="opt-exp" class="opt opt-exp" hidden>
+                    <label class="check"><input type="radio" name="exp-preset" value="calm" checked> <span><b>Does slow breathing before singing help my notes?</b><br>
+                        <span class="muted">You sing 8 long notes in 4 blocks, half after 90 s of slow breathing with a guide, half after 90 s of quiet rest · about 12 min</span></span></label>
+                    <label class="check"><input type="radio" name="exp-preset" value="belly"> <span><b>Belly breath or chest breath before the note?</b><br>
+                        <span class="muted">8 long notes, half after a belly breath, half after a chest breath · about 6 min</span></span></label>
+                    <label class="check"><input type="radio" name="exp-preset" value="noscreen"> <span><b>Can I hold the note without looking at the screen?</b><br>
+                        <span class="muted">8 long notes, half watching the screen, half with your eyes closed · about 5 min</span></span></label>
+                    <label class="check"><input type="radio" name="exp-preset" value="ownvoice"> <span><b>Does my own voice as the start note help?</b><br>
+                        <span class="muted">8 long notes on one note: half after hearing it in your own voice, half after hearing a tone · about 5 min (needs one of your own notes kept)</span></span></label>
+                    <label class="check"><input type="radio" name="exp-preset" value="custom"> <span><b>My own question</b><br>
+                        <span class="muted">You name A and B (for example “after my warm-up” and “no warm-up”) and set them up yourself</span></span></label>
+                    <div id="exp-custom" class="exp-custom" hidden>
+                        <input id="exp-a" maxlength="40" placeholder="A, e.g. after my warm-up">
+                        <input id="exp-b" maxlength="40" placeholder="B, e.g. no warm-up">
+                    </div>
+                </div>
+                <div id="calib-line" class="calib-line"></div>
+            </div>
+
+            <!-- Step 2: live view while singing -->
+            <div id="live" class="card live" hidden>
+                <div class="live-top">
+                    <div><div class="live-k" id="live-k">In tune</div><div class="live-sec" id="live-sec">0.0 s</div></div>
+                    <div class="live-rings"><span class="live-k" id="live-rings-k">Rings</span><span id="live-rings">0</span></div>
+                    <div class="live-note"><span class="live-k">Note</span><span id="ro-note">—</span><span class="live-goal" id="live-goal"></span></div>
+                </div>
+                <div class="live-bar" id="live-bar"><div class="live-fill" id="live-fill"></div><div class="live-rec" id="live-rec" hidden><span id="live-rec-t"></span></div></div>
+                <canvas id="live-pitch"></canvas>
+                <div class="blind-msg"><span>Eyes closed</span>Just sing your note. The screen stays blank for this block ♪</div>
+                <div class="live-legend muted" id="live-legend">your voice · the band is “in tune”</div>
+            </div>
+
+            <!-- Step 3: the result -->
+            <div id="result" class="result card" hidden></div>
+            <details id="more" class="card more" hidden>
+                <summary>Details: timeline and all the numbers</summary>
+                <div class="timeline-wrap"><canvas id="timeline"></canvas><div class="legend" id="legend"></div></div>
+                <div id="result-more" class="result-more"></div>
+            </details>
+
+            <div class="actions">
+                <button id="btn-record" class="primary big" disabled><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6" fill="currentColor" stroke="none"/></svg><span class="lbl">Start <kbd>space</kbd></span></button>
+                <button id="btn-alt" class="ghost alt" hidden></button>
+            </div>
+        </div>
+    </div>
+    <input type="file" id="mel-file" accept=".mid,.midi,audio/midi,audio/x-midi" hidden>
+</section>
+
+<!-- Progress: records, effort, chart and every take -->
+<section id="v-me" class="view" hidden>
+    <div class="pr-head"><h1>My voice</h1><div class="pr-week muted">What Jazzper has learned about your voice so far. Everything stays on this computer.</div></div>
+    <div class="me-grid">
+        <div class="card me-card" id="me-passport"></div>
+        <div class="card me-card" id="me-habits"></div>
+        <div class="card me-card me-wide" id="me-map"></div>
+        <div class="card me-card" id="me-voice"></div>
+        <div class="card me-card me-wide" id="me-coach"></div>
+    </div>
+</section>
+<section id="v-progress" class="view" hidden>
+    <div class="pr-head"><h1>Your progress</h1><div class="pr-week muted" id="pr-week"></div></div>
+    <div class="records" id="records"></div>
+    <div class="card compare">
+        <div class="card-title"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></svg><span id="progress-title">Long notes · seconds in tune</span></div>
+        <canvas id="overlay" title="Click a dot to open that take"></canvas>
+        <div class="legend plegend"><span><i class="dot in"></i>breath like before your best notes</span><span><i class="dot out"></i>a different breath</span><span><i class="dot none"></i>breath not seen</span><span><i class="bar"></i>rest of the note, out of tune</span><span><i class="dash"></i>your record</span></div>
+        <div id="insight" class="insight muted"></div>
+    </div>
+    <div class="history">
+        <div class="hist-col"><div class="nav-title">Long notes <span class="muted" id="att-count"></span></div><div id="attempts" class="attempts"></div></div>
+        <div class="hist-col"><div class="nav-title" id="songs-title">Songs</div><div id="songs" class="attempts"></div>
+            <div class="nav-title" id="exps-title">Experiments</div><div id="exps" class="attempts"></div></div>
+    </div>
+</section>
+</div>
+
+<!-- Settings -->
+<div id="settings" class="modal" hidden>
+    <div class="modal-box">
+        <h2>Settings</h2>
+        <div class="inputs">
+            <label class="row">Camera <select id="camera" data-device="camera" aria-describedby="device-hint"><option value="">Automatic</option></select></label>
+            <label class="row">Microphone <select id="mic" data-device="mic" aria-describedby="device-hint"><option value="">Automatic</option></select></label>
+            <div class="muted" id="device-hint" data-device-hint role="status"></div>
+        </div>
+        <div class="set-block">
+            <div><b>Your quiet breath</b> <span class="muted" id="calib-status">not learned yet</span></div>
+            <p class="muted">Jazzper measures every breath against your own quiet breathing. It learns it in 22 s (sit still, breathe normally, then one big breath). Do it again when you change place, light or clothes.</p>
+            <button id="btn-calibrate">Learn it again now</button>
+        </div>
+        <div class="set-block">
+            <b>Your data</b>
+            <p class="muted">Everything stays on this computer as numbers. No video is kept; the sound of your last few takes stays in memory so you can listen back, and is gone when you close Jazzper. Only if you turn on “Keep my best notes”, one short clip per note is kept in Jazzper’s folder on this computer.</p>
+            <div class="row-btns">
+                <button id="btn-export" class="ghost"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 20h14"/></svg><span class="lbl">Export my data</span></button>
+                <button id="btn-delete" class="ghost danger"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 7V4h4v3M6.5 7l1 13h9l1-13"/></svg><span class="lbl">Delete all my data</span></button>
+                <button id="btn-privacy" class="ghost"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.5-3 7.8-7 9.5-4-1.7-7-5-7-9.5V6z"/><path d="M9 12l2 2 4-4"/></svg><span class="lbl">Privacy</span></button>
+            </div>
+        </div>
+        <div class="modal-actions"><button id="settings-close" class="primary">Done</button></div>
+    </div>
+</div>
+
+<!-- Live numbers the code still writes; not shown (research: no live pulse while singing). -->
+<div hidden><span id="ro-br"></span><span id="ro-pulse"></span><input id="exercise" value="Long tone on “ah”"></div>
+
+<!-- Consent -->
+<div id="consent" class="modal" hidden>
+    <div class="modal-box">
+        <h2>Before we use your camera and microphone</h2>
+        <ul>
+            <li><b>Camera</b> → the Presage SmartSpectra SDK measures your chest breathing movement, pulse and whether you are vocalising. Frames are processed <b>on this computer</b>; no video is recorded or uploaded.</li>
+            <li><b>Microphone</b> → Jazzper measures pitch and loudness in this window. To let you <b>listen back</b>, the sound of your last few takes is kept <b>in memory only</b>: it is never saved to disk or sent anywhere, and it is gone when you close Jazzper. Only the numbers (pitch, level) are saved.</li>
+            <li><b>What is saved</b>: your attempts as numbers (pitch curve, breathing curve, pulse) in this app's local storage. Export or delete them any time.</li>
+            <li><b>What leaves the computer</b>: the SDK checks your Presage API key online and counts measurement time. SDK telemetry is <b>switched off</b>. No AI analysis runs unless you ask for it: the coach can send a summary of your numbers (no audio, no video, no name) to Claude, and shows it to you first.</li>
+            <li>This is a practice tool, not a medical device. Numbers describe your attempts; they do not diagnose anything.</li>
+        </ul>
+        <p class="muted">The camera runs only while the green badge says so, and you can stop it any time.</p>
+        <label class="check"><input type="checkbox" id="consent-check"> I understand and want to use my camera and microphone for this.</label>
+        <div class="modal-actions">
+            <button id="consent-ok" class="primary" disabled>Continue</button>
+        </div>
+    </div>
+</div>
+
+<!-- API key prompt (only if no key was found in the environment / .env) -->
+<div id="keybox" class="modal" hidden>
+    <div class="modal-box">
+        <h2>Presage API key</h2>
+        <p>No key found in <code>SMARTSPECTRA_API_KEY</code> or <code>.env</code>. Paste your key from
+            physiology.presagetech.com. It is kept in memory for this session only.</p>
+        <input id="key-input" type="password" placeholder="API key" autocomplete="off">
+        <div class="modal-actions"><button id="key-ok" class="primary">Use key</button></div>
+    </div>
+</div>
+
+<script src="./dist/renderer.bundle.js"></script>
+</body>
+</html>
