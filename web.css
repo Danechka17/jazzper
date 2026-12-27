@@ -1,0 +1,8 @@
+/* Web demo only (tools/build-web.mjs): no FAKE SDK badge, no device pickers (there is no real
+   camera or microphone here), a quiet note in the camera preview, and the footer line. */
+#sdk-status, #devices, #settings .inputs { display: none !important; }
+.preview::before { content: "Simulated camera · in the desktop app you see yourself here";
+    position: absolute; left: 12%; right: 12%; top: 40%; text-align: center; color: rgba(229, 242, 238, .55);
+    font-size: 12px; line-height: 1.4; pointer-events: none; }
+.web-foot { position: fixed; left: 0; right: 0; bottom: 0; text-align: center; font-size: 11px; line-height: 15px;
+    color: var(--muted); opacity: .8; pointer-events: none; z-index: 5; }
