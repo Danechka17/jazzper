@@ -111,8 +111,11 @@ function passport(data) {
     } else sk.move = { level: null, need: 'the check-up' };
     // Hold (long notes)
     if (notes.length >= 3) {
-        const it = median(notes.map((a) => a.result.pitch.inTuneS)), wob = median(notes.map((a) => a.result.pitch.wobbleCents));
-        sk.hold = { level: lvl(it, [10, 6, 3]), value: +it.toFixed(1), text: `Your long notes stay in tune for about ${it.toFixed(1)} s${wob != null ? `, with a ${wob < 15 ? 'very steady' : wob < 25 ? 'steady' : 'wavering'} pitch` : ''}.` };
+        // The same words and thresholds as the take's own "Steadiness" (words.js steadyWord), so one voice is not
+        // "very steady" here and "wobbly" on the take.
+        const it = median(notes.map((a) => a.result.pitch.inTuneS)), wobs = notes.map((a) => a.result.pitch.wobbleCents).filter((w) => w != null);
+        const wob = wobs.length ? median(wobs) : null;
+        sk.hold = { level: lvl(it, [10, 6, 3]), value: +it.toFixed(1), text: `Your long notes stay in tune for about ${it.toFixed(1)} s${wob != null ? `, and the pitch is ${wob <= 8 ? 'steady' : wob <= 18 ? 'a little wobbly' : 'wobbly'}` : ''}.` };
     } else sk.hold = { level: null, need: `${3 - notes.length} more Long Flight${3 - notes.length > 1 ? 's' : ''}` };
     // Breath (songs first, else long notes ended by the air)
     const ph = songs.flatMap((s) => s.result.phrases || []);

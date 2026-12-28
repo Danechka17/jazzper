@@ -98,6 +98,11 @@ test('song: clean phrases without a melody; with a melody the wrong note marks i
     assert.deepStrictEqual(withRef.phrases.map((p) => p.issues.includes('note')), [false, true, false, false]);
     assert.deepStrictEqual(withRef.phrases[1].wrong, [{ want: 'C5', sung: 'Bb4' }]);
     assert.strictEqual(withRef.cleanN, 3);
+    // Berries are counted out of the part sung (first to last matched note) and the whole song is known.
+    const ks = withRef.phrases.flatMap((p) => p.refNotes || []).map((x) => x.k);
+    assert.strictEqual(withRef.ref.span, Math.max(...ks) - Math.min(...ks) + 1);
+    assert.strictEqual(withRef.ref.total, mel.notes.length);
+    assert.ok(withRef.ref.span <= withRef.ref.total);
     // Another song entirely: the match is refused instead of reporting nonsense.
     const other = { notes: [60, 61, 66, 65, 70, 59, 64, 63, 68, 62, 60, 67].map((midi, i) => ({ t: i * 0.7, d: 0.6, midi })) };
     const r2 = analyseSong(att, null, other);

@@ -848,6 +848,9 @@ function analyseSong(att, calib, melody = null) {
         key: key ? { name: key.name, r: +key.r.toFixed(2) } : null,
         tuningOffset: Math.round(tuningOffset),
         ref: ref ? (ref.ok ? { ok: true, mode: ref.mode, shift: ref.shift, octave: ref.octave, cost: ref.cost, matched: ref.matched,
+            // Berries out of: the melody's notes from the first to the last one matched (the part you sang),
+            // so notes skipped inside it count as missed. total: the whole melody.
+            span: ref.notes.length ? Math.max(...ref.notes.map((x) => x.i)) - Math.min(...ref.notes.map((x) => x.i)) + 1 : 0, total: melody.notes.length,
             wrong: phrases.reduce((s2, q) => s2 + (q.wrong?.length || 0), 0) } : ref) : null,
         cleanN: phrases.filter((p) => p.clean).length,
         issueCount: { air: phrases.filter((p) => p.issues.includes('air')).length, note: phrases.filter((p) => p.issues.includes('note')).length, tune: phrases.filter((p) => p.issues.includes('tune')).length },

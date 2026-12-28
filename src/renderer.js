@@ -858,12 +858,12 @@ function cancelRun() {
     if (series) endSeries(null);
     if (exp) finishExperiment(true);
     if (mode === 'armed') mode = 'idle';
-    else if (mode === 'singing' || mode === 'recovering') finishAttempt();
+    else if (mode === 'singing' || mode === 'recovering') finishOrDrop();
     else if (mode === 'song') finishSong();
     else if (mode === 'calming') { keepStop(null); mode = 'idle'; window.__vlCalmPhase = null; stickyCoach = { text: 'Stopped early, so nothing was saved', sub: 'The calm-down compares the first and the last quiet minute: it needs all 3 minutes.', cls: '' }; }
     else if (mode === 'checkup') { mode = 'idle'; stickyCoach = { text: 'Check-up stopped, nothing was saved', sub: 'Start it again any time: it takes about 4 minutes.', cls: '' }; }
     else if (mode === 'valley') { endValleyRun(Date.now()); return; }
-    else if (mode === 'game') { if (modeInfo.g?.rounds.length) { finishGame(Date.now()); return; } keepStop(null); mode = 'idle'; }
+    else if (mode === 'game') { if (modeInfo.g?.rounds.length) { finishGame(Date.now()); return; } keepStop(null); mode = 'idle'; stickyCoach = { text: 'Stopped early, so nothing was saved', sub: 'Start again whenever you are ready.', cls: '' }; }
     else if (mode === 'checking' || mode === 'calibrating' || mode === 'expPrep') { if (mode === 'checking') stickyCoach = { text: 'Stopped early, so nothing was saved', sub: '', cls: '' }; mode = 'idle'; }
     bigCue(null);
     refreshButtons();
@@ -1353,12 +1353,12 @@ function renderGame(c) {
         const secs = R.map((r) => r.sec), med = [...secs].sort((a, b) => a - b)[secs.length >> 1] || 0;
         head = R.every((r) => r.unheard) ? 'The bird could not hear the blow' : `Your blow out: about <b>${fmt(med, 1)} s</b>`;
         const camR = R.filter((r) => r.by === 'camera' || r.by === 'both'), rise = R.map((r) => r.inRise).filter((x) => x != null);
-        const camLine = camR.length ? ` The camera saw your chest go down in ${camR.length} of ${R.length} blows${rise.length ? `, after a breath in about ${fmt(rise.reduce((x, y) => x + y, 0) / rise.length, 1)}× a quiet breath` : ''}.` : '';
+        const camLine = camR.length ? ` The camera saw your chest go down in ${camR.length} of ${R.length} blows${rise.length ? `, after a breath in about ${fmt(rise.reduce((x, y) => x + y, 0) / rise.length, 1)} times as big as your quiet breath` : ''}.` : '';
         line = (R.some((r) => r.unheard) ? (sdkRunning ? 'Some blows were too quiet for the microphone and the camera did not see the chest go down: blow toward the laptop, and keep the upper chest in view.' : 'Some blows were too quiet for the microphone: blow toward the laptop, from about an arm’s length.') : med >= 6 ? 'Long and slow: just what calms the body. The out-breath was much longer than the in-breath.' : 'Try to make the blow longer and softer than the sniffs: the long out-breath is what calms.') + camLine;
         tip = 'A few minutes of this a day is a good habit. Press <b>Play again</b> for more breaths.';
         const lv = c.level;
         if (lv?.to) line += ` <span class="muted">Level ${lv.to} of ${DANDELION_LEVELS.length}${lv.to > lv.from ? ` (up from ${lv.from}) ✓` : lv.to < lv.from ? ` (down from ${lv.from}, a little easier)` : ''}: next time a full head takes ${dandelionFull(lv.to)} s.</span>`;
-        chips = R.map((r, i) => `<span class="flight">${i + 1} · ${r.unheard ? '—' : fmt(r.sec, 1) + ' s'}${r.full ? ` of ${r.full}` : ''} ${'★'.repeat(r.stars)}</span>`);
+        chips = R.map((r, i) => `<span class="flight">${i + 1} · ${r.unheard ? '—' : fmt(r.sec, 1) + ' s'}${r.full ? ` <span class="muted">(goal ${r.full} s)</span>` : ''} ${'★'.repeat(r.stars)}</span>`);
     } else if (kind === 'sail') {
         const b = best('sec'), st = R.filter((r) => r.steady != null).map((r) => r.steady);
         head = b >= ISLAND_S ? `Reached the island: <b>${fmt(b, 1)} s</b> of hiss` : b >= BUOY_S ? `Past the buoy: <b>${fmt(b, 1)} s</b> of hiss` : `Longest hiss: <b>${fmt(b, 1)} s</b>`;
@@ -1450,10 +1450,11 @@ function valleyCue(v, now) {
 }
 function endValleyRun(now) {
     const run = modeInfo.run;
+    if (run && modeInfo.v?.lastVoice != null) run.heard = true; // a voice was heard, it just did not find the first note
     bigCue(null);
     mode = 'idle'; lastActivity = now;
     const fl = run?.flights || [];
-    if (!fl.length) { showResult('valley', '<div class="r-head"><div class="r-big">The bird did not take off</div></div><div class="r-tip"><b>Tip:</b> Sing a clear “ah” a little louder to launch.</div>'); refreshButtons(); return; }
+    if (!fl.length) { showResult('valley', `<div class="r-head"><div class="r-big">The bird did not take off</div></div><div class="r-tip"><b>Tip:</b> ${run?.heard ? 'Listen to the first note again, then sing it as a long “ah” and slide slowly until the bird glows gold.' : 'We did not hear your voice. Check the microphone (the level bar should move when you say “ah”), then sing a clear “ah” a little louder.'}</div>`); refreshButtons(); return; }
     const nests = fl.filter((f) => f.landed), last = fl.at(-1), stars = nests.reduce((x, f) => x + f.stars, 0);
     const top = Math.max(0, ...nests.map((f) => f.level));
     const early = last.flew && !last.landed && last.sec < levelById(last.level).segs.at(-1)[1] - 0.8;
@@ -1493,6 +1494,14 @@ function finishCheckup(now) {
     mode = 'idle'; lastActivity = now;
     [523, 659, 784].forEach((f, i) => setTimeout(() => chime(f, 900, 0.08), i * 200));
     const pp = passport(data);
+    // Silence through both singing parts: say so first; a passport of dashes looks like a bug.
+    const sungNone = r.match.every((m) => m.cents == null) && r.move.every((m) => !m.errs);
+    if (sungNone) {
+        showResult('checkup', '<div class="r-head"><div class="r-big">We heard no singing in this check-up</div><div class="r-sub muted">The listening part was saved; Match and Move need your voice.</div></div>'
+            + '<div class="r-tip"><b>Tip:</b> check that the microphone is on (Settings → microphone, or the level bar moves when you say “ah”), then sing each note back right after you hear it.</div>');
+        refreshButtons();
+        return;
+    }
     showResult('checkup', `<div class="r-head"><div class="r-big">Your vocal passport is ready</div><div class="r-sub muted">Bird’s check-up · ${whenText(Date.now())}</div></div>`
         + passportHtml(pp, true) + (pp.habits.length ? `<div class="r-line"><b>Habits to work on:</b> ${pp.habits.map((x) => esc(x.title.toLowerCase())).join(' · ')}</div>` : '')
         + '<div class="r-tip">The whole passport, your habits and what goes with your best notes are on <button class="link" id="open-me">My voice</button>.</div>');
@@ -2113,7 +2122,7 @@ function finishSong() {
     renderSong(song);
     const bsg = bestSongOf(song), r0 = song.result;
     if (r0.ok && bsg && r0.cleanN / r0.phrases.length > bsg.result.cleanN / bsg.result.phrases.length + 1e-9) celebrate('Your best yet!', `${r0.cleanN} of ${r0.phrases.length} phrases clean to the end`);
-    else if (r0.ok && r0.phrases.length >= 3 && r0.cleanN === r0.phrases.length && !bsg) celebrate('Every phrase clean!', `${r0.cleanN} of ${r0.phrases.length} to the end`);
+    else if (r0.ok && r0.phrases.length >= 3 && r0.cleanN === r0.phrases.length && !bsg && (!berriesOf(r0) || berriesOf(r0).got >= 0.9 * berriesOf(r0).all)) celebrate('Every phrase clean!', `${r0.cleanN} of ${r0.phrases.length} to the end`);
     refreshButtons();
 }
 // ---- Song Forest: pick a song before singing. A songbook tune brings its notes (berries on the
@@ -2124,7 +2133,8 @@ const pickOf = (title) => (!title ? 'free' : SONGS.find((x) => songKey(x.title) 
 function berriesOf(r) {
     if (!r?.ok || !r.ref?.ok) return null;
     const all = r.phrases.flatMap((p) => p.refNotes || []);
-    return all.length ? { got: all.filter((x) => x.verdict !== 'wrong').length, all: all.length } : null;
+    // Out of the whole melody, as the live counter shows it: notes not sung at all are berries not picked.
+    return all.length ? { got: all.filter((x) => x.verdict !== 'wrong').length, all: Math.max(all.length, r.ref.span || 0), whole: r.ref.total } : null;
 }
 function songStars(sg) {
     const r = sg?.result;
@@ -2282,8 +2292,9 @@ function renderSong(sg) {
     if (tune.length) lines.push(`<span class="issue-tune">Tuning:</span> held notes were off in ${list(tune)} from the start of the phrase: the note itself, not running out of air.`);
     const offKey = ph.filter((p) => p.offKey?.length);
     const ber = berriesOf(r);
-    const main = ber ? `<b>${ber.got} of ${ber.all}</b> berries` : `Clean to the end: <b>${r.cleanN} of ${n}</b> phrase${n === 1 ? '' : 's'}${r.cleanN === n ? ' ✓' : ''}`;
+    const main = ber ? `<b>${ber.got} of ${ber.all}</b> berries${ber.whole && ber.whole > ber.all + 2 ? ` <span class="muted small">in the part you sang (the song has ${ber.whole})</span>` : ''}` : `Clean to the end: <b>${r.cleanN} of ${n}</b> phrase${n === 1 ? '' : 's'}${r.cleanN === n ? ' ✓' : ''}`;
     const sub2 = ber ? `<div class="r-line">${r.cleanN} of ${n} phrase${n === 1 ? '' : 's'} sung to the end${r.cleanN === n ? ' ✓' : ''}</div>` : '';
+    const unsure = r.ref?.ok && r.ref.mode === 'phrase by phrase' ? '<div class="verdict warn">Matched line by line, so Jazzper can’t be sure this was the right melody: check that the wrong notes make sense.</div>' : '';
     const bs = bestSongOf(sg);
     const vs = !sg.title ? '' : !bs ? `<div class="vs muted">Your first time singing “${esc(sg.title)}” here: it becomes the one to beat.</div>`
         : (() => {
@@ -2319,6 +2330,7 @@ function renderSong(sg) {
         : tune.length ? 'Sing those lines a little slower and let each long note settle.'
         : 'Every phrase held to the end. Try the next verse, or the same one a bit louder.';
     showResult('song', [
+        unsure,
         `<div class="r-head">${starsHtml(songStars(sg))}<div class="r-big">${main}</div>${title}</div>`,
         sub2,
         lines.length ? `<div class="r-line">${lines.join('<br>')}</div>` : '',
@@ -2648,7 +2660,7 @@ function suggestedNote() {
 }
 
 function stopAttempt() {
-    if (mode === 'singing' || mode === 'recovering') finishAttempt();
+    if (mode === 'singing' || mode === 'recovering') finishOrDrop();
     else { mode = 'idle'; refreshButtons(); }
 }
 const STAIR_TONE_MS = 2800; // the stairs' reference note: long enough to listen and settle on it
@@ -2660,10 +2672,16 @@ function startListening() {
 }
 function pauseListening() {
     listening = false; flash = null;
-    if (mode === 'singing' || mode === 'recovering') finishAttempt();
+    if (mode === 'singing' || mode === 'recovering') finishOrDrop();
     else if (mode === 'armed') { recStop(null); mode = 'idle'; }
     stickyCoach = { text: 'Paused', sub: 'Press “Sing more” (space) to go on.', cls: '' };
     refreshButtons();
+}
+// Stop, Pause, Cancel or leaving mid-note: a note cut off under 1.5 s is not saved (the same rule as a
+// short sound that ends by itself), so a cough or the first second of the next note is no take.
+function finishOrDrop() {
+    if (mode === 'singing' && !exp && (modeInfo.lastVoiced ?? 0) - (modeInfo.onset ?? Infinity) < 1500) { recStop(null); mode = 'idle'; refreshButtons(); return false; }
+    finishAttempt(); return true;
 }
 // A sound that was not one long note (too short, talking, a tune): not saved; listen again.
 function notCounted(why) {
@@ -3007,6 +3025,15 @@ function trackLive(now, hz) {
         L.cents = f0 && ref ? 1200 * Math.log2(f0 / ref) : null;
     }
     L.lastT = now;
+    // Any note (no target): once off, a voice that settles on a new steady pitch for 0.6 s has found
+    // its note: the band moves there and the flight goes on (the result judges the note it settled on too).
+    if (L.target == null && f0) {
+        (L.recent = L.recent || []).push({ t: now, f0 }); while (L.recent[0].t < now - 600) L.recent.shift();
+        if (L.lostAt != null && L.recent.length >= 20 && now - L.recent[0].t >= 550) {
+            const m = [...L.recent.map((p) => p.f0)].sort((a, b) => a - b)[L.recent.length >> 1];
+            if (L.recent.every((p) => Math.abs(1200 * Math.log2(p.f0 / m)) <= (L.half || 30))) { L.refHz = m; L.lostAt = null; L.offSince = null; L.refound = (L.refound || 0) + 1; }
+        }
+    }
     if (!f0 || L.lostAt != null) return;
     if (L.refHz == null) {
         if (el < 700) { L.fs.push(f0); return; }
@@ -3322,8 +3349,13 @@ function renderInsight() {
     if (ok.length < 4) { el.innerHTML = `${4 - ok.length} more long note${4 - ok.length === 1 ? '' : 's'} with the camera on, and you will see how your breath and your notes go together.`; return; }
     const res = pearson(ok.map((a) => a.result.breath.prepDepthX), ok.map(inTune));
     const lines = [];
-    if (res) {
-        const a = Math.abs(res.r), strength = a > 0.7 ? 'A clear pattern' : a > 0.4 ? 'A pattern' : a > 0.2 ? 'A slight pattern' : null;
+    // A pattern needs breaths of different sizes and enough notes: four small breaths of nearly the same
+    // size say nothing about deeper ones (a correlation of 4 points is mostly chance).
+    const sizes = new Set(ok.map((a) => breathSize(a.result.breath.prepDepthX)));
+    if (sizes.size < 2) lines.push(`So far every breath before a note was <b>${[...sizes][0]}</b>. Try one note after a deeper breath to see what changes.`);
+    else if (res && ok.length < 6) lines.push(`${6 - ok.length} more long note${6 - ok.length === 1 ? '' : 's'}, and you will see whether a deeper breath helps your notes.`);
+    else if (res) {
+        const a = Math.abs(res.r), strength = a > 0.7 ? 'A clear pattern' : a > 0.4 ? 'A pattern' : a > 0.2 && ok.length >= 8 ? 'A slight pattern' : null;
         lines.push(strength ? `<b>${strength}:</b> after a deeper breath your notes stay in tune ${res.r > 0 ? 'longer' : 'shorter'} (${res.n} notes).`
             : `So far, how deeply you breathe in and how long your notes stay in tune don’t go together (${res.n} notes): the note itself matters more for you right now.`);
     }
@@ -3822,7 +3854,7 @@ async function init() {
         else hearNote(base, 1200);
         e.currentTarget.blur();
     };
-    $('consent-check').onchange = (e) => { $('consent-ok').disabled = !e.target.checked; };
+    $('consent-check').onchange = (e) => { $('consent-ok').disabled = !e.target.checked; $('consent-need').hidden = e.target.checked; };
     // "Save my takes": asked on the consent screen, changed in Settings.
     const canKeep = !!window.vocalLab?.takeSave;
     for (const el of document.querySelectorAll('.keep-opt')) el.hidden = !canKeep;
