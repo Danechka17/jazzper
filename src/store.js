@@ -33,8 +33,17 @@ function compactRecord(r) {
 }
 function compact(d) { for (const k of ['attempts', 'songs', 'checks']) for (const r of d[k] || []) compactRecord(r); }
 
-function save(d) { compact(d); const json = JSON.stringify(d); localStorage.setItem(KEY, json); }
+function write(d) { compact(d); const json = JSON.stringify(d); localStorage.setItem(KEY, json); }
 
-function clear() { localStorage.removeItem(KEY); }
+// Writing the whole blob takes a while once the data grows (about 0.2 s at 12 MB), so a save is not
+// written at once: it waits until nothing runs (the gate, set by the app: no exercise on screen),
+// then goes out as one write however many saves came in. flush() writes it now (on hide and close).
+let pending = null, timer = null, gate = () => true;
+function tick() { timer = null; if (!pending) return; if (!gate()) { timer = setTimeout(tick, 500); return; } flush(); }
+function save(d) { pending = d; if (!timer) timer = setTimeout(tick, 300); }
+function flush() { if (timer) { clearTimeout(timer); timer = null; } if (!pending) return; const d = pending; pending = null; write(d); }
+const setGate = (fn) => { gate = fn; };
 
-module.exports = { load, save, clear, compact };
+function clear() { pending = null; if (timer) { clearTimeout(timer); timer = null; } localStorage.removeItem(KEY); }
+
+module.exports = { load, save, flush, setGate, clear, compact };

@@ -76,4 +76,40 @@ const midiToHz = (m) => 440 * Math.pow(2, (m - 69) / 12);
 const midiName = (m) => NOTE_NAMES[((Math.round(m) % 12) + 12) % 12] + (Math.floor(Math.round(m) / 12) - 1);
 const centsOff = (hz, targetMidi) => 100 * (hzToMidi(hz) - targetMidi);
 
-module.exports = { detectPitch, hzToMidi, midiToHz, midiName, centsOff };
+/**
+ * A sung pitch line for drawing, with the tracker's octave slips put back. YIN now and then locks on
+ * twice or half the period, so a held note shows a frame or a whole second exactly an octave away;
+ * drawn as is, the curve jumps off the scale and back. A value about an octave (or two) from the
+ * voice just before it is folded back by whole octaves; a real move to another register (the new
+ * octave held for longer than holdMs) is kept. Then a median of three removes single-frame spikes.
+ *   pts: [{t, v}] in MIDI, time order. Returns new points; the input is not changed.
+ */
+function foldOctaves(pts, { holdMs = 700, gapMs = 400 } = {}) {
+    const out = [];
+    let ref = null, refT = -Infinity, alt = null, altSince = null;
+    const recent = [];
+    for (const p of pts) {
+        if (p.t - refT > gapMs) { recent.length = 0; ref = null; alt = null; }
+        let v = p.v;
+        if (ref != null) {
+            const k = Math.round((v - ref) / 12), folded = v - 12 * k;
+            if (k !== 0 && Math.abs(folded - ref) < 4.5) {
+                // Held long enough in the other octave: the singer really went there.
+                if (alt === k) { if (p.t - altSince > holdMs) { recent.length = 0; alt = null; } else v = folded; }
+                else { alt = k; altSince = p.t; v = folded; }
+            } else alt = null;
+        }
+        recent.push(v); if (recent.length > 9) recent.shift();
+        ref = [...recent].sort((a, b) => a - b)[recent.length >> 1]; refT = p.t;
+        out.push({ ...p, v });
+    }
+    // Median of three within a run (a gap ends a run).
+    return out.map((p, i) => {
+        const a = out[i - 1], b = out[i + 1];
+        if (!a || !b || p.t - a.t > 60 || b.t - p.t > 60) return p;
+        const m = [a.v, p.v, b.v].sort((x, y) => x - y)[1];
+        return m === p.v ? p : { ...p, v: m };
+    });
+}
+
+module.exports = { detectPitch, hzToMidi, midiToHz, midiName, centsOff, foldOctaves };

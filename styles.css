@@ -940,3 +940,95 @@ circle.k-voice { stroke: var(--k-voice); } circle.k-breath { stroke: var(--k-bre
 .cam-step.done::before { content: '✓ '; }
 .cam-step.now { background: #2a6fdb; color: #fff; }
 .hint.ok .cam-step.now { background: #21A36E; }
+
+/* A game on screen (owner's layout B): the scene fills the space, a white bar on top with what to do
+   and the note now, a small start/stop at the bottom right; no camera box (it speaks up only on a problem). */
+.gamebar { position: absolute; top: 0; left: 0; right: 0; height: 56px; z-index: 3; display: flex; align-items: center; gap: 16px;
+  padding: 0 14px; background: rgba(255,255,255,.93); border-bottom: 1px solid rgba(20,60,52,.08); text-align: left; }
+.gamebar[hidden] { display: none; }
+.gb-back { border: 0; background: transparent; font-size: 20px; width: 34px; height: 34px; border-radius: 10px; cursor: pointer; color: var(--text); }
+.gb-back:hover { background: var(--soft); }
+.gb-task { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.gb-task b { font-size: 15px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gb-task span { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gb-lives { display: flex; gap: 2px; }
+.gb-lives svg { width: 18px; height: 22px; }
+.gb-lives .lost { opacity: .22; }
+.gb-now { display: flex; align-items: baseline; gap: 8px; padding: 4px 12px; border-radius: 12px; background: var(--soft); }
+.gb-now span { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.gb-now b { font-size: 20px; color: var(--teal-text); min-width: 74px; }
+.gb-hear { display: flex; align-items: center; gap: 6px; border: 1px solid rgba(20,60,52,.15); background: #fff; border-radius: 999px; padding: 7px 14px; font-size: 14px; font-weight: 700; color: var(--text); cursor: pointer; }
+.gb-hear .ic { width: 14px; height: 14px; }
+.gb-hear:disabled { opacity: .4; cursor: default; }
+.gb-hear kbd, body[data-game] #btn-record kbd { font-size: 11px; opacity: .7; }
+html[data-theme=night] .gamebar { background: rgba(16,38,34,.92); border-color: rgba(255,255,255,.08); }
+html[data-theme=night] .gb-hear { background: transparent; border-color: rgba(255,255,255,.2); }
+body[data-game] #v-ex .ex-head, body[data-game] #v-ex .ex-side, body[data-game] #coach, body[data-game] #btn-alt { display: none !important; }
+body[data-game] #v-ex .ex-body { grid-template-columns: minmax(0, 1fr); height: calc(100dvh - var(--fit-chrome) + 50px); }
+body[data-game] #v-ex .ex-main { position: relative; height: 100%; }
+body[data-game] #bigcue { flex: 1; min-height: 0; padding-top: 72px; }
+body[data-game] #bigcue .big-main { font-size: 34px; }
+body[data-game] #bigcue .big-sub { font-size: 17px; }
+body[data-game] #v-ex .actions { position: absolute; right: 16px; bottom: 16px; z-index: 4; background: none; padding: 0; margin: 0; }
+body[data-game] #btn-record { flex: none; padding: 9px 16px; font-size: 15px; border-radius: 999px; background: #1d3b34; color: #fff; box-shadow: 0 4px 14px rgba(0,0,0,.18); }
+body[data-game] #btn-record .ic { width: 14px; height: 14px; color: #FF8A7E; }
+
+/* Bird Valley's level screen (owner's choice B): the valley sky, one card with the level to fly now,
+   the stages as a strip at the bottom. No camera box, no paragraph, no big button. */
+body[data-vprep] #v-ex .ex-side, body[data-vprep] #coach, body[data-vprep] #prep-text, body[data-vprep] #v-ex .actions,
+body[data-vprep] #v-ex .steps, body[data-vprep] #calib-line { display: none !important; }
+body[data-vprep] #v-ex .ex-body { grid-template-columns: minmax(0, 1fr); }
+body[data-vprep] #prep { padding: 0; overflow: hidden; flex: 1; display: flex; background: linear-gradient(#CDEEE4, #F1FAF6); position: relative; min-height: 520px; }
+body[data-vprep] #opt-valley { margin: 0; flex: 1; display: flex; }
+.vh { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px 18px 84px; }
+.vh::before { content: ""; position: absolute; right: 40px; top: 26px; width: 52px; height: 52px; border-radius: 50%; background: #FFF1BF; box-shadow: 0 0 60px 30px rgba(255,233,160,.35); }
+.vh::after { content: ""; position: absolute; left: -5%; right: -5%; bottom: -50px; height: 120px; border-radius: 50% 50% 0 0; background: #BFE9DC; z-index: 0; }
+.vh-card { position: relative; z-index: 1; background: #fff; border-radius: 24px; padding: 20px 30px 18px; width: min(540px, 100%); box-shadow: 0 14px 40px rgba(16,51,45,.14); text-align: center; }
+.vh-k { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 800; }
+.vh-n { font-size: 26px; font-weight: 800; margin: 2px 0 6px; }
+.vh-staff { width: 100%; height: 96px; display: block; }
+.vh-st { color: #F2B33D; letter-spacing: 1px; } .vh-st i { color: #C9D6D2; font-style: normal; }
+.vh-stars { font-size: 20px; margin: 4px 0 12px; }
+.vh-go { display: flex; justify-content: center; align-items: center; gap: 14px; }
+.vh-fly { display: inline-flex; align-items: center; gap: 10px; border: 0; border-radius: 999px; background: #1d3b34; color: #fff; font: 800 17px system-ui, sans-serif; padding: 12px 26px; box-shadow: 0 6px 20px rgba(16,51,45,.25); cursor: pointer; }
+.vh-fly .tri { width: 0; height: 0; border-left: 13px solid #fff; border-top: 8px solid transparent; border-bottom: 8px solid transparent; }
+.vh-fly kbd { font: 700 10px/1 system-ui; padding: 2px 5px; border-radius: 5px; border: 1px solid currentColor; opacity: .55; margin-left: 2px; background: none; color: inherit; }
+.vh-hear { border: 0; background: none; color: var(--teal-text); font-weight: 700; cursor: pointer; font-size: 14px; }
+.vh-how { display: flex; gap: 8px; justify-content: center; align-items: center; margin-top: 14px; }
+.vh-how span { padding: 5px 11px; border-radius: 999px; background: var(--soft); font-weight: 700; font-size: 13px; }
+.vh-how b { color: var(--muted); font-weight: 400; }
+.vh-levels { display: none; position: relative; z-index: 1; background: rgba(255,255,255,.8); border-radius: 18px; padding: 8px 10px; }
+.vh-levels.on { display: block; }
+.vh-levels .vm { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.vh-levels .vm-n { transform: none; width: 104px; }
+.vh-levels .vm-d { width: 40px; height: 40px; font-size: 16px; }
+.vh-levels .vm-t { font-size: 12px; line-height: 1.2; text-align: center; }
+.vh-levels .vh-st { font-size: 10px; }
+.vh-strip { position: absolute; left: 0; right: 0; bottom: 14px; z-index: 1; display: flex; justify-content: center; align-items: stretch; gap: 8px; padding: 0 12px; flex-wrap: wrap; }
+.vh-total { align-self: center; font-weight: 800; color: var(--teal-text); background: var(--soft); border-radius: 999px; padding: 4px 11px; font-size: 13px; }
+.vh-sg { width: 118px; padding: 7px 8px; border-radius: 14px; background: rgba(255,255,255,.85); border: 0; text-align: center; font-size: 12px; font-weight: 700; color: var(--text); cursor: pointer; }
+.vh-sg.on { background: #fff; outline: 2px solid var(--teal); }
+.vh-sg:disabled { opacity: .5; cursor: default; }
+.vh-bar { display: block; height: 5px; border-radius: 3px; background: #E3ECE9; margin-top: 6px; overflow: hidden; }
+.vh-bar i { display: block; height: 100%; background: var(--teal); }
+html[data-theme=night] body[data-vprep] #prep { background: linear-gradient(#0F2723, #183A33); }
+html[data-theme=night] .vh-card, html[data-theme=night] .vh-sg.on { background: var(--panel); }
+html[data-theme=night] .vh-sg, html[data-theme=night] .vh-levels { background: rgba(22,33,30,.85); }
+html[data-theme=night] .vh::after { background: #1B4840; }
+
+/* Bird Valley's result: the same sky, one card. */
+body[data-vres] #v-ex .ex-side, body[data-vres] #coach, body[data-vres] #v-ex .actions, body[data-vres] #v-ex .steps, body[data-vres] #more { display: none !important; }
+body[data-vres] #v-ex .ex-body { grid-template-columns: minmax(0, 1fr); }
+body[data-vres] #v-ex .ex-main { background: linear-gradient(#CDEEE4, #F1FAF6); border-radius: 20px; min-height: 520px; display: flex; align-items: center; justify-content: center; padding: 24px; }
+html[data-theme=night] body[data-vres] #v-ex .ex-main { background: linear-gradient(#0F2723, #183A33); }
+body[data-vres] #result { width: min(560px, 100%); border-radius: 24px; padding: 22px 30px; box-shadow: 0 14px 40px rgba(16,51,45,.14); text-align: center; }
+.vr .r-stars { justify-content: center; }
+.vr-h { font-size: 30px; font-weight: 800; margin: 6px 0 2px; }
+.vr-l { color: var(--muted); margin-bottom: 14px; }
+.vr-rows { display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px; text-align: left; }
+.vr-row { display: flex; justify-content: space-between; gap: 12px; padding: 8px 12px; border-radius: 12px; background: var(--panel2); font-weight: 700; font-size: 14px; opacity: 0; animation: vr-in .35s ease-out var(--d) forwards; }
+.vr-r { color: var(--muted); font-weight: 600; white-space: nowrap; }
+.vr-rec { color: #E08A12; }
+@keyframes vr-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .vr-row { animation: none; opacity: 1; } }
+.vh-rng { display: block; font-size: 10.5px; font-weight: 600; color: var(--muted); margin-top: 1px; }

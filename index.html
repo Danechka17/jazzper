@@ -45,7 +45,7 @@
         <button class="task" data-go="valley">
             <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18c3-6 6-9 9-9s6 3 9 9"/><circle cx="12" cy="6" r="2"/></svg>
             <span class="task-t">Bird Valley</span>
-            <span class="task-d">Your voice flies the bird: higher notes climb, a long note flies far. Land in the nest. 8 levels.</span>
+            <span class="task-d">Hear a short tune, then sing it: your voice flies the bird along the wires to the nest. 30 levels.</span>
             <span class="task-last" id="last-valley"></span>
         </button>
         <button class="task" data-go="song">
@@ -131,7 +131,15 @@
         <div class="ex-main">
             <div id="coach" class="coach">Getting the camera ready…</div>
             <!-- Big cue for guided breathing and the standing test, readable from 2 m -->
-            <div id="bigcue" hidden><canvas id="game" class="game-cv" hidden></canvas><div class="cu-ans" id="cu-ans" hidden><button class="cu-b" data-a="up" aria-label="Higher">↑ Higher</button><button class="cu-b" data-a="down" aria-label="Lower">↓ Lower</button></div><div class="pacer" id="pacer" hidden></div>
+            <div id="bigcue" hidden><canvas id="game" class="game-cv" hidden></canvas>
+                <!-- The game's top bar (owner's layout B): back, the task, lives, the note now, hear -->
+                <div id="gamebar" class="gamebar" hidden>
+                    <button type="button" id="gb-back" class="gb-back" aria-label="Back">←</button>
+                    <div class="gb-task"><b id="gb-title"></b><span id="gb-sub"></span></div>
+                    <div class="gb-lives" id="gb-lives" aria-label="Feathers left"></div>
+                    <div class="gb-now"><span>Now</span><b id="gb-now">—</b></div>
+                    <button type="button" id="gb-hear" class="gb-hear"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/></svg>Hear <kbd>H</kbd></button>
+                </div><div class="cu-ans" id="cu-ans" hidden><button class="cu-b" data-a="up" aria-label="Higher">↑ Higher</button><button class="cu-b" data-a="down" aria-label="Lower">↓ Lower</button></div><div class="pacer" id="pacer" hidden></div>
                 <svg id="ring" class="ring" viewBox="0 0 200 200" hidden aria-hidden="true"><circle class="r-track" cx="100" cy="100" r="94"/><circle class="r-fill" cx="100" cy="100" r="94" transform="rotate(-90 100 100)"/></svg>
                 <div id="setup-live" class="setup-live" hidden><div class="sl-cam"><video id="big-preview" autoplay playsinline muted></video><i class="sl-head"></i><i class="sl-waist"></i></div><div class="sl-checks" id="sl-checks"></div></div><div class="big-main"></div><div class="big-sub"></div>
                 <div id="scales" class="scales" hidden><div class="sc"><div class="sc-bar"><i id="sc-belly"></i></div><span>Belly</span></div><div class="sc"><div class="sc-bar"><i id="sc-chest"></i></div><span>Chest</span></div></div>

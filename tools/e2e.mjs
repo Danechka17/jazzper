@@ -266,7 +266,7 @@ try {
         await click('#btn-record');
         await until("!document.getElementById('game').hidden", 15, 'the valley canvas');
         await sleep(1);
-        if (await ev('window.__vlHeard') !== 'own') throw new Error('the valley preview did not use my own voice');
+        if (await ev('window.__vlHeard') !== 'phrase') throw new Error('the valley preview did not play the phrase');
         await until("(window.__vlDebug.data.valley?.best?.[1] || 0) >= 1", 60, 'level 1 landed');
         await until("window.__vlDebug.modeInfo?.v?.lv?.id === 2", 10, 'the run goes on to level 2 by itself');
         await click('#btn-record'); // Stop ends the run

@@ -10,7 +10,7 @@ function fly(level, sing) {
 }
 const hz = (m) => 440 * 2 ** ((m - 69) / 12);
 
-test('every level: the fake singer lands in the nest with all berries', () => {
+test('every level: the fake singer lands in the nest with every note clean', () => {
     for (const lv of LEVELS) {
         const r = fly(lv, (v, t) => v.fake(t));
         assert.ok(r.landed, `level ${lv.id}: ${JSON.stringify(r)}`);
@@ -28,13 +28,29 @@ test('an octave up counts; stopping early misses the nest; never singing does no
     const none = fly(lv, () => ({ db: -65, f0: null }));
     assert.ok(!none.flew);
     const flat = fly(LEVELS[2], (v, t) => (v.phase === 'fly' ? { db: -25, f0: hz(57) } : v.fake(t))); // never goes up the step
-    assert.ok(!flat.landed);
+    assert.ok(flat.zaps >= 1 && flat.stars <= 3, JSON.stringify(flat));
 });
 
-test('stars', () => {
-    assert.equal(valleyStars({ landed: true, got: 5, berries: 5, wobble: 0.1 }), 3);
-    assert.equal(valleyStars({ landed: true, got: 3, berries: 5, wobble: 0.1 }), 2);
-    assert.equal(valleyStars({ landed: false, got: 5, berries: 5, wobble: 0 }), 0);
+test('five stars by how close you sang: zaps and wobble take one each, none without the nest', () => {
+    assert.equal(valleyStars({ landed: true, zaps: 0, acc: 10, wobble: 0.1 }), 5);
+    assert.equal(valleyStars({ landed: true, zaps: 0, acc: 40, wobble: 0.1 }), 4);
+    assert.equal(valleyStars({ landed: true, zaps: 0, acc: 60, wobble: 0.1 }), 3);
+    assert.equal(valleyStars({ landed: true, zaps: 0, acc: 100, wobble: 0.1 }), 2);
+    assert.equal(valleyStars({ landed: true, zaps: 0, acc: 10, wobble: 0.5 }), 4);
+    assert.equal(valleyStars({ landed: true, zaps: 1, acc: 10, wobble: 0.1 }), 4);
+    assert.equal(valleyStars({ landed: true, zaps: 2, acc: 100, wobble: 0.5 }), 1);
+    assert.equal(valleyStars({ landed: false, zaps: 0, acc: 0, wobble: 0 }), 0);
+});
+
+test('zaps: off the note for 0.6 s zaps once (then a grace), three zaps knock the bird out; a quick slide does not', () => {
+    const lv = LEVELS.find((l) => l.segs.length >= 5);
+    const off = (from, to, by) => (v, t) => { const s = v.fake(t); if (v.phase === 'fly') { const x = (t - v.flyAt) / 1000; if (x >= from && x < to && s.f0) return { ...s, f0: s.f0 * 2 ** (by / 12) }; } return s; };
+    const one = fly(lv, off(0.4, 1.5, 2));
+    assert.equal(one.zaps, 1, JSON.stringify(one)); assert.ok(one.landed); assert.ok(one.stars <= 4); assert.equal(one.clean, one.notes - 1);
+    const quick = fly(lv, off(1.0, 1.45, 2));
+    assert.equal(quick.zaps, 0, JSON.stringify(quick));
+    const all = fly(lv, off(0.5, 99, 2.5));
+    assert.ok(all.knocked && !all.landed && all.zaps === 3 && all.stars === 0, JSON.stringify(all));
 });
 
 test('time to find the note: starting off and sliding onto it still flies the whole level', () => {
@@ -67,7 +83,7 @@ test('landing: a breathy sagging fade-out and a stop up to 1 s after the nest st
     });
     assert.ok(sing(3.0, -150).landed, 'fade-out sag must not decide the height');
     assert.ok(sing(3.8, 0).landed, 'stopping 0.8 s late');
-    assert.ok(!sing(4.5, 0).landed, 'much too late');
+    assert.ok(sing(4.5, 0).landed, 'holding the right note past the end still lands (owner, 2026-12-29)');
     assert.ok(!sing(1.5, 0).landed, 'much too early');
 });
 
@@ -94,7 +110,7 @@ test('levels follow the solfège rules', () => {
     }
 });
 
-test('a berry needs the voice to stay on its note: sliding through it, or falling off on the way, misses it', () => {
+test('falling off the note on the way is a zap: that note is not clean', () => {
     const lv = LEVELS.find((l) => l.id === 3); // do re do, 2 s each
     // Through the "re" note the voice sags a semitone and a half for most of the note, touching re only at the berry.
     const r = fly(lv, (v, t) => {
@@ -109,8 +125,8 @@ test('a berry needs the voice to stay on its note: sliding through it, or fallin
     assert.ok(r.got < good.got, `sagging: ${r.got} of ${r.berries}, steady: ${good.got}`);
 });
 
-test('landing: stopping right after the last berry lands, the bird glides into the nest', () => {
+test('landing: stopping late in the last note lands, the bird flies on into the nest', () => {
     const lv = LEVELS.find((l) => l.id === 4), plan = levelPlan(lv);
-    const r = fly(lv, (v, t) => (v.phase === 'fly' && (t - v.flyAt) / 1000 > plan.lastBerry + 0.05 ? { db: -65, f0: null } : v.fake(t)));
+    const r = fly(lv, (v, t) => (v.phase === 'fly' && (t - v.flyAt) / 1000 > plan.landFrom + 0.2 ? { db: -65, f0: null } : v.fake(t)));
     assert.ok(r.landed, JSON.stringify(r));
 });

@@ -2,13 +2,13 @@
 //   pitch     = height: sing higher and the bird climbs, lower and it dips
 //   duration  = distance: it flies while you sing, and glides down when you stop
 //   steadiness= a smooth path: a wobbly voice makes the bird wobble
-// Each level has berries along the way and a nest to land in: stop singing over the nest.
-// Nothing to read while you fly: the bird glows gold on the right note, looks up or down toward
-// the next berry when you are off, and the nest opens when it is time to stop.
+// The power lines between the poles are the staff: the bird flies between the wires, each note you
+// pass is written on them, and going off the note gives a small harmless zap (three feathers = three
+// zaps). The nest sits on the wire right after the last note: stop singing there to land.
 'use strict';
 const { drawSky } = require('./flight');
 const { drawBird } = require('./bird');
-const { drawBerry } = require('./flight');
+const { SIG_STEP, fitKey, drawClef, drawSignature, drawHead, drawNote } = require('./staff');
 const { setup } = require('./games');
 
 // Levels follow beginner solfège practice (docs/SOLFEGE_NOTES.md): your start note is do, every
@@ -56,13 +56,12 @@ const LEVELS = [
     phrase(29, 7, 'Scale to the top', 'do re mi fa sol la ti do2', 1),
     phrase(30, 7, 'Long flight', 'do', 10),
 ];
-const BERRY_TOL = 0.7, LAND_TOL = 0.9; // semitones (any octave)
-// Landing: when you STOPPED singing counts (not when the silence was noticed), within LAND_WINDOW_S of the nest;
+const LAND_TOL = 1.3; // semitones (any octave)
+// Landing: when you STOPPED singing counts (not when the silence was noticed): from late in the last note on;
 // your height is the middle of the last stretch you sang, without the breathy fade-out of the last 150 ms.
-const LAND_WINDOW_S = 1.0;
 // Time to find the note: the bird hovers at the sling while you search; the flight (and the clock)
 // starts once you hold the first note for FIND_HOLD_MS, or after FIND_MAX_MS anyway.
-const FIND_TOL = 0.8, FIND_HOLD_MS = 350, FIND_MAX_MS = 6000;
+const FIND_TOL = 1.0, FIND_HOLD_MS = 300, FIND_MAX_MS = 6000;
 // After the last level the run goes on with bonus phrases made by the same rules: in one key (major,
 // or minor every third one), from do up by steps or tonic-chord skips to a top note and back down by
 // the same notes, a little faster each time.
@@ -86,42 +85,62 @@ function bonusLevel(id) {
 const levelById = (id) => LEVELS.find((l) => l.id === id) || bonusLevel(id);
 const fold = (d) => ((((d + 6) % 12) + 12) % 12) - 6;
 
-// One berry per note at least (short notes get theirs at 70 % of the note), then one a second. Each
-// berry has a window: from the moment the voice should have arrived (0.35 s into the note, or the
-// berry before) up to the berry; it is picked only if the voice stayed on the note through it.
+// The plan of a level: its notes (one per segment, written on the staff once passed), where the
+// nest is (right after the last note, on the do wire) and from when stopping lands.
+const NEST_AFTER_S = 0.5;
 function levelPlan(lv) {
-    const end = lv.segs.at(-1)[1], berries = [];
-    for (const [a, b, n] of lv.segs) {
-        const first = Math.min(a + 0.8, a + (b - a) * 0.7);
-        let from = a + Math.min(0.35, (b - a) * 0.3);
-        for (let t = first; t < b - 0.15 || t === first; t += 1) { berries.push({ t: +t.toFixed(2), from: +from.toFixed(2), n, state: 'ahead', on: 0, all: 0 }); from = t; }
-    }
-    return { end, berries, nest: { t: end, n: lv.segs.at(-1)[2] }, lastBerry: berries.at(-1)?.t ?? end };
+    const end = lv.segs.at(-1)[1], last = lv.segs.at(-1);
+    const notes = lv.segs.map(([a, b, n]) => ({ a, b, n, zapped: false }));
+    // Stopping lands from the last second of the last note on (as the last berry was before).
+    let lastMark = last[0] + Math.min(0.8, (last[1] - last[0]) * 0.7);
+    while (lastMark + 1 < last[1] - 0.15) lastMark += 1;
+    return { end, notes, nest: { t: end + NEST_AFTER_S, n: last[2] }, landFrom: lastMark - 0.15 };
 }
 const noteAt = (lv, s) => { for (const [a, b, n] of lv.segs) if (s >= a && s < b) return n; return lv.segs.at(-1)[2]; };
 
+// Zaps (owner's design): off the note by more than ZAP_TOL semitones for ZAP_MS (after the first
+// ZAP_GRACE_S of each note, the move to it) gives a small harmless zap; then ZAP_COOL_MS of grace.
+// LIVES feathers: the last zap lands the bird on the grass.
+// Beginner-friendly (owner, 2026-12-29: "still far too strict"): off by more than 1.3 semitones (a
+// half step either way still counts), for 0.6 s, after 0.45 s to settle on each new note.
+const ZAP_TOL = 1.3, ZAP_MS = 600, ZAP_GRACE_S = 0.45, ZAP_COOL_MS = 1200, LIVES = 3;
+
+// Five stars by how close you sang (owner, 2026-12-29: five stars came too easily; a whole level a
+// semitone flat still got 5). acc = the typical distance from each note, in cents (its median over
+// the note, after the move onto it, averaged over the notes): up to 25 cents 5 stars, 45 4, 70 3,
+// further 2; each zap one less, a wobbly voice one less; at least 1 in the nest, 0 without it.
 function valleyStars(r) {
     if (!r.landed) return 0;
-    const got = r.berries ? r.got / r.berries : 1;
-    return got >= 0.9 && r.wobble < 0.35 ? 3 : got >= 0.6 ? 2 : 1;
+    const acc = r.acc ?? 0;
+    let st = acc <= 25 ? 5 : acc <= 45 ? 4 : acc <= 70 ? 3 : 2;
+    st -= r.zaps || 0;
+    if (r.wobble >= 0.35) st -= 1;
+    return Math.max(1, st);
 }
 
-/** o: { level (one of LEVELS), base (MIDI), sound(freq, ms, vol), note(midi, ms): plays a preview note (your own voice where kept) } */
+/** o: { level (one of LEVELS), base (MIDI), sound(freq, ms, vol), play([{ midi, ms }]): plays the phrase as it is
+ *  sung (held notes, legato) and returns stop() } */
 function makeValley(o) {
     const lv = o.level, plan = levelPlan(lv), hz = (n) => 440 * 2 ** ((o.base + n - 69) / 12);
-    const v = { lv, plan, base: o.base, phase: 'preview', phaseStart: null, x: 0, y: null, trail: [], got: 0, wob: 0, wobN: 0,
-        lastVoice: null, sungHist: [], done: false, landed: false, muteUntil: 0, t: 0 };
+    const v = { lv, plan, base: o.base, phase: 'preview', phaseStart: null, x: 0, y: null, trail: [], wob: 0, wobN: 0,
+        lastVoice: null, sungHist: [], done: false, landed: false, knocked: false, muteUntil: 0, t: 0,
+        zaps: [], offSince: null, coolUntil: 0 };
     const set = (ph, t) => { v.phase = ph; v.phaseStart = t; };
+    // Listening first: the phrase is played as it should be sung, each note held for its length and
+    // joined to the next (owner: nobody sings short beeps); the ghost bird flies it in time.
+    const listen = (t) => {
+        v.stopPlay?.();
+        v.stopPlay = o.play?.(lv.segs.map(([a, b, n]) => ({ midi: o.base + n, ms: (b - a) * 1000 })));
+        v.listenAt = t + 50; v.muteUntil = t + 50 + plan.end * 1000 + 300;
+    };
+    /** Hear the phrase again (before the flight). */
+    v.hear = (t) => { if (v.phase === 'fly' || v.phase === 'land' || v.phase === 'knock') return false; set('preview', t); listen(t); return true; };
+    v.stop = () => v.stopPlay?.();
     v.feed = (t, db, f0) => {
         v.t = t;
-        if (v.phaseStart == null) {
-            v.phaseStart = t;
-            // The preview: you hear the level's notes, one short tone per segment.
-            lv.segs.forEach(([, , n], i) => setTimeout(() => (o.note ? o.note(o.base + n, 420) : o.sound?.(hz(n), 420, 0.14)), 300 + i * 520));
-            v.muteUntil = t + 300 + lv.segs.length * 520 + 250;
-        }
+        if (v.phaseStart == null) { v.phaseStart = t; listen(t); }
         const m = f0 && t > v.muteUntil ? 12 * Math.log2(f0 / 440) + 69 - o.base : null;
-        if (v.phase === 'preview') { if (t > v.muteUntil + 300) set('ready', t); return; }
+        if (v.phase === 'preview') { if (t > v.muteUntil + 200) set('ready', t); return; }
         if (v.phase === 'ready') {
             if (m != null) { set('find', t); v.onSince = null; v.y = noteAt(lv, 0) + fold(m - noteAt(lv, 0)); v.lastVoice = t; }
             else if (t - v.phaseStart > 20000) { v.done = true; set('end', t); }
@@ -145,31 +164,48 @@ function makeValley(o) {
                 v.y = prev == null ? sung : prev + (sung - prev) * 0.35;
                 v.lastVoice = t; v.sungHist.push({ t, y: sung }); if (v.sungHist.length > 60) v.sungHist.shift();
                 v.wobN++; if (Math.abs(sung - prev) > 0.35) v.wob++;
+                (v.offs = v.offs || []).push(sung - want);
+                const nt0 = plan.notes.find((q) => s >= q.a && s < q.b);
+                if (nt0 && s - nt0.a > ZAP_GRACE_S) (nt0.offs = nt0.offs || []).push(sung - nt0.n);
             }
             v.x = s;
-            v.trail.push({ s, y: v.y }); if (v.trail.length > 600) v.trail.shift();
-            // A berry is picked only if the voice stayed on its note through its window: a moment on the
-            // note while sliding past it, or falling off on the way, does not pick it (silence counts as off).
-            const heard = m != null ? want + fold(m - want) : null;
-            for (const b of plan.berries) if (b.state === 'ahead' && s >= b.from && s < b.t) { b.all++; if (heard != null && Math.abs(heard - b.n) <= BERRY_TOL) b.on++; }
-            for (const b of plan.berries) if (b.state === 'ahead' && s >= b.t) { b.state = b.all >= 3 && b.on / b.all >= 0.7 && Math.abs(v.y - b.n) <= BERRY_TOL ? 'got' : 'missed'; if (b.state === 'got') { v.got++; o.sound?.(1319, 90, 0.05); } }
+            v.trail.push({ s, y: v.y }); if (v.trail.length > 1200) v.trail.shift();
+            // Off the note (not in the move to it) for ZAP_MS: a zap. Silence ends the flight instead.
+            const ni = plan.notes.findIndex((nt) => s >= nt.a && s < nt.b), nt = plan.notes[ni];
+            const off = nt && m != null && s - nt.a > ZAP_GRACE_S && Math.abs(v.y - nt.n) > ZAP_TOL;
+            v.offSince = off ? v.offSince ?? t : null;
+            if (off && t - v.offSince >= ZAP_MS && t >= v.coolUntil) {
+                v.zaps.push({ t, s }); nt.zapped = true; v.coolUntil = t + ZAP_COOL_MS; v.offSince = null;
+                o.sound?.(220, 90, 0.04);
+                if (v.zaps.length >= LIVES) { v.knocked = true; v.landed = false; v.landX = s; set('knock', t); return; }
+            }
             const silent = v.lastVoice != null && t - v.lastVoice > 260;
-            if (silent || s > plan.end + 1.6) {
+            if (silent || s > plan.nest.t + 0.2) {
                 const stopS = silent ? (v.lastVoice - v.flyAt) / 1000 : s;
                 const body = v.sungHist.filter((p) => p.t >= v.lastVoice - 700 && p.t <= v.lastVoice - 150).map((p) => p.y).sort((a, b) => a - b);
                 const height = body.length >= 3 ? body[body.length >> 1] : v.y;
-                // The last note ends where the nest is: stopping any time from its last berry on (up to
-                // LAND_WINDOW_S after the end) lands; the bird then glides into the nest by itself.
-                v.landed = stopS >= plan.lastBerry - 0.15 && stopS <= plan.end + LAND_WINDOW_S && Math.abs(height - plan.nest.n) <= LAND_TOL && silent;
+                // The last note ends at the nest: stopping any time from late in the last note lands; the
+                // bird then flies on into the nest by itself.
+                // Holding the last note longer is not a mistake (owner, 2026-12-29: sang the long A3 right, held it
+                // past the end and missed): still on it when the bird reaches the nest, it lands by itself.
+                v.landed = stopS >= plan.landFrom && Math.abs(height - plan.nest.n) <= LAND_TOL;
                 v.landX = stopS; set('land', t);
                 o.sound?.(v.landed ? 784 : 330, 400, 0.1);
             }
             return;
         }
-        if (v.phase === 'land' && t - v.phaseStart > 1400) { v.done = true; set('end', t); }
+        // Landing, then the view pulls back to show the whole melody written on the wires.
+        // (The phase stays, so the last picture stays on screen.)
+        if (v.phase === 'land' && t - v.phaseStart > 3000) v.done = true;
+        if (v.phase === 'knock' && t - v.phaseStart > 3600) v.done = true;
     };
     v.result = () => {
-        const r = { level: lv.id, landed: v.landed, got: v.got, berries: plan.berries.length, sec: +(v.landX ?? 0).toFixed(1), wobble: v.wobN ? +(v.wob / v.wobN).toFixed(2) : 0, flew: v.flyAt != null };
+        const clean = plan.notes.filter((nt) => !nt.zapped && nt.b <= (v.landX ?? 0) + 0.3).length;
+        const med = (a) => { const b = [...a].sort((x, y) => x - y); return b[b.length >> 1]; };
+        const per = plan.notes.filter((nt) => nt.offs?.length >= 5).map((nt) => Math.abs(med(nt.offs)) * 100);
+        const acc = per.length ? Math.round(per.reduce((x, y) => x + y, 0) / per.length) : null;
+        const r = { level: lv.id, acc, landed: v.landed, knocked: v.knocked, zaps: v.zaps.length, notes: plan.notes.length, clean,
+            got: clean, berries: plan.notes.length, offCents: v.offs?.length ? Math.round(100 * [...v.offs].sort((a, b) => a - b)[v.offs.length >> 1]) : null, sec: +(v.landX ?? 0).toFixed(1), wobble: v.wobN ? +(v.wob / v.wobN).toFixed(2) : 0, flew: v.flyAt != null };
         r.stars = valleyStars(r);
         return r;
     };
@@ -184,81 +220,152 @@ function makeValley(o) {
 }
 
 // ---------------------------------------------------------------- drawing
-function drawNest(ctx, x, y, open, t) {
-    ctx.save(); ctx.translate(x, y);
-    if (open) { ctx.fillStyle = `rgba(255,214,120,${0.35 + 0.25 * Math.sin(t / 120)})`; ctx.beginPath(); ctx.arc(0, -6, 40, 0, 2 * Math.PI); ctx.fill(); }
-    ctx.fillStyle = '#8B5E3C'; ctx.beginPath(); ctx.ellipse(0, 0, 34, 14, 0, 0, Math.PI); ctx.fill();
-    ctx.strokeStyle = '#A9784F'; ctx.lineWidth = 3;
-    for (let k = -2; k <= 2; k++) { ctx.beginPath(); ctx.moveTo(-30, 2 + k * 2); ctx.quadraticCurveTo(0, 12 + k, 30, 2 - k * 2); ctx.stroke(); }
-    ctx.fillStyle = '#F4EBD9'; for (const dx of [-10, 4]) { ctx.beginPath(); ctx.ellipse(dx, -2, 7, 9, 0, 0, 2 * Math.PI); ctx.fill(); }
+// Variant A of the owner's power-line design: the five wires between the poles are the staff, the bird
+// flies between them, each passed note is written on the wires (grey when it had a zap) with its
+// letter and syllable under the staff, the nest sits on the wire right after the last note.
+const ease = (k) => 1 - (1 - Math.max(0, Math.min(1, k))) ** 3;
+const clamp01 = (k) => Math.max(0, Math.min(1, k));
+const SPAN = 2.3; // seconds of flight between two poles
+const INK = '#1d3b34', GREY = '#9DB4AE', TARGET = '#5C4FCC';
+const NIGHT = () => typeof document !== 'undefined' && document.documentElement.dataset.theme === 'night';
+
+function label(ctx, s, x, y, size, col, weight = 800) { ctx.fillStyle = col; ctx.font = `${weight} ${size}px "Nunito Sans", system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(s, x, y); }
+function pole(ctx, x, top, bottom) { ctx.fillStyle = '#7C6A58'; ctx.fillRect(x - 4, top - 8, 8, bottom - top + 8); ctx.fillStyle = '#6A5A4A'; ctx.fillRect(x - 16, top - 10, 32, 5); }
+function insulator(ctx, x, y) { ctx.fillStyle = '#7FC8B4'; ctx.beginPath(); ctx.ellipse(x, y, 3.2, 4.2, 0, 0, 2 * Math.PI); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,.6)'; ctx.fillRect(x - 1.5, y - 3, 1.2, 2.5); }
+function lightning(ctx, x0, y0, x1, y1, k, seed) {
+    ctx.save(); ctx.globalAlpha = 1 - k; ctx.strokeStyle = '#FFD84A'; ctx.lineWidth = 3; ctx.lineJoin = 'round'; ctx.shadowColor = '#FFF3A0'; ctx.shadowBlur = 10;
+    for (let b = 0; b < 2; b++) { ctx.beginPath(); ctx.moveTo(x0, y0); for (let j = 1; j <= 4; j++) { const u = j / 4, jx = ((seed * 7 + j * 13 + b * 5) % 9) - 4; ctx.lineTo(x0 + (x1 - x0) * u + jx * 1.6, y0 + (y1 - y0) * u); } ctx.stroke(); }
     ctx.restore();
 }
+function feather(ctx, x, y, a, col = '#14A38B') { ctx.save(); ctx.translate(x, y); ctx.rotate(a); ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(0, -9); ctx.quadraticCurveTo(6, -2, 0, 9); ctx.quadraticCurveTo(-6, -2, 0, -9); ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, -8); ctx.lineTo(0, 9); ctx.stroke(); ctx.restore(); }
+function dizzy(ctx, x, y, t) { for (let j = 0; j < 3; j++) { const a = t * 4 + j * 2.1; ctx.save(); ctx.fillStyle = '#F2B33D'; ctx.translate(x + 16 * Math.cos(a), y + 5 * Math.sin(a)); ctx.beginPath(); for (let q = 0; q < 10; q++) { const r = q % 2 ? 2 : 5, b = q * Math.PI / 5; ctx.lineTo(r * Math.cos(b), r * Math.sin(b)); } ctx.fill(); ctx.restore(); } }
+function nestAt(ctx, x, y, glow, t) {
+    ctx.save(); ctx.translate(x, y);
+    if (glow) { ctx.fillStyle = `rgba(255,214,120,${0.3 + 0.2 * Math.sin(t / 120)})`; ctx.beginPath(); ctx.arc(0, -4, 30, 0, 2 * Math.PI); ctx.fill(); }
+    ctx.fillStyle = '#A36A3C'; ctx.beginPath(); ctx.moveTo(-24, -4); ctx.quadraticCurveTo(-22, 13, 0, 14); ctx.quadraticCurveTo(22, 13, 24, -4); ctx.quadraticCurveTo(0, 4, -24, -4); ctx.fill();
+    ctx.strokeStyle = '#C98A4B'; ctx.lineWidth = 1.6; for (let j = 0; j < 6; j++) { const a = -20 + j * 7; ctx.beginPath(); ctx.moveTo(a, 1); ctx.quadraticCurveTo(a + 5, 8, a + 11, 3); ctx.stroke(); }
+    ctx.strokeStyle = '#8A5A3B'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-25, -3); ctx.quadraticCurveTo(0, 5, 25, -3); ctx.stroke(); ctx.restore();
+}
 
-function drawValley(canvas, v, t) {
+/** opt: { lessMotion } (Settings: no flashes or shaking). */
+function drawValley(canvas, v, t, opt = {}) {
     const { ctx, w, h } = setup(canvas);
     if (w < 10 || h < 10) return;
     drawSky(ctx, w, h, t);
-    const lv = v.lv, plan = v.plan, ns = lv.segs.map((s) => s[2]);
-    const lo = Math.min(...ns) - 3, hi = Math.max(...ns) + 4, top = 140, bottom = h - 70;
-    const Y = (n) => bottom - ((n - lo) / (hi - lo)) * (bottom - top);
-    const pps = Math.min(150, (w * 0.62) / Math.max(4, plan.end)), cam = Math.max(0, (v.x || 0) * pps - w * 0.35);
-    const X = (s) => 110 + s * pps - cam;
-    // Ground and the nest's tree.
-    ctx.fillStyle = '#8FD19E'; ctx.beginPath(); ctx.moveTo(0, h); for (let x = 0; x <= w; x += 10) ctx.lineTo(x, h - 34 + 8 * Math.sin((x + cam) / 90)); ctx.lineTo(w, h); ctx.fill();
-    const nx = X(plan.nest.t), ny = Y(plan.nest.n) + 20;
-    ctx.strokeStyle = '#7A5A40'; ctx.lineWidth = 12; ctx.beginPath(); ctx.moveTo(nx + 6, h - 30); ctx.lineTo(nx + 6, ny + 6); ctx.stroke();
-    ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(nx + 6, ny + 30); ctx.lineTo(nx + 44, ny + 8); ctx.stroke();
-    const near = v.phase === 'fly' && v.x >= plan.lastBerry - 0.2 && plan.end - v.x > -0.6; // open from the last berry: you may stop now
-    drawNest(ctx, nx, ny, near || (v.phase === 'land' && v.landed), t);
-    // The preview path (dotted) and the berries.
-    ctx.save(); ctx.setLineDash([4, 10]); ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 3; ctx.beginPath();
-    for (let s = 0; s <= plan.end; s += 0.05) { const x = X(s), y = Y(noteAt(lv, s)); if (s === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); }
-    ctx.stroke(); ctx.restore();
-    const next = plan.berries.find((b) => b.state === 'ahead');
-    for (const b of plan.berries) drawBerry(ctx, X(b.t), Y(b.n), b.state === 'ahead' ? (b === next ? 'next' : 'ahead') : b.state, t);
-    // The sling at the start.
-    const sx = X(0) - 40, sy = bottom;
-    ctx.strokeStyle = '#7A5A40'; ctx.lineWidth = 8; ctx.lineCap = 'round';
-    ctx.beginPath(); ctx.moveTo(sx, h - 30); ctx.lineTo(sx, sy - 40); ctx.moveTo(sx, sy - 40); ctx.lineTo(sx - 16, sy - 70); ctx.moveTo(sx, sy - 40); ctx.lineTo(sx + 16, sy - 70); ctx.stroke();
-    // Your path so far.
-    if (v.trail.length > 1) {
-        ctx.strokeStyle = 'rgba(11,115,99,.7)'; ctx.lineWidth = 4; ctx.beginPath();
-        v.trail.forEach((p, i) => { const x = X(p.s), y = Y(p.y); if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); });
-        ctx.stroke();
+    const lv = v.lv, plan = v.plan, night = NIGHT();
+    const key = v.key || (v.key = fitKey(v.base, lv.segs.map((s) => s[2])));
+    // Vertical layout: the staff and every note of the level fit between the top and the labels.
+    const ps = plan.notes.map((nt) => key.pos(nt.n)), pLo = Math.min(-1, ...ps) - 1, pHi = Math.max(9, ...ps) + 1;
+    const top = 58, bottom = h - 78, gap = Math.max(12, Math.min(26, ((bottom - top) / (pHi - pLo)) * 2));
+    const base = bottom - (-pLo) * gap / 2 - ((bottom - top) - (pHi - pLo) * gap / 2) / 2;
+    // Time to x: the camera keeps the bird at a third of the width; at the end (and while you listen
+    // to the notes first) it pulls back to show the whole level.
+    const pps = Math.max(90, Math.min(150, w / 7)), birdX = w / 3, left = gap * 3.3 + 6 + gap * SIG_STEP * Math.abs(key.sig) + gap * 1.2;
+    const fitB = (w - left - 90) / plan.nest.t, sinceP = t - (v.phaseStart ?? t);
+    // Smooth: the flight runs on the screen's clock (the voice arrives in uneven steps), and the bird's
+    // height follows the voice on a spring stepped every frame.
+    const flyS = v.phase === 'fly' ? Math.max(v.x, Math.min((t - v.flyAt) / 1000, v.x + 0.12)) : null;
+    const target = v.y ?? noteAt(lv, 0), dt = Math.min(0.05, Math.max(0, (t - (v.dLast ?? t)) / 1000)); v.dLast = t;
+    if (v.dpy == null || v.phase === 'preview' || v.phase === 'ready') { v.dpy = target; v.dvy = 0; }
+    else for (let r = dt; r > 0; r -= 1 / 240) { const hh = Math.min(r, 1 / 240), acc = 160 * (target - v.dpy) - 2 * Math.sqrt(160) * v.dvy; v.dvy += acc * hh; v.dpy += v.dvy * hh; }
+    let s = v.phase === 'fly' ? flyS : v.phase === 'land' || v.phase === 'knock' ? v.landX : 0;
+    let birdS = s, z = 0;
+    if (v.phase === 'preview') z = 1;
+    else if (v.phase === 'ready' || v.phase === 'find') z = 1 - ease(sinceP / 700);
+    if (v.phase === 'land') {
+        const dur = Math.max(0.35, Math.abs(plan.nest.t - v.landX)) * 1000;
+        birdS = v.landed ? v.landX + (plan.nest.t - v.landX) * clamp01(sinceP / dur) : v.landX + 0.25 * clamp01(sinceP / 900);
+        z = ease((sinceP - Math.max(900, dur + 400)) / 1200);
     }
+    if (v.phase === 'knock') z = ease((sinceP - 1900) / 1200);
+    const camT = Math.max(0, birdS), B = pps + (fitB - pps) * z, A0 = birdX - camT * pps, A = A0 + ((left + 10) - A0) * z;
+    const X = (tt) => A + B * tt;
+    const pole0 = plan.nest.t;
+    // The wires hang between the poles; behind the clef (no poles there) they run straight, so there is
+    // never a bend without a pole.
+    const sag = (x) => { const tt = (x - A) / B, u = (((tt - pole0) / SPAN) % 1 + 1) % 1, k = ((tt - pole0) / SPAN) - Math.floor((tt - pole0) / SPAN);
+        const px = X(tt - k * SPAN); if (px < left - 8) return 0; return 9 * (1 - (2 * u - 1) ** 2) * (1 - 0.6 * z); };
+    const lineY = (pos, x) => base - pos * (gap / 2) + sag(x);
+    // Poles: the one right after the last note carries the nest.
+    const t0 = (-40 - A) / B, t1 = (w + 40 - A) / B;
+    for (let k = Math.ceil((t0 - pole0) / SPAN); pole0 + k * SPAN <= t1; k++) {
+        const x = X(pole0 + k * SPAN); if (x < left - 8) continue; // not through the clef and the key signature
+        pole(ctx, x, lineY(8, x) - 6, h - 20); for (let l = 0; l < 5; l++) insulator(ctx, x, lineY(l * 2, x) - 2);
+    }
+    // Wires = the staff; they go on past the nest's pole, empty (owner).
+    const xEnd = w;
+    ctx.strokeStyle = night ? 'rgba(220,235,230,.55)' : 'rgba(40,54,60,.55)'; ctx.lineWidth = 1.6;
+    for (let l = 0; l < 5; l++) { ctx.beginPath(); for (let x = 0; x <= xEnd; x += 6) { const y = lineY(l * 2, x); x ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.lineTo(xEnd, lineY(l * 2, xEnd)); ctx.stroke(); }
+    // The clef and the key signature, fixed at the left.
+    const ink = night ? '#E6F2EE' : INK;
+    ctx.save(); ctx.globalAlpha = 0.5; drawClef(ctx, key, 6, (p) => lineY(p, 30), gap, ink); drawSignature(ctx, key, 6 + gap * 3.3, (p) => lineY(p, 60), gap, ink); ctx.restore();
+    // The notes: a soft head where each note should be; once passed, written for real with its
+    // letter and syllable under the staff; grey when it had a zap; never written after a knockout.
+    const sungTo = v.phase === 'fly' ? flyS : v.landed ? plan.end + sinceP / 1000 : v.phase === 'land' || v.phase === 'knock' || v.phase === 'end' ? v.landX ?? 0 : -1;
+    const labelY = Math.max(lineY(-2, 0), lineY(Math.min(...ps) - 2, 0)) + 16;
+    plan.notes.forEach((nt, i) => {
+        const tt = (nt.a + nt.b) / 2, x = X(tt), pos = key.pos(nt.n);
+        // Notes fade out before they reach the clef and the key signature (never drawn over them).
+        const fade = clamp01((x - left + 10) / 24);
+        if (fade <= 0 || x > w + 20) return;
+        ctx.save(); ctx.globalAlpha = fade;
+        const k = (sungTo - nt.b + 0.05) / 0.35, written = k >= 0 && !(v.knocked && nt.b > (v.landX ?? 0) + 0.05);
+        if (!written) { drawHead(ctx, x, lineY(pos, x), gap, TARGET, (sungTo > nt.b ? 0.22 : 0.6) * fade); ctx.restore(); return; }
+        const col = nt.zapped ? GREY : ink, pop = k < 1 && !opt.lessMotion ? 1 + 0.4 * Math.sin(Math.PI * k) : 1, nm = key.name(nt.n);
+        ctx.save(); ctx.translate(x, lineY(pos, x)); ctx.scale(pop, pop); ctx.translate(-x, -lineY(pos, x));
+        drawNote(ctx, x, pos, (p) => lineY(p, x), gap, col, nm.sign);
+        ctx.restore();
+        if (!nt.zapped && k < 1.2 && !opt.lessMotion) { ctx.save(); ctx.globalAlpha = 1 - k / 1.2; ctx.fillStyle = '#F2B33D'; for (let j = 0; j < 8; j++) { const a = j * 0.785, r = 8 + 18 * ease(k); ctx.beginPath(); ctx.arc(x + r * Math.cos(a), lineY(pos, x) + r * Math.sin(a), 2.2, 0, 6.3); ctx.fill(); } ctx.restore(); }
+        ctx.save(); ctx.globalAlpha = clamp01(k / 0.6) * fade;
+        label(ctx, key.solfa(nt.n), x, labelY, Math.max(12, gap * 0.72), nt.zapped ? '#8AA39C' : night ? '#9FE0CF' : '#0F5C50');
+        label(ctx, nm.letter, x, labelY + Math.max(13, gap * 0.7), Math.max(10, gap * 0.55), night ? '#B5C9C3' : '#6b817b', 700);
+        ctx.restore();
+        ctx.restore();
+    });
+    // The nest on top of the last pole, right after the last note (owner: on the pole, not on a wire).
+    const nx = X(pole0), ny = lineY(8, nx) - 28; // the bowl rests on the cross-arm
+    const nestOpen = (v.phase === 'fly' && flyS >= plan.landFrom) || (v.phase === 'land' && v.landed);
+    nestAt(ctx, nx, ny, nestOpen, t);
+    // The feathers are counted in the top bar; here a lost one floats down from the bird.
+    const zs = v.zaps.map((zz) => (zz.t - v.flyAt) / 1000), now = v.flyAt != null ? (t - v.flyAt) / 1000 : 0;
     // The bird.
-    let bx, by, flying = false, tilt = 0, glow = false, puff = 0.2;
-    if (v.phase === 'preview' || v.phase === 'ready') {
-        bx = sx; by = sy - 78; puff = v.phase === 'ready' ? 0.5 + 0.3 * Math.sin(t / 300) : 0.2;
-        if (v.phase === 'preview') { // a ghost bird shows the way
-            const k = ((t - (v.phaseStart || t)) / 2200) % 1, s = k * plan.end;
-            ctx.globalAlpha = 0.35; drawBird(ctx, X(s), Y(noteAt(lv, s)), 40, { t, flying: true }); ctx.globalAlpha = 1;
-        }
-    } else if (v.phase === 'find') {
-        bx = sx + 34; by = Y(v.y ?? noteAt(lv, 0)); flying = true;
-        glow = Math.abs(v.off ?? 9) <= FIND_TOL;
-        tilt = Math.max(-0.5, Math.min(0.5, (v.off ?? 0) * 0.18));
-        if (!glow) { ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = 3; const dir = (v.off ?? 0) > 0 ? 1 : -1;
-            for (let k = 0; k < 3; k++) { const yy = by + dir * (34 + k * 10); ctx.beginPath(); ctx.moveTo(bx + 30, yy); ctx.lineTo(bx + 54, yy + dir * 8); ctx.stroke(); } }
-    } else if (v.phase === 'fly') {
-        const want = noteAt(lv, v.x + 0.3), off = v.y - want;
-        bx = X(v.x); by = Y(v.y); flying = true;
-        glow = Math.abs(off) <= BERRY_TOL;
-        tilt = Math.max(-0.5, Math.min(0.5, off * 0.18)) + (v.wobN ? 0.15 * (v.wob / v.wobN) * Math.sin(t / 60) : 0); // looks toward where the berries are
-        if (!glow) { // a soft streak above or below: go that way
-            ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = 3;
-            const dir = off > 0 ? 1 : -1;
-            for (let k = 0; k < 3; k++) { const yy = by + dir * (34 + k * 10); ctx.beginPath(); ctx.moveTo(bx + 30, yy); ctx.lineTo(bx + 54, yy + dir * 8); ctx.stroke(); }
-        }
-    } else {
-        const k = Math.min(1, (t - v.phaseStart) / 900), lx = X(v.landX ?? v.x);
-        bx = lx + (v.landed ? (nx - lx) * k : 30 * k); by = v.landed ? Y(v.y ?? 0) + (ny - 12 - Y(v.y ?? 0)) * k : (Y(v.y ?? 0)) + (h - 60 - Y(v.y ?? 0)) * k;
-        flying = k < 1; glow = v.landed;
+    const size = Math.max(34, gap * 2);
+    let py = key.pos(v.dpy), bx = birdX, by, tilt = Math.max(-0.4, Math.min(0.4, -(v.dvy || 0) * 0.06)), flying = true, glow = 0;
+    if (v.phase === 'preview') {
+        // A ghost bird shows the way, in time with the notes you hear.
+        const gs = (t - (v.listenAt ?? t)) / 1000;
+        if (gs >= 0 && gs < plan.end) { const x = X(gs); ctx.save(); ctx.globalAlpha = 0.35; drawBird(ctx, x, lineY(key.pos(noteAt(lv, gs)), x), size, { t, flying: true }); ctx.restore(); }
+        bx = X(0); py = key.pos(noteAt(lv, 0)); flying = false; tilt = 0;
+    } else if (v.phase === 'ready') { bx = X(0); py = key.pos(noteAt(lv, 0)); flying = false; tilt = 0; }
+    else if (v.phase === 'find') { bx = X(0); glow = Math.abs(v.off ?? 9) <= FIND_TOL ? 0.7 : 0; }
+    else if (v.phase === 'fly') { bx = X(flyS); const nt = plan.notes.find((q) => flyS >= q.a && flyS < q.b); glow = nt && Math.abs(v.y - nt.n) <= ZAP_TOL ? 0.5 : 0; }
+    by = lineY(py, bx);
+    if (!flying) by -= size * 0.28;
+    if (v.phase === 'land') {
+        bx = X(birdS);
+        if (v.landed) { const dur = Math.max(0.35, Math.abs(plan.nest.t - v.landX)) * 1000, k = clamp01(sinceP / dur), e = k * k * (3 - 2 * k); by = lineY(py, bx) + (ny - size * 0.3 - lineY(py, bx)) * e; flying = k < 1; if (k >= 1) { tilt = 0; glow = 0.6; } }
+        else { const k = clamp01(sinceP / 1200), gy = h - 36; by = lineY(py, bx) + (gy - lineY(py, bx)) * ease(k); flying = k < 1; tilt = 0.3 * (1 - k); }
     }
-    drawBird(ctx, bx, by, 58, { t, flying, glow, puff, tilt });
-    if (v.phase === 'land' && v.landed) { // a little burst of stars
-        ctx.fillStyle = '#E8A33D'; for (let k = 0; k < 6; k++) { const a = k * 1.05 + t / 400, r = 40 + 20 * Math.sin(t / 150); ctx.beginPath(); ctx.arc(nx + r * Math.cos(a), ny - 20 + r * Math.sin(a), 4, 0, 2 * Math.PI); ctx.fill(); }
+    if (v.phase === 'knock') {
+        const k = clamp01((sinceP - 400) / 1400), gy = h - 36;
+        bx = X(v.landX + 0.25 * k); by = lineY(py, bx) + (gy - lineY(py, bx)) * ease(k) + 6 * Math.sin(k * 14) * (1 - k); tilt = 0.5 * Math.sin(k * 9) * (1 - k); flying = k < 1;
     }
+    const lastZ = zs.at(-1), since = lastZ != null ? now - lastZ : 9;
+    const shake = since < 0.45 && !opt.lessMotion ? 3 * Math.sin(since * 80) * (1 - since / 0.45) : 0, puff = since < 0.7 ? Math.sin(Math.PI * Math.min(1, since / 0.7)) : 0;
+    if (since < 0.35) {
+        const wy = lineY(Math.round(py / 2) * 2, bx), seed = Math.floor((lastZ || 0) * 10);
+        lightning(ctx, bx - 6, wy, bx - 2, by, since / 0.35, seed); lightning(ctx, bx + 8, wy, bx + 6, by + 4, since / 0.35, seed + 3);
+        if (!opt.lessMotion) { ctx.save(); ctx.globalAlpha = 0.5 * (1 - since / 0.35); ctx.fillStyle = '#FFF6C0'; ctx.beginPath(); ctx.arc(bx, by, 30 + 30 * since, 0, 2 * Math.PI); ctx.fill(); ctx.restore(); }
+    }
+    ctx.save(); ctx.translate(bx + shake, by); ctx.rotate(tilt); ctx.scale(1 + 0.18 * puff, 1 + 0.18 * puff);
+    drawBird(ctx, 0, 0, size, { t, flying, glow, puff, tired: v.knocked && !flying });
+    if (puff > 0.05) { ctx.strokeStyle = '#0F5C50'; ctx.lineWidth = 2; ctx.lineCap = 'round'; for (let j = 0; j < 7; j++) { const a = -Math.PI * 0.95 + j * 0.3, r0 = size * 0.42, r1 = r0 + 7 * puff; ctx.beginPath(); ctx.moveTo(r0 * Math.cos(a), r0 * Math.sin(a) * 0.9); ctx.lineTo(r1 * Math.cos(a), r1 * Math.sin(a) * 0.9); ctx.stroke(); } }
+    ctx.restore();
+    if (since < 1.6 && !opt.lessMotion) { const k = since / 1.6; ctx.save(); ctx.globalAlpha = 1 - k; feather(ctx, bx - 8 + 22 * Math.sin(k * 6), by + 10 + 110 * k, 0.5 + 3 * k); ctx.restore(); }
+    if (since < 0.6) { ctx.save(); ctx.globalAlpha = 1 - since / 0.6; label(ctx, 'bzz!', bx + 26, by - 26 - 14 * since, 14, '#E08A12'); ctx.restore(); }
+    if (v.knocked && sinceP > 1800) dizzy(ctx, bx, by - size * 0.55, t / 1000);
+    if (v.phase === 'land' && v.landed) { const dur = Math.max(0.35, Math.abs(plan.nest.t - v.landX)) * 1000, k = (sinceP - dur) / 800;
+        if (k > 0 && k < 1 && !opt.lessMotion) { ctx.save(); ctx.globalAlpha = 1 - k; ctx.fillStyle = '#F2B33D'; for (let j = 0; j < 10; j++) { const a = j * 0.628, r = 10 + 40 * ease(k); ctx.beginPath(); ctx.arc(nx + r * Math.cos(a), ny - 14 + r * Math.sin(a), 3 * (1 - k) + 0.8, 0, 6.3); ctx.fill(); } ctx.restore(); } }
 }
 
-module.exports = { LEVELS, STAGES, bonusLevel, levelById, makeValley, drawValley, levelPlan, valleyStars, noteAt };
+module.exports = { LEVELS, STAGES, LIVES, bonusLevel, levelById, makeValley, drawValley, levelPlan, valleyStars, noteAt };

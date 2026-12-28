@@ -212,7 +212,9 @@ function localModel() {
     localIdle.unref?.();
     return local.backend;
 }
-app.on('before-quit', () => { clearTimeout(localIdle); local?.backend.close(); });
+app.on('before-quit', () => {
+    clearTimeout(localIdle); local?.backend.close();
+});
 function makeTracer(on) {
     if (!on || !traceAvailable()) return require('./src/agent/trace').NOOP;
     try {

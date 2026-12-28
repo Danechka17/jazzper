@@ -1,11 +1,13 @@
 // Sounds (a beep for cues, a soft bell) and the bird that cheers a new record.
 'use strict';
 
+// Close an audio context once: a stop after the sound already ended must not throw.
+const shut = (ctx) => { if (ctx.state !== 'closed') ctx.close().catch(() => {}); };
 function beep(freq = 880, ms = 180) {
     try {
         const ctx = new AudioContext(), o = ctx.createOscillator(), g = ctx.createGain();
         o.frequency.value = freq; g.gain.value = 0.15; o.connect(g).connect(ctx.destination);
-        o.start(); o.stop(ctx.currentTime + ms / 1000); o.onended = () => ctx.close();
+        o.start(); o.stop(ctx.currentTime + ms / 1000); o.onended = () => shut(ctx);
     } catch { /* no audio output */ }
 }
 
@@ -19,7 +21,7 @@ function chime(freq = 660, ms = 900, vol = 0.12) {
             const o = ctx.createOscillator(), og = ctx.createGain();
             o.type = 'sine'; o.frequency.value = f; og.gain.value = v; o.connect(og).connect(g); o.start(t); o.stop(t + ms / 1000);
         }
-        setTimeout(() => ctx.close(), ms + 200);
+        setTimeout(() => shut(ctx), ms + 200);
     } catch { /* no audio output */ }
 }
 // A reference note to sing back: a soft sine with a little of its octave, gentle start and end.
@@ -33,8 +35,33 @@ function tone(freq, ms = 900, vol = 0.14) {
             const o = ctx.createOscillator(), og = ctx.createGain();
             o.type = 'sine'; o.frequency.value = f; og.gain.value = v; o.connect(og).connect(g); o.start(t); o.stop(end);
         }
-        setTimeout(() => ctx.close(), ms + 300);
+        setTimeout(() => shut(ctx), ms + 300);
     } catch { /* no audio output */ }
+}
+// A phrase to sing back, played the way it is sung: one voice, each note held for its length, joined
+// legato (a short glide and a soft dip between notes), a gentle start and end. notes: [{ freq, ms }].
+// Returns stop().
+function phrase(notes, vol = 0.13) {
+    try {
+        const ctx = new AudioContext(), g = ctx.createGain(), t0 = ctx.currentTime + 0.05;
+        const total = notes.reduce((x, n) => x + n.ms, 0) / 1000, end = t0 + total;
+        g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + 0.08);
+        let t = t0;
+        notes.forEach((n, i) => {
+            if (i) { g.gain.setValueAtTime(vol, t - 0.05); g.gain.linearRampToValueAtTime(vol * 0.55, t); g.gain.linearRampToValueAtTime(vol, t + 0.07); }
+            t += n.ms / 1000;
+        });
+        g.gain.setValueAtTime(vol, end - 0.25); g.gain.exponentialRampToValueAtTime(0.0001, end);
+        g.connect(ctx.destination);
+        const oscs = [[1, 1], [2, 0.18], [3, 0.06]].map(([h, v]) => {
+            const o = ctx.createOscillator(), og = ctx.createGain(); o.type = 'sine'; og.gain.value = v; o.connect(og).connect(g);
+            let tt = t0;
+            notes.forEach((n, i) => { if (i) o.frequency.setTargetAtTime(n.freq * h, tt - 0.02, 0.025); else o.frequency.setValueAtTime(n.freq * h, tt); tt += n.ms / 1000; });
+            o.start(t0); o.stop(end + 0.05); return o;
+        });
+        const close = setTimeout(() => shut(ctx), total * 1000 + 400);
+        return () => { clearTimeout(close); try { g.gain.cancelScheduledValues(ctx.currentTime); g.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.03); setTimeout(() => shut(ctx), 200); } catch { /* closed */ } void oscs; };
+    } catch { return () => {}; }
 }
 // The little bird that sings along: simple round shapes, drawn in the theme colours.
 function mascot(cls = '') {
@@ -64,4 +91,4 @@ function celebrate(title, sub = '') {
     el.onclick = () => { el.className = ''; };
 }
 
-module.exports = { beep, chime, tone, mascot, celebrate };
+module.exports = { beep, chime, tone, mascot, celebrate, phrase };
