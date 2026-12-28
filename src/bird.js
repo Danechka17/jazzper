@@ -119,4 +119,37 @@ function drawNotes(ctx, notes, X, now) {
 // How far below the centre the feet reach, for a bird of `size` px puffed up by `puff` (to put the branch there).
 const feetBelow = (size, puff = 0) => (25 + 8 * puff) / 72 * size * (1 + 0.18 * puff);
 
-module.exports = { drawBird, beakAt, drawFlag, drawNotes, feetBelow };
+// The end of a note: the bird drops and bursts into feathers that drift and fade (about 1.8 s).
+const BURST_MS = 1800;
+function makeBurst(x, y, at, size = 60) {
+    const c = birdColors(), cols = [c.body, c.wing, c.belly, c.body, c.wing];
+    const ps = Array.from({ length: 16 }, (_, i) => {
+        const a = (i / 16) * 2 * Math.PI + Math.random() * 0.4, sp = 0.6 + Math.random() * 1.1;
+        return { vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 0.5, rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 6,
+            len: size * (0.22 + Math.random() * 0.16), col: cols[i % cols.length], sway: Math.random() * 6.28 };
+    });
+    return { x, y, at, ps, size };
+}
+function drawBurst(ctx, b, now) {
+    const el = (now - b.at) / 1000;
+    if (el < 0 || el > BURST_MS / 1000) return false;
+    ctx.save();
+    // A soft puff where the bird was, for the first moment.
+    if (el < 0.25) { ctx.globalAlpha = 0.5 * (1 - el / 0.25); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(b.x, b.y, b.size * (0.4 + el * 2), 0, 2 * Math.PI); ctx.fill(); }
+    for (const p of b.ps) {
+        // Out fast, then slowed by the air; feathers sink slowly and rock from side to side.
+        const k = 1 - Math.exp(-3 * el), d = b.size * 1.1;
+        const x = b.x + p.vx * d * k + Math.sin(p.sway + el * 5) * 6 * el;
+        const y = b.y + p.vy * d * k + 26 * el * el;
+        ctx.globalAlpha = Math.max(0, 1 - el / (BURST_MS / 1000)) ** 0.8;
+        ctx.save(); ctx.translate(x, y); ctx.rotate(p.rot + p.vr * el * 0.4 + Math.sin(p.sway + el * 5) * 0.4);
+        ctx.fillStyle = p.col; ctx.strokeStyle = 'rgba(0,0,0,.25)'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(-p.len / 2, 0); ctx.quadraticCurveTo(0, -p.len * 0.28, p.len / 2, 0); ctx.quadraticCurveTo(0, p.len * 0.28, -p.len / 2, 0); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(-p.len / 2 - 3, 0); ctx.lineTo(p.len / 2, 0); ctx.stroke();
+        ctx.restore();
+    }
+    ctx.restore();
+    return true;
+}
+
+module.exports = { drawBird, beakAt, drawFlag, drawNotes, feetBelow, makeBurst, drawBurst };

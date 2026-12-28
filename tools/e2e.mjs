@@ -260,7 +260,8 @@ try {
     await home();
     await check('bird valley: level 1 flies to the nest, level 2 opens', async () => {
         await click('[data-go=valley]'); await sleep(1);
-        if (!(await ev("document.querySelectorAll('#opt-valley .vm-n').length === 8"))) throw new Error('no level map');
+        // Every level is on the map (30, by solfège stage).
+        if (!(await ev("document.querySelectorAll('#opt-valley .vm-n').length >= 30 && document.querySelectorAll('#opt-valley .vm-stage').length >= 8"))) throw new Error('no level map with every level');
         await ev('window.__vlHeard = null; 1');
         await click('#btn-record');
         await until("!document.getElementById('game').hidden", 15, 'the valley canvas');

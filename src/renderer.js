@@ -19,7 +19,7 @@ const { songGrid, takeaway: songTakeaway, trend: songTrend } = require('./breath
 const { breathLift, paceSchedule, paceState, paceHeight, quietBreathing, paceLift, onPacePath, paceCounts, PACE, drawBalloonGame, pathStars } = require('./games');
 const { makeGame, drawGame, GAME_INFO, ISLAND_S, BUOY_S, DANDELION_LEVELS, dandelionFull } = require('./breathgames');
 const { makeCheckup, drawCheckup } = require('./checkup');
-const { LEVELS: VALLEY, levelById, makeValley, drawValley } = require('./birdvalley');
+const { LEVELS: VALLEY, STAGES: VALLEY_STAGES, levelById, makeValley, drawValley } = require('./birdvalley');
 const { passport, bodyMap, LEVELS } = require('./profile');
 const { digest, offlineCoach, review, reviewText, firstSentence, keyNumber, shortModel, trail, METRICS, EX_NAME } = require('./coach');
 const { extractNumbers } = require('./agent/tools');
@@ -29,7 +29,7 @@ const { setupInputs, preference, devicesFor, automaticMic, micConstraints, camer
 const { fmt, sgn, ICON, icon, ND, stat, tuneWord, spreadWord, steadyWord, breathSize, camWord, moveWord } = require('./words');
 const { setKeep, keepStart, keepStop, stopKeepCamera, recStart, recStop, listenBtn, wireListen, stopListening, takeBlob } = require('./listen');
 const { modelScore, goodModel, noteClip, ownRate } = require('./ownvoice');
-const { drawBird, drawFlag, drawNotes, feetBelow } = require('./bird');
+const { drawBird, drawFlag, drawNotes, feetBelow, makeBurst, drawBurst } = require('./bird');
 
 const $ = (id) => document.getElementById(id);
 
@@ -763,7 +763,7 @@ const EX = {
     exp: { title: 'My experiment', calib: true, act: 'Sing' },
 };
 const PREP_TEXT = {
-    valley: 'Your voice flies the bird from the sling to the nest. First you hear the notes and a ghost bird shows the way. Then sing “ah”: higher voice, higher bird. Take your time to find the first note: the bird waits at the sling and takes off once you are on it. Pick the berries, and stop singing over the nest to land. Land, and the next level comes by itself; miss, and you simply try again. Any octave counts.',
+    valley: 'Your voice flies the bird from the sling to the nest. First you hear the notes and a ghost bird shows the way. Then sing “ah”: higher voice, higher bird. Take your time to find the first note: the bird waits at the sling and takes off once you are on it. Pick the berries by staying on their notes; after the last berry just stop, and the bird glides into the nest. Land, and the next level comes by itself; miss, and you simply try again. Any octave counts.',
     checkup: 'About 4 minutes, three parts. Hear: two tones, is the second higher or lower? Match: hear a note and sing it back. Move: hear three notes and sing them back, in any key. Only your ears get the model; the screen shows how close you were after each one. Headphones off, so the microphone hears you clearly. Then you get your vocal passport.',
     dandelion: 'The calming sigh, about one minute: sniff in through the nose, then sniff once more to top up, then blow out through the mouth slowly, “ffff”, toward the laptop. The longer and softer the blow, the more seeds fly. Five breaths. In a study, five minutes of this a day lowered anxiety more than meditation did.',
     sail: 'The long hiss, a singers’ classic for an even flow of air: breathe in low and wide, then hiss “sssss” quietly and evenly toward the laptop. The boat sails while you hiss; the sea gets rough when the hiss is uneven. The buoy is at 12 s, the island at 20 s. Three crossings. Stop before you squeeze.',
@@ -783,13 +783,25 @@ const CALIB_STALE_MS = 12 * 3600 * 1000;
 // (the finest). It gets finer after 3 of the last 5 long notes stayed in tune for 5 s or more.
 // The values are a starting point to check with singers.
 const BAND_STEPS = [50, 40, 30];
-const bandName = () => { ensureBand(); return ({ 50: 'wide, for a start', 40: 'medium', 30: 'fine' }[data.band] || 'fine'); };
-function ensureBand() { if (data.band == null) data.band = data.attempts.length >= 10 ? 30 : 50; }
+// Two zones: free flight (any note, judged against the note you start on) and a chosen note (judged
+// against that note). Real amateur singing (13 singers, 181 held notes from the Dai/Mauch/Dixon 2015
+// set) stays within ±30 cents of its own start 97 % of the time, but of the nearest true note only
+// 54 % (median 24 cents off): so free-flight success must not narrow the chosen-note zone, and a zone
+// that is too fine widens again after 3 notes in a row with under 2 s in tune.
+const bandKey = (target) => (target != null ? 'bandNote' : 'band');
+const bandName = (target = currentTarget()) => { ensureBand(); return ({ 50: 'wide, for a start', 40: 'medium', 30: 'fine' }[data[bandKey(target)]] || 'fine'); };
+function ensureBand() {
+    if (data.band == null) data.band = data.attempts.length >= 10 ? 30 : 50;
+    if (data.bandNote == null) data.bandNote = 50;
+}
 function maybeFinerBand(att) {
-    if (data.band <= 30) return false;
-    const recent = data.attempts.filter((a) => a.result.ok && (a.band ?? 30) === data.band).slice(-5);
-    if (recent.filter((a) => inTune(a) >= 5).length < 3) return false;
-    data.band = BAND_STEPS[BAND_STEPS.indexOf(data.band) + 1] ?? 30;
+    const key = bandKey(att.targetMidi), cur = data[key];
+    const mine = data.attempts.filter((a) => a.result.ok && !a.task && bandKey(a.targetMidi) === key && (a.band ?? 30) === cur);
+    const last3 = mine.slice(-3);
+    if (cur < 50 && last3.length === 3 && last3.every((a) => inTune(a) < 2)) { data[key] = BAND_STEPS[BAND_STEPS.indexOf(cur) - 1] ?? 50; store.save(data); return 'wider'; }
+    if (cur <= 30) return false;
+    if (mine.slice(-5).filter((a) => inTune(a) >= 5).length < 3) return false;
+    data[key] = BAND_STEPS[BAND_STEPS.indexOf(cur) + 1] ?? 30;
     store.save(data);
     return true;
 }
@@ -989,7 +1001,7 @@ function refreshButtons() {
         const base = pickedNote() ?? suggestedNote();
         $('pick-note-hint').textContent = noteTask === 'stairs' ? `${STAIRS.map((d) => midiName(base + d)).join(' ')} · you hear each note first` : 'any octave counts · headphones help when you listen while singing';
     }
-    if (view === 'note') $('band-line').innerHTML = `${icon('target')} In-tune zone: <b>${bandName()}</b> <span class="muted">${data.band > 30 ? '· it gets finer as your notes get longer' : '· the finest level'}</span>`;
+    if (view === 'note') $('band-line').innerHTML = `${icon('target')} In-tune zone: <b>${bandName()}</b> <span class="muted">${data[bandKey(currentTarget())] > 30 ? '· it gets finer as your notes get longer' : '· the finest level'}</span>`;
     $('ex-block').hidden = !exp;
     if (exp) $('ex-block').textContent = `Block ${exp.block + 1} of ${exp.plan.length} · now: ${exp.labels[expCond()]}`;
     const blind = !!exp && exp.preset === 'noscreen' && expCond() === 'B';
@@ -1389,10 +1401,15 @@ const valleyOpen = (id) => id === 1 || valleyBest(id - 1) >= 1;
 function renderValleyMap() {
     if (!valleyOpen(valleyLevel)) valleyLevel = 1;
     const total = VALLEY.reduce((x, l) => x + valleyBest(l.id), 0);
-    $('opt-valley').innerHTML = `<div class="vm-k">Levels <span class="muted">· ${total} of ${VALLEY.length * 3} stars</span></div><div class="vm">${VALLEY.map((l, i) => {
+    // Every level, by stage (the order a beginner learns: one note, steps, skips in the chord, …).
+    const node = (l, i) => {
         const open = valleyOpen(l.id), st = valleyBest(l.id);
-        return `<button class="vm-n${l.id === valleyLevel ? ' on' : ''}" data-lv="${l.id}" ${open ? '' : 'disabled'} style="--dy:${[0, -18, -6, -24, -10, -26, -4, -20][i]}px" aria-label="Level ${l.id}, ${l.name}${open ? `, ${st} stars` : ', locked'}">`
+        return `<button class="vm-n${l.id === valleyLevel ? ' on' : ''}" data-lv="${l.id}" ${open ? '' : 'disabled'} style="--dy:${[0, -14, -4, -18][i % 4]}px" title="${esc(l.solfa || '')}" aria-label="Level ${l.id}, ${l.name}${open ? `, ${st} stars` : ', locked'}">`
             + `<span class="vm-d">${open ? l.id : '🔒'}</span><span class="vm-s">${'★'.repeat(st)}${'☆'.repeat(3 - st)}</span><span class="vm-t">${l.name}</span></button>`;
+    };
+    $('opt-valley').innerHTML = `<div class="vm-k">Levels <span class="muted">· ${total} of ${VALLEY.length * 3} stars · after level ${VALLEY.length}, bonus phrases</span></div><div class="vm-wrap">${VALLEY_STAGES.map((name, k) => {
+        const ls = VALLEY.filter((l) => l.stage === k);
+        return ls.length ? `<div class="vm-stage"><div class="vm-sk">${k + 1}. ${name}</div><div class="vm">${ls.map(node).join('')}</div></div>` : '';
     }).join('')}</div>`;
     for (const b of $('opt-valley').querySelectorAll('[data-lv]')) b.onclick = () => { valleyLevel = Number(b.dataset.lv); refreshButtons(); };
 }
@@ -1418,7 +1435,7 @@ function tickValley(now) {
 }
 function saveValley(v) {
     const r = v.result();
-    data.valley = data.valley || { best: {} };
+    data.valley = data.valley || { best: {}, lib: 2 };
     const before = valleyBest(r.level);
     if (!v.lv.bonus) data.valley.best[r.level] = Math.max(before, r.stars);
     (data.checks = data.checks || []).push({ kind: 'valley', at: new Date().toISOString(), ...r, base: v.base });
@@ -2623,7 +2640,7 @@ function startAttempt() {
     const tgt = currentTarget();
     const grp = data.attempts.filter((a) => a.result.ok && groupOf(a) === (tgt != null ? `t${tgt}` : 'auto'));
     ensureBand();
-    modeInfo.live = { target: tgt, half: stairs ? stairBand() : data.band, fs: [], refHz: tgt != null ? midiToHz(tgt) : null, offSince: null, lostAt: null,
+    modeInfo.live = { target: tgt, half: stairs ? stairBand() : data[bandKey(tgt)], fs: [], refHz: tgt != null ? midiToHz(tgt) : null, offSince: null, lostAt: null,
         best: grp.length ? Math.max(...grp.map(inTune)) : null };
     document.activeElement?.blur?.();
     recStart(micStream);
@@ -2666,7 +2683,7 @@ function stopAttempt() {
 const STAIR_TONE_MS = 2800; // the stairs' reference note: long enough to listen and settle on it
 const STAIR_PASS_S = 2; // seconds on the note (in any order) that pass a step of the stairs
 function startListening() {
-    listening = true; flash = null; sessionNotes = []; sessionFlights = []; runView = null; hop = null;
+    listening = true; flash = null; sessionNotes = []; sessionFlights = []; runView = null; hop = null; flyEase = null;
     stairs = view === 'note' && noteTask === 'stairs' ? { base: pickedNote() ?? suggestedNote(), i: 0 } : null;
     startAttempt();
 }
@@ -2880,10 +2897,7 @@ function tick(now, voiced, hz = null) {
             }
             data.calib = { ...c, at: Date.now() };
             store.save(data);
-            // A target of 0 was never chosen: the note picker once read an empty value as 0 for voices below G2. Such takes are read as Auto.
-    for (const a of data.attempts) if (a.targetMidi === 0) a.targetMidi = null;
-    for (const a of data.attempts) a.result = analyseAttempt(a, a.calib || data.calib);
-    for (const sg of data.songs || []) reanalyseSong(sg);
+            for (const a of data.attempts) a.result = analyseAttempt(a, a.calib || data.calib);
             renderAttempts();
             showError('');
             stickyCoach = c.quality.ok
@@ -2951,8 +2965,8 @@ function endNote(now, next = null) {
 function noteTick(now, hz) {
     const mi = modeInfo;
     mi.cand = mi.cand || newSteady(); mi.next = mi.next || newSteady();
+    if (mi.muteUntil && now < mi.muteUntil && mode !== 'singing') hz = null; // the reference tone is playing
     if (mode === 'armed') {
-        if (mi.muteUntil && now < mi.muteUntil) hz = null; // the reference tone is playing
         if (stairs && mi.live?.target != null && !mi.cand.since && now - Math.max(mi.toneAt ?? mi.start, mi.lastVoiced ?? 0) > 8000) {
             mi.toneAt = now; mi.muteUntil = now + STAIR_TONE_MS + 400; hearNote(mi.live.target, STAIR_TONE_MS);
         }
@@ -3095,7 +3109,9 @@ function finishAttempt(endAt = null) {
     selectedId = att.id;
     renderAttempts();
     renderResult(att, true);
-    if (att.result.ok && !exp && maybeFinerBand(att)) setTimeout(() => celebrate('Level up!', `Your in-tune zone is now ${bandName().split(',')[0]}: notes must stay closer to the pitch`), 2800);
+    const bandMove = att.result.ok && !exp && !att.task ? maybeFinerBand(att) : false;
+    if (bandMove === true) setTimeout(() => celebrate('Level up!', `Your in-tune zone is now ${bandName(att.targetMidi).split(',')[0]}: notes must stay closer to the pitch`), 2800);
+    else if (bandMove === 'wider') stickyCoach = { text: 'The in-tune zone is a little wider again', sub: 'A few notes in a row were hard to keep on the pitch: practise with the wider zone, it gets finer again when your notes hold.', cls: '' };
     refreshButtons();
     expAfterNote(att);
     recStop(att.id);
@@ -3105,8 +3121,11 @@ function finishAttempt(endAt = null) {
         const r = att.result;
         if (r.ok && r.targetMidi != null) {
             const refHz = midiToHz(r.targetMidi) * (att.targetMidi == null && r.pitch ? Math.pow(2, r.pitch.startCents / 1200) : Math.pow(2, r.pitch?.octave || 0));
-            sessionNotes.push({ id: att.id, t0: r.onset, t1: r.offset, refHz, half: att.band ?? 30, label: `${fmt(inTune(att))} s` });
-            if (sessionNotes.length > 8) sessionNotes.shift();
+            // Its rings stay too, where they were flown: passed or missed, at the height they were on.
+            const Lv = modeInfo.live, on = modeInfo.onset, secs = on ? Math.floor(((modeInfo.offset ?? modeInfo.lastVoiced ?? on) - on) / 1000) : 0;
+            const rings = Lv?.refHz ? Array.from({ length: secs }, (_, i) => { const sl = Lv.slots?.[i]; return { t: on + (i + 1) * 1000, pass: !!(sl && sl.n && sl.on / sl.n >= 0.6) }; }) : [];
+            sessionNotes.push({ id: att.id, t0: r.onset, t1: r.offset, refHz, half: att.band ?? 30, label: `${fmt(inTune(att))} s`, rings, ringC: Lv?.refHz ? fromA4(Lv.refHz) : null });
+            if (sessionNotes.length > 12) sessionNotes.shift();
         }
         const onS = r.ok ? r.pitch?.onNoteS ?? 0 : 0;
         if (stairs) {
@@ -3451,7 +3470,11 @@ function drawLive(now) {
         $('live-rings').textContent = singing ? String(L.rings || 0) : '0';
         if (stairs) { $('live-k').textContent = mode === 'armed' ? 'Listen, then sing' : 'On the note'; $('live-sec').textContent = `${((L.onMs || 0) / 1000).toFixed(1)} s`; $('live-sec').classList.remove('lost'); }
         $('live-goal').textContent = stairs ? `step ${stairs.i + 1} of ${STAIRS.length} · sing ${midiName(L.target)}` : L.target != null ? `aim: ${midiName(L.target)}` : '';
-        $('live-legend').textContent = hint || 'stay in the light band to fly through the rings · end gently to land';
+        // One note: change the note right here between notes (not while singing one).
+        const canPick = noteTask === 'one' && !stairs && !exp && !series;
+        $('live-pick').hidden = !canPick;
+        if (canPick) { const busy = mode === 'singing'; $('lp-down').disabled = $('lp-up').disabled = busy; $('live-pick').title = busy ? 'Change the note after this one' : ''; }
+        $('live-legend').textContent = hint || 'fly through the rings: each one is a second on the note · end gently to land';
         return;
     }
     const pts = live.audio.filter((p) => p.t >= Math.max(now - 8000, modeInfo.start) && (p.f0 ?? p.fq)
@@ -3496,15 +3519,27 @@ function runPts(from, to, center = null) {
 // sling sits near the left edge, with the sky ahead; in flight the view stays put until the bird
 // is 40 % of the way across, then follows it, so the sling scrolls away behind.
 const FLY_SPAN_MS = 8000, FLY_BACK_MS = 900, FLY_LEAD = 0.4;
+// The view: the current flight on the right at its usual scale (8 s, the sling near the left of
+// that part, following the bird once it is 40 % across), and the notes sung before in this run
+// squeezed into the left part (up to half the width): a row of strips, higher and lower, like steps.
+// Edges are eased so nothing jumps when a note ends or a new one starts.
+let flyEase = null;
 function flightWindow(now) {
     const flying = (mode === 'singing' || mode === 'recovering') && modeInfo.onset;
-    if (!flying) return [now - FLY_BACK_MS, now - FLY_BACK_MS + FLY_SPAN_MS];
-    const head = mode === 'recovering' ? modeInfo.offset : now;
-    const t0 = Math.max(modeInfo.onset - FLY_BACK_MS, head - FLY_SPAN_MS * FLY_LEAD);
-    return [t0, t0 + FLY_SPAN_MS];
+    const head = flying ? (mode === 'recovering' ? modeInfo.offset : now) : now;
+    const c0 = flying ? Math.max(modeInfo.onset - FLY_BACK_MS, head - FLY_SPAN_MS * FLY_LEAD) : now - FLY_BACK_MS;
+    const first = sessionNotes[0];
+    const past = first ? Math.max(0, Math.min(40000, c0 - (first.t0 - 400))) : 0;
+    const share = past > 0 ? Math.min(0.5, past / (past + FLY_SPAN_MS)) : 0;
+    const d = now - c0;
+    if (!flyEase) flyEase = { d, share };
+    else { flyEase.d += (d - flyEase.d) * 0.12; flyEase.share += (share - flyEase.share) * 0.08; }
+    const k0 = now - flyEase.d, sh = flyEase.share, p0 = k0 - Math.max(past, 1);
+    const warp = (t) => (t < k0 ? sh * Math.max(0, (t - p0) / (k0 - p0)) : sh + (1 - sh) * (t - k0) / FLY_SPAN_MS);
+    return [sh > 0.01 ? p0 : k0, k0 + FLY_SPAN_MS, warp];
 }
 function drawRun(now, L) {
-    const [t0, t1] = flightWindow(now);
+    const [t0, t1, warp] = flightWindow(now);
     const notes = sessionNotes.filter((n) => n.t1 >= t0).map((n) => ({
         t0: n.t0, t1: n.t1, center: fromA4(n.refHz), half: n.half ?? 30, label: n.label, pts: runPts(Math.max(n.t0, t0), n.t1, fromA4(n.refHz)),
     }));
@@ -3529,9 +3564,16 @@ function drawRun(now, L) {
     const want = { c: (mn + mx) / 2, r: Math.max(350, (mx - mn) / 2 + 220) };
     if (!runView) runView = want;
     else { runView.c += (want.c - runView.c) * 0.06; runView.r += (want.r - runView.r) * 0.06; }
-    const g = drawRunPitch($('live-pitch'), { t0, t1, lo: runView.c - runView.r, hi: runView.c + runView.r, notes, name: midiName,
+    const g = drawRunPitch($('live-pitch'), { t0, t1, warp, lo: runView.c - runView.r, hi: runView.c + runView.r, notes, name: midiName,
         backdrop: (ctx, w, h) => drawSky(ctx, w, h, now) });
     if (!g) return null;
+    // Their rings too, while there is room for them (zoomed far out, the strips alone tell the story).
+    for (const n of sessionNotes) if (n.ringC != null && n.t1 >= t0) for (const r of n.rings || []) {
+        const rx = g.X(r.t);
+        // Small and faint where the past is squeezed (no rings drawn where they would touch).
+        const room = g.X(r.t) - g.X(r.t - 1000);
+        if (room >= 18 && rx >= g.left - 10 && rx <= g.w + 20) { g.ctx.save(); g.ctx.globalAlpha = 0.55; drawRing(g.ctx, rx, g.Y(n.ringC), Math.min(ringRy(g, n.ringC, L), room * 0.9), r.pass ? 'passed' : 'missed', 0); g.ctx.restore(); }
+    }
     const lastDone = notes.filter((n) => !n.current && n.center != null).at(-1);
     g.pts = cur ? cur.pts : [];
     g.center = cur ? cur.center : null;
@@ -3559,7 +3601,10 @@ const SONG_BACK_MS = 6000, SONG_AHEAD_MS = 4500;
 function songScene(now) {
     const mi = modeInfo, f = mi.follow;
     // Only this take's voice: the last take's trail must not linger (the bird would drop in from it).
-    const pts = live.audio.filter((p) => p.t >= Math.max(now - SONG_BACK_MS, mi.start) && p.f0).map((p) => ({ t: p.t, v: hzToMidi(p.f0) }));
+    // Without a song nothing waits ahead, so most of the view is what you just sang.
+    const back = f ? SONG_BACK_MS : 8500, ahead = f ? SONG_AHEAD_MS : 2000;
+    // Quiet singing too (fq: a clear pitch under the loudness line), so soft passages are not holes in the curve.
+    const pts = live.audio.filter((p) => p.t >= Math.max(now - back, mi.start) && (p.f0 || p.fq)).map((p) => ({ t: p.t, v: hzToMidi(p.f0 || p.fq) }));
     const recent = pts.slice(-60).map((p) => p.v);
     const near = recent.length ? medianOf(recent) : (mi.songMid ?? 60);
     // With a song: the scale is the melody's, in its current key and in the octave of your voice, and
@@ -3570,9 +3615,13 @@ function songScene(now) {
         if (mi.oct == null || Math.abs(c0 - 12 * mi.oct - near) > 8) mi.oct = Math.round((c0 - near) / 12);
         want = c0 - 12 * mi.oct;
     }
+    // Free singing: the scale stays put while your voice is on it, and moves only when it nears an
+    // edge (a scale that follows every phrase slides the curve already drawn up and down).
+    if (!f && mi.freeAim != null && Math.abs(near - mi.freeAim) < 4.5) want = mi.freeAim;
+    else if (!f) mi.freeAim = near;
     mi.songMid = (mi.songMid ?? want) + (want - (mi.songMid ?? want)) * (f ? 0.12 : 0.05);
     const mid = Math.round(mi.songMid), span = f ? Math.max(7, Math.ceil(f.span / 2) + 2) : 7;
-    const g = drawLivePitch($('live-pitch'), pts, { t0: now - SONG_BACK_MS, t1: now + SONG_AHEAD_MS, kind: 'notes', name: midiName, mid, span,
+    const g = drawLivePitch($('live-pitch'), pts, { t0: now - back, t1: now + ahead, kind: 'notes', name: midiName, mid, span,
         backdrop: (c, w, h) => drawSky(c, w, h, now) });
     if (!g) return;
     const { ctx, X, Y } = g;
@@ -3740,17 +3789,38 @@ function birdScene(g, now, L, pts, singing) {
         }
     }
     if (L.notes) drawNotes(ctx, L.notes, X, now);
-    drawBird(ctx, fx, y, size, { flying: mode === 'singing', tired, tilt, t: now });
+    // The note is over: the bird drops for a moment, then bursts into feathers.
+    if (mode === 'recovering' && modeInfo.offset) {
+        // From the moment the app knows the note is over (a little after the last sound).
+        L.fallAt = L.fallAt ?? now;
+        const FALL_MS = 520, el = now - L.fallAt;
+        if (el < FALL_MS) {
+            const q = el / FALL_MS, yf = y + (g.h - 40 - y) * 0.7 * q * q;
+            L.fallX = fx; L.fallY = yf;
+            drawBird(ctx, fx, yf, size, { flying: false, tired: true, tilt: 0.45 + 0.6 * q, t: now });
+        } else {
+            if (!L.burst) { L.burst = makeBurst(L.fallX ?? fx, L.fallY ?? y, now, size); modeInfo.muteUntil = now + 400; chime(523, 160, 0.04); }
+            drawBurst(ctx, L.burst, now);
+        }
+    } else drawBird(ctx, fx, y, size, { flying: mode === 'singing', tired, tilt, t: now });
     if (mode === 'recovering') return 'nice. breathe normally for a moment…';
     if (L.beatAt && now - L.beatAt < 3000) return 'new record ✓ keep going if it still feels easy';
     if (tired) return 'the air is running low: end the note gently, no squeezing';
     if (stairs) return `green ring: a second within ±${L.half || 30} cents of the note · grey: not on it yet · keep singing, rings keep coming`;
-    return L.lostAt != null ? 'out of the band now: you can end the note, or find it again' : null;
+    return L.lostAt != null ? 'off the rings now: you can end the note, or find it again' : null;
+}
+// Debug: a slow frame or a late microphone tick while singing goes to the log, with what took the time.
+let lagLast = 0, lagT = 0, lagN = 0;
+function lagNote(now, ms) {
+    if (!config.debug || !(mode === 'singing' || mode === 'armed' || mode === 'recovering' || mode === 'song')) return;
+    const gap = lagLast ? now - lagLast : 0; lagLast = now;
+    const au = live.audio, mic = au.length > 1 ? au.at(-1).t - au.at(-2).t : 0;
+    if ((gap > 50 || ms > 12 || mic > 60) && now - lagT > 1000) { lagT = now; lagN++; console.log(`[vocal-lab] lag #${lagN}: frame gap ${gap} ms, draw ${ms.toFixed(1)} ms, mic gap ${mic} ms, mode ${mode}, view ${view}, notes ${sessionNotes.length}, audio ${au.length}`); }
 }
 function frame() {
-    const now = Date.now(), step = stepNow();
+    const now = Date.now(), step = stepNow(), p0 = performance.now();
     updateGuide(now);
-    if (step === 'do' && !$('live').hidden) drawLive(now);
+    if (step === 'do' && !$('live').hidden) { drawLive(now); lagNote(now, performance.now() - p0); }
     const game = (view === 'calm' && mode === 'calming') || (EX[view]?.game && (mode === 'game' || mode === 'checkup' || mode === 'valley'));
     if (game && mode === 'valley') { const v = modeInfo.v; drawValley($('game'), v, now); valleyCue(v, now); }
     const ask = mode === 'checkup' && modeInfo.cu?.phase === 'hear-ask';
@@ -3834,6 +3904,9 @@ async function init() {
     // Re-run the analysis on stored raw curves so improvements apply to old attempts too.
     // A target of 0 was never chosen: the note picker once read an empty value as 0 for voices below G2. Such takes are read as Auto.
     for (const a of data.attempts) if (a.targetMidi === 0) a.targetMidi = null;
+    // Bird Valley levels were rebuilt by solfège stages on 2026-12-28: only levels 1-2 (one held note)
+    // mean the same; stars of the old levels 3-8 would open the wrong new ones.
+    if (data.valley && data.valley.lib !== 2) { const b = data.valley.best || {}; data.valley.best = { ...(b[1] ? { 1: b[1] } : {}), ...(b[2] ? { 2: b[2] } : {}) }; data.valley.lib = 2; }
     for (const a of data.attempts) a.result = analyseAttempt(a, a.calib || data.calib);
     for (const sg of data.songs || []) reanalyseSong(sg);
     fillTargets();
@@ -3847,6 +3920,23 @@ async function init() {
         b.blur(); refreshButtons();
     };
     $('target').addEventListener('change', () => refreshButtons());
+    // Long Flight, one note: a semitone down or up between notes; the new note sounds at once and the
+    // waiting flight takes it (its rings, band and record); the microphone ignores the tone.
+    const liveRetarget = (d) => {
+        if (mode === 'singing') return;
+        const m = Math.max(28, Math.min(88, (currentTarget() ?? suggestedNote()) + d));
+        $('target').value = String(m);
+        if (mode === 'armed' && modeInfo.live) {
+            const L = modeInfo.live, grp = data.attempts.filter((a) => a.result.ok && groupOf(a) === `t${m}`);
+            Object.assign(L, { target: m, refHz: midiToHz(m), base: null, oks: [], fs: [], best: grp.length ? Math.max(...grp.map(inTune)) : null });
+        }
+        if (d !== 0 || mode === 'armed') modeInfo.muteUntil = Date.now() + 1500;
+        hearNote(m, 1000);
+        refreshButtons();
+    };
+    $('lp-down').onclick = (e) => { liveRetarget(-1); e.currentTarget.blur(); };
+    $('lp-up').onclick = (e) => { liveRetarget(1); e.currentTarget.blur(); };
+    $('lp-hear').onclick = (e) => { liveRetarget(0); e.currentTarget.blur(); };
     $('song-hear-b').onclick = () => { $('song-hear-st').textContent = ''; hearSongStart(); };
     $('hear-note').onclick = (e) => {
         const base = pickedNote() ?? suggestedNote();

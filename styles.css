@@ -575,6 +575,10 @@ body[data-ex=note] #live-pitch { height: 340px; border-radius: 18px; }
 body:not([data-ex=note]):not([data-ex=song]) .live-rings { display: none; }
 body[data-ex=song] #live-pitch { height: 320px; border-radius: 18px; }
 .live-goal { font-size: 12.5px; color: var(--teal-text); font-weight: 600; }
+.live-pick { display: inline-flex; gap: 4px; margin-top: 4px; }
+.live-pick[hidden] { display: none; }
+.live-pick .mini { min-width: 30px; padding: 2px 8px; font-weight: 700; }
+.live-pick .mini:disabled { opacity: .35; cursor: default; }
 .r-stars { display: flex; gap: 2px; margin-bottom: 4px; }
 .r-stars .st { width: 30px; height: 30px; }
 .r-stars .st.on { fill: #F2B33D; }
@@ -697,10 +701,14 @@ i.bm-sw.late::before { left: 2px; bottom: 1px; border-left-width: 4px; border-ri
 .own-line .mini { margin-left: 6px; }
 
 /* Bird Valley: the level map */
-.opt-valley { margin-top: 14px; }
+.opt-valley { margin-top: 14px; display: block; }
+.opt-valley .vm-wrap { width: 100%; }
 .vm-k { font-weight: 700; margin-bottom: 8px; }
-.vm { display: flex; gap: 10px; flex-wrap: wrap; padding: 26px 6px 6px; background: linear-gradient(#E9F7F1, #CFEBDD); border-radius: 18px; }
-.vm-n { display: flex; flex-direction: column; align-items: center; gap: 2px; border: 0; background: transparent; cursor: pointer; transform: translateY(var(--dy)); width: 92px; }
+.vm-wrap { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 10px; max-height: 380px; margin-top: 8px; overflow-y: auto; padding-right: 4px; }
+.vm-stage { background: linear-gradient(#E9F7F1, #CFEBDD); border-radius: 18px; padding: 8px 6px 6px; }
+.vm-sk { font-size: 12.5px; font-weight: 700; color: var(--teal-text); padding-left: 8px; }
+.vm { display: flex; gap: 4px; flex-wrap: wrap; padding: 22px 2px 2px; }
+.vm-n { display: flex; flex-direction: column; align-items: center; gap: 2px; border: 0; background: transparent; cursor: pointer; transform: translateY(var(--dy)); width: 76px; }
 .vm-n:disabled { cursor: default; opacity: .55; }
 .vm-d { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 18px; background: #fff; color: var(--teal-text); box-shadow: var(--shadow); border: 3px solid transparent; }
 .vm-n.on .vm-d { border-color: var(--teal); background: var(--teal); color: #fff; }

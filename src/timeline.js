@@ -321,15 +321,21 @@ function drawLivePitch(canvas, pts, { t0, t1, kind = 'cents', half = 30, name = 
             ctx.fillStyle = b.low ? C.warm : C.chest; ctx.fillRect(x - r, y + r - 2 * r * b.f, 2 * r, 2 * r * b.f); ctx.restore();
         }
     }
-    ctx.strokeStyle = C.pitch; ctx.lineWidth = 3.5; ctx.lineCap = 'round';
+    // The sung curve: short dropouts (a consonant, a frame the tracker was unsure of) are bridged up to
+    // 0.3 s, and a lone point is drawn as a dot, so the curve does not fall apart into nothing.
+    ctx.strokeStyle = C.pitch; ctx.fillStyle = C.pitch; ctx.lineWidth = 3.5; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     ctx.beginPath();
-    let prev = null;
+    let prev = null, runN = 0;
+    const dot = (q) => { ctx.moveTo(X(q.t) + 1.75, Y(q.v)); ctx.arc(X(q.t), Y(q.v), 1.75, 0, 2 * Math.PI); };
+    const lone = [];
     for (const p of pts) {
         const v = Math.max(lo - 0.5, Math.min(hi + 0.5, p.v));
-        if (!prev || p.t - prev.t > 150) ctx.moveTo(X(p.t), Y(v)); else ctx.lineTo(X(p.t), Y(v));
-        prev = p;
+        if (!prev || p.t - prev.t > 300 || Math.abs(v - prev.v) > 4) { if (prev && runN === 1) lone.push(prev); ctx.moveTo(X(p.t), Y(v)); runN = 1; } else { ctx.lineTo(X(p.t), Y(v)); runN++; }
+        prev = { t: p.t, v };
     }
+    if (prev && runN === 1) lone.push(prev);
     ctx.stroke();
+    if (lone.length) { ctx.beginPath(); lone.forEach(dot); ctx.fill(); }
     return { ctx, X, Y, w, h, left, pad, lo, hi };
 }
 
@@ -339,7 +345,7 @@ function drawLivePitch(canvas, pts, { t0, t1, kind = 'cents', half = 30, name = 
  * run pale, with their seconds in tune; the current one bright. Grid lines are semitones.
  *   notes: [{t0, t1, center, half, pts:[{t, v}], label, current}]  (center null: not settled yet)
  */
-function drawRunPitch(canvas, { t0, t1, lo, hi, notes, name, backdrop = null }) {
+function drawRunPitch(canvas, { t0, t1, lo, hi, notes, name, backdrop = null, warp = null }) {
     colors();
     const { ctx, w, h } = setupCanvas(canvas);
     // backdrop: draws the scene behind the lines (the Long Flight sky) and gives the grid's opacity.
@@ -347,7 +353,8 @@ function drawRunPitch(canvas, { t0, t1, lo, hi, notes, name, backdrop = null }) 
     if (!sky) { ctx.fillStyle = C.bg; ctx.fillRect(0, 0, w, h); }
     if (w < 10) return null;
     const left = 52, pad = 10, top = 14, bottom = 30;
-    const X = (t) => left + ((t - t0) / (t1 - t0)) * (w - left - pad);
+    // warp: an optional time axis (0..1 across the plot), e.g. the past squeezed to the left.
+    const X = warp ? (t) => left + warp(t) * (w - left - pad) : (t) => left + ((t - t0) / (t1 - t0)) * (w - left - pad);
     const Y = (c) => top + (1 - (Math.max(lo, Math.min(hi, c)) - lo) / (hi - lo)) * (h - top - bottom);
     ctx.font = `12px ${FONT}`; ctx.textBaseline = 'middle';
     // Semitone grid; names on the natural notes when there is room for them.
@@ -378,17 +385,13 @@ function drawRunPitch(canvas, { t0, t1, lo, hi, notes, name, backdrop = null }) 
     for (const n of notes) {
         const xa = Math.max(left, X(n.t0)), xb = Math.min(w - pad, X(n.t1));
         if (xb <= left) continue;
-        if (n.center != null) {
-            ctx.globalAlpha = n.current ? 1 : 0.55;
-            ctx.fillStyle = C.zone; ctx.fillRect(xa, Y(n.center + n.half), xb - xa, Y(n.center - n.half) - Y(n.center + n.half));
-            if (n.current) { ctx.strokeStyle = C.zoneLine; ctx.lineWidth = 1.5; ctx.globalAlpha = 0.6; ctx.strokeRect(xa, Y(n.center + n.half), xb - xa, Y(n.center - n.half) - Y(n.center + n.half)); }
-            ctx.globalAlpha = 1;
-        }
-        ctx.lineWidth = n.current ? 4 : 3; ctx.globalAlpha = n.current ? 1 : 0.45;
+        // No band rectangle: the rings show the in-tune range. Notes sung before stay as their own
+        // strips (thick, soft), so a run of notes reads as steps up and down, each on its own.
+        ctx.lineWidth = n.current ? 4 : 7; ctx.globalAlpha = n.current ? 1 : 0.7;
         line(n.pts, n.center, n.half);
         ctx.globalAlpha = 1;
         if (!n.current && n.center != null && xb - xa > 24) {
-            const xm = (xa + xb) / 2, yb = Y(n.center - n.half);
+            const xm = (xa + xb) / 2, yb = Y(n.center) + 44; // under its rings
             ctx.textAlign = 'center'; ctx.fillStyle = C.text;
             ctx.font = `600 13px ${FONT}`; ctx.fillText(n.label || '', xm, Math.min(h - 10, yb + 14));
             ctx.font = `12px ${FONT}`; ctx.textAlign = 'left';
