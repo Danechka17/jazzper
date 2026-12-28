@@ -31,7 +31,7 @@ fs.copyFileSync(path.join(root, 'styles.css'), path.join(out, 'styles.css'));
 for (const f of ['web.css', 'favicon.svg']) fs.copyFileSync(path.join(root, 'web', f), path.join(out, f));
 const seed = path.join(root, 'web/seed.json');
 if (fs.existsSync(seed)) fs.copyFileSync(seed, path.join(out, 'seed.json'));
-else console.warn('no web/seed.json: the demo starts empty');
+else console.warn('no web/seed.json: the demo starts empty (run node tools/web-seed.mjs)');
 fs.writeFileSync(path.join(out, '.nojekyll'), '');
 const kb = (f) => Math.round(fs.statSync(path.join(out, f)).size / 1024);
 console.log(`web-demo/: bundle ${kb('dist/renderer.bundle.js')} KB${fs.existsSync(path.join(out, 'seed.json')) ? `, seed ${kb('seed.json')} KB` : ''}`);

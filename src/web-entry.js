@@ -38,5 +38,7 @@ function moveDates(o, d) {
             window.__vlHasSample = SAMPLE_LISTS.some((k) => (d[k] || []).some((r) => r.sample));
         }
     } catch { /* keep as is */ }
+    // The demo has nothing to save to disk, so the consent with the optional "save my takes" question is pre-accepted too.
+    try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (d && d.consent && d.consent < 3) { d.consent = 3; localStorage.setItem(KEY, JSON.stringify(d)); } } catch { /* keep as is */ }
     require('./renderer');
 })();

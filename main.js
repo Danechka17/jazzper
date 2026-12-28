@@ -89,6 +89,12 @@ function createWindow() {
 }
 
 ipcMain.handle('vocal-lab:api-key', () => findApiKey());
+// "Remember it on this computer": userData/.env, readable only by this user (findApiKey reads it next time).
+ipcMain.handle('vocal-lab:api-key-save', (e, k) => {
+    const key = String(k || '').trim();
+    if (!/^[\w.-]{8,200}$/.test(key)) return false;
+    try { fs.writeFileSync(path.join(app.getPath('userData'), '.env'), `SMARTSPECTRA_API_KEY=${key}\n`, { mode: 0o600 }); return true; } catch { return false; }
+});
 // "Sing like yourself": your best notes, kept (only after you agree) as short WAV files in this
 // computer's Jazzper folder, one per note. Never uploaded. Deleted from My voice or with all data.
 const voiceDir = () => path.join(app.getPath('userData'), 'my-voice');
@@ -113,6 +119,44 @@ ipcMain.handle('vocal-lab:voice-save', (e, midi, bytes, info) => {
 ipcMain.handle('vocal-lab:voice-read', (e, midi) => {
     if (!okMidi(midi)) return null;
     try { return new Uint8Array(fs.readFileSync(path.join(voiceDir(), `note-${midi}.wav`))); } catch { return null; }
+});
+// "Save my takes" (only after the singer agreed): sound and camera video of each take as WebM files in
+// this computer's Jazzper folder, by date. Never uploaded. Refused when the disk has less than 3 GB free.
+const takesDir = () => path.join(app.getPath('userData'), 'takes');
+// MediaRecorder's WebM has no duration, so players cannot seek: write a Duration (ms) into the Segment's Info.
+function webmWithDuration(buf, ms) {
+    try {
+        const b = Buffer.from(buf), at = b.indexOf(Buffer.from([0x15, 0x49, 0xA9, 0x66]));
+        if (at < 0 || at > 4096 || !(ms > 0)) return b;
+        const p = at + 4, first = b[p];
+        let L = 1; while (L <= 8 && !(first & (0x80 >> (L - 1)))) L++;
+        if (L > 8) return b;
+        let size = first & (0xFF >> L); for (let k = 1; k < L; k++) size = size * 256 + b[p + k];
+        const body = b.subarray(p + L, p + L + size);
+        if (body.indexOf(Buffer.from([0x44, 0x89])) >= 0) return b;
+        const dur = Buffer.alloc(11); dur[0] = 0x44; dur[1] = 0x89; dur[2] = 0x88; dur.writeDoubleBE(ms, 3);
+        const n = size + 11, len = Buffer.alloc(8); len[0] = 0x01; let v = n; for (let k = 7; k >= 1; k--) { len[k] = v % 256; v = Math.floor(v / 256); }
+        return Buffer.concat([b.subarray(0, p), len, body, dur, b.subarray(p + L + size)]);
+    } catch { return Buffer.from(buf); }
+}
+ipcMain.handle('vocal-lab:take-save', (e, t) => {
+    try {
+        if (!t || !(t.bytes instanceof Uint8Array) || t.bytes.length > 600e6) return { ok: false, why: 'bad take' };
+        const st = fs.statfsSync(app.getPath('userData'));
+        if (st.bavail * st.bsize < 3e9) return { ok: false, why: 'disk' };
+        const at = new Date(t.at), pad = (n) => String(n).padStart(2, '0');
+        const day = `${at.getFullYear()}-${pad(at.getMonth() + 1)}-${pad(at.getDate())}`;
+        const name = `${pad(at.getHours())}-${pad(at.getMinutes())}-${pad(at.getSeconds())} ${String(t.label || 'take').replace(/[^\p{L}\p{N} ._-]+/gu, ' ').trim().slice(0, 60)}.webm`;
+        fs.mkdirSync(path.join(takesDir(), day), { recursive: true });
+        fs.writeFileSync(path.join(takesDir(), day, name), webmWithDuration(t.bytes, Number(t.ms)));
+        return { ok: true, file: path.join(day, name) };
+    } catch (err) { return { ok: false, why: String(err?.message || err) }; }
+});
+ipcMain.handle('vocal-lab:takes-open', (e, file) => {
+    fs.mkdirSync(takesDir(), { recursive: true });
+    const f = typeof file === 'string' ? path.join(takesDir(), file) : '';
+    if (f && f.startsWith(takesDir() + path.sep) && fs.existsSync(f)) return require('electron').shell.showItemInFolder(f);
+    return require('electron').shell.openPath(takesDir());
 });
 ipcMain.handle('vocal-lab:voice-delete', (e, midi) => {
     try {

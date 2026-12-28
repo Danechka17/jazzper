@@ -265,7 +265,7 @@ function drawProgress(canvas, items, { focusName = '' } = {}) {
  * Live pitch for the "sing" step, one lane. kind 'cents': cents from the reference note with an
  * "in tune" band (teal inside, orange outside). kind 'notes': a note grid with names (songs).
  */
-function drawLivePitch(canvas, pts, { t0, t1, kind = 'cents', half = 30, name = null, bars = [], breaths = [], nowT = null, backdrop = null, mid: midIn = null }) {
+function drawLivePitch(canvas, pts, { t0, t1, kind = 'cents', half = 30, name = null, bars = [], breaths = [], nowT = null, backdrop = null, mid: midIn = null, span = 7 }) {
     colors();
     const { ctx, w, h } = setupCanvas(canvas);
     const sky = backdrop ? backdrop(ctx, w, h) : null;
@@ -291,7 +291,7 @@ function drawLivePitch(canvas, pts, { t0, t1, kind = 'cents', half = 30, name = 
     }
     const vals = (pts.length ? pts.map((p) => p.v) : bars.map((b) => b.v)).sort((a, b) => a - b);
     const mid = midIn ?? (vals.length ? Math.round(vals[vals.length >> 1]) : 60);
-    const lo = mid - 7, hi = mid + 7, Y = (m) => h - 10 - ((m - lo) / (hi - lo)) * (h - 20);
+    const lo = mid - span, hi = mid + span, Y = (m) => h - 10 - ((m - lo) / (hi - lo)) * (h - 20);
     for (let m = lo; m <= hi; m++) {
         const nat = ![1, 3, 6, 8, 10].includes(((m % 12) + 12) % 12);
         ctx.strokeStyle = C.grid; ctx.globalAlpha = (nat ? 1 : 0.45) * (sky ? sky.grid : 1);

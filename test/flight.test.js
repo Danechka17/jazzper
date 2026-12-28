@@ -99,3 +99,16 @@ test('song follower: berries start in the preset key; the first held note sets t
     assert.strictEqual(f.key(), -5); assert.strictEqual(f.at(1), 58.6);
     assert.deepStrictEqual(f.got.map((g) => g.i), [0]);
 });
+
+test('berries: the melody moves by whole octaves, so an octave leap stays a leap', () => {
+    const { makeFollower } = require('../src/flight');
+    // Happy Birthday's shape: G G A G C B, G G A G D C, G G G' (the octave leap) E C B A.
+    const mel = [55, 55, 57, 55, 60, 59, 55, 55, 57, 55, 62, 60, 55, 55, 67, 64, 60, 59, 57].map((midi, i) => ({ t: i * 500, midi }));
+    const f = makeFollower(mel, { shift: 0 });
+    for (const near of [55, 58, 61, 64, 67]) {
+        const a = f.at(13, near), b = f.at(14, near);
+        assert.strictEqual(b - a, 12, `near ${near}: ${a} → ${b}`);
+    }
+    assert.strictEqual(f.span, 12);
+    assert.strictEqual(f.centre(null), 61);
+});

@@ -81,3 +81,13 @@ test('paceLift and onPacePath: a breath that follows the path counts, a far too 
     assert.ok(on2 / n < 0.6, String(on2 / n));
     assert.equal(onPacePath(s, 1000, null), null);
 });
+
+test('pace scoring: following scores high, ignoring the path or lying still does not', () => {
+    const { paceCounts } = require('../src/games');
+    const s = paceSchedule(12, 90000);
+    const share = (lift) => { let on = 0, n = 0; for (let el = 0; el < s.endMs; el += 100) { if (!paceCounts(s, el)) continue; n++; if (onPacePath(s, el, lift(el))) on++; } return on / n; };
+    const follow = (el) => 0.85 * paceHeight(s, el - 300), ignore = (el) => 0.5 + 0.5 * Math.sin(2 * Math.PI * el / 5000), flat = () => 0.3;
+    assert.ok(share(follow) > 0.9, String(share(follow)));
+    assert.ok(share(ignore) < 0.6, String(share(ignore)));
+    assert.ok(share(flat) < 0.5, String(share(flat)));
+});

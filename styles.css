@@ -895,3 +895,12 @@ body:not([data-step=result]) #v-ex .prep { flex-shrink: 1; min-height: 0; overfl
     .co-focus { grid-template-columns: 34px 1fr; } .co-fv { grid-column: 1 / -1; flex-direction: row; justify-content: space-between; align-items: center; }
     .co-fi { width: 34px; height: 34px; } .co-sum { font-size: 18px; }
 }
+
+/* Camera start-up stages */
+.cam-steps { display: inline-flex; gap: 6px; align-items: center; margin-right: 8px; font-size: 12px; }
+.cam-steps i { font-style: normal; opacity: .4; }
+.cam-step { padding: 1px 8px; border-radius: 10px; background: rgba(0,0,0,.05); color: #888; }
+.cam-step.done { color: #21A36E; }
+.cam-step.done::before { content: '✓ '; }
+.cam-step.now { background: #2a6fdb; color: #fff; }
+.hint.ok .cam-step.now { background: #21A36E; }

@@ -165,8 +165,9 @@ Download `Jazzper-0.1.0-arm64.dmg` from the [Releases](../../releases) page, dra
 xattr -cr "/Applications/Jazzper.app"
 ```
 
-then open it normally. On first start it asks for your Presage API key (kept in memory),
-or put `SMARTSPECTRA_API_KEY=...` into `~/.jazzper.env` to skip the prompt.
+then open it normally. On first start it asks for your Presage API key; tick *Remember it on this
+computer* (a private file in Jazzper's folder) or put `SMARTSPECTRA_API_KEY=...` into `~/.jazzper.env`
+to skip the prompt next time.
 
 ## Run it from source
 
@@ -186,8 +187,9 @@ npm start
 `VOCAL_LAB_FAKE=1 npm start`: synthetic breathing, pulse, HRV, EDA and a synthetic singing voice
 replace the devices, and no key is needed.
 
-If no key is found in `SMARTSPECTRA_API_KEY` or `.env`, the app asks for one and keeps it in
-memory for that session only. `npm install` downloads the SDK's native runtime for every
+If no key is found in `SMARTSPECTRA_API_KEY` or `.env`, the app asks for one: in memory for that
+session only, or, if you tick *Remember it on this computer*, in `.env` in Jazzper's folder
+(readable only by your user). `npm install` downloads the SDK's native runtime for every
 platform (a few hundred MB). Electron downloads itself on the first `npm start`.
 
 Then: **Start here** (or **Long note**) → the camera turns on: sit so your face *and upper chest*
@@ -258,11 +260,15 @@ into numbers-only cases, `node tools/coach-run.cjs cases.json --repeat 2 --profi
   microphone are used for; nothing starts until you tick the box. The camera only runs
   between *Start camera* and *Stop camera*, and the header badge shows when it is on.
 - **Camera frames** go to the SmartSpectra SDK running **on this computer**. Jazzper
-  never records or saves video.
+  does not record or save video unless you turn on *Save my takes* (below).
 - **Microphone audio** is analysed in memory, 20 ms at a time, into two numbers (pitch,
   level). So that you can **listen back**, the sound of your last few takes (up to 8) is kept
   **in memory only**: it is never written to disk or sent anywhere, and it is gone when you
   close Jazzper.
+- **Save my takes (only if you say yes):** the consent screen asks, and Settings can change it
+  at any time. When on, each long note, song, game and calm-down is saved as one WebM file (sound
+  and camera video) in Jazzper's folder on this computer (`takes/<date>/`). Never uploaded; *Open
+  my saved takes* in Settings shows the folder, and you delete the files there. Off by default.
 - **What is stored:** for each note, song, check and calm-down, the numeric curves (pitch,
   level, chest and belly traces, pulse, framing verdicts) and the computed results, plus your
   calibration. They live in this app's local storage on your computer. Nothing is uploaded.

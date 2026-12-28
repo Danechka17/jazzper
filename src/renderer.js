@@ -16,7 +16,7 @@ const { FakeSDK } = require('./fake-sdk');
 const { beep, chime, tone, mascot, celebrate } = require('./cheer');
 const { SONGS, asMelody } = require('./songbook');
 const { songGrid, takeaway: songTakeaway, trend: songTrend } = require('./breathmap');
-const { breathLift, paceSchedule, paceState, paceHeight, quietBreathing, paceLift, onPacePath, PACE, drawBalloonGame, pathStars } = require('./games');
+const { breathLift, paceSchedule, paceState, paceHeight, quietBreathing, paceLift, onPacePath, paceCounts, PACE, drawBalloonGame, pathStars } = require('./games');
 const { makeGame, drawGame, GAME_INFO, ISLAND_S, BUOY_S, DANDELION_LEVELS, dandelionFull } = require('./breathgames');
 const { makeCheckup, drawCheckup } = require('./checkup');
 const { LEVELS: VALLEY, levelById, makeValley, drawValley } = require('./birdvalley');
@@ -27,7 +27,7 @@ const { STAIRS, flightStars, ringsFor, starsText, drawSky, drawRing, drawSling, 
 const { mountFeather } = require('./feather');
 const { setupInputs, preference, devicesFor, automaticMic, micConstraints, cameraConstraints } = require('./inputs');
 const { fmt, sgn, ICON, icon, ND, stat, tuneWord, spreadWord, steadyWord, breathSize, camWord, moveWord } = require('./words');
-const { recStart, recStop, listenBtn, wireListen, stopListening, takeBlob } = require('./listen');
+const { setKeep, keepStart, keepStop, stopKeepCamera, recStart, recStop, listenBtn, wireListen, stopListening, takeBlob } = require('./listen');
 const { modelScore, goodModel, noteClip } = require('./ownvoice');
 const { drawBird, drawFlag, drawNotes, feetBelow } = require('./bird');
 
@@ -162,7 +162,7 @@ async function getKey() {
     if (k) return k;
     $('keybox').hidden = false;
     return new Promise((res) => {
-        $('key-ok').onclick = () => { const v = $('key-input').value.trim(); if (!v) return; $('keybox').hidden = true; res(v); };
+        $('key-ok').onclick = () => { const v = $('key-input').value.trim(); if (!v) return; $('keybox').hidden = true; if ($('key-remember')?.checked) window.vocalLab.saveApiKey?.(v); res(v); };
     });
 }
 
@@ -246,7 +246,7 @@ let netRetries = 0, netTimer = null, pauseTimer = null;
 // would create a second SDK, or stop the one that is starting.
 async function startCamera() {
     if (cameraStarting || cameraStopping || sdk || (!config.testVideo && data.consent !== CONSENT_V)) return;
-    cameraStarting = true;
+    cameraStarting = true; updateCameraLine();
     refreshButtons();
     try { await startCameraNow(); } finally {
         cameraStarting = false;
@@ -387,7 +387,7 @@ async function stopCamera(keepTest = false) {
     if (mode === 'song') finishSong();
     if (exp) finishExperiment(true);
     if (keepTest && mode === 'checking') { /* paused, not lost */ }
-    else if (mode === 'checking' || mode === 'calibrating' || mode === 'calming' || mode === 'game' || mode === 'checkup' || mode === 'valley') mode = 'idle';
+    else if (mode === 'checking' || mode === 'calibrating' || mode === 'calming' || mode === 'game' || mode === 'checkup' || mode === 'valley') { if (mode === 'calming' || mode === 'game') keepStop(null); mode = 'idle'; }
     if (sdk) {
         try { await sdk.stop(); } catch { /* ignore */ }
         try { sdk.destroy(); } catch { /* ignore */ }
@@ -530,11 +530,19 @@ function cameraState(now = Date.now()) {
     }
     return { ready: true, text: 'Ready to measure your breathing ✓', cls: 'ok' };
 }
+// The camera line shows three stages (starting · finding your breath · ready) and, once ready, says so
+// for a few seconds instead of just disappearing.
+let camReadyAt = null;
 function updateCameraLine() {
-    const st = cameraState(), el = $('validation');
-    el.textContent = (config.fake ? '[fake signal] ' : '') + st.text;
-    el.className = 'hint ' + st.cls;
-    el.hidden = st.ready || !!EX[view]; // all good, or the guide above says it
+    const st = cameraState(), el = $('validation'), now = Date.now();
+    const starting = !sdkRunning && (cameraStarting || !!sdk);
+    if (st.ready) camReadyAt ??= now; else camReadyAt = null;
+    const stage = st.ready ? 3 : sdkRunning ? 2 : starting ? 1 : 0;
+    const text = st.ready ? 'Ready: you can start ✓' : starting ? 'Turning the camera on…' : st.text;
+    const steps = ['Camera on', 'Finding your breath', 'Ready'].map((n, i) => `<span class="cam-step${i + 1 < stage ? ' done' : i + 1 === stage ? ' now' : ''}">${n}</span>`).join('<i>›</i>');
+    el.innerHTML = (stage ? `<span class="cam-steps">${steps}</span> ` : '') + `<span>${config.fake ? '[fake signal] ' : ''}${esc(text)}</span>`;
+    el.className = 'hint ' + (st.ready ? 'ok' : st.cls);
+    el.hidden = !!EX[view] || (st.ready && now - camReadyAt > 4000); // the guide above says it, or ready long enough
 }
 // Ready for a calibration/test: good framing and a stable breathing signal for 3 s.
 // After a minute of waiting, go anyway (the result then says the camera was unsure).
@@ -760,8 +768,9 @@ const PREP_TEXT = {
     check: 'About a minute, sitting, following the circle: breathe normally, hold your breath, take 3 small breaths, then 3 deep ones. You find out whether the camera sees your breathing well in this light and these clothes.',
     exp: 'Pick a question. Jazzper runs it in short blocks in random order, so getting tired or warmed up during the session doesn’t favour either side.',
 };
-// Version of the consent text: 2 added listening back to the last takes (kept in memory only).
-const CONSENT_V = 2;
+// Version of the consent text: 2 added listening back to the last takes (kept in memory only);
+// 3 asks whether to save the takes (sound and camera video) as files on this computer.
+const CONSENT_V = 3;
 const CALIB_STALE_MS = 12 * 3600 * 1000;
 // "In tune" zone around the note, in cents (100 = a semitone): ±50 for a start, then ±40, then ±30
 // (the finest). It gets finer after 3 of the last 5 long notes stayed in tune for 5 s or more.
@@ -844,10 +853,10 @@ function cancelRun() {
     if (mode === 'armed') mode = 'idle';
     else if (mode === 'singing' || mode === 'recovering') finishAttempt();
     else if (mode === 'song') finishSong();
-    else if (mode === 'calming') { mode = 'idle'; window.__vlCalmPhase = null; }
+    else if (mode === 'calming') { keepStop(null); mode = 'idle'; window.__vlCalmPhase = null; }
     else if (mode === 'checkup') mode = 'idle';
     else if (mode === 'valley') { endValleyRun(Date.now()); return; }
-    else if (mode === 'game') { if (modeInfo.g?.rounds.length) { finishGame(Date.now()); return; } mode = 'idle'; }
+    else if (mode === 'game') { if (modeInfo.g?.rounds.length) { finishGame(Date.now()); return; } keepStop(null); mode = 'idle'; }
     else if (mode === 'checking' || mode === 'calibrating' || mode === 'expPrep') mode = 'idle';
     bigCue(null);
     refreshButtons();
@@ -1164,7 +1173,8 @@ function startCalm() {
     if (!sdkRunning || mode !== 'idle') return;
     stickyCoach = null; lastActivity = Date.now();
     mode = 'calming';
-    modeInfo = { phase: 'wait', phaseStart: Date.now(), snaps: {}, trail: [], path: { in: 0, n: 0 } };
+    modeInfo = { phase: 'wait', phaseStart: Date.now(), snaps: {}, trail: [], path: { in: 0, n: 0 }, takeId: 'c' + Date.now() };
+    keepStart(micStream);
     window.__vlCalmPhase = 'wait';
     chime(523, 1000);
     refreshButtons();
@@ -1280,7 +1290,7 @@ function calmGame(now) {
         : mi.phase === 'pace' ? (t) => 0.8 * paceState(mi.pace.sched, t - mi.phaseStart).value : null;
     const on = drawBalloonGame($('game'), { now, phase: mi.phase, lift: mi.phase === 'wait' ? null : mi.lift, trail: mi.trail, progress: calmDone(now),
         guide, tol: pace ? PACE.tol / PACE_VIEW : null, onPath: pace ? onPacePath(mi.pace.sched, el, mi.units ?? null) : null });
-    if (mi.phase === 'pace' && on != null) { mi.path.n++; if (on) mi.path.in++; }
+    if (mi.phase === 'pace' && on != null && (!pace || paceCounts(mi.pace.sched, el))) { mi.path.n++; if (on) mi.path.in++; }
 }
 // ---------------------------------------------------------------- Breath Island games
 // Dandelion, Sailboat and Slide: microphone games (see breathgames.js). Each takes about a minute.
@@ -1295,7 +1305,8 @@ function startGame(kind) {
     // the saved data after each round (old data has none: level 2, a full head at 6 s).
     const level = kind === 'dandelion' ? { level: data.dandelionLevel, run: data.dandelionRun } : undefined;
     const onLevel = kind === 'dandelion' ? (s) => { data.dandelionLevel = s.level; data.dandelionRun = s.run; store.save(data); } : undefined;
-    modeInfo = { start: Date.now(), g: makeGame({ kind, base, sound: tone, scale: window.__vlGameScale || 1, calib: data.calib, level, onLevel }) };
+    modeInfo = { start: Date.now(), takeId: 'g' + Date.now(), g: makeGame({ kind, base, sound: tone, scale: window.__vlGameScale || 1, calib: data.calib, level, onLevel }) };
+    keepStart(micStream);
     dlog('[vocal-lab] game start', kind, base ?? '');
     refreshButtons();
 }
@@ -1313,7 +1324,8 @@ function tickGame(now) {
 }
 function finishGame(now) {
     const g = modeInfo.g, sum = g.summary();
-    (data.checks = data.checks || []).push({ kind: g.kind, at: new Date().toISOString(), rounds: sum.rounds, stars: sum.stars, base: g.kind === 'slide' ? g.base : undefined, level: sum.level });
+    keepStop(modeInfo.takeId);
+    (data.checks = data.checks || []).push({ kind: g.kind, id: modeInfo.takeId, at: new Date().toISOString(), rounds: sum.rounds, stars: sum.stars, base: g.kind === 'slide' ? g.base : undefined, level: sum.level });
     store.save(data);
     dlog('[vocal-lab] game', JSON.stringify(sum));
     bigCue(null);
@@ -1357,8 +1369,9 @@ function renderGame(c) {
         `<div class="r-head"><div class="r-big">${head}${rec ? ' · new record!' : ''}</div><div class="r-sub muted">${info.title} · ${whenText(c.at)}</div></div>`,
         line ? `<div class="r-line">${line}</div>` : '',
         `<div class="flights">${chips.join('')}</div>`,
-        `<div class="r-tip"><b>Tip:</b> ${tip}</div>`,
+        `<div class="r-tip"><b>Tip:</b> ${tip} ${c.id ? takeBtn(c.id) : ''}</div>`,
     ].join(''));
+    wireTakeBtn();
 }
 // ---------------------------------------------------------------- Bird Valley
 let valleyLevel = 1;
@@ -1738,7 +1751,8 @@ function finishCalm(now) {
     sn.after = calmSnap(now);
     const sum = calmSummary(sn.before, sn.after);
     const pth = modeInfo.path.n > 50 ? +(modeInfo.path.in / modeInfo.path.n).toFixed(2) : undefined; // share of the slow part on the cloud path
-    (data.checks = data.checks || []).push({ kind: 'calm', at: new Date().toISOString(), snaps: sn, result: sum, feelBefore: calmFeel ?? undefined, path: pth, pace: modeInfo.pace?.info });
+    keepStop(modeInfo.takeId);
+    (data.checks = data.checks || []).push({ kind: 'calm', id: modeInfo.takeId, at: new Date().toISOString(), snaps: sn, result: sum, feelBefore: calmFeel ?? undefined, path: pth, pace: modeInfo.pace?.info });
     calmFeel = null;
     data.lastCalmAt = now;
     store.save(data);
@@ -1789,7 +1803,7 @@ function renderCalm(sn, sum, check) {
         rows.length ? `<div class="ba-list">${rows.join('')}</div>` : '<div class="r-line muted">The camera could not follow your pulse well enough this time: not enough data.</div>',
         sum.settled ? '' : '<div class="r-line muted">That is fine before singing: a little alertness helps, and the body varies from day to day.</div>',
         `<div id="feel-after" class="feel">${feel || feelAsk(check)}</div>`,
-        '<div class="r-tip"><b>Next:</b> sing a long note or your song while you are settled.</div>',
+        `<div class="r-tip"><b>Next:</b> sing a long note or your song while you are settled. ${check?.id ? takeBtn(check.id) : ''}</div>`,
     ].join(''), [
         '<div class="tiles">',
         stat('Pulse', d == null ? ND : Math.abs(d) < 2 ? 'about the same' : d > 0 ? 'lower' : 'higher', d == null ? '' : `${f(pb)} → ${f(pa)} beats a minute`, d == null, 'heart'),
@@ -1800,7 +1814,7 @@ function renderCalm(sn, sum, check) {
         '</div>',
         `<div class="muted small">${sum.calm} of ${sum.measured} signs point to a calmer state. A practice aid, not a medical measurement: everything is compared only with your own start.</div>`,
     ].join(''));
-    wireFeel(check);
+    wireFeel(check); wireTakeBtn();
 }
 
 // ---------------------------------------------------------------- personal experiments
@@ -2008,13 +2022,18 @@ function startSong() {
     if (standing) bigCue('SING YOUR VERSE', 'Press space when you finish', '');
     refreshButtons();
 }
+const SONG_DEAF_MS = 900;
+const savedTakes = new Map(); // take id -> its saved file ("Save my takes")
+const takeBtn = (id) => window.vocalLab?.takesOpen ? `<button class="mini ghost" data-take="${id}"${savedTakes.has(id) ? '' : ' hidden'}>Open the recording</button>` : '';
+function wireTakeBtn() { for (const b of document.querySelectorAll('[data-take]')) b.onclick = () => window.vocalLab.takesOpen(savedTakes.get(b.dataset.take)); }
 function tickSong(now, voiced) {
     lastActivity = now;
     // Singing has started only after 0.5 s of voice (gaps under 0.2 s allowed). A single voiced
     // blip, e.g. the start beep picked up by the mic, must not arm the 8 s silence stop
     // (live: five songs ended by themselves this way before any singing).
-    if (modeInfo.follow) { const f0 = voiced && now - modeInfo.start > 400 ? live.audio.at(-1)?.f0 : null; modeInfo.follow.feed(now, f0 ? hzToMidi(f0) : null); }
-    if (voiced && now - modeInfo.start > 400) {
+    // The start beep (880 Hz, 150 ms) and its echo must not count as the first note: it would set the song's key (seen live: A5).
+    if (modeInfo.follow) { const f0 = voiced && now - modeInfo.start > SONG_DEAF_MS ? live.audio.at(-1)?.f0 : null; modeInfo.follow.feed(now, f0 ? hzToMidi(f0) : null); }
+    if (voiced && now - modeInfo.start > SONG_DEAF_MS) {
         // A new phrase (voice after a pause of 0.35 s or more): remember the breath just taken.
         if (modeInfo.lastVoiced == null || now - modeInfo.lastVoiced > 350) modeInfo.breaths.push({ t: now, x: cameraState(now).ready ? gaugeValue(now) : null });
         const f0 = live.audio.at(-1)?.f0;
@@ -2276,7 +2295,7 @@ function renderSong(sg) {
         `<div class="hill-legend muted"><span>one hill per phrase: as wide as it lasted</span><span><i class="bm-sw s-clean"></i>clean to the end</span><span><i class="bm-sw s-air"></i>out of air</span>${r.ref?.ok ? '<span><i class="bm-sw s-note"></i>wrong note</span>' : ''}<span><i class="bm-sw s-tune"></i>off pitch</span><span><i class="hl-b"></i>breath before it</span><span><i class="hl-late"></i>breath came late</span></div>`,
         '<div id="phrase-info" class="phrase-info muted">Click a phrase above to see it.</div>',
         acrossHtml(sg),
-        listenBtn(sg.id),
+        listenBtn(sg.id), takeBtn(sg.id),
         songTools(sg),
     ].join(''), [
         `<div class="muted song-sub">${n} phrase${n === 1 ? '' : 's'} in ${fmt(r.durS, 0)} s · longest: phrase ${r.longest.i}, ${fmt(r.longest.lenS)} s${keyLine ? ` · ${keyLine}` : ''}</div>`,
@@ -2292,7 +2311,7 @@ function renderSong(sg) {
             + 'With a melody file (MIDI), what you sang is lined up with it in time and key (you can sing in any key, octave and tempo), and each note is compared: within 35¢ right, more than 70¢ a different note.</details>',
     ].join(''), true);
     wireSongTools(sg);
-    wireListen();
+    wireListen(); wireTakeBtn();
     const showPhrase = (i) => {
         const p = ph.find((q) => q.i === i);
         if (!p) return;
@@ -3156,7 +3175,7 @@ function renderResult(att, fresh = false) {
         `<div class="r-why">${ca.cause}</div>`,
         breathLine,
         `<div class="r-tip"><b>Next time:</b> ${ca.tip}</div>`,
-        `<div class="r-actions">${listenBtn(att.id)}<button id="btn-del" class="mini ghost" data-id="${att.id}">Not a note? Remove it</button></div>`,
+        `<div class="r-actions">${listenBtn(att.id)}${takeBtn(att.id)}<button id="btn-del" class="mini ghost" data-id="${att.id}">Not a note? Remove it</button></div>`,
         flights,
     ].join('');
     const pu0 = pu?.before, pu1 = pu?.after, pd = pu0 != null && pu1 != null ? Math.round(pu1 - pu0) : null;
@@ -3180,7 +3199,7 @@ function renderResult(att, fresh = false) {
         cam.status === 'unknown' ? '' : `<div class="muted small cam-words">${icon('camera')} Before the note the camera ${camWord(cam.prep)}; during the note it ${camWord(cam.note)}.</div>`,
     ].join('');
     showResult('att', summary, more, true);
-    wireListen();
+    wireListen(); wireTakeBtn();
     for (const b of $('result').querySelectorAll('.flight')) b.onclick = () => { const a = data.attempts.find((x) => x.id === b.dataset.id); if (a) { selectedId = a.id; renderResult(a); refreshButtons(); } };
     const del = $('btn-del');
     if (del) del.onclick = () => {
@@ -3453,12 +3472,21 @@ function birdY(now, target) {
 const SONG_BACK_MS = 6000, SONG_AHEAD_MS = 4500;
 function songScene(now) {
     const mi = modeInfo, f = mi.follow;
-    const pts = live.audio.filter((p) => p.t >= now - SONG_BACK_MS && p.f0).map((p) => ({ t: p.t, v: hzToMidi(p.f0) }));
+    // Only this take's voice: the last take's trail must not linger (the bird would drop in from it).
+    const pts = live.audio.filter((p) => p.t >= Math.max(now - SONG_BACK_MS, mi.start) && p.f0).map((p) => ({ t: p.t, v: hzToMidi(p.f0) }));
     const recent = pts.slice(-60).map((p) => p.v);
     const near = recent.length ? medianOf(recent) : (mi.songMid ?? 60);
-    mi.songMid = (mi.songMid ?? near) + (near - (mi.songMid ?? near)) * 0.05; // the scale follows your voice, smoothly
-    const mid = Math.round(mi.songMid);
-    const g = drawLivePitch($('live-pitch'), pts, { t0: now - SONG_BACK_MS, t1: now + SONG_AHEAD_MS, kind: 'notes', name: midiName, mid,
+    // With a song: the scale is the melody's, in its current key and in the octave of your voice, and
+    // wide enough for all of it. Without one: it follows your voice. Either way it moves smoothly.
+    let want = near;
+    if (f) { // the octave changes only when your voice is clearly in another one (no flipping back and forth)
+        const c0 = f.centre(null);
+        if (mi.oct == null || Math.abs(c0 - 12 * mi.oct - near) > 8) mi.oct = Math.round((c0 - near) / 12);
+        want = c0 - 12 * mi.oct;
+    }
+    mi.songMid = (mi.songMid ?? want) + (want - (mi.songMid ?? want)) * (f ? 0.12 : 0.05);
+    const mid = Math.round(mi.songMid), span = f ? Math.max(7, Math.ceil(f.span / 2) + 2) : 7;
+    const g = drawLivePitch($('live-pitch'), pts, { t0: now - SONG_BACK_MS, t1: now + SONG_AHEAD_MS, kind: 'notes', name: midiName, mid, span,
         backdrop: (c, w, h) => drawSky(c, w, h, now) });
     if (!g) return;
     const { ctx, X, Y } = g;
@@ -3495,7 +3523,7 @@ function songScene(now) {
     }
     // The bird: at the head of your voice while you sing; on a branch in the pauses, puffing up with your breath.
     const head = pts.at(-1), size = Math.min(54, g.h * 0.2), resting = !head || now - head.t > 350;
-    const y = birdY(now, head ? Y(head.v) : Y(mid)), x = X(now);
+    const y = birdY(now, Math.max(size * 0.6, Math.min(g.h - size * 0.6, head ? Y(head.v) : Y(mid)))), x = X(now); // never off the bottom or the top
     if (resting) {
         const bx = sdkRunning && data.calib?.tidalAmp ? gaugeValue(now) : null, z = zoneFor(data.calib?.at);
         const puff = bx == null ? 0 : Math.min(1, bx / (z.ready ? z.hi : 3));
@@ -3738,7 +3766,22 @@ async function init() {
         e.currentTarget.blur();
     };
     $('consent-check').onchange = (e) => { $('consent-ok').disabled = !e.target.checked; };
-    $('consent-ok').onclick = () => { data.consent = CONSENT_V; store.save(data); $('consent').hidden = true; if (EX[view] && !sdk) startCamera(); };
+    // "Save my takes": asked on the consent screen, changed in Settings.
+    const canKeep = !!window.vocalLab?.takeSave;
+    for (const el of document.querySelectorAll('.keep-opt')) el.hidden = !canKeep;
+    function syncKeep() { if ($('consent-keep')) $('consent-keep').checked = !!data.keepTakes; if ($('set-keep')) $('set-keep').checked = !!data.keepTakes; if (!data.keepTakes) stopKeepCamera(); }
+    if (canKeep) {
+        setKeep({
+            on: () => !!data.keepTakes,
+            label: () => [EX[view]?.title || view, view === 'song' ? data.lastSongTitle : ''].filter(Boolean).join(' - '),
+            save: (t) => window.vocalLab.takeSave(t),
+            done: (r, id) => { if (r?.ok && id) { savedTakes.set(id, r.file); const b = document.querySelector(`[data-take="${id}"]`); if (b) b.hidden = false; } const el = $('keep-status'); if (el) el.textContent = r?.ok ? `Saved: ${r.file}` : r?.why === 'disk' ? 'Not saved: less than 3 GB free on the disk.' : 'Not saved.'; if (r && !r.ok && r.why === 'disk') setCoach('Your take was not saved: the disk has less than 3 GB free.'); },
+        });
+        $('set-keep').onchange = (e) => { data.keepTakes = e.target.checked; store.save(data); syncKeep(); };
+        $('btn-takes').onclick = () => window.vocalLab.takesOpen();
+        syncKeep();
+    }
+    $('consent-ok').onclick = () => { data.consent = CONSENT_V; if (canKeep) data.keepTakes = $('consent-keep').checked; store.save(data); syncKeep(); $('consent').hidden = true; if (EX[view] && !sdk) startCamera(); };
     $('btn-privacy').onclick = () => { $('settings').hidden = true; $('consent').hidden = false; };
     for (const b of document.querySelectorAll('[data-go]')) b.onclick = (e) => { e.stopPropagation(); go(b.dataset.go); };
     $('nav-home').onclick = () => go('home');

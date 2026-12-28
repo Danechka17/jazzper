@@ -63,7 +63,7 @@
       "hardenedRuntime": false,
       "extendInfo": {
         "NSCameraUsageDescription": "Jazzper uses the camera (Presage SmartSpectra, on this computer) to follow your chest breathing and pulse.",
-        "NSMicrophoneUsageDescription": "Jazzper uses the microphone to measure the pitch and loudness of your voice. No audio is recorded."
+        "NSMicrophoneUsageDescription": "Jazzper uses the microphone to measure the pitch and loudness of your voice. Audio is saved only if you turn on Save my takes, and only on this computer."
       },
       "extraResources": [
         {

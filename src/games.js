@@ -40,7 +40,7 @@ function paceAt(el, inMs, outMs) {
 // for a breath somewhat deeper than a quiet one (in units of their own quiet breath), growing a little
 // as the breaths get slower, as real slow breaths do.
 const PACE = { toBpm: 6, minBpm: 6, maxBpm: 14, fallbackBpm: 10, rampShare: 0.6, inShare: 0.38, restShare: 0.12,
-    depthMin: 1.25, depthMax: 2, tol: 0.5, lagMs: 700, leadMs: 300 };
+    depthMin: 1.25, depthMax: 2, tol: 0.35, lagMs: 600, leadMs: 250, floor: 0.4 };
 /** Breaths for the paced part: [{t0, bpm, inMs, outMs, restMs, depth}], from the own rate down to 6/min. */
 function paceSchedule(ownBpm, totalMs) {
     const from = Math.max(PACE.minBpm, Math.min(PACE.maxBpm, Number.isFinite(ownBpm) && ownBpm > 0 ? ownBpm : PACE.fallbackBpm));
@@ -97,6 +97,9 @@ function paceLift(chest, now, unit, sign = 1, cycMs = 10000) {
     return (sm.at(-1) - Math.min(...sm)) / unit;
 }
 /** On the path: within the tolerance of the guide now or a moment before/after (a breath follows a little late). */
+// Only the moving part of the path is scored: near the bottom (the rest, the end of the out-breath) any
+// quiet breather is "on it" (simulated: 76 % for a flat line), so those moments do not count.
+function paceCounts(sched, el) { return paceHeight(sched, el) >= PACE.floor; }
 function onPacePath(sched, el, lift, tol = PACE.tol) {
     if (lift == null) return null;
     for (let d = -PACE.lagMs; d <= PACE.leadMs; d += 100) if (Math.abs(lift - paceHeight(sched, el + d)) <= tol) return true;
@@ -182,6 +185,6 @@ function drawBalloonGame(canvas, st) {
     return onPath;
 }
 
-const pathStars = (share) => (share == null ? null : share >= 0.7 ? 3 : share >= 0.45 ? 2 : 1);
+const pathStars = (share) => (share == null ? null : share >= 0.8 ? 3 : share >= 0.6 ? 2 : 1); // simulated: a loose follower 82 %, ignoring the path 53 %
 
-module.exports = { breathLift, paceAt, PACE, paceSchedule, paceState, paceHeight, quietBreathing, paceLift, onPacePath, drawBalloonGame, pathStars, setup, drawKite };
+module.exports = { breathLift, paceAt, PACE, paceSchedule, paceState, paceHeight, quietBreathing, paceLift, onPacePath, paceCounts, drawBalloonGame, pathStars, setup, drawKite };

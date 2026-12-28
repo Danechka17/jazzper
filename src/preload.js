@@ -8,11 +8,14 @@ const { contextBridge, ipcRenderer } = require('electron');
 
 contextBridge.exposeInMainWorld('vocalLab', {
     getApiKey: () => ipcRenderer.invoke('vocal-lab:api-key'),
+    saveApiKey: (k) => ipcRenderer.invoke('vocal-lab:api-key-save', k),
     getConfig: () => ipcRenderer.invoke('vocal-lab:config'),
     onClose: (fn) => ipcRenderer.on('vocal-lab:close', () => fn()),
     closeReady: () => ipcRenderer.send('vocal-lab:close-ready'),
     voiceList: () => ipcRenderer.invoke('vocal-lab:voice-list'),
     voiceSave: (midi, bytes, info) => ipcRenderer.invoke('vocal-lab:voice-save', midi, bytes, info),
+    takeSave: (take) => ipcRenderer.invoke('vocal-lab:take-save', take),
+    takesOpen: (file) => ipcRenderer.invoke('vocal-lab:takes-open', file),
     voiceRead: (midi) => ipcRenderer.invoke('vocal-lab:voice-read', midi),
     voiceDelete: (midi) => ipcRenderer.invoke('vocal-lab:voice-delete', midi),
     coachStatus: () => ipcRenderer.invoke('vocal-lab:coach-status'),

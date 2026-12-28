@@ -121,7 +121,7 @@ try {
         await until("/Learn my quiet breath/.test(document.getElementById('btn-record').innerText)", 5, 'the calibration button');
         if (!/wide, for a start/.test(await text('#band-line'))) throw new Error('beginner zone is not "wide"');
         if (!/Camera on/.test(await text('#coach')) && !/learn your quiet breath/.test(await text('#coach'))) throw new Error(`guide while the camera gets ready: "${await text('#coach')}"`);
-        await until("/learn your quiet breath/.test(document.getElementById('coach').innerText)", 20, 'the guide to say: learn your quiet breath');
+        await until("/First: let Jazzper learn your quiet breath/.test(document.getElementById('coach').innerText)", 40, 'the guide to say: learn your quiet breath'); // the tuning tip also names it ("then 22 s to learn…")
         if (await ev("!!document.querySelector('#coach .perch')")) throw new Error('feather still visible after readiness');
         await click('#btn-record');
         await click('#btn-settings');
@@ -254,8 +254,8 @@ try {
         await click('#co-claude'); await sleep(0.4);
         if (!(await ev("/skill|level/.test(document.querySelector('#me-coach .co-pre')?.textContent || '')"))) throw new Error('no "what is sent" digest');
         await click('#co-yes');
-        await until("/By Claude/.test(document.getElementById('me-coach').innerText)", 10, 'the Claude plan');
-        if (!(await ev("/Stop sending/.test(document.getElementById('me-coach').innerText)"))) throw new Error('no way to stop sending');
+        await until("/AI coach · Claude/.test(document.getElementById('me-coach').innerText)", 10, 'the Claude plan');
+        if (!(await ev("/Stop sending/.test(document.getElementById('me-coach').textContent)"))) throw new Error('no way to stop sending');
     });
     await home();
     await check('bird valley: level 1 flies to the nest, level 2 opens', async () => {

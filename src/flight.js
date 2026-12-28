@@ -123,7 +123,7 @@ function drawBerry(ctx, x, y, state, t = 0) {
 // three notes sung, as a shape, against the next few in the song) and moves there, key and place.
 // A berry counts when a pitch is held HOLD_MS (steady within half a semitone) and lands within
 // FOLLOW_TOL semitones of it, in any octave.
-const FOLLOW_TOL = 0.9, ANCHOR_TOL = 1.05, ANCHOR_AHEAD = 8, HOLD_MS = 150;
+const FOLLOW_TOL = 0.9, ANCHOR_TOL = 1.05, ANCHOR_AHEAD = 8, ANCHOR_DRIFT = 3.5, HOLD_MS = 150;
 // opts.shift: the key to show the berries in before the first note (semitones from the written
 // key, see startShift). The first held note then sets the key from what was really sung.
 function makeFollower(notes, opts = {}) {
@@ -143,7 +143,7 @@ function makeFollower(notes, opts = {}) {
             const offs = R.map((r, k) => r.m - notes[j + k].midi);
             const sh = offs[0] + [0, ...offs.slice(1).map((o) => fold(o - offs[0]))].sort((x, y) => x - y)[1]; // median, octave-safe
             const err = Math.max(...offs.map((o) => Math.abs(fold(o - sh))));
-            if (Math.abs(fold(sh - f.shift)) > 1.5) continue; // a singer's key drifts, it does not jump
+            if (Math.abs(fold(sh - f.shift)) > ANCHOR_DRIFT) continue; // a singer’s key drifts (live: up to 3 semitones by the last phrase), it does not jump further
             if (err <= ANCHOR_TOL && (!best || err < best.err - 0.05 || (Math.abs(err - best.err) <= 0.05 && Math.abs(j - f.ptr) < Math.abs(best.j - f.ptr)))) best = { j, sh, err };
         }
         if (!best) return false;
@@ -186,9 +186,15 @@ function makeFollower(notes, opts = {}) {
         return Math.max(0.5, Math.min(2.2, r[Math.floor(r.length / 2)]));
     };
     // Where note i sits for this singer: in their key, in the octave nearest `near`.
+    // The whole melody moves by one octave, never note by note: an octave leap ("happy birth-DAY dear")
+    // must stay a leap up, not fold down to the bottom of the screen.
+    const lo = Math.min(...notes.map((n) => n.midi)), hi = Math.max(...notes.map((n) => n.midi));
+    const sh = (near) => f.shift ?? f.preset ?? (near != null ? near - notes[f.ptr < notes.length ? f.ptr : 0].midi : 0);
+    f.centre = (near) => (lo + hi) / 2 + sh(near) - (near == null ? 0 : 12 * Math.round(((lo + hi) / 2 + sh(near) - near) / 12));
+    f.span = hi - lo;
     f.at = (i, near) => {
-        const m = notes[i].midi + (f.shift ?? f.preset ?? (near != null ? near - notes[f.ptr < notes.length ? f.ptr : 0].midi : 0));
-        return near == null ? m : m - 12 * Math.round((m - near) / 12);
+        const m = notes[i].midi + sh(near);
+        return near == null ? m : m - 12 * Math.round(((lo + hi) / 2 + sh(near) - near) / 12);
     };
     // The key the berries are in now, in whole semitones from the written key.
     f.key = () => (f.shift ?? f.preset) == null ? null : Math.round(f.shift ?? f.preset);

@@ -282,6 +282,8 @@ Write a short, warm, concrete plan in plain English for someone who is not a mus
 - If the last plan has a review, say honestly whether it helped and adjust: keep what worked, change what did not.
 - Plan 3 to 5 sessions of about 10 to 15 minutes, using only the exercise ids listed in the digest. In "how", give one practical cue the singer can feel or hear, not a score.
 - Pick the focus metric that best shows progress on your main advice.
+- Breath depth is how many times deeper than a quiet breath (for example 1.4×), never seconds. A measured 0 means "no data": never report it.
+- Describe exercises as they are: Kite is slow breathing along a path (in, then a longer out, no breath hold); Dandelion is blown and Sailboat is a long "sss" hiss, neither is sung.
 - No medical claims. Kind and encouraging, never vague. Keep every text field to one or two sentences.`;
 
 module.exports = { digest, offlineCoach, review, reviewText, cleanPlan, firstSentence, keyNumber, shortModel, trail, METRICS, EXERCISES, EX_NAME, EXPERIMENTS, PLAN_SCHEMA, SYSTEM };

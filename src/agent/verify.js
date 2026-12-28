@@ -66,6 +66,16 @@ const SPAN = /\b(?:weeks?|months?|years?)\b/i;
  * results: the tool results the model saw. context: { hasLastPlan, verdict } from the digest.
  * Returns { ok, problems: [{ field, kind, detail }] }.
  */
+// Breath depth is a ratio to your quiet breath, never seconds ("a deeper breath (1.9 seconds)" was seen live).
+const DEPTH_SECONDS = /\b(?:depth|deep(?:er|est)?)\b[^.;]{0,60}?\b\d+(?:[.,]\d+)?\s*(?:s|secs?|seconds?)\b/i;
+// A measured zero ("wobble at 0 cents") is almost always a missing value, not a perfect result.
+const ZERO_READING = /(?<![\d.])0(?:[.,]0+)?\s*(?:cents?|¢|seconds?|secs?|s)\b/i;
+// What each exercise really asks for: an instruction it does not have confuses the singer.
+const EX_FORBID = {
+    calm: { re: /\bhold(?:ing)?\b[^.]{0,30}\b(?:breath|seconds?|s)\b|\bhold for\b/i, why: 'the kite path has no breath hold: slow in, longer out' },
+    dandelion: { re: /\bsing(?:ing)?\b/i, why: 'the dandelion is blown, not sung' },
+    sail: { re: /\bsing(?:ing)?\b/i, why: 'the sailboat is a long "sss" hiss, not singing' },
+};
 function verifyPlan(plan, results, context = {}, { strict = true, level = strict ? 3 : 1 } = {}) {
     const v3 = level >= 3;
     const problems = [];
@@ -104,6 +114,17 @@ function verifyPlan(plan, results, context = {}, { strict = true, level = strict
         const voice = strict ? raw.replace(QUOTED, ' ') : raw;
         if (FIRST.test(voice)) add(field, 'first-person', voice.match(FIRST)[0]);
     }
+    // v3: meaning checks. A number can come from the data and still be said wrong.
+    if (v3) for (const [field, raw] of TEXT_FIELDS(plan)) {
+        if (typeof raw !== 'string' || !raw) continue;
+        const dm = raw.match(DEPTH_SECONDS);
+        if (dm) add(field, 'unit-meaning', dm[0]);
+        if (!/\.how$/.test(field)) { const z = raw.match(ZERO_READING); if (z) add(field, 'zero-reading', z[0]); }
+    }
+    if (v3) for (const [i, s] of (plan.sessions || []).entries()) for (const [j, e] of (s.exercises || []).entries()) {
+        const rule = EX_FORBID[e.exercise], how = String(e.how || '');
+        if (rule && rule.re.test(how)) add(`sessions[${i}].exercises[${j}].how`, 'exercise-mismatch', `${EX_NAME[e.exercise]}: ${rule.why}`);
+    }
     for (const [i, s] of (plan.sessions || []).entries()) for (const [j, e] of (s.exercises || []).entries()) {
         if (!EXERCISES.includes(e.exercise)) add(`sessions[${i}].exercises[${j}]`, 'exercise', String(e.exercise));
         if (!(e.minutes >= 1 && e.minutes <= 20)) add(`sessions[${i}].exercises[${j}]`, 'minutes', String(e.minutes));
@@ -131,6 +152,9 @@ const FIX = {
     'first-person': (d) => `"${d}": speak to the singer as "you"; never "I", "we" or "my"`,
     'no-last-plan': () => 'there was no earlier plan: leave "review" empty and do not mention a last or previous plan',
     'verdict-flipped': (d) => `the review contradicts the measured verdict (${d})`,
+    'unit-meaning': (d) => `"${d}": breath depth is how many times deeper than a quiet breath (×), never seconds; use the depth number from the tools or say "deeper" without a number`,
+    'zero-reading': (d) => `"${d}": a zero is a missing measurement, not a perfect one; leave that number out`,
+    'exercise-mismatch': (d) => `${d}; describe only what the exercise really asks for`,
     count: (d) => `${d}`, exercise: (d) => `unknown exercise "${d}": use only the listed ids`, minutes: (d) => `minutes ${d}: use 2 to 8`, metric: (d) => `unknown focus metric "${d}"`,
     shape: () => 'the answer was not valid plan JSON',
 };

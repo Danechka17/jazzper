@@ -241,3 +241,16 @@ test('v3 verifier: numbers in key names, unit numbers in the app\'s text, instru
     assert.deepStrictEqual(kinds({ summary: 'The plan has two sessions on air.' }, 3), []);
     assert.deepStrictEqual(kinds({ summary: 'Your notes improved by 99 cents.' }, 3), ['number'], 'claims still need data');
 });
+
+test('v3 meaning checks: depth in seconds, a measured zero, an instruction the exercise does not have', () => {
+    const { verifyPlan } = require('../src/agent/verify');
+    const base = (over) => ({ summary: 'Good work.', focus: { metric: 'hold', reason: 'Long notes.' }, review: '',
+        sessions: [0, 1, 2].map(() => ({ title: 'Practice', exercises: [{ exercise: 'note', minutes: 4, how: 'Sing long notes.' }, { exercise: 'calm', minutes: 2, how: 'Follow the kite path.' }] })),
+        patterns: [], experiment: { preset: 'none', why: '' }, ...over });
+    const kinds = (p) => verifyPlan(p, [{ depth: 1.9, wobble: 0 }], {}).problems.map((x) => x.kind);
+    assert.ok(kinds(base({ patterns: [{ title: 'Breath', evidence: 'A deeper breath before the note (1.9 seconds) helps.', why: '' }] })).includes('unit-meaning'));
+    assert.ok(kinds(base({ patterns: [{ title: 'Steady', evidence: 'Wobble at 0 cents on recent days.', why: '' }] })).includes('zero-reading'));
+    const hold = base(); hold.sessions[0].exercises[1].how = 'Inhale slowly, hold for 2 seconds, exhale slowly.';
+    assert.ok(kinds(hold).includes('exercise-mismatch'));
+    assert.deepEqual(kinds(base()).filter((k) => ['unit-meaning', 'zero-reading', 'exercise-mismatch'].includes(k)), []);
+});
