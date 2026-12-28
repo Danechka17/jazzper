@@ -217,7 +217,7 @@ function voiceCentre(data = {}) {
         const f = s.audio.filter((p) => p.f0 > 50 && p.f0 < 1500).map((p) => hzToMidi(p.f0));
         if (f.length >= 20) vals.push(med(f));
     }
-    for (const a of (data.attempts || []).filter((x) => x.result?.ok && Number.isFinite(x.result.targetMidi)).slice(-12)) vals.push(a.result.targetMidi);
+    for (const a of (data.attempts || []).filter((x) => x.result?.ok && x.result.targetMidi >= 28 && x.result.targetMidi <= 88).slice(-12)) vals.push(a.result.targetMidi);
     if (vals.length) return { midi: med(vals), from: 'recent' };
     return { midi: DEFAULT_CENTRE, from: 'default' };
 }

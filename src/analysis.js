@@ -135,7 +135,11 @@ function pitchMetrics(audio, onset, offset, targetMidi, { driftCents = 25, holdM
     if (voiced.length < 10) return null;
     // Octave errors: a pitch tracker sometimes jumps exactly an octave. Fold any frame
     // that is more than 7 semitones from the phrase median back by whole octaves.
-    const raw = voiced.map((p) => centsOff(p.f0, targetMidi));
+    const raw0 = voiced.map((p) => centsOff(p.f0, targetMidi));
+    // A chosen note counts in any octave (a low voice sings the A3 on screen as A2): the whole take
+    // is moved by the octaves between its median and the note. Not for "Auto" (no note was aimed at).
+    const octave = fixedTarget ? Math.round(median(raw0) / 1200) : 0;
+    const raw = octave ? raw0.map((c) => c - 1200 * octave) : raw0;
     const mid = median(raw);
     const cents = raw.map((c) => (Math.abs(c - mid) > 700 ? c - 1200 * Math.round((c - mid) / 1200) : c));
     const sm = rollingMedian(cents, 9).map((v, i) => ({ t: voiced[i].t, v }));
@@ -198,6 +202,7 @@ function pitchMetrics(audio, onset, offset, targetMidi, { driftCents = 25, holdM
     const vib = vibrato(voiced.map((p, i) => ({ t: p.t, v: cents[i] })).filter((p) => !drift || p.t < drift.t));
     return {
         vibrato: vib,
+        octave,                                   // whole octaves between the note sung and the note asked (0 = the same octave)
         oneNote: spread <= 150,                   // false: the pitch moved (glide / scale)
         spreadCents: spread,
         centsFromTarget: median(cents),          // overall tuning (negative = flat)

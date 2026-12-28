@@ -39,4 +39,8 @@ async function noteClip(take, onsetMs, inTuneS) {
     return c ? encodeWav(c, buf.sampleRate) : null;
 }
 
-module.exports = { encodeWav, clip, modelScore, goodModel, noteClip };
+// Playback speed of a kept note (sung as `kept`, `cents` away from it, say +21) for the note wanted:
+// the model must sit ON the note, not where the singer happened to be that day.
+const ownRate = (wanted, kept, cents = 0) => 2 ** ((wanted - kept) / 12 - (Number.isFinite(cents) ? cents : 0) / 1200);
+
+module.exports = { ownRate, encodeWav, clip, modelScore, goodModel, noteClip };

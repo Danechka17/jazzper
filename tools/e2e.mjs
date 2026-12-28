@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const port = 9336;
+const port = Number(process.env.E2E_PORT) || 9336;
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'jazzper-e2e-'));
 // The Electron binary itself (not the npx wrapper), so killing it at the end closes the window.
 const electron = createRequire(path.join(root, 'package.json'))('electron');

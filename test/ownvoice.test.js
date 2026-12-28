@@ -26,3 +26,10 @@ test('a good model note: long, in tune, steady', () => {
     assert.ok(!goodModel(r({ inTuneS: 2 })));
     assert.ok(modelScore(r({ inTuneS: 8 }).result ? r() : r({ inTuneS: 8 })) > modelScore(r()));
 });
+
+test('ownRate: a note kept 21 cents sharp is played back on the note; another note shifts by semitones', () => {
+    const { ownRate } = require('../src/ownvoice');
+    assert.ok(Math.abs(1200 * Math.log2(ownRate(44, 44, 21)) + 21) < 1e-9);
+    assert.ok(Math.abs(ownRate(46, 44, 0) - 2 ** (2 / 12)) < 1e-12);
+    assert.equal(ownRate(44, 44, undefined), 1);
+});

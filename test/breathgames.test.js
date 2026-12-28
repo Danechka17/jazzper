@@ -111,3 +111,16 @@ test('dandelion level: the game asks for more after clear heads, keeps the level
     assert.equal(roundStars('dandelion', { sec: 6, full: 8 }), 2);
     assert.equal(roundStars('dandelion', { sec: 6 }), 3); // old rounds without a target: 6 s
 });
+
+test('a sound under 1 s is a false start: the round is not used up, the next real blow counts', () => {
+    for (const kind of ['sail', 'dandelion']) {
+        const g = play(kind, (g, t) => {
+            if (g.phase !== 'hiss' && g.phase !== 'out') return quiet;
+            const el = t - g.phaseStart;
+            const click = g.round === 1 && el > 800 && el < 1200, blow = el > 2500 && el < (kind === 'sail' ? 9000 : 8000);
+            return click || (blow && g.round === 1) || (g.round !== 1 && el > 600 && el < 7000) ? { db: -32, f0: null } : quiet;
+        });
+        assert.equal(g.rounds.length, kind === 'sail' ? 3 : 5);
+        assert.ok(g.rounds.every((r) => r.sec >= 1 && !r.unheard), `${kind} ${JSON.stringify(g.rounds)}`);
+    }
+});

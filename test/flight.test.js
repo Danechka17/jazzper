@@ -112,3 +112,19 @@ test('berries: the melody moves by whole octaves, so an octave leap stays a leap
     assert.strictEqual(f.span, 12);
     assert.strictEqual(f.centre(null), 61);
 });
+
+// Long Flight: a chosen note counts in any octave (a low voice sings the on-screen A3 as A2).
+test('pitchMetrics: a note sung an octave low still counts as in tune on the chosen note', () => {
+    const { analyseAttempt } = require('../src/analysis.js');
+    const hz = (m) => 440 * Math.pow(2, (m - 69) / 12);
+    const audio = [];
+    for (let t = 0; t <= 6000; t += 20) audio.push({ t, f0: t < 400 ? null : hz(45 + 0.1 * Math.sin(t / 150)), db: -20 });
+    const att = { audio, targetMidi: 57, band: 50, chest: [], abdomen: [], pulse: [], liveOnset: 400, liveOffset: 6000 };
+    const r = analyseAttempt(att, null);
+    assert.ok(r.ok);
+    assert.equal(r.pitch.octave, -1);
+    assert.ok(r.pitch.inTuneS > 5, `inTuneS ${r.pitch.inTuneS}`);
+    assert.ok(Math.abs(r.pitch.startCents) < 30);
+    // Auto: no octave shift
+    assert.equal(analyseAttempt({ ...att, targetMidi: null }, null).pitch.octave, 0);
+});

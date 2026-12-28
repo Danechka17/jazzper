@@ -53,3 +53,20 @@ test('bonus levels after 8: the fake singer lands them too, and they differ', ()
     assert.notDeepEqual(a.segs, b.segs);
     for (const lv of [a, b, bonusLevel(14)]) assert.ok(fly(lv, (v, t) => v.fake(t)).landed, JSON.stringify(lv));
 });
+
+test('landing: a breathy sagging fade-out and a stop up to 1 s after the nest still land (real tester stopped at 3.0-3.8 s on a 3 s level)', () => {
+    const lv = LEVELS[0], note = 0;
+    const sing = (stopAfter, tailCents) => fly(lv, (v, t) => {
+        if (v.phase === 'fly') {
+            const s = (t - v.flyAt) / 1000;
+            if (s >= stopAfter) return { db: -65, f0: null };
+            const tail = stopAfter - s < 0.15 ? tailCents * (1 - (stopAfter - s) / 0.15) : 0;
+            return { db: -25, f0: hz(57 + note + tail / 100) };
+        }
+        return v.fake(t);
+    });
+    assert.ok(sing(3.0, -150).landed, 'fade-out sag must not decide the height');
+    assert.ok(sing(3.8, 0).landed, 'stopping 0.8 s late');
+    assert.ok(!sing(4.5, 0).landed, 'much too late');
+    assert.ok(!sing(1.5, 0).landed, 'much too early');
+});

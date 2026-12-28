@@ -15,9 +15,9 @@ class FakeSDK {
             const now = Date.now(), pts = [], low = [];
             for (let t = now - 100; t < now; t += 33) {
                 const s = (t - t0) / 1000;
-                const v = 0.5 * Math.sin(2 * Math.PI * s / 4) + (s < 3 ? 4 * Math.exp(-s) : 0) + 0.03 * Math.sin(s * 37);
+                const v = typeof window.__vlFakeBreath === 'function' ? window.__vlFakeBreath(s, 0) : 0.5 * Math.sin(2 * Math.PI * s / 4) + (s < 3 ? 4 * Math.exp(-s) : 0) + 0.03 * Math.sin(s * 37);
                 pts.push({ timestamp: t * 1000, value: v, stable: now - t0 > 5000 && window.__vlFakeStable !== false });
-                if (window.__vlFakeNoWaist !== true) low.push({ timestamp: t * 1000, value: 0.8 * Math.sin(2 * Math.PI * s / 4 + 0.6), stable: now - t0 > 5000 && window.__vlFakeStable !== false });
+                if (window.__vlFakeNoWaist !== true) low.push({ timestamp: t * 1000, value: typeof window.__vlFakeBreath === 'function' ? window.__vlFakeBreath(s, 1) : 0.8 * Math.sin(2 * Math.PI * s / 4 + 0.6), stable: now - t0 > 5000 && window.__vlFakeStable !== false });
             }
             this.emit('metrics', { __decoded: true, breathing: { upperTrace: pts, lowerTrace: low, rate: [{ timestamp: now * 1000, value: 15, confidence: now - t0 > 5000 && window.__vlFakeStable !== false ? 50 : 20 }] },
                 cardio: { pulseRate: [{ timestamp: now * 1000, value: window.__vlCalmPhase === 'after' ? 68 : 72, confidence: 60 }],

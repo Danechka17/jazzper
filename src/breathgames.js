@@ -50,6 +50,7 @@ function dandelionLevelAfter(st, r) {
     if (change) run = 0;
     return { level, run, change };
 }
+const FALSE_START_S = 1; // a blow or hiss shorter than this is not a round (no star could come from it anyway)
 const ISLAND_S = 20, BUOY_S = 12;  // the sailboat reaches the buoy at 12 s of hiss and the island at 20 s
 // Slide: slower hills that grow (3, 4, 5, then 7 semitones), and a forgiving judge: within 2
 // semitones of the hill, and up to 0.6 s late or early (a voice follows a moving line a little behind).
@@ -193,6 +194,8 @@ function makeGame(o) {
                     c.n++; const wobbly = c.dbs.length > 25 && Math.abs(db - mean) > 4.5; if (wobbly) c.wob++;
                     g.wob += ((wobbly ? 1 : 0) - g.wob) * 0.05;
                 }
+                // A sound under 1 s (a cough, a click, a stray exhale) is a false start, not a round: forget it and keep listening.
+                if (!blowing && sec < FALSE_START_S * sc && t - c.from <= 15000) { Object.assign(c, { from: null, sec: 0, n: 0, wob: 0, dbs: [], camMs: 0, fallSince: null, cam: false, mic: false, lastOn: undefined }); g.wob = 0; return; }
                 const cap = kind === 'dandelion' ? 15000 : 45000;
                 if (!blowing || t - c.from > cap) endRound(t, { sec: +(Math.min(sec, cap / 1000)).toFixed(1), steady: kind === 'sail' && c.n > 20 ? +(1 - c.wob / c.n).toFixed(2) : undefined,
                     ...(kind === 'dandelion' ? { by: c.cam && c.mic ? 'both' : c.cam ? 'camera' : 'mic', inRise: c.rise != null ? +c.rise.toFixed(2) : undefined,

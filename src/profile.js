@@ -79,7 +79,7 @@ function lvl(x, cuts, lowerIsBetter) { // cuts: thresholds from best to worst
     for (let i = 0; i < cuts.length; i++) if (lowerIsBetter ? x <= cuts[i] : x >= cuts[i]) return 3 - i;
     return 0;
 }
-const semis = (c) => (c < 100 ? `${Math.round(c)} cents, about ${c < 30 ? 'a quarter' : c < 60 ? 'half' : 'most'} of a semitone` : `${(c / 100).toFixed(1)} semitones`);
+const semis = (c) => (c < 12 ? `${Math.round(c)} cent${Math.round(c) === 1 ? '' : 's'}, right on the note` : c < 100 ? `${Math.round(c)} cents, about ${c < 30 ? 'a quarter' : c < 60 ? 'half' : 'most'} of a semitone` : `${(c / 100).toFixed(1)} semitones`);
 
 function okNotes(data) { return (data.attempts || []).filter((a) => a.result?.ok && a.result.pitch); }
 

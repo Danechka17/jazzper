@@ -79,3 +79,11 @@ test('free flights (no aimed note) never make the "sings flat" habit', () => {
     const aimed = passport({ attempts: Array.from({ length: 10 }, (_, i) => mk(i, 57)) });
     assert.ok(aimed.habits.some((h) => h.id === 'flat'), JSON.stringify(aimed.habits));
 });
+
+test('passport wording: a near-zero error is not "a quarter of a semitone", and 1 cent is singular', () => {
+    const { passport } = require('../src/profile');
+    const mk = (cents) => passport({ checkups: [{ at: 'x', hear: { threshold: 40 }, match: [cents, cents, cents, cents, cents].map((c) => ({ target: 50, cents: c })), move: [] }], attempts: [], songs: [] }).skills.match.text;
+    assert.match(mk(1), /within 1 cent, right on the note/);
+    assert.match(mk(0), /within 0 cents, right on the note/);
+    assert.match(mk(20), /20 cents, about a quarter of a semitone/);
+});

@@ -23,6 +23,9 @@ const LEVELS = [
     { id: 8, name: 'Long flight', segs: [[0, 10, 0]] },
 ];
 const BERRY_TOL = 0.7, LAND_TOL = 0.9; // semitones (any octave)
+// Landing: when you STOPPED singing counts (not when the silence was noticed), within LAND_WINDOW_S of the nest;
+// your height is the middle of the last stretch you sang, without the breathy fade-out of the last 150 ms.
+const LAND_WINDOW_S = 1.0;
 // Time to find the note: the bird hovers at the sling while you search; the flight (and the clock)
 // starts once you hold the first note for FIND_HOLD_MS, or after FIND_MAX_MS anyway.
 const FIND_TOL = 0.8, FIND_HOLD_MS = 350, FIND_MAX_MS = 6000;
@@ -60,7 +63,7 @@ function valleyStars(r) {
 function makeValley(o) {
     const lv = o.level, plan = levelPlan(lv), hz = (n) => 440 * 2 ** ((o.base + n - 69) / 12);
     const v = { lv, plan, base: o.base, phase: 'preview', phaseStart: null, x: 0, y: null, trail: [], got: 0, wob: 0, wobN: 0,
-        lastVoice: null, done: false, landed: false, muteUntil: 0, t: 0 };
+        lastVoice: null, sungHist: [], done: false, landed: false, muteUntil: 0, t: 0 };
     const set = (ph, t) => { v.phase = ph; v.phaseStart = t; };
     v.feed = (t, db, f0) => {
         v.t = t;
@@ -93,7 +96,7 @@ function makeValley(o) {
                 const sung = want + fold(m - want);
                 const prev = v.y;
                 v.y = prev == null ? sung : prev + (sung - prev) * 0.35;
-                v.lastVoice = t;
+                v.lastVoice = t; v.sungHist.push({ t, y: sung }); if (v.sungHist.length > 60) v.sungHist.shift();
                 v.wobN++; if (Math.abs(sung - prev) > 0.35) v.wob++;
             }
             v.x = s;
@@ -101,8 +104,11 @@ function makeValley(o) {
             for (const b of plan.berries) if (b.state === 'ahead' && s >= b.t) { b.state = Math.abs(v.y - b.n) <= BERRY_TOL ? 'got' : 'missed'; if (b.state === 'got') { v.got++; o.sound?.(1319, 90, 0.05); } }
             const silent = v.lastVoice != null && t - v.lastVoice > 260;
             if (silent || s > plan.end + 1.6) {
-                v.landed = Math.abs(s - plan.end) <= 0.8 && Math.abs(v.y - plan.nest.n) <= LAND_TOL && silent;
-                v.landX = s; set('land', t);
+                const stopS = silent ? (v.lastVoice - v.flyAt) / 1000 : s;
+                const body = v.sungHist.filter((p) => p.t >= v.lastVoice - 700 && p.t <= v.lastVoice - 150).map((p) => p.y).sort((a, b) => a - b);
+                const height = body.length >= 3 ? body[body.length >> 1] : v.y;
+                v.landed = Math.abs(stopS - plan.end) <= LAND_WINDOW_S && Math.abs(height - plan.nest.n) <= LAND_TOL && silent;
+                v.landX = stopS; set('land', t);
                 o.sound?.(v.landed ? 784 : 330, 400, 0.1);
             }
             return;

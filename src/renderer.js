@@ -28,7 +28,7 @@ const { mountFeather } = require('./feather');
 const { setupInputs, preference, devicesFor, automaticMic, micConstraints, cameraConstraints } = require('./inputs');
 const { fmt, sgn, ICON, icon, ND, stat, tuneWord, spreadWord, steadyWord, breathSize, camWord, moveWord } = require('./words');
 const { setKeep, keepStart, keepStop, stopKeepCamera, recStart, recStop, listenBtn, wireListen, stopListening, takeBlob } = require('./listen');
-const { modelScore, goodModel, noteClip } = require('./ownvoice');
+const { modelScore, goodModel, noteClip, ownRate } = require('./ownvoice');
 const { drawBird, drawFlag, drawNotes, feetBelow } = require('./bird');
 
 const $ = (id) => document.getElementById(id);
@@ -721,6 +721,11 @@ function noteGuide(now) {
                 : 'You hear the note first. Sing it on “ah”; if you start off, slide until the rings turn green. Two seconds on the note pass the step. ') + bw);
     }
     if (mode === 'singing') {
+        // One note: off the note for a while: which way to slide, and which note this is (a semitone off is easy to miss by ear).
+        if (L.target != null && L.cents != null && Math.abs(L.cents) > (L.half || 30) && Math.abs(L.cents) <= 700 && now - modeInfo.onset > 1500 && !L.tiredAt) {
+            const here = midiName(L.target + Math.round(L.cents / 100)), nm = midiName(L.target);
+            return setCoach(L.cents < 0 ? 'A little higher…' : 'A little lower…', 'warn', here === nm ? `Almost on ${nm}: slide a touch ${L.cents < 0 ? 'up' : 'down'}.` : `You are on ${here}. Slide slowly to ${nm}: finding it late still counts.`);
+        }
         if (L.beatAt && now - L.beatAt < 3000) return setCoach('New record!', 'go', 'Keep going if it still feels easy.');
         if (L.tiredAt) return setCoach('Air running low: end the note gently', 'warn', 'Your voice is fading. No squeezing.');
         return setCoach('Hold it steady, as long as it feels easy', 'go', 'The note ends by itself when you stop.');
@@ -981,8 +986,8 @@ function refreshButtons() {
         for (const b of document.querySelectorAll('.pick')) { b.classList.toggle('on', b.dataset.task === noteTask); b.setAttribute('aria-checked', String(b.dataset.task === noteTask)); }
         $('pick-note').hidden = noteTask === 'free';
         $('pick-note-k').textContent = noteTask === 'stairs' ? 'Start on' : 'Note';
-        const base = $('target').value === 'auto' ? suggestedNote() : Number($('target').value);
-        $('pick-note-hint').textContent = noteTask === 'stairs' ? `${STAIRS.map((d) => midiName(base + d)).join(' ')} · you hear each note first` : 'headphones help when you listen while singing';
+        const base = pickedNote() ?? suggestedNote();
+        $('pick-note-hint').textContent = noteTask === 'stairs' ? `${STAIRS.map((d) => midiName(base + d)).join(' ')} · you hear each note first` : 'any octave counts · headphones help when you listen while singing';
     }
     if (view === 'note') $('band-line').innerHTML = `${icon('target')} In-tune zone: <b>${bandName()}</b> <span class="muted">${data.band > 30 ? '· it gets finer as your notes get longer' : '· the finest level'}</span>`;
     $('ex-block').hidden = !exp;
@@ -1702,7 +1707,7 @@ async function playOwn(midi, ms, exact = false) {
     let u = ownUrl.get(m);
     if (!u) { const b = await window.vocalLab.voiceRead(m); if (!b) return false; u = URL.createObjectURL(new Blob([b], { type: 'audio/wav' })); ownUrl.set(m, u); }
     const a = new Audio(u);
-    a.preservesPitch = false; a.playbackRate = 2 ** ((midi - m) / 12); // a nearby note: your voice, a little higher or lower
+    a.preservesPitch = false; a.playbackRate = ownRate(midi, m, ownNotes.get(m)?.cents); // a nearby note: your voice, a little higher or lower
     a.play().catch(() => {});
     if (ms) setTimeout(() => { a.pause(); }, ms);
     return true;
@@ -2619,8 +2624,16 @@ function startAttempt() {
     if (exp?.preset === 'ownvoice' && tgt != null) { modeInfo.muteUntil = Date.now() + 1600; setTimeout(() => (expCond() === 'A' ? hearNote(tgt, 1200) : tone(midiToHz(tgt), 1200)), 150); }
 }
 // The note to sing: none for a free flight; the chosen one; on the stairs, the current step.
+// The note chosen in the picker: null for Auto. A value the list cannot show reads as '' (Number('') is 0,
+// the lowest MIDI note, which nobody can sing), so it falls back to the suggested note.
+function pickedNote() {
+    const v = $('target').value;
+    if (v === 'auto') return null;
+    const n = Number(v);
+    return v !== '' && Number.isFinite(n) && n > 0 ? n : suggestedNote();
+}
 function currentTarget() {
-    const sel = $('target').value === 'auto' ? null : Number($('target').value);
+    const sel = pickedNote();
     if (exp?.preset === 'ownvoice') return exp.target;
     if (view !== 'note' || exp || series) return sel;
     if (noteTask === 'free') return null;
@@ -2629,8 +2642,9 @@ function currentTarget() {
 }
 // A comfortable note to suggest: the middle of your recent notes (A3 before there are any).
 function suggestedNote() {
-    const ms = data.attempts.filter((a) => a.result.ok && a.result.targetMidi != null).slice(-12).map((a) => a.result.targetMidi);
-    return ms.length ? [...ms].sort((a, b) => a - b)[ms.length >> 1] : 57;
+    const ms = data.attempts.filter((a) => a.result.ok && a.result.targetMidi >= 28 && a.result.targetMidi <= 88).slice(-12).map((a) => a.result.targetMidi);
+    // No takes yet: where this voice sings (check-up, songs), else A3.
+    return ms.length ? Math.round([...ms].sort((a, b) => a - b)[ms.length >> 1]) : Math.min(88, Math.max(28, Math.round(voiceCentre(data).midi)));
 }
 
 function stopAttempt() {
@@ -2641,7 +2655,7 @@ const STAIR_TONE_MS = 2800; // the stairs' reference note: long enough to listen
 const STAIR_PASS_S = 2; // seconds on the note (in any order) that pass a step of the stairs
 function startListening() {
     listening = true; flash = null; sessionNotes = []; sessionFlights = []; runView = null; hop = null;
-    stairs = view === 'note' && noteTask === 'stairs' ? { base: $('target').value === 'auto' ? suggestedNote() : Number($('target').value), i: 0 } : null;
+    stairs = view === 'note' && noteTask === 'stairs' ? { base: pickedNote() ?? suggestedNote(), i: 0 } : null;
     startAttempt();
 }
 function pauseListening() {
@@ -2848,7 +2862,9 @@ function tick(now, voiced, hz = null) {
             }
             data.calib = { ...c, at: Date.now() };
             store.save(data);
-            for (const a of data.attempts) a.result = analyseAttempt(a, a.calib || data.calib);
+            // A target of 0 was never chosen: the note picker once read an empty value as 0 for voices below G2. Such takes are read as Auto.
+    for (const a of data.attempts) if (a.targetMidi === 0) a.targetMidi = null;
+    for (const a of data.attempts) a.result = analyseAttempt(a, a.calib || data.calib);
     for (const sg of data.songs || []) reanalyseSong(sg);
             renderAttempts();
             showError('');
@@ -2975,6 +2991,12 @@ function noteTick(now, hz) {
 // the target (or, with "any note", of the pitch it settled on); 0.4 s outside ends "in tune".
 function trackLive(now, hz) {
     const L = modeInfo.live, f0 = hz || null, el = now - modeInfo.onset;
+    // A chosen note counts in any octave: the ring height and band follow the octave being sung (the median of the last frames).
+    if (L.target != null && f0) {
+        L.base = L.base ?? L.refHz;
+        (L.oks = L.oks || []).push(Math.round(Math.log2(f0 / L.base))); if (L.oks.length > 25) L.oks.shift();
+        L.refHz = L.base * Math.pow(2, [...L.oks].sort((a, b) => a - b)[L.oks.length >> 1]);
+    }
     // Rings: one for each second of the note that was mostly on the pitch. A miss does not end the
     // flight: rings keep coming while you sing, and finding the note late still counts.
     if (L.refHz != null || el >= 700) {
@@ -3055,7 +3077,7 @@ function finishAttempt(endAt = null) {
         // Keep this note on the live graph, against its own in-tune band (as in its result).
         const r = att.result;
         if (r.ok && r.targetMidi != null) {
-            const refHz = midiToHz(r.targetMidi) * (att.targetMidi == null && r.pitch ? Math.pow(2, r.pitch.startCents / 1200) : 1);
+            const refHz = midiToHz(r.targetMidi) * (att.targetMidi == null && r.pitch ? Math.pow(2, r.pitch.startCents / 1200) : Math.pow(2, r.pitch?.octave || 0));
             sessionNotes.push({ id: att.id, t0: r.onset, t1: r.offset, refHz, half: att.band ?? 30, label: `${fmt(inTune(att))} s` });
             if (sessionNotes.length > 8) sessionNotes.shift();
         }
@@ -3127,7 +3149,7 @@ function tuneStory(att) {
     if (!p) return '';
     const target = att.targetMidi != null;
     if (!p.lostCause) return `<b class="ok-text">in tune to the end ✓</b>`;
-    if (p.lostCause === 'start') return target ? `<b class="warn-text">off ${midiName(r.targetMidi)} from the start</b> (${sgn(p.startCents)}¢): the note itself, not the breath`
+    if (p.lostCause === 'start') return target ? `<b class="warn-text">off ${midiName(r.targetMidi)} from the start</b> (${sgn(p.startCents)}¢${Math.abs(p.startCents) >= 70 ? `, you sang ${midiName(r.targetMidi + Math.round(p.startCents / 100))}` : ''}): the note itself, not the breath`
         : '<b class="warn-text">the pitch moved away right after the start</b>: the note itself, not the breath';
     const at = `went ${p.lostDir} at ${fmt(p.inTuneS)} s`;
     if (p.lostCause === 'late') {
@@ -3157,7 +3179,7 @@ function causeAdvice(att) {
     if (!p.lostCause) return { cause: 'You stayed in tune until you stopped ✓', tip: bw?.v === 'below' ? 'To go longer, take a fuller breath before the note.' : 'Keep the same breath and try to hold the note a little longer.' };
     if (p.lostCause === 'start' && tgt && (p.onNoteS ?? 0) >= 1 && p.foundAtS != null) return { cause: `You found ${midiName(r.targetMidi)} after ${fmt(p.foundAtS)} s and were on it for ${fmt(p.onNoteS)} s in all. Stars count the time in tune from the start, so the next win is landing on it right away.`, tip: 'Hum the note quietly first, then start the “ah” on that same pitch.' };
     if (p.lostCause === 'start') return tgt
-        ? { cause: `The note was off ${midiName(r.targetMidi)} from the start: that is about finding the note, not the breath.`, tip: 'Hum the note quietly first, then sing it.' }
+        ? { cause: `The note was off ${midiName(r.targetMidi)} from the start${Math.abs(p.startCents) >= 70 ? ` (you sang ${midiName(r.targetMidi + Math.round(p.startCents / 100))})` : ''}: that is about finding the note, not the breath.`, tip: 'Hum the note quietly first, then sing it.' }
         : { cause: 'The pitch moved away right after the start: that is about the note, not the breath.', tip: 'Start a little softer and let the note settle before you hold it.' };
     const dir = p.lostDir === 'flat' ? 'slipped low' : p.lostDir === 'sharp' ? 'crept up' : 'moved off';
     if (p.lostCause === 'late') return { cause: `Your voice ${dir} at ${fmt(p.inTuneS)} s, near the end: most likely the air was running out${bw?.v === 'below' ? ', after a smaller breath than before your best notes' : ''}.`, tip: 'Take a slightly deeper breath before the note, and let it out slowly.' };
@@ -3183,7 +3205,7 @@ function renderResult(att, fresh = false) {
         if (bs && inTune(att) - inTune(bs) >= 0.3) celebrate('New best!', `${fmt(inTune(att))} s in tune on ${groupName(att)}`);
     }
     const r = att.result;
-    const head = `<div class="r-sub muted">Long Flight · ${r.targetMidi != null ? (att.targetMidi != null ? midiName(r.targetMidi) : `any note (${midiName(r.targetMidi)})`) : 'any note'} · take ${no(att)} · ${whenText(att.createdAt)}</div>`;
+    const head = `<div class="r-sub muted">Long Flight · ${r.targetMidi != null ? (att.targetMidi != null ? midiName(r.targetMidi) + (r.pitch?.octave ? ` (sung ${Math.abs(r.pitch.octave) > 1 ? Math.abs(r.pitch.octave) + ' octaves' : 'an octave'} ${r.pitch.octave < 0 ? 'lower' : 'higher'})` : '') : `any note (${midiName(r.targetMidi)})`) : 'any note'} · take ${no(att)} · ${whenText(att.createdAt)}</div>`;
     if (!r.ok) { showResult('att', `<div class="r-head"><div class="r-big small">No long note found</div>${head}</div><div class="r-tip"><b>Next time:</b> breathe in, then sing one steady “ah” for at least 2 seconds.</div>`); return; }
     const p = r.pitch, b = r.breath, pu = r.pulse;
     const cam = r.camera || { status: 'unknown' };
@@ -3740,7 +3762,8 @@ function frame() {
 function fillTargets() {
     const sel = $('target');
     sel.innerHTML = '<option value="auto">Auto (nearest note)</option>';
-    for (let m = 43; m <= 84; m++) sel.innerHTML += `<option value="${m}">${midiName(m)}</option>`;
+    for (let m = 28; m <= 88; m++)   // E1 to E6: low basses (F2 is a common comfortable note) to high sopranos
+        sel.innerHTML += `<option value="${m}">${midiName(m)}</option>`;
 }
 
 function exportData() {
@@ -3777,6 +3800,8 @@ async function init() {
     loadOwn();
     standing = !!config.standing;
     // Re-run the analysis on stored raw curves so improvements apply to old attempts too.
+    // A target of 0 was never chosen: the note picker once read an empty value as 0 for voices below G2. Such takes are read as Auto.
+    for (const a of data.attempts) if (a.targetMidi === 0) a.targetMidi = null;
     for (const a of data.attempts) a.result = analyseAttempt(a, a.calib || data.calib);
     for (const sg of data.songs || []) reanalyseSong(sg);
     fillTargets();
@@ -3792,7 +3817,7 @@ async function init() {
     $('target').addEventListener('change', () => refreshButtons());
     $('song-hear-b').onclick = () => { $('song-hear-st').textContent = ''; hearSongStart(); };
     $('hear-note').onclick = (e) => {
-        const base = $('target').value === 'auto' ? suggestedNote() : Number($('target').value);
+        const base = pickedNote() ?? suggestedNote();
         if (noteTask === 'stairs') [0, 2, 4, 5, 7].forEach((d, i) => setTimeout(() => hearNote(base + d, 420), i * 450));
         else hearNote(base, 1200);
         e.currentTarget.blur();
