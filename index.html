@@ -260,7 +260,9 @@
         </div>
         <div class="set-block">
             <b>Your data</b>
-            <p class="muted">Everything stays on this computer as numbers. No video is kept; the sound of your last few takes stays in memory so you can listen back, and is gone when you close Jazzper. Only if you turn on “Keep my best notes”, one short clip per note is kept in Jazzper’s folder on this computer.</p>
+            <p class="muted">Everything stays on this computer as numbers. No video is kept unless you turn on “Save my takes” below; the sound of your last few takes stays in memory so you can listen back, and is gone when you close Jazzper. Only if you turn on “Keep my best notes”, one short clip per note is kept in Jazzper’s folder on this computer.</p>
+            <label class="check keep-opt"><input type="checkbox" id="set-keep"> Save my takes (sound and camera video) on this computer</label>
+            <div class="row-btns keep-opt"><button id="btn-takes" class="ghost"><span class="lbl">Open my saved takes</span></button> <span id="keep-status" class="muted small"></span></div>
             <div class="row-btns">
                 <button id="btn-export" class="ghost"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 20h14"/></svg><span class="lbl">Export my data</span></button>
                 <button id="btn-delete" class="ghost danger"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 7V4h4v3M6.5 7l1 13h9l1-13"/></svg><span class="lbl">Delete all my data</span></button>
@@ -280,7 +282,7 @@
     <div class="modal-box">
         <h2>Before we use your camera and microphone</h2>
         <ul>
-            <li><b>Camera</b> → the Presage SmartSpectra SDK measures your chest breathing movement, pulse and whether you are vocalising. Frames are processed <b>on this computer</b>; no video is recorded or uploaded.</li>
+            <li><b>Camera</b> → the Presage SmartSpectra SDK measures your chest breathing movement, pulse and whether you are vocalising. Frames are processed <b>on this computer</b>; no video is recorded or uploaded, unless you choose below to save your takes on this computer.</li>
             <li><b>Microphone</b> → Jazzper measures pitch and loudness in this window. To let you <b>listen back</b>, the sound of your last few takes is kept <b>in memory only</b>: it is never saved to disk or sent anywhere, and it is gone when you close Jazzper. Only the numbers (pitch, level) are saved.</li>
             <li><b>What is saved</b>: your attempts as numbers (pitch curve, breathing curve, pulse) in this app's local storage. Export or delete them any time.</li>
             <li><b>What leaves the computer</b>: the SDK checks your Presage API key online and counts measurement time. SDK telemetry is <b>switched off</b>. No AI analysis runs unless you ask for it: the coach can send a summary of your numbers (no audio, no video, no name) to Claude, and shows it to you first. The coach can also run as a small agent with a model <b>on this computer</b>; then nothing leaves it.</li>
@@ -289,6 +291,7 @@
         </ul>
         <p class="muted">The camera runs only while the green badge says so, and you can stop it any time.</p>
         <label class="check"><input type="checkbox" id="consent-check"> I understand and want to use my camera and microphone for this.</label>
+        <label class="check keep-opt"><input type="checkbox" id="consent-keep"> Also <b>save my takes</b> on this computer: the sound and camera video of every long note and song, as files in Jazzper’s folder, so I can watch and listen later. Optional; never uploaded; change it any time in Settings.</label>
         <div class="modal-actions">
             <button id="consent-ok" class="primary" disabled>Continue</button>
         </div>
@@ -300,8 +303,9 @@
     <div class="modal-box">
         <h2>Presage API key</h2>
         <p>No key found in <code>SMARTSPECTRA_API_KEY</code> or <code>.env</code>. Paste your key from
-            physiology.presagetech.com. It is kept in memory for this session only.</p>
+            physiology.presagetech.com.</p>
         <input id="key-input" type="password" placeholder="API key" autocomplete="off">
+        <label class="check keep-key"><input type="checkbox" id="key-remember" checked> Remember it on this computer (a private file in Jazzper's folder, only you can read it)</label>
         <div class="modal-actions"><button id="key-ok" class="primary">Use key</button></div>
     </div>
 </div>
