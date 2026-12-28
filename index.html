@@ -290,9 +290,10 @@
             <li>This is a practice tool, not a medical device. Numbers describe your attempts; they do not diagnose anything.</li>
         </ul>
         <p class="muted">The camera runs only while the green badge says so, and you can stop it any time.</p>
-        <label class="check"><input type="checkbox" id="consent-check"> I understand and want to use my camera and microphone for this.</label>
-        <label class="check keep-opt"><input type="checkbox" id="consent-keep"> Also <b>save my takes</b> on this computer: the sound and camera video of every long note and song, as files in Jazzper’s folder, so I can watch and listen later. Optional; never uploaded; change it any time in Settings.</label>
+        <label class="check"><input type="checkbox" id="consent-check"> <span>I understand and want to use my camera and microphone for this.</span></label>
+        <label class="check keep-opt"><input type="checkbox" id="consent-keep"> <span>Also <b>save my takes</b> on this computer: the sound and camera video of every long note and song, as files in Jazzper’s folder, so I can watch and listen later. Optional; never uploaded; change it any time in Settings.</span></label>
         <div class="modal-actions">
+            <span id="consent-need" class="muted">Tick the first box to continue.</span>
             <button id="consent-ok" class="primary" disabled>Continue</button>
         </div>
     </div>
