@@ -93,7 +93,16 @@ ipcMain.handle('vocal-lab:api-key', () => findApiKey());
 ipcMain.handle('vocal-lab:api-key-save', (e, k) => {
     const key = String(k || '').trim();
     if (!/^[\w.-]{8,200}$/.test(key)) return false;
-    try { fs.writeFileSync(path.join(app.getPath('userData'), '.env'), `SMARTSPECTRA_API_KEY=${key}\n`, { mode: 0o600 }); return true; } catch { return false; }
+    // Keep any other line already there (a Claude key, a Sentry DSN): replace only this one.
+    const file = path.join(app.getPath('userData'), '.env');
+    try {
+        let lines = [];
+        try { lines = fs.readFileSync(file, 'utf8').split(/\r?\n/).filter((l) => l.trim() && !/^\s*(export\s+)?SMARTSPECTRA_API_KEY\s*=/.test(l)); } catch { /* first time */ }
+        fs.mkdirSync(path.dirname(file), { recursive: true });
+        fs.writeFileSync(file, [...lines, `SMARTSPECTRA_API_KEY=${key}`].join('\n') + '\n', { mode: 0o600 });
+        fs.chmodSync(file, 0o600); // also when the file was there before with wider rights
+        return true;
+    } catch { return false; }
 });
 // "Sing like yourself": your best notes, kept (only after you agree) as short WAV files in this
 // computer's Jazzper folder, one per note. Never uploaded. Deleted from My voice or with all data.

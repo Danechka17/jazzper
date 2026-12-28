@@ -218,7 +218,8 @@ function drawProgress(canvas, items, { focusName = '' } = {}) {
     ctx.textAlign = 'center';
     const step = Math.max(1, Math.ceil(items.length / 12));
     // Sample takes (web demo) are labelled s1, s2…; a thin line marks where your own takes begin.
-    items.forEach((it, k) => { if (k % step === 0 || k === items.length - 1) ctx.fillText(`${it.sample ? 's' : '#'}${it.n}`, X(k), h - 6); });
+    const lastK = items.length - 1; // the last label always shows; a regular one too close to it is skipped
+    items.forEach((it, k) => { if (k === lastK || (k % step === 0 && lastK - k >= Math.max(2, step * 0.6))) ctx.fillText(`${it.sample ? 's' : '#'}${it.n}`, X(k), h - 6); });
     const own = items.findIndex((it) => !it.sample);
     if (own > 0) {
         const x = (X(own - 1) + X(own)) / 2;
@@ -240,9 +241,14 @@ function drawProgress(canvas, items, { focusName = '' } = {}) {
         }
         lastX = X(k);
     });
-    if (started) { ctx.lineTo(Math.max(lastX, X(items.length - 1)), Y(best)); ctx.stroke(); }
+    if (started && best > 0) { ctx.lineTo(Math.max(lastX, X(items.length - 1)), Y(best)); ctx.stroke(); } // no record yet: no line on the axis
     ctx.setLineDash([]);
-    if (started) { ctx.fillStyle = C.ink; ctx.textAlign = 'right'; ctx.fillText(`your record${focusName ? ` on ${focusName}` : ''}: ${best.toFixed(1)} s`, w - R - 4, Y(best) - 7); ctx.textAlign = 'left'; }
+    if (started && best > 0) {
+        // On a small plate, so the dots under it stay readable.
+        const txt = `your record${focusName ? ` on ${focusName}` : ''}: ${best.toFixed(1)} s`, tw = ctx.measureText(txt).width, ty = Math.max(T + 10, Y(best) - 7);
+        ctx.fillStyle = C.bg; ctx.globalAlpha = 0.85; ctx.fillRect(w - R - 8 - tw, ty - 10, tw + 8, 14); ctx.globalAlpha = 1;
+        ctx.fillStyle = C.ink; ctx.textAlign = 'right'; ctx.fillText(txt, w - R - 4, ty); ctx.textAlign = 'left';
+    }
     const hits = [];
     items.forEach((it, k) => {
         const x = X(k);

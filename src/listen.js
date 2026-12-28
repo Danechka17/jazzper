@@ -17,6 +17,7 @@ async function keepCamera() {
 }
 function stopKeepCamera() { if (camStream) { camStream.getTracks().forEach((t) => t.stop()); camStream = null; } }
 async function vStart(micStream) {
+    if (vrec && vrec.state !== 'inactive') { const old = vrec; old.onstop = null; try { old.stop(); } catch { /* already stopped */ } } // a second start drops the unfinished take
     vrec = null; vChunks = [];
     if (!keep || !keep.on() || !micStream) return;
     const g = ++vGen;

@@ -89,7 +89,7 @@ function okNotes(data) { return (data.attempts || []).filter((a) => a.result?.ok
  */
 function passport(data) {
     const cu = (data.checkups || []).at(-1) || null;
-    const notes = okNotes(data).slice(-20);
+    const notes = okNotes(data).filter((a) => a.task !== 'stairs').slice(-20); // a stairs step is judged by time on the note, not a long note
     const songs = (data.songs || []).filter((s) => s.result?.ok).slice(-4);
     const sk = {};
     // Hear

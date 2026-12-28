@@ -390,7 +390,9 @@ async function stopCamera(keepTest = false) {
     else if (mode === 'checking' || mode === 'calibrating' || mode === 'calming' || mode === 'game' || mode === 'checkup' || mode === 'valley') { if (mode === 'calming' || mode === 'game') keepStop(null); mode = 'idle'; }
     if (sdk) {
         try { await sdk.stop(); } catch { /* ignore */ }
-        try { sdk.destroy(); } catch { /* ignore */ }
+        // destroy() finishes off the JS thread (worker joins, the usage drain). Wait for it, at most 8 s: closing
+        // the window first lets its late callback land in a dead page, which aborts the whole app.
+        try { await Promise.race([Promise.resolve(sdk.destroy()).catch(() => {}), new Promise((r) => setTimeout(r, 8000))]); } catch { /* ignore */ }
         sdk = null;
     }
     sdkRunning = false;
@@ -853,11 +855,11 @@ function cancelRun() {
     if (mode === 'armed') mode = 'idle';
     else if (mode === 'singing' || mode === 'recovering') finishAttempt();
     else if (mode === 'song') finishSong();
-    else if (mode === 'calming') { keepStop(null); mode = 'idle'; window.__vlCalmPhase = null; }
-    else if (mode === 'checkup') mode = 'idle';
+    else if (mode === 'calming') { keepStop(null); mode = 'idle'; window.__vlCalmPhase = null; stickyCoach = { text: 'Stopped early, so nothing was saved', sub: 'The calm-down compares the first and the last quiet minute: it needs all 3 minutes.', cls: '' }; }
+    else if (mode === 'checkup') { mode = 'idle'; stickyCoach = { text: 'Check-up stopped, nothing was saved', sub: 'Start it again any time: it takes about 4 minutes.', cls: '' }; }
     else if (mode === 'valley') { endValleyRun(Date.now()); return; }
     else if (mode === 'game') { if (modeInfo.g?.rounds.length) { finishGame(Date.now()); return; } keepStop(null); mode = 'idle'; }
-    else if (mode === 'checking' || mode === 'calibrating' || mode === 'expPrep') mode = 'idle';
+    else if (mode === 'checking' || mode === 'calibrating' || mode === 'expPrep') { if (mode === 'checking') stickyCoach = { text: 'Stopped early, so nothing was saved', sub: '', cls: '' }; mode = 'idle'; }
     bigCue(null);
     refreshButtons();
 }
@@ -1027,7 +1029,9 @@ function refreshButtons() {
 // ---- home and progress
 const inTuneOf = (a) => a.result.pitch?.inTuneS ?? a.result.phraseS;
 function weekStats() {
-    const since = Date.now() - 7 * 86400000, days = new Set();
+    // This calendar week from Monday, as the garden under it shows (not the last 7 days).
+    const mon = new Date(); mon.setHours(0, 0, 0, 0); mon.setDate(mon.getDate() - ((mon.getDay() + 6) % 7));
+    const since = mon.getTime(), days = new Set();
     let s = 0;
     for (const a of data.attempts) { const t = Date.parse(a.createdAt); if (t >= since) { days.add(new Date(t).toDateString()); if (a.result.ok) s += a.result.phraseS; } }
     for (const g of data.songs || []) { const t = Date.parse(g.createdAt); if (t >= since) { days.add(new Date(t).toDateString()); if (g.result.ok) s += g.result.durS; } }
@@ -1448,7 +1452,7 @@ function endValleyRun(now) {
     const nests = fl.filter((f) => f.landed), last = fl.at(-1), stars = nests.reduce((x, f) => x + f.stars, 0);
     const top = Math.max(0, ...nests.map((f) => f.level));
     const early = last.flew && !last.landed && last.sec < levelById(last.level).segs.at(-1)[1] - 0.8;
-    const tip = last.landed ? 'Great run. Press Fly to go on from the next level.' : early ? 'The bird came down before the nest: keep the note going until the nest glows.' : 'Land on the nest’s note: the bird glows gold when you are on it. Take your time to find the first note.';
+    const tip = last.landed ? 'Great run. The button below goes on from the next level.' : early ? 'The bird came down before the nest: keep the note going until the nest glows.' : 'Land on the nest’s note: the bird glows gold when you are on it. Take your time to find the first note.';
     showResult('valley', [
         starsHtml(Math.min(3, Math.round(stars / Math.max(1, nests.length)))),
         `<div class="r-head"><div class="r-big">${nests.length ? `${nests.length} nest${nests.length > 1 ? 's' : ''} in a row${top ? `, up to ${levelById(top).bonus ? levelById(top).name.toLowerCase() : `level ${top}`}` : ''}` : 'No nest this time'}</div><div class="r-sub muted">Bird Valley · ${whenText(Date.now())}</div></div>`,
@@ -1566,12 +1570,36 @@ function keepPlan(plan, source, model) {
     store.save(data);
 }
 const EX_ICON = { note: 'note', song: 'music', calm: 'leaf', dandelion: 'sprout', sail: 'breath', slide: 'slope', valley: 'wave', checkup: 'target', belly: 'breath' };
-function sparkSvg(vals, verdict) {
+// Which family an exercise belongs to: the tile colour (voice, breath, ear, song).
+const EX_KIND = { note: 'voice', slide: 'voice', valley: 'voice', song: 'song', checkup: 'ear', calm: 'breath', dandelion: 'breath', sail: 'breath', belly: 'breath' };
+// A trend for the focus number: line, soft area, the last value as a dot; lower-is-better metrics draw "up" as better too.
+function sparkSvg(vals, verdict, big = false) {
     if (vals.length < 2) return '';
-    const W = 96, H = 28, lo = Math.min(...vals), hi = Math.max(...vals), k = hi > lo ? (H - 8) / (hi - lo) : 0;
-    const pts = vals.map((v, i) => [4 + i * (W - 8) / (vals.length - 1), hi > lo ? 4 + (hi - v) * k : H / 2]);
-    const [x, y] = pts.at(-1);
-    return `<svg class="co-spark ${verdict || ''}" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><polyline points="${pts.map((q) => q.map((n) => n.toFixed(1)).join(',')).join(' ')}"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.2"/></svg>`;
+    const W = big ? 300 : 96, H = big ? 70 : 28, P = big ? 6 : 4, lo = Math.min(...vals), hi = Math.max(...vals), k = hi > lo ? (H - 2 * P) / (hi - lo) : 0;
+    const pts = vals.map((v, i) => [P + i * (W - 2 * P) / (vals.length - 1), hi > lo ? P + (hi - v) * k : H / 2]);
+    const [x, y] = pts.at(-1), line = pts.map((q) => q.map((n) => n.toFixed(1)).join(',')).join(' ');
+    return `<svg class="co-spark ${verdict || ''}${big ? ' big' : ''}" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true">`
+        + (big ? `<polygon points="${P},${H} ${line} ${x.toFixed(1)},${H}"/>` : '') + `<polyline points="${line}"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${big ? 4.5 : 3.2}"/></svg>`;
+}
+// A small ring: how the plan's minutes split between voice, breath, ear and song.
+function mixRing(sessions) {
+    const by = {}; let all = 0;
+    for (const s of sessions) for (const x of s.exercises) { const k = EX_KIND[x.exercise] || 'voice'; by[k] = (by[k] || 0) + x.minutes; all += x.minutes; }
+    if (!all) return '';
+    const R = 15, C = 2 * Math.PI * R; let off = 0;
+    const arcs = ['voice', 'breath', 'ear', 'song'].filter((k) => by[k]).map((k) => { const len = C * by[k] / all, a = `<circle class="k-${k}" cx="20" cy="20" r="${R}" stroke-dasharray="${len.toFixed(2)} ${(C - len).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}"/>`; off += len; return a; }).join('');
+    const legend = ['voice', 'breath', 'ear', 'song'].filter((k) => by[k]).map((k) => `<span class="co-lg"><i class="k-${k}"></i>${({ voice: 'voice', breath: 'breath', ear: 'ear', song: 'song' })[k]} ${by[k]}′</span>`).join('');
+    return `<span class="co-mix"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><g transform="rotate(-90 20 20)">${arcs}</g><text x="20" y="24.5">${all}′</text></svg><span class="co-lgs">${legend}</span></span>`;
+}
+// The number a callout shows: a measured one with a unit ("2.2 s", "35 cents", "40%") before a bare count ("10 vs 10 notes").
+function patNumber(t) {
+    const all = [...String(t || '').matchAll(/[+−-]?\d+(?:[.,]\d+)?(?:\s*(?:→|->|to)\s*[−-]?\d+(?:[.,]\d+)?)?\s*(?:%|cents?\b|seconds?\b|s\b|bpm\b)/g)].map((m) => m[0].trim().replace(/\s+to\s+/, ' → '));
+    return (all.at(-1) || keyNumber(t)).replace(/\s*seconds?$/, ' s');
+}
+// An icon for a pattern, from what it talks about.
+function patIcon(t) {
+    const s = String(t).toLowerCase();
+    return /breath|air|inhal|belly|chest/.test(s) ? 'breath' : /pulse|heart|calm|hrv/.test(s) ? 'heart' : /wobble|shak/.test(s) ? 'wave' : /warm/.test(s) ? 'sprout' : /song|phrase/.test(s) ? 'music' : /hear|ear/.test(s) ? 'eye' : /note|pitch|cent|tune|flat|sharp/.test(s) ? 'note' : /day|week|time|often|break/.test(s) ? 'clock' : 'sparkle';
 }
 function byLine(entry) {
     if (entry.source === 'claude') return 'AI coach · Claude, with tools';
@@ -1582,33 +1610,35 @@ function planHtml(entry, reviewLine) {
     const p = entry.plan, M = METRICS[p.focus.metric];
     const r = review(data, entry), now = M.get(data), lowGood = M.better === 'down';
     const dir = r && r.verdict !== 'too-early' ? r.verdict : '';
-    const chip = dir ? `<span class="co-v ${dir}">${icon(dir === 'better' ? (lowGood ? 'down' : 'up') : dir === 'worse' ? (lowGood ? 'up' : 'down') : 'same')}${r.before} → ${r.after} ${esc(M.unit)}</span>`
-        : `<span class="co-v">${now != null ? `now ${now} ${esc(M.unit)} · ` : ''}measuring</span>`;
+    const arrow = dir === 'better' ? (lowGood ? 'down' : 'up') : dir === 'worse' ? (lowGood ? 'up' : 'down') : 'same';
     const head = firstSentence(p.summary), rest = p.summary.slice(head.length).trim();
-    const maxMin = Math.max(...p.sessions.flatMap((s) => s.exercises.map((x) => x.minutes)), 1);
+    const rv = p.review || reviewLine;
+    // 1. The glance: one focus, its number now, its trend, and whether the last plan moved it.
+    const badge = dir ? `<span class="co-v ${dir}" title="${esc(rv || '')}">${icon(arrow)}<span>last plan</span> ${r.before} → ${r.after} ${esc(M.unit)}</span>`
+        : `<span class="co-v" title="${esc(rv || 'Jazzper checks this number again after your next sessions.')}">${icon('clock')}measuring</span>`;
+    const hero = `<div class="co-hero ${dir}"><div class="co-hl"><span class="co-k">Focus</span><b class="co-hn">${esc(M.name)}</b>`
+        + `<div class="co-big">${now != null ? `${now}<small>${esc(M.unit)}</small>` : '—<small>no number yet</small>'}</div>${badge}</div>`
+        + `<div class="co-hc" title="${esc(p.focus.reason || '')}">${sparkSvg(trail(data, p.focus.metric), dir, true) || `<div class="co-nochart"><span class="co-bird">${mascot('')}</span><span>Your trend line grows here after a few more takes.</span></div>`}`
+        + `<div class="co-hint">${lowGood ? 'lower is better' : 'higher is better'}</div></div></div>`;
+    // 2. The sessions as picture tiles: width = minutes, colour = voice / breath / ear / song; the how-to is one hover away.
     const sessions = p.sessions.map((s, i) => {
         const total = s.exercises.reduce((t, x) => t + x.minutes, 0);
-        return `<div class="co-s"><div class="co-sh"><span class="co-sn">${i + 1}</span><b class="co-cl1" title="${esc(s.title)}">${esc(s.title)}</b><span class="co-tot">${icon('clock')}${total} min</span></div>`
-            + s.exercises.map((x) => `<div class="co-x"><div class="co-xr">${icon(EX_ICON[x.exercise] || 'note')}<button class="link co-xn" data-me-go="${x.exercise}">${esc(EX_NAME[x.exercise])} →</button>`
-                + `<span class="co-bar"><i style="width:${Math.round(100 * x.minutes / maxMin)}%"></i></span><span class="co-min">${x.minutes} min</span></div>`
-                + (x.how ? `<details class="co-how"><summary class="co-cl1">${esc(x.how)}</summary></details>` : '') + '</div>').join('')
-            + '</div>';
+        const tiles = s.exercises.map((x) => `<button class="co-tile k-${EX_KIND[x.exercise] || 'voice'}" data-me-go="${x.exercise}" style="flex-grow:${x.minutes}" title="${esc(EX_NAME[x.exercise] + (x.how ? ': ' + x.how : ''))}">`
+            + `<span class="co-ti">${icon(EX_ICON[x.exercise] || 'note')}</span><b>${x.minutes}′</b><span class="co-tn">${esc(EX_NAME[x.exercise])}</span></button>`).join('');
+        return `<div class="co-s"><div class="co-sh"><span class="co-sn">${i + 1}</span><span class="co-st co-cl1" title="${esc(s.title)}">${esc(s.title)}</span><span class="co-tot">${total}′</span></div><div class="co-tiles">${tiles}</div></div>`;
     }).join('');
-    const pat = (x) => { const n = keyNumber(x.evidence) || keyNumber(x.why);
-        return `<details class="co-pat"><summary><b>${esc(x.title)}</b>${n ? `<span class="co-num">${esc(n)}</span>` : ''}</summary>${x.evidence ? `<div>${esc(x.evidence)}</div>` : ''}${x.why ? `<div class="muted">${esc(x.why)}</div>` : ''}</details>`; };
-    const more = p.patterns.slice(2);
-    const pats = p.patterns.length ? `<div class="co-k">What stands out</div><div class="co-pats">${p.patterns.slice(0, 2).map(pat).join('')}`
-        + (more.length ? `<details class="co-pat co-more"><summary>+${more.length} more</summary>${more.map((x) => `<div><b>${esc(x.title)}</b>${x.evidence ? ` <span class="muted">· ${esc(x.evidence)}</span>` : ''}</div>`).join('')}</details>` : '') + '</div>' : '';
-    const ex = p.experiment.preset !== 'none' ? `<div class="co-exp">${icon('flask')}<span class="co-cl1" title="${esc(p.experiment.why)}"><b>Test it:</b> ${esc(p.experiment.why || 'an A/B experiment shows what really helps you.')}</span><button class="link" data-exp="${p.experiment.preset}">Start the experiment →</button></div>` : '';
-    const rv = p.review || reviewLine;
-    return `<div class="co-sum" title="${esc(p.summary)}">${esc(head)}</div>`
-        + (rv ? `<div class="co-rev ${dir}">${icon(dir === 'worse' ? 'alert' : dir === 'better' ? 'check' : 'clock')}<span class="co-cl2" title="${esc(rv)}">${esc(rv)}</span></div>` : '')
-        + `<div class="co-focus"><span class="co-fi">${icon('target')}</span><div class="co-ft"><span class="co-k">Focus</span><b>${esc(M.name)}</b>`
-        + (p.focus.reason ? `<div class="muted co-cl1" title="${esc(p.focus.reason)}">${esc(p.focus.reason)}</div>` : '') + `</div>`
-        + `<div class="co-fv">${sparkSvg(trail(data, p.focus.metric), dir)}${chip}</div></div>`
-        + `<div class="co-k">Your next sessions <span class="co-kn">· ${p.sessions.length} × about ${Math.round(p.sessions.reduce((t, s) => t + s.exercises.reduce((u, x) => u + x.minutes, 0), 0) / p.sessions.length)} min</span></div><div class="co-ss">${sessions}</div>${pats}${ex}`
-        + (rest ? `<!--rest-->${esc(rest)}<!--/rest-->` : '');
+    // 3. What stands out: an icon and the number; the sentence behind it opens on a click.
+    const pat = (x) => { const n = patNumber(x.evidence) || patNumber(x.why);
+        return `<details class="co-pat"><summary><span class="co-pi">${icon(patIcon(x.title + ' ' + (x.evidence || '')))}</span>${n ? `<span class="co-num">${esc(n)}</span>` : ''}<span class="co-pt co-cl2">${esc(x.title)}</span></summary>`
+            + `${x.evidence ? `<div>${esc(x.evidence)}</div>` : ''}${x.why ? `<div class="muted">${esc(x.why)}</div>` : ''}</details>`; };
+    const pats = p.patterns.length ? `<div class="co-k">What stands out</div><div class="co-pats">${p.patterns.slice(0, 3).map(pat).join('')}</div>` : '';
+    const ex = p.experiment.preset !== 'none' ? `<button class="co-exp" data-exp="${p.experiment.preset}" title="${esc(p.experiment.why || '')}">${icon('flask')}<span><b>Test it</b> ${esc(EXP_SHORT[p.experiment.preset] || 'an A/B experiment')}</span><span class="co-go">→</span></button>` : '';
+    return `<div class="co-sum" title="${esc(p.summary)}">${esc(head)}</div>${hero}`
+        + `<div class="co-k co-kr"><span>Your next sessions</span>${mixRing(p.sessions)}</div><div class="co-ss">${sessions}</div>`
+        + `<div class="co-row">${pats ? `<div class="co-rowp">${pats}</div>` : ''}${ex}</div>`
+        + (rest || rv ? `<!--rest-->${esc([rv, rest].filter(Boolean).join(' '))}<!--/rest-->` : '');
 }
+const EXP_SHORT = { calm: 'calm down first: longer notes?', belly: 'belly or chest breath?', noscreen: 'eyes off the screen?', ownvoice: 'your own voice as the guide?' };
 function renderCoach() {
     const el = $('me-coach'), last = (data.coach || []).at(-1);
     const r = last ? review(data, last) : null;
@@ -1630,7 +1660,7 @@ function renderCoach() {
         data.coachConsent ? '<div>You agreed to let the coach agent read your numbers (and Claude, if you used it). <button class="link" id="co-forget">Stop sending</button></div>' : '',
         '<div>Jazzper checks every number in a plan against your own records before showing it.</div>'].join('');
     el.innerHTML = `<div class="co-top"><div class="card-title">${icon('sparkle')}<span>Your coach</span></div>${last ? `<span class="co-by">${byLine(last)} · ${whenText(last.at)}</span>` : ''}</div>`
-        + (last ? plan : `<div class="muted">Jazzper reads your passport, habits, map and experiments and makes a plan for your next sessions. Later it checks whether the plan helped and changes it.</div>`)
+        + (last ? plan : `<div class="co-empty"><span class="co-bird">${mascot('')}</span><div class="muted">Jazzper reads your passport, habits, map and experiments and makes a plan for your next sessions. Later it checks whether the plan helped and changes it.</div></div>`)
         + `<div class="me-act co-btns"><button class="primary small-btn" id="co-make">${last ? 'New plan' : 'Make my plan'}</button> ${buttons}</div>${send}`
         + (coachErr ? `<div class="co-err">${esc(coachErr)} Jazzper’s own plan works without it.</div>` : '')
         + `<details class="co-meta"${coachNote ? ' open' : ''}><summary>A coach for practice, not a doctor or a teacher’s verdict · how this plan was made</summary>${meta}</details>`;
@@ -2426,7 +2456,7 @@ function drawBreathMap(cv, sg, sel = null) {
             g.lineWidth = 2; g.strokeStyle = low ? K.warm : K.chest; g.beginPath(); g.arc(bx, by, rr, 0, 2 * Math.PI); g.stroke();
             g.save(); g.beginPath(); g.arc(bx, by, rr - 1.5, 0, 2 * Math.PI); g.clip();
             g.fillStyle = low ? K.warm : K.chest; g.fillRect(bx - rr, by + rr - 2 * rr * fr, 2 * rr, 2 * rr * fr); g.restore();
-            g.font = '10px system-ui'; g.fillStyle = K.text; g.fillText(`${fmt(p.breathX)}×`, bx, by + rr + 9);
+            g.font = '10px system-ui'; g.fillStyle = K.text; g.fillText(p.breathX < 0.05 ? '<0.1×' : `${fmt(p.breathX)}×`, bx, by + rr + 9); // a tiny breath, not none
         }
         if (p.gapS != null && p.gapS < 0.6) {
             // Breath came late: a small warm notch at the foot of the hill.
@@ -3125,6 +3155,7 @@ function causeAdvice(att) {
     const r = att.result, p = r.pitch, tgt = att.targetMidi != null, bw = breathWords(att);
     if (!p) return { cause: 'There was no clear pitch in this take, so only its length was measured.', tip: 'Sing an open “ah” on one comfortable note.' };
     if (!p.lostCause) return { cause: 'You stayed in tune until you stopped ✓', tip: bw?.v === 'below' ? 'To go longer, take a fuller breath before the note.' : 'Keep the same breath and try to hold the note a little longer.' };
+    if (p.lostCause === 'start' && tgt && (p.onNoteS ?? 0) >= 1 && p.foundAtS != null) return { cause: `You found ${midiName(r.targetMidi)} after ${fmt(p.foundAtS)} s and were on it for ${fmt(p.onNoteS)} s in all. Stars count the time in tune from the start, so the next win is landing on it right away.`, tip: 'Hum the note quietly first, then start the “ah” on that same pitch.' };
     if (p.lostCause === 'start') return tgt
         ? { cause: `The note was off ${midiName(r.targetMidi)} from the start: that is about finding the note, not the breath.`, tip: 'Hum the note quietly first, then sing it.' }
         : { cause: 'The pitch moved away right after the start: that is about the note, not the breath.', tip: 'Start a little softer and let the note settle before you hold it.' };
@@ -3168,6 +3199,7 @@ function renderResult(att, fresh = false) {
     const run = sessionFlights.includes(att.id) && sessionFlights.length > 1 ? sessionFlights.map((id) => data.attempts.find((a) => a.id === id)).filter(Boolean) : [];
     const flights = run.length ? `<div class="flights">${run.map((a, k) => `<button class="flight${a.id === att.id ? ' sel' : ''}" data-id="${a.id}">${k + 1} · ${a.result.targetMidi != null ? midiName(a.result.targetMidi) : ''} ${fmt(inTune(a))} s<span class="fs">${starsText(starsOf(a))}</span></button>`).join('')}</div>` : '';
     const big = att.task === 'stairs' && p ? `On ${midiName(r.targetMidi)} for <b>${fmt(p.onNoteS ?? 0)} s</b> <span class="of">${(p.onNoteS ?? 0) >= STAIR_PASS_S ? 'step passed ✓' : `of ${fmt(r.phraseS)} s · 2 s pass the step`}</span>`
+        : p && p.lostCause === 'start' && att.targetMidi != null && (p.onNoteS ?? 0) >= 1 && p.foundAtS != null ? `On ${midiName(r.targetMidi)} for <b>${fmt(p.onNoteS)} s</b> <span class="of">found after ${fmt(p.foundAtS)} s · in tune from the start: 0 s</span>`
         : p ? `In tune for <b>${fmt(p.inTuneS)} s</b>${p.inTuneS < r.phraseS - 0.3 ? ` <span class="of">of ${fmt(r.phraseS)} s</span>` : ''}` : `Note held <b>${fmt(r.phraseS)} s</b>`;
     const summary = [
         `<div class="r-head">${stars}<div class="r-big">${big}${cam.status === 'ok' ? `<span class="cam-ok" title="Breathing measured">${icon('camera')}${icon('check')}</span>` : ''}</div>${head}</div>`,
