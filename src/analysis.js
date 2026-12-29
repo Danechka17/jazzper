@@ -198,6 +198,15 @@ function pitchMetrics(audio, onset, offset, targetMidi, { driftCents = 25, holdM
     const lvRef = median(lvSeries.filter((p) => p.t <= onset + 1500).map((p) => p.v));
     const levelDrop = lvSeries.length ? firstSustainedExcursion(
         lvSeries.map((p) => ({ t: p.t, v: Math.min(p.v, lvRef) })), lvRef, 6, 300) : null;
+    // Loudness over the note (for the swell): the first and last second, and the loudest moment.
+    let level = null;
+    if (lvSeries.length >= 10) {
+        const t0 = lvSeries[0].t, t1 = lvSeries.at(-1).t;
+        const first = median(lvSeries.filter((p) => p.t <= t0 + 1000).map((p) => p.v));
+        const last = median(lvSeries.filter((p) => p.t >= t1 - 1000).map((p) => p.v));
+        const pk = lvSeries.reduce((a, p) => (p.v > a.v ? p : a), lvSeries[0]);
+        level = { startDb: first, endDb: last, peakDb: pk.v, peakAtS: (pk.t - onset) / 1000 };
+    }
 
     const vib = vibrato(voiced.map((p, i) => ({ t: p.t, v: cents[i] })).filter((p) => !drift || p.t < drift.t));
     return {
@@ -213,6 +222,7 @@ function pitchMetrics(audio, onset, offset, targetMidi, { driftCents = 25, holdM
         driftAtS: drift ? (drift.t - onset) / 1000 : null,
         driftDir: drift ? (drift.sign > 0 ? 'sharp' : 'flat') : null,
         levelDropAtS: levelDrop ? (levelDrop.t - onset) / 1000 : null,
+        level,                                    // loudness: {startDb, endDb, peakDb, peakAtS}
         inTuneS,                                  // seconds in tune (+-30 cents of the target) from note-on
         onNoteS: onMs / 1000,                     // all the time within the band, misses in between allowed
         foundAtS: foundAt != null ? (foundAt - onset) / 1000 : null, // when it first reached the note

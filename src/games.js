@@ -185,6 +185,6 @@ function drawBalloonGame(canvas, st) {
     return onPath;
 }
 
-const pathStars = (share) => (share == null ? null : share >= 0.8 ? 3 : share >= 0.6 ? 2 : 1); // simulated: a loose follower 82 %, ignoring the path 53 %
+const pathStars = (share) => (share == null ? null : share >= 0.85 ? 5 : share >= 0.75 ? 4 : share >= 0.6 ? 3 : share >= 0.45 ? 2 : 1); // simulated: a loose follower 82 %, ignoring the path 53 %
 
 module.exports = { breathLift, paceAt, PACE, paceSchedule, paceState, paceHeight, quietBreathing, paceLift, onPacePath, paceCounts, drawBalloonGame, pathStars, setup, drawKite };

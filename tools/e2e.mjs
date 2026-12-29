@@ -149,7 +149,7 @@ try {
         await until("document.body.dataset.step === 'result'", 5, 'the result after Pause');
         const head = await text('#result');
         if (!/In tune for|in tune/i.test(head)) throw new Error(`headline: ${head.slice(0, 80)}`);
-        if (!(await ev("document.querySelectorAll('#result .r-stars .st').length === 3"))) throw new Error('no stars for the flight');
+        if (!(await ev("document.querySelectorAll('#result .r-stars .st').length === 5"))) throw new Error('no stars for the flight');
         await ev("document.getElementById('more').open = true; 1"); await sleep(1);
         const tiles = await ev("document.querySelectorAll('#more .stat').length");
         if (tiles < 5) throw new Error(`${tiles} detail tiles`);
@@ -180,21 +180,27 @@ try {
         if (await ev('window.__vlHeard') !== 'own') throw new Error('the song start was played as a tone');
     });
     await home();
-    await check('long flight: five-note stairs give each step its note, rings at that height', async () => {
+    await check('long flight: swell (soft, loud, soft) with its hill, five stars with a checklist', async () => {
         await click('[data-go=note]'); await sleep(0.5);
-        await click('[data-task=stairs]');
-        if (!/you hear each note first/.test(await text('#pick-note-hint'))) throw new Error('no stairs hint');
-        // The fake voice sings whatever step the stairs are on (a step passes only with 2 s on its note).
-        await ev("window.__vlStairsSing = setInterval(() => { const t = window.__vlDebug.modeInfo?.live?.target; if (t != null) window.__vlFakeHz = 440 * Math.pow(2, (t - 69) / 12); }, 100); 1");
+        await click('[data-task=swell]');
+        if (!/soft, louder, soft again/.test(await text('#pick-note-hint'))) throw new Error('no swell hint');
+        await click('[data-vowel=oo]');
+        // The fake voice sings the chosen note for 9 s, growing 14 dB louder in the middle and fading again.
+        await ev(`window.__vlFakeVoice = (t, mode, mi) => { if (mode !== 'armed' && mode !== 'singing') return null; const k = t - mi.start - 1500, tg = mi.live?.target;
+            if (k < 0 || k > 9000 || tg == null) return { f0: null, db: -65 }; return { f0: 440 * Math.pow(2, (tg - 69) / 12), db: -36 + 14 * Math.sin(Math.PI * k / 9000) }; }; 1`);
         await click('#btn-record');
-        await until("/step 1 of 9 · sing/.test(document.getElementById('live-goal').innerText)", 10, 'step 1 of the stairs');
-        await until("/step 3 of 9/.test(document.getElementById('live-goal').innerText)", 60, 'two steps sung');
-        const ts = await ev('window.__vlDebug.data.attempts.slice(-2).map((a) => a.targetMidi)');
-        if (ts[0] == null || ts[1] - ts[0] !== 2) throw new Error(`stairs notes: ${ts}`);
+        await until("/Swell/.test(document.getElementById('gb-title').innerText)", 10, 'the swell title');
+        await until("window.__vlDebug.data.attempts.at(-1)?.task === 'swell'", 30, 'a swell take');
+        await ev('window.__vlFakeVoice = null; 1');
+        const a = await ev('(() => { const a = window.__vlDebug.data.attempts.at(-1); return { vowel: a.vowel, lv: a.result.pitch?.level }; })()');
+        if (a.vowel !== 'oo') throw new Error(`vowel not kept: ${a.vowel}`);
+        if (!(a.lv && a.lv.peakDb - a.lv.startDb >= 6 && a.lv.peakDb - a.lv.endDb >= 6)) throw new Error(`no swell in the level: ${JSON.stringify(a.lv)}`);
         await click('#btn-record'); // Pause
         await until("document.body.dataset.step === 'result'", 5, 'the result after Pause');
-        if ((await ev("document.querySelectorAll('#result .flight').length")) < 2) throw new Error('the flights of this run are not listed');
-        await ev("clearInterval(window.__vlStairsSing); window.__vlFakeHz = null; 1");
+        if ((await ev("document.querySelectorAll('#result .r-stars .st').length")) !== 5) throw new Error('not five stars');
+        if (!/grew louder/.test(await text('#result .r-checks'))) throw new Error('no checklist');
+        if ((await ev("document.querySelectorAll('#result .r-checks li.ok').length")) < 3) throw new Error(`swell checks: ${await text('#result .r-checks')}`);
+        await click('[data-vowel=ah]');
         await click('[data-task=free]');
     });
     await home();
@@ -218,7 +224,7 @@ try {
             c.dispatchEvent(new MouseEvent('click', { clientX: r.left + (h.x0 + h.x1) / 2 * r.width / c.offsetWidth, clientY: r.top + 40, bubbles: true })); return 1; })()`);
         await sleep(0.5);
         if (!/Phrase 1/.test(await text('#phrase-info'))) throw new Error('phrase click shows nothing');
-        if (!(await ev("document.querySelectorAll('#result .r-stars .st').length === 3"))) throw new Error('no stars for the song');
+        if (!(await ev("document.querySelectorAll('#result .r-stars .st').length === 5"))) throw new Error('no stars for the song');
         if (/no data/.test(await text('#result'))) throw new Error('"no data" is back in the song result');
     });
     await home();

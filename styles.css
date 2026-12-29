@@ -566,6 +566,16 @@ body:not([data-step=prepare]) .devices { display: none; }
 .pick.on { border-color: var(--teal); background: var(--soft); box-shadow: inset 0 0 0 1px var(--teal); }
 .pick-note { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .pick-note[hidden] { display: none; }
+.vowels { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.vowels-k { font-size: 14px; font-weight: 600; margin-right: 2px; }
+.vw { border: 1.5px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 600; padding: 6px 14px; border-radius: 999px; cursor: pointer; }
+.vw small { font-weight: 400; color: var(--muted); }
+.vw:hover { border-color: var(--teal); }
+.vw.on { border-color: var(--teal); background: var(--soft); box-shadow: inset 0 0 0 1px var(--teal); }
+.vowels-h { font-size: 12.5px; }
+.r-checks { list-style: none; margin: 2px 0 8px; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13.5px; }
+.r-checks li.ok { color: var(--text); }
+.r-checks li.no { color: var(--muted); }
 body[data-ex=note] #live-pitch { height: 340px; border-radius: 18px; }
 .live-rings[hidden] { display: none !important; }
 .live-key[hidden] { display: none !important; }
@@ -946,7 +956,9 @@ circle.k-voice { stroke: var(--k-voice); } circle.k-breath { stroke: var(--k-bre
 .gamebar { position: absolute; top: 0; left: 0; right: 0; height: 56px; z-index: 3; display: flex; align-items: center; gap: 16px;
   padding: 0 14px; background: rgba(255,255,255,.93); border-bottom: 1px solid rgba(20,60,52,.08); text-align: left; }
 .gamebar[hidden] { display: none; }
-.gb-back { border: 0; background: transparent; font-size: 20px; width: 34px; height: 34px; border-radius: 10px; cursor: pointer; color: var(--text); }
+.gb-back { border: 0; background: transparent; font-size: 20px; min-width: 34px; height: 34px; padding: 0 6px; border-radius: 10px; cursor: pointer; color: var(--text); display: inline-flex; align-items: center; gap: 6px; }
+.gb-back kbd { font-size: 10px; opacity: .55; }
+#btn-back kbd { font-size: 10px; opacity: .55; margin-left: 4px; }
 .gb-back:hover { background: var(--soft); }
 .gb-task { display: flex; flex-direction: column; min-width: 0; flex: 1; }
 .gb-task b { font-size: 15px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

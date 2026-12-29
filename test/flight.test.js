@@ -1,7 +1,7 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert');
-const { STAIRS, flightStars, ringsFor, starsText } = require('../src/flight');
+const { STAIRS, flightStars, noteStars, noteChecks, ringsFor, starsText } = require('../src/flight');
 
 test('stairs go up five notes and back down', () => {
     assert.deepStrictEqual(STAIRS, [0, 2, 4, 5, 7, 5, 4, 2, 0]);
@@ -20,7 +20,28 @@ test('stars: too short, first flights, usual and record', () => {
 test('one ring per whole second; star text', () => {
     assert.strictEqual(ringsFor(4.9), 4);
     assert.strictEqual(ringsFor(null), 0);
-    assert.strictEqual(starsText(2), '★★☆');
+    assert.strictEqual(starsText(2), '★★☆☆☆');
+    assert.strictEqual(starsText(2, 3), '★★☆');
+});
+// A long note, as analysis.js reports it: seconds in tune, wobble, end and loudness.
+const note = (o = {}) => ({ ok: true, phraseS: o.len ?? 9, pitch: { inTuneS: o.inT ?? 9, lostCause: o.lost ?? null, wobbleCents: o.wob ?? 10, vibrato: null,
+    sagCents: o.sag ?? 0, breakAtS: null, levelDropAtS: o.drop ?? null, level: o.level ?? null } });
+test('five stars for an even note of the goal length with a clean end, not for a record', () => {
+    assert.strictEqual(noteStars(note()), 5);
+    assert.strictEqual(noteStars(note({ inT: 2, len: 2 })), 0);           // not a real note yet
+    assert.strictEqual(noteStars(note({ inT: 5, len: 5 })), 4);           // short of the 8 s goal
+    assert.strictEqual(noteStars(note({ inT: 20, len: 20 })), 5);         // longer earns nothing more
+    assert.strictEqual(noteStars(note({ wob: 30 })), 4);                  // wobbly
+    assert.strictEqual(noteStars(note({ sag: -40, lost: 'late', inT: 8.5 })), 3); // went flat at the end: air ran out
+    assert.strictEqual(noteStars(note({ drop: 4 })), 4);                  // faded long before the end
+    assert.strictEqual(noteChecks(note({ wob: 30 })).find((c) => !c.ok).text, 'an even sound, no wobble');
+});
+test('swell: louder, then softer, loudest in the middle, the note in place', () => {
+    const sw = (level, o) => note({ ...o, level });
+    assert.strictEqual(noteStars(sw({ startDb: -40, peakDb: -30, endDb: -40, peakAtS: 4.5 }), 'swell'), 5);
+    assert.strictEqual(noteStars(sw({ startDb: -40, peakDb: -38, endDb: -40, peakAtS: 4.5 }), 'swell'), 2); // hardly louder
+    assert.strictEqual(noteStars(sw({ startDb: -40, peakDb: -30, endDb: -32, peakAtS: 4.5 }), 'swell'), 3); // did not come back soft
+    assert.strictEqual(noteStars(sw({ startDb: -40, peakDb: -30, endDb: -40, peakAtS: 8 }), 'swell'), 4);   // loudest at the end
 });
 const { makeFollower } = require('../src/flight');
 test('song follower: picks notes in your key and tempo, skips a missed one, moves to your key', () => {
@@ -101,7 +122,27 @@ test('song follower: berries start in the preset key; the first held note sets t
 });
 
 test('berries: the melody moves by whole octaves, so an octave leap stays a leap', () => {
-    const { makeFollower } = require('../src/flight');
+    // A long note, as analysis.js reports it: seconds in tune, wobble, end and loudness.
+const note = (o = {}) => ({ ok: true, phraseS: o.len ?? 9, pitch: { inTuneS: o.inT ?? 9, lostCause: o.lost ?? null, wobbleCents: o.wob ?? 10, vibrato: null,
+    sagCents: o.sag ?? 0, breakAtS: null, levelDropAtS: o.drop ?? null, level: o.level ?? null } });
+test('five stars for an even note of the goal length with a clean end, not for a record', () => {
+    assert.strictEqual(noteStars(note()), 5);
+    assert.strictEqual(noteStars(note({ inT: 2, len: 2 })), 0);           // not a real note yet
+    assert.strictEqual(noteStars(note({ inT: 5, len: 5 })), 4);           // short of the 8 s goal
+    assert.strictEqual(noteStars(note({ inT: 20, len: 20 })), 5);         // longer earns nothing more
+    assert.strictEqual(noteStars(note({ wob: 30 })), 4);                  // wobbly
+    assert.strictEqual(noteStars(note({ sag: -40, lost: 'late', inT: 8.5 })), 3); // went flat at the end: air ran out
+    assert.strictEqual(noteStars(note({ drop: 4 })), 4);                  // faded long before the end
+    assert.strictEqual(noteChecks(note({ wob: 30 })).find((c) => !c.ok).text, 'an even sound, no wobble');
+});
+test('swell: louder, then softer, loudest in the middle, the note in place', () => {
+    const sw = (level, o) => note({ ...o, level });
+    assert.strictEqual(noteStars(sw({ startDb: -40, peakDb: -30, endDb: -40, peakAtS: 4.5 }), 'swell'), 5);
+    assert.strictEqual(noteStars(sw({ startDb: -40, peakDb: -38, endDb: -40, peakAtS: 4.5 }), 'swell'), 2); // hardly louder
+    assert.strictEqual(noteStars(sw({ startDb: -40, peakDb: -30, endDb: -32, peakAtS: 4.5 }), 'swell'), 3); // did not come back soft
+    assert.strictEqual(noteStars(sw({ startDb: -40, peakDb: -30, endDb: -40, peakAtS: 8 }), 'swell'), 4);   // loudest at the end
+});
+const { makeFollower } = require('../src/flight');
     // Happy Birthday's shape: G G A G C B, G G A G D C, G G G' (the octave leap) E C B A.
     const mel = [55, 55, 57, 55, 60, 59, 55, 55, 57, 55, 62, 60, 55, 55, 67, 64, 60, 59, 57].map((midi, i) => ({ t: i * 500, midi }));
     const f = makeFollower(mel, { shift: 0 });

@@ -1,5 +1,5 @@
 // Developer autopilot: drive a Jazzper window over the Chrome DevTools Protocol.
-// Usage: node tools/drive.mjs <port> <script.json>   (script = [{eval|wait|log}])
+// Usage: node tools/drive.mjs <port> <script.json>   (script = [{eval|wait|log|key: 'Space'|shot}])
 const [port, scriptPath] = process.argv.slice(2);
 const fs = await import('node:fs');
 const steps = JSON.parse(fs.readFileSync(scriptPath, 'utf8'));
@@ -14,6 +14,10 @@ const send = (method, params) => new Promise((r) => { const i = ++id; pending.se
 const ev = async (expr) => { const r = await send('Runtime.evaluate', { expression: expr, returnByValue: true, awaitPromise: true }); return r.result?.result?.value ?? r.result?.exceptionDetails?.exception?.description; };
 for (const st of steps) {
     if (st.wait) await new Promise((r) => setTimeout(r, st.wait * 1000));
+    if (st.key === 'Space') { // a real key press (the page's own default actions run too)
+        await send('Input.dispatchKeyEvent', { type: 'keyDown', code: 'Space', key: ' ', windowsVirtualKeyCode: 32, text: ' ' });
+        await send('Input.dispatchKeyEvent', { type: 'keyUp', code: 'Space', key: ' ', windowsVirtualKeyCode: 32 });
+    }
     if (st.eval) { const v = await ev(st.eval); if (st.log !== false) console.log(`[${st.label || 'eval'}]`, typeof v === 'string' ? v : JSON.stringify(v)); }
     if (st.shot) { const r = await send('Page.captureScreenshot', { format: 'png' }); fs.writeFileSync(st.shot, Buffer.from(r.result.data, 'base64')); console.log('[shot]', st.shot); }
 }

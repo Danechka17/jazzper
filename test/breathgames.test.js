@@ -11,13 +11,13 @@ function play(kind, sound, opt = {}) {
 }
 const quiet = { db: -62, f0: null };
 
-test('dandelion: blows of about 6 s give three stars at level 2; then the level asks for 7 s', () => {
+test('dandelion: blows of about 6 s give five stars at level 2; then the level asks for 7 s', () => {
     const g = play('dandelion', (g, t) => (g.phase === 'out' && t - g.phaseStart > 500 && t - g.phaseStart < 6600 ? { db: -35, f0: null } : quiet));
     assert.equal(g.rounds.length, 5);
     for (const r of g.rounds) assert.ok(Math.abs(r.sec - 6) < 0.6, String(r.sec));
-    assert.deepEqual(g.rounds.slice(0, 2).map((r) => r.stars), [3, 3]);
+    assert.deepEqual(g.rounds.slice(0, 2).map((r) => r.stars), [5, 5]);
     assert.equal(g.rounds[2].full, 7); // two clear heads: the third asks for 7 s
-    assert.ok(g.rounds.slice(2).every((r) => r.stars === (r.sec >= r.full - 0.05 ? 3 : 2)));
+    assert.ok(g.rounds.slice(2).every((r) => r.stars === roundStars('dandelion', r) && r.stars >= 3));
 });
 
 test('dandelion: no blow heard counts as unheard, no stars', () => {
@@ -36,8 +36,8 @@ test('sailboat: the best crossing counts; an even hiss is steady', () => {
     });
     void k;
     assert.equal(g.rounds.length, 3);
-    assert.deepEqual(g.rounds.map((r) => r.stars), [1, 3, 2]);
-    assert.equal(g.summary().stars, 3);
+    assert.deepEqual(g.rounds.map((r) => r.stars), [2, 5, 3]);
+    assert.equal(g.summary().stars, 5);
     assert.ok(g.rounds.every((r) => r.steady >= 0.9));
 });
 
@@ -45,15 +45,15 @@ test('slide: singing the hills an octave up counts; silence does not', () => {
     const good = play('slide', (g, t) => { const p = g.path(t); return p == null ? quiet : { db: -28, f0: 440 * 2 ** ((p + 12.4 - 69) / 12) }; });
     assert.equal(good.rounds.length, 4);
     assert.ok(good.rounds.every((r) => r.share > 0.9));
-    assert.equal(good.summary().stars, 3);
+    assert.equal(good.summary().stars, 5);
     const none = play('slide', () => quiet);
     assert.equal(none.summary().stars, 0);
 });
 
 test('stars and octave folding', () => {
-    assert.equal(roundStars('dandelion', { sec: 4.2 }), 2);
-    assert.equal(roundStars('sail', { sec: 12 }), 2);
-    assert.equal(gameStars('dandelion', [{ sec: 6 }, { sec: 2 }, { sec: 7 }]), 3);
+    assert.equal(roundStars('dandelion', { sec: 4.2 }), 3);
+    assert.equal(roundStars('sail', { sec: 12 }), 3);
+    assert.equal(gameStars('dandelion', [{ sec: 6 }, { sec: 2 }, { sec: 7 }]), 5);
     assert.equal(foldSemis(12.4).toFixed(1), '0.4');
     assert.equal(foldSemis(-11).toFixed(0), '1');
 });
@@ -106,10 +106,10 @@ test('dandelion level: the game asks for more after clear heads, keeps the level
     assert.deepEqual(g.rounds.map((r) => r.full), [6, 6, 7, 7, 8]);
     assert.deepEqual(seen, [2, 3, 3, 4, 4]);
     assert.deepEqual(g.summary().level, { from: 2, to: 4 });
-    assert.ok(g.rounds.every((r) => r.stars === 3));
+    assert.ok(g.rounds.every((r) => r.stars === 5));
     // Seeds: the whole head flies only at the level's target.
-    assert.equal(roundStars('dandelion', { sec: 6, full: 8 }), 2);
-    assert.equal(roundStars('dandelion', { sec: 6 }), 3); // old rounds without a target: 6 s
+    assert.equal(roundStars('dandelion', { sec: 6, full: 8 }), 3);
+    assert.equal(roundStars('dandelion', { sec: 6 }), 5); // old rounds without a target: 6 s
 });
 
 test('a sound under 1 s is a false start: the round is not used up, the next real blow counts', () => {
@@ -123,4 +123,20 @@ test('a sound under 1 s is a false start: the round is not used up, the next rea
         assert.equal(g.rounds.length, kind === 'sail' ? 3 : 5);
         assert.ok(g.rounds.every((r) => r.sec >= 1 && !r.unheard), `${kind} ${JSON.stringify(g.rounds)}`);
     }
+});
+
+test('dandelion: a full sniff, a short top-up, and a rest of normal breaths after each blow, longer after a longer blow', () => {
+    const phases = [];
+    const g = play('dandelion', (g, t) => {
+        if (phases.at(-1)?.ph !== g.phase) phases.push({ ph: g.phase, t, sniff2: g.sniff2 });
+        return g.phase === 'out' && t - g.phaseStart > 500 && t - g.phaseStart < (g.round === 0 ? 2500 : 8500) ? { db: -35, f0: null } : quiet;
+    });
+    const rests = [];
+    for (let i = 0; i < phases.length - 1; i++) if (phases[i].ph === 'rest') rests.push(phases[i + 1].t - phases[i].t);
+    assert.ok(rests[0] >= 6000 && rests[0] < 6200, `after a 2 s blow: ${rests[0]}`);   // at least two normal breaths' time
+    assert.ok(rests[1] >= 8300 && rests[1] < 8800, `after an 8 s blow: ${rests[1]}`);
+    const ins = [];
+    for (let i = 0; i < phases.length - 1; i++) if (phases[i].ph === 'in') ins.push(phases[i + 1].t - phases[i].t);
+    assert.ok(ins.every((d) => d >= 3500 && d < 3600), String(ins));
+    assert.equal(g.rounds.length, 5);
 });

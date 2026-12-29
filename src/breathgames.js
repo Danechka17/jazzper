@@ -31,6 +31,13 @@ const GAME_INFO = {
     sail: { rounds: 3, title: 'Sailboat' },
     slide: { rounds: 4, title: 'Slide' },
 };
+// The calming sigh as in cyclic sighing (Balban 2023): a full sniff in through the nose, a short second
+// sniff that tops the lungs up, then a long slow blow out. Between sighs one or two normal breaths
+// (owner: "two sniffs, one blow, and at once again" was too rushed; sighs back to back can also make
+// you light-headed): the rest after a blow is longer after a longer blow.
+const SNIFF2_MS = 2000, IN_MS = 3500; // the second sniff starts at 2 s, the blow at 3.5 s
+const restAfter = (sec) => Math.round(Math.max(6000, Math.min(9000, 4500 + 500 * (sec || 0))));
+const READY_MS = 1200; // "get ready" for the last moment of the rest
 const SEEDS = 36, SEED_FULL_S = 6; // all seeds fly after a 6 s blow (as long as 3 stars ask), at level 2
 // Dandelion by level, like the stairs rings: the blow that clears the whole head gets longer as the
 // player gets better (a calming out-breath is usually 4-8 s; 10 s is a long, well-controlled one).
@@ -57,10 +64,13 @@ const ISLAND_S = 20, BUOY_S = 12;  // the sailboat reaches the buoy at 12 s of h
 // The first 0.5 s of each hill is not judged: time to start the glide.
 const HILL_MS = 5000, HILL_GAP_MS = 2600, HILL_AMP = [3, 4, 5, 7], ON_HILL = 2, HILL_LAG_MS = 600, HILL_START_MS = 500;
 
+// Five stars a round (owner: five steps everywhere). Dandelion: the share of the head blown (all of
+// it = 5); sailboat: 3 s, halfway to the buoy, the buoy, halfway to the island, the island; slide:
+// the share of the glide on the hill.
 function roundStars(kind, r) {
-    if (kind === 'dandelion') { const f = r.full || SEED_FULL_S; return r.sec >= f - 0.05 ? 3 : r.sec >= (2 * f) / 3 - 0.05 ? 2 : r.sec >= 1 ? 1 : 0; }
-    if (kind === 'sail') return r.sec >= ISLAND_S ? 3 : r.sec >= BUOY_S ? 2 : r.sec >= 3 ? 1 : 0;
-    return r.share >= 0.6 ? 3 : r.share >= 0.35 ? 2 : r.share >= 0.1 ? 1 : 0;
+    if (kind === 'dandelion') { const f = r.full || SEED_FULL_S, k = (r.sec || 0) / f; return k >= 1 - 0.01 ? 5 : k >= 0.85 ? 4 : k >= 0.67 ? 3 : k >= 0.45 ? 2 : r.sec >= 1 ? 1 : 0; }
+    if (kind === 'sail') return r.sec >= ISLAND_S ? 5 : r.sec >= (BUOY_S + ISLAND_S) / 2 ? 4 : r.sec >= BUOY_S ? 3 : r.sec >= (3 + BUOY_S) / 2 ? 2 : r.sec >= 3 ? 1 : 0;
+    return r.share >= 0.6 ? 5 : r.share >= 0.48 ? 4 : r.share >= 0.35 ? 3 : r.share >= 0.2 ? 2 : r.share >= 0.1 ? 1 : 0;
 }
 // The game's stars: the sailboat counts its best crossing; the others the usual (median) round.
 function gameStars(kind, rounds) {
@@ -109,7 +119,8 @@ function makeGame(o) {
         }
         r.stars = roundStars(kind, r);
         g.rounds.push(r); g.cur = null; g.round++;
-        o.sound?.(r.stars >= 2 ? 784 : 659, 500, 0.08);
+        o.sound?.(r.stars >= 3 ? 784 : 659, 500, 0.08);
+        g.restMs = kind === 'dandelion' ? restAfter(r.sec) : 4000;
         if (g.round >= info.rounds) { g.done = true; set('end', t); } else if (kind !== 'slide') set('rest', t);
     };
     // Dandelion with the camera: feed the chest trace (stable frames). The breath in is checked
@@ -162,8 +173,8 @@ function makeGame(o) {
                 const lv = cam.level(t), u = cam.unit();
                 if (lv != null) { if (g.inLow == null || lv < g.inLow) g.inLow = Math.min(g.inLow ?? lv, lv); g.inPeak = Math.max(g.inPeak ?? lv, lv); g.rise = (g.inPeak - g.inLow) / u; }
             }
-            if (kind === 'dandelion' && !g.sniff2 && el(t) >= 1500 * sc) { g.sniff2 = true; o.sound?.(659, 250, 0.08); }
-            if (el(t) >= 3200 * sc) { g.sniff2 = false; set(kind === 'dandelion' ? 'out' : 'hiss', t); g.cur = { from: null, n: 0, wob: 0, dbs: [], rise: g.rise ?? null, top: g.inPeak ?? null }; g.inLow = g.inPeak = g.rise = null; if (kind === 'dandelion') g.seeds = []; }
+            if (kind === 'dandelion' && !g.sniff2 && el(t) >= SNIFF2_MS * sc) { g.sniff2 = true; o.sound?.(659, 250, 0.08); }
+            if (el(t) >= (kind === 'dandelion' ? IN_MS : 3200) * sc) { g.sniff2 = false; set(kind === 'dandelion' ? 'out' : 'hiss', t); g.cur = { from: null, n: 0, wob: 0, dbs: [], rise: g.rise ?? null, top: g.inPeak ?? null }; g.inLow = g.inPeak = g.rise = null; if (kind === 'dandelion') g.seeds = []; }
             return;
         }
         if (g.phase === 'out' || g.phase === 'hiss') {
@@ -203,7 +214,7 @@ function makeGame(o) {
             } else if (el(t) > 7000 * sc) endRound(t, { sec: 0, unheard: true });
             return;
         }
-        if (g.phase === 'rest' && el(t) >= (kind === 'sail' ? 4000 : 2500) * sc) { set('in', t); o.sound?.(523, 250, 0.08); }
+        if (g.phase === 'rest' && el(t) >= (g.restMs ?? 4000) * sc) { set('in', t); o.sound?.(523, 250, 0.08); }
     };
     // The big words over the scene.
     g.cue = (t) => {
@@ -215,7 +226,9 @@ function makeGame(o) {
             if (g.phase === 'in') return [g.sniff2 ? 'and sniff once more · 2' : 'Sniff in through the nose · 1', `Breath ${n}: two short sniffs, the second tops the lungs up${seen}`, 'belly'];
             if (g.phase === 'out') return g.cur?.from == null ? ['Now blow out slowly: “ffff”', 'through slightly closed lips, no voice, like cooling hot tea', 'chest'] : [`“ffff” · ${Math.floor(g.cur.sec || 0)} s`, g.cur.cam ? 'slow and long, no voice: the camera sees your chest go down ✓' : `slow and long, no voice: ${g.full} s blows the whole head`, 'chest'];
             const lv = g.levelChange > 0 ? `Level ${g.level}: well blown, the next head needs ${g.full} s` : g.levelChange < 0 ? `Level ${g.level}: a little easier, ${g.full} s for the next head` : 'a new dandelion grows…';
-            return ['Breathe normally', lv, ''];
+            const left = Math.ceil(((g.restMs ?? 6000) * sc - el(t)) / 1000);
+            if (el(t) >= ((g.restMs ?? 6000) - READY_MS) * sc) return ['Get ready', 'sniff in at the tone', ''];
+            return ['Breathe normally', g.levelChange ? lv : `next breath in ${left} s`, ''];
         }
         if (kind === 'sail') {
             if (g.phase === 'in') return ['Breathe in low and wide', `Crossing ${n}: belly and ribs out, shoulders still`, 'belly'];
@@ -294,7 +307,7 @@ function roundDots(ctx, w, g, t) {
     for (let i = 0; i < n; i++) {
         const done = g.rounds[i], now = i === g.round && !g.done;
         ctx.beginPath(); ctx.arc(x0 + i * gap, y, r + (now ? 2 + Math.sin(t / 200) : 0), 0, 2 * Math.PI);
-        ctx.fillStyle = done ? (done.stars >= 2 ? '#E8A33D' : done.stars ? '#F2C879' : 'rgba(255,255,255,.6)') : 'rgba(255,255,255,.75)';
+        ctx.fillStyle = done ? (done.stars >= 3 ? '#E8A33D' : done.stars ? '#F2C879' : 'rgba(255,255,255,.6)') : 'rgba(255,255,255,.75)';
         ctx.fill(); ctx.strokeStyle = now ? '#14A38B' : 'rgba(20,80,70,.25)'; ctx.lineWidth = 2; ctx.stroke();
     }
 }
@@ -319,7 +332,7 @@ function drawDandelionGame(ctx, w, h, g, t) {
     // The bird: puffs up while you sniff in; while you blow it lifts its head, opens its beak, slowly
     // empties, and a few faint wisps of air drift from the beak toward the dandelion.
     const sec = g.cur?.sec || 0;
-    const puff = g.phase === 'in' ? (g.lift ?? clamp01(((t - g.phaseStart) / 3200) * 1.1)) : g.phase === 'out' ? (out ? 0.15 + 0.75 * clamp01(1 - sec / g.full) : 0.9) : 0.15;
+    const puff = g.phase === 'in' ? (g.lift ?? clamp01(((t - g.phaseStart) / IN_MS) * 1.1)) : g.phase === 'out' ? (out ? 0.15 + 0.75 * clamp01(1 - sec / g.full) : 0.9) : 0.15;
     const bx = w * 0.3, by = groundY - 50;
     // The head goes up and down smoothly (about a third of a second), not in one jump.
     g.headUp = (g.headUp || 0) + ((out ? 1 : 0) - (g.headUp || 0)) * 0.12;

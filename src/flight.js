@@ -9,9 +9,8 @@ const { detectKey, NAMES } = require('./melody');
 // Five-note stairs from your note, up and back down: do re mi fa sol fa mi re do.
 const STAIRS = [0, 2, 4, 5, 7, 5, 4, 2, 0];
 
-// Stars for one flight, from its seconds in tune and the earlier flights on the same note:
-// 1 = a real flight (2 s in tune), 2 = at least your usual (the median of the earlier ones, or 4 s
-// while there are fewer than three), 3 = your record or better (or 8 s on the very first one).
+// Stars for one flight, from its seconds in tune and the earlier flights on the same note (the old
+// rule, kept for the stairs takes in the history): 1 = 2 s in tune, 2 = your usual, 3 = your record.
 function flightStars(sec, earlier = []) {
     if (!(sec >= 2)) return 0;
     const prev = earlier.filter(Number.isFinite);
@@ -20,8 +19,49 @@ function flightStars(sec, earlier = []) {
     const usual = prev.length >= 3 ? [...prev].sort((a, b) => a - b)[prev.length >> 1] : 4;
     return sec >= usual ? 2 : 1;
 }
+
+// Five stars for a long note, judged the way a voice teacher does (docs/LONG_NOTES.md): an even,
+// free sound for a comfortable length, ended while there is still air. Not a record length: singing
+// to the last breath squeezes the throat, so seconds past the goal earn nothing more.
+const GOAL_S = 8; // the goal length of a long note
+const SWELL_S = 8; // a swell (messa di voce): about 4 s louder, 4 s softer
+const SWELL_DB = 6; // louder and softer by at least this much
+function steadyOk(p) {
+    if (p.wobbleCents == null) return false;
+    return p.wobbleCents <= 18 || (!!p.vibrato && p.wobbleCents <= 45); // a regular vibrato is fine
+}
+function cleanEnd(p, len) {
+    return p.breakAtS == null && !(p.sagCents < -20 || p.sagCents > 20) && !(p.levelDropAtS != null && p.levelDropAtS < len - 0.8);
+}
+function noteChecks(r, task) {
+    const p = r && r.ok ? r.pitch : null;
+    if (!p) return [];
+    const len = r.phraseS || 0, inT = p.inTuneS || 0, all = !p.lostCause;
+    if (task === 'swell') {
+        const lv = p.level || {}, up = lv.peakDb - lv.startDb, down = lv.peakDb - lv.endDb, at = len > 0 ? lv.peakAtS / len : null;
+        return [
+            { ok: inT >= 3, text: 'a real note: 3 s in tune' },
+            { ok: up >= SWELL_DB, text: 'grew louder' },
+            { ok: down >= SWELL_DB, text: 'came back soft' },
+            { ok: up >= SWELL_DB && down >= SWELL_DB && at >= 0.3 && at <= 0.75 && len >= SWELL_S - 2, text: `loudest in the middle of ${SWELL_S - 2} s or more` },
+            { ok: all && inT >= 3, text: 'the note did not move as it grew' },
+        ];
+    }
+    return [
+        { ok: inT >= 3, text: 'a real note: 3 s in tune' },
+        { ok: inT >= GOAL_S, text: `the goal: ${GOAL_S} s in tune` },
+        { ok: inT >= 3 && steadyOk(p), text: 'an even sound, no wobble' },
+        { ok: inT >= 3 && all, text: 'in tune to the end' },
+        { ok: inT >= 3 && cleanEnd(p, len), text: 'a clean ending, with air to spare' },
+    ];
+}
+// The stars: the first one is the gate (no real note, no stars); then one for each check passed.
+function noteStars(r, task) {
+    const c = noteChecks(r, task);
+    return c.length && c[0].ok ? c.filter((x) => x.ok).length : 0;
+}
 const ringsFor = (sec) => Math.max(0, Math.floor(sec || 0));
-const starsText = (n) => '★'.repeat(n) + '☆'.repeat(3 - n);
+const starsText = (n, of = 5) => '★'.repeat(n) + '☆'.repeat(Math.max(0, of - n));
 
 // Colours of the sky scene, day and night.
 function skyColors() {
@@ -308,4 +348,4 @@ function keyName(key, shift = 0) {
     return key ? `${NAMES[(((key.tonic + Math.round(shift)) % 12) + 12) % 12]} ${key.mode}` : null;
 }
 
-module.exports = { makeFollower, voiceCentre, startShift, writtenKey, keyName, FOLLOW_TOL, HOLD_MS, drawBerry, STAIRS, flightStars, ringsFor, starsText, drawSky, drawRing, ringPop, sparkTo, airCurls, berryPop, berryPicked, berryMissed, drawSling };
+module.exports = { makeFollower, voiceCentre, startShift, writtenKey, keyName, FOLLOW_TOL, HOLD_MS, drawBerry, STAIRS, flightStars, noteStars, noteChecks, GOAL_S, SWELL_S, SWELL_DB, ringsFor, starsText, drawSky, drawRing, ringPop, sparkTo, airCurls, berryPop, berryPicked, berryMissed, drawSling };

@@ -272,7 +272,7 @@ function drawProgress(canvas, items, { focusName = '' } = {}) {
  * Live pitch for the "sing" step, one lane. kind 'cents': cents from the reference note with an
  * "in tune" band (teal inside, orange outside). kind 'notes': a note grid with names (songs).
  */
-function drawLivePitch(canvas, pts, { t0, t1, kind = 'cents', half = 30, name = null, bars = [], breaths = [], nowT = null, backdrop = null, mid: midIn = null, span = 7, staffKey = null }) {
+function drawLivePitch(canvas, pts, { t0, t1, kind = 'cents', half = 30, name = null, bars = [], breaths = [], nowT = null, backdrop = null, mid: midIn = null, span = 7, staffKey = null, curve = true }) {
     colors();
     const { ctx, w, h } = setupCanvas(canvas);
     const sky = backdrop ? backdrop(ctx, w, h) : null;
@@ -339,6 +339,7 @@ function drawLivePitch(canvas, pts, { t0, t1, kind = 'cents', half = 30, name = 
     }
     // The sung curve: short dropouts (a consonant, a frame the tracker was unsure of) are bridged up to
     // 0.3 s, and a lone point is drawn as a dot, so the curve does not fall apart into nothing.
+    if (!curve) return { ctx, X, Y, w, h, left, pad, lo, hi, gap, lineY, key: staffKey };
     ctx.strokeStyle = C.pitch; ctx.fillStyle = C.pitch; ctx.lineWidth = 3.5; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     ctx.beginPath();
     let prev = null, runN = 0;
@@ -361,7 +362,7 @@ function drawLivePitch(canvas, pts, { t0, t1, kind = 'cents', half = 30, name = 
  * run pale, with their seconds in tune; the current one bright. Grid lines are semitones.
  *   notes: [{t0, t1, center, half, pts:[{t, v}], label, current}]  (center null: not settled yet)
  */
-function drawRunPitch(canvas, { t0, t1, lo, hi, notes, name, backdrop = null, warp = null, staffKey = null }) {
+function drawRunPitch(canvas, { t0, t1, lo, hi, notes, name, backdrop = null, warp = null, staffKey = null, maxGap = 30 }) {
     colors();
     const { ctx, w, h } = setupCanvas(canvas);
     // backdrop: draws the scene behind the lines (the Long Flight sky) and gives the grid's opacity.
@@ -376,7 +377,7 @@ function drawRunPitch(canvas, { t0, t1, lo, hi, notes, name, backdrop = null, wa
     let gap = 0, lineY = null;
     if (staffKey) {
         const pLo = Math.min(sp(lo), -1), pHi = Math.max(sp(hi), 9);
-        gap = Math.max(10, Math.min(30, 2 * (h - top - bottom) / (pHi - pLo)));
+        gap = Math.max(10, Math.min(maxGap, 2 * (h - top - bottom) / (pHi - pLo)));
         const base = top + (pHi * gap) / 2 + ((h - top - bottom) - ((pHi - pLo) * gap) / 2) / 2;
         lineY = (p) => base - (p * gap) / 2;
         Y = (c) => lineY(sp(c));

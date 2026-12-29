@@ -60,7 +60,7 @@
             <span class="task-d">Short guided exercises with the camera.</span>
             <span class="task-subs">
                 <button class="sub" data-go="calm"><b>Kite · Calm down</b><span>3 min: your breath lifts the kite</span></button>
-                <button class="sub" data-go="dandelion"><b>Dandelion · Calming sigh</b><span>1 min: blow the seeds away</span></button>
+                <button class="sub" data-go="dandelion"><b>Dandelion · Calming sigh</b><span>1.5 min: blow the seeds away</span></button>
                 <button class="sub" data-go="sail"><b>Sailboat · Long hiss</b><span>1–2 min: an even “sss” sails the boat</span></button>
                 <button class="sub" data-go="slide"><b>Slide · Voice glides</b><span>30 s: glide your voice over the hills</span></button>
                 <button class="sub" data-go="belly"><b>Belly or chest?</b><span>2.5 min standing: which one moves</span></button>
@@ -87,7 +87,7 @@
 <!-- One exercise: get ready, do it, see the result -->
 <section id="v-ex" class="view" hidden>
     <div class="ex-head">
-        <button id="btn-back" class="ghost">← Back</button>
+        <button id="btn-back" class="ghost" title="Back (Esc)">← Back <kbd>Esc</kbd></button>
         <h2 id="ex-title">Long note</h2><span id="ex-block" class="ex-block" hidden></span>
         <ol class="steps"><li data-s="prepare">Get ready</li><li data-s="do" id="step-do">Sing</li><li data-s="result">Result</li></ol>
     </div>
@@ -131,7 +131,7 @@
         <div class="ex-main">
             <!-- The game's top bar (owner's layout B): back, the task, lives, the note now, hear -->
             <div id="gamebar" class="gamebar" hidden>
-                <button type="button" id="gb-back" class="gb-back" aria-label="Back">←</button>
+                <button type="button" id="gb-back" class="gb-back" aria-label="Back (Esc)" title="Back (Esc)">←<kbd>Esc</kbd></button>
                 <div class="gb-task"><b id="gb-title"></b><span id="gb-sub"></span></div>
                 <div class="gb-lives" id="gb-lives" aria-label="Feathers left"></div>
                 <div class="gb-now"><span>Now</span><b id="gb-now">—</b></div>
@@ -153,8 +153,9 @@
                     <div class="picks" role="radiogroup" aria-label="What do you want to practise?">
                         <button type="button" class="pick" role="radio" data-task="free"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c3-6 6 6 9 0s6 6 9 0"/></svg><b>Free flight</b><span>any comfortable note</span></button>
                         <button type="button" class="pick" role="radio" data-task="one"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg><b>One note</b><span>hit it and hold it</span></button>
-                        <button type="button" class="pick" role="radio" data-task="stairs"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19h4v-4h4v-4h4V7h4"/></svg><b>Five-note stairs</b><span>do re mi fa sol and back</span></button>
+                        <button type="button" class="pick" role="radio" data-task="swell"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18c4 0 5-11 9-11s5 11 9 11"/></svg><b>Swell</b><span>soft, loud, soft on one note</span></button>
                     </div>
+                    <div class="vowels" role="radiogroup" aria-label="Sing on"><span class="vowels-k">Sing on</span><button type="button" class="vw" data-vowel="oo">oo</button><button type="button" class="vw" data-vowel="ee">ee</button><button type="button" class="vw" data-vowel="ah">ah</button><button type="button" class="vw" data-vowel="brr">brr <small>lip trill</small></button><span class="muted vowels-h">oo and brr are the gentlest start</span></div>
                     <div class="pick-note" id="pick-note"><label><span id="pick-note-k">Note</span> <select id="target"></select></label><button type="button" id="hear-note" class="mini ghost">▶ Hear it</button><span class="muted" id="pick-note-hint"></span></div>
                     <div id="band-line" class="band-line"></div>
                 </div>
@@ -163,7 +164,7 @@
                     <div class="song-k">What will you sing?</div>
                     <div class="song-picks" id="song-picks" role="radiogroup" aria-label="What will you sing?"></div>
                     <div class="song-hear" id="song-hear" hidden><button type="button" class="mini ghost" id="song-hear-b">▶ Hear how it starts</button> <span class="muted" id="song-hear-st"></span></div>
-                    <div class="song-note muted">Old tunes, free for anyone to sing and share. Sing in your own key and tempo.</div>
+                    <div class="song-note muted">Sing in your own key and tempo.</div>
                     <div class="own-song" id="own-song" hidden>
                         <label>Song <input type="text" id="prep-song" list="prep-song-names" placeholder="its name, e.g. Autumn Leaves · verse" maxlength="60"></label><datalist id="prep-song-names"></datalist>
                         <button type="button" class="mini" id="prep-mel">Add its notes (MIDI file)…</button><span class="muted" id="prep-mel-st"></span>
