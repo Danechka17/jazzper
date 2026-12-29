@@ -4,9 +4,11 @@
 
 require('@smartspectra/node-sdk/preload');
 
-const { contextBridge, ipcRenderer } = require('electron');
+const { contextBridge, ipcRenderer, webFrame } = require('electron');
 
 contextBridge.exposeInMainWorld('vocalLab', {
+    // Text size from Settings: the whole window's zoom, as Cmd + does.
+    setZoom: (f) => webFrame.setZoomFactor(Math.max(0.8, Math.min(1.5, Number(f) || 1))),
     getApiKey: () => ipcRenderer.invoke('vocal-lab:api-key'),
     saveApiKey: (k) => ipcRenderer.invoke('vocal-lab:api-key-save', k),
     getConfig: () => ipcRenderer.invoke('vocal-lab:config'),

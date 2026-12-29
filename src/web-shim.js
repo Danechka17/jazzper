@@ -37,6 +37,7 @@ window.vocalLab = {
     getApiKey: async () => null,
     getConfig: async () => ({ debug: false, testVideo: null, fake: true, realMic: false, standing: false, idleStopMs: null }),
     saveSnapshot: () => {},
+    setZoom: (f) => { document.documentElement.style.zoom = String(f || 1); },
     onClose: () => {},
     closeReady: () => {},
     voiceList: async () => {

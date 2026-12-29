@@ -343,7 +343,7 @@ try {
     });
     await check('get ready shows the camera and microphone choice; it changes the camera and matches Settings', async () => {
         await home();
-        await click('[data-go=note]'); await sleep(1);
+        await click('[data-go=check]'); await sleep(1); // the singing and breathing games show no camera box now (owner: the camera only on a problem); the camera check does
         if (!(await ev("document.body.dataset.step === 'prepare' && document.getElementById('devices').offsetHeight > 0"))) throw new Error('no device card on Get ready');
         await until("document.querySelector('#camera-quick').options.length === 3 && document.querySelector('#mic-quick').options.length >= 2", 3, 'choices in the card');
         await ev("document.querySelector('#camera-quick').value='internal'; document.querySelector('#camera-quick').onchange(); 1");

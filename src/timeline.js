@@ -6,6 +6,7 @@
 
 const { centsOff } = require('./pitch');
 const { movingAverage, quantile } = require('./analysis');
+const { SIG_STEP, drawBackStaff } = require('./staff');
 
 let C = {};
 let cKey = null;
@@ -271,13 +272,17 @@ function drawProgress(canvas, items, { focusName = '' } = {}) {
  * Live pitch for the "sing" step, one lane. kind 'cents': cents from the reference note with an
  * "in tune" band (teal inside, orange outside). kind 'notes': a note grid with names (songs).
  */
-function drawLivePitch(canvas, pts, { t0, t1, kind = 'cents', half = 30, name = null, bars = [], breaths = [], nowT = null, backdrop = null, mid: midIn = null, span = 7 }) {
+function drawLivePitch(canvas, pts, { t0, t1, kind = 'cents', half = 30, name = null, bars = [], breaths = [], nowT = null, backdrop = null, mid: midIn = null, span = 7, staffKey = null }) {
     colors();
     const { ctx, w, h } = setupCanvas(canvas);
     const sky = backdrop ? backdrop(ctx, w, h) : null;
     if (!sky) { ctx.fillStyle = C.bg; ctx.fillRect(0, 0, w, h); }
     if (w < 10) return;
-    const left = kind === 'notes' ? 40 : 64, pad = 10;
+    let left = kind === 'notes' ? 40 : 64;
+    const pad = 10;
+    // The owner's background staff (style A) for the notes view: a sound's height is its place on it.
+    let gap = 0, lineY = null;
+    if (kind === 'notes' && staffKey) left = 0; // set below, once the staff's size is known
     const X = (t) => left + ((t - t0) / (t1 - t0)) * (w - left - pad);
     ctx.font = `12px ${FONT}`; ctx.textBaseline = 'middle';
     if (kind === 'cents') {
@@ -297,8 +302,19 @@ function drawLivePitch(canvas, pts, { t0, t1, kind = 'cents', half = 30, name = 
     }
     const vals = (pts.length ? pts.map((p) => p.v) : bars.map((b) => b.v)).sort((a, b) => a - b);
     const mid = midIn ?? (vals.length ? Math.round(vals[vals.length >> 1]) : 60);
-    const lo = mid - span, hi = mid + span, Y = (m) => h - 10 - ((m - lo) / (hi - lo)) * (h - 20);
-    for (let m = lo; m <= hi; m++) {
+    const lo = mid - span, hi = mid + span;
+    let Y = (m) => h - 10 - ((m - lo) / (hi - lo)) * (h - 20);
+    if (staffKey) {
+        const sp = (m) => staffKey.pos(Math.max(lo - 1, Math.min(hi + 1, m)) - staffKey.doMidi);
+        const pLo = Math.min(sp(lo), -1), pHi = Math.max(sp(hi), 9), top = 12, bottom = 12;
+        gap = Math.max(10, Math.min(30, 2 * (h - top - bottom) / (pHi - pLo)));
+        const base = top + (pHi * gap) / 2 + ((h - top - bottom) - ((pHi - pLo) * gap) / 2) / 2;
+        lineY = (p) => base - (p * gap) / 2;
+        Y = (m) => lineY(sp(m));
+        left = gap * 3.3 + 10 + gap * SIG_STEP * Math.abs(staffKey.sig) + gap * 0.8;
+        drawBackStaff(ctx, w, (p) => lineY(p), gap, staffKey);
+    }
+    for (let m = lo; m <= hi && !staffKey; m++) {
         const nat = ![1, 3, 6, 8, 10].includes(((m % 12) + 12) % 12);
         ctx.strokeStyle = C.grid; ctx.globalAlpha = (nat ? 1 : 0.45) * (sky ? sky.grid : 1);
         ctx.beginPath(); ctx.moveTo(left, Y(m)); ctx.lineTo(w - pad, Y(m)); ctx.stroke();
@@ -336,7 +352,7 @@ function drawLivePitch(canvas, pts, { t0, t1, kind = 'cents', half = 30, name = 
     if (prev && runN === 1) lone.push(prev);
     ctx.stroke();
     if (lone.length) { ctx.beginPath(); lone.forEach(dot); ctx.fill(); }
-    return { ctx, X, Y, w, h, left, pad, lo, hi };
+    return { ctx, X, Y, w, h, left, pad, lo, hi, gap, lineY, key: staffKey };
 }
 
 /**
@@ -345,18 +361,32 @@ function drawLivePitch(canvas, pts, { t0, t1, kind = 'cents', half = 30, name = 
  * run pale, with their seconds in tune; the current one bright. Grid lines are semitones.
  *   notes: [{t0, t1, center, half, pts:[{t, v}], label, current}]  (center null: not settled yet)
  */
-function drawRunPitch(canvas, { t0, t1, lo, hi, notes, name, backdrop = null, warp = null }) {
+function drawRunPitch(canvas, { t0, t1, lo, hi, notes, name, backdrop = null, warp = null, staffKey = null }) {
     colors();
     const { ctx, w, h } = setupCanvas(canvas);
     // backdrop: draws the scene behind the lines (the Long Flight sky) and gives the grid's opacity.
     const sky = backdrop ? backdrop(ctx, w, h) : null;
     if (!sky) { ctx.fillStyle = C.bg; ctx.fillRect(0, 0, w, h); }
     if (w < 10) return null;
-    const left = 52, pad = 10, top = 14, bottom = 30;
+    const top = 14, bottom = 30, pad = 10;
+    // staffKey: the owner's background staff (style A): white glowing lines with the clef and key
+    // signature; the height of a sound is its place on the staff (between scale notes it slides).
+    let left = 52, Y;
+    const sp = staffKey ? (c) => staffKey.pos(69 + Math.max(lo, Math.min(hi, c)) / 100 - staffKey.doMidi) : null;
+    let gap = 0, lineY = null;
+    if (staffKey) {
+        const pLo = Math.min(sp(lo), -1), pHi = Math.max(sp(hi), 9);
+        gap = Math.max(10, Math.min(30, 2 * (h - top - bottom) / (pHi - pLo)));
+        const base = top + (pHi * gap) / 2 + ((h - top - bottom) - ((pHi - pLo) * gap) / 2) / 2;
+        lineY = (p) => base - (p * gap) / 2;
+        Y = (c) => lineY(sp(c));
+        left = gap * 3.3 + 10 + gap * SIG_STEP * Math.abs(staffKey.sig) + gap * 0.8;
+    } else Y = (c) => top + (1 - (Math.max(lo, Math.min(hi, c)) - lo) / (hi - lo)) * (h - top - bottom);
     // warp: an optional time axis (0..1 across the plot), e.g. the past squeezed to the left.
     const X = warp ? (t) => left + warp(t) * (w - left - pad) : (t) => left + ((t - t0) / (t1 - t0)) * (w - left - pad);
-    const Y = (c) => top + (1 - (Math.max(lo, Math.min(hi, c)) - lo) / (hi - lo)) * (h - top - bottom);
     ctx.font = `12px ${FONT}`; ctx.textBaseline = 'middle';
+    if (staffKey) drawBackStaff(ctx, w, (p) => lineY(p), gap, staffKey);
+    else {
     // Semitone grid; names on the natural notes when there is room for them.
     const step = (h - top - bottom) / ((hi - lo) / 100);
     for (let m = Math.ceil(lo / 100); m <= Math.floor(hi / 100); m++) {
@@ -365,6 +395,7 @@ function drawRunPitch(canvas, { t0, t1, lo, hi, notes, name, backdrop = null, wa
         ctx.beginPath(); ctx.moveTo(left, Y(m * 100)); ctx.lineTo(w - pad, Y(m * 100)); ctx.stroke();
         ctx.globalAlpha = 1;
         if (name && nat && step >= 9) { ctx.fillStyle = C.text; ctx.fillText(name(midi), 8, Y(m * 100)); }
+    }
     }
     const line = (pts, center, half) => {
         // One path per colour run, so see-through lines do not pile up where segments overlap.
@@ -397,7 +428,7 @@ function drawRunPitch(canvas, { t0, t1, lo, hi, notes, name, backdrop = null, wa
             ctx.font = `12px ${FONT}`; ctx.textAlign = 'left';
         }
     }
-    return { ctx, X, Y, w, h, left, pad };
+    return { ctx, X, Y, w, h, left, pad, gap, lineY, key: staffKey };
 }
 
 module.exports = { drawTimeline, drawProgress, drawLivePitch, drawRunPitch, PALETTE, colors };

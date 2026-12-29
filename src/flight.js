@@ -79,6 +79,76 @@ function drawRing(ctx, x, y, ry, state, flash = 0) {
     ctx.restore();
 }
 
+// A passed ring (owner's chosen effect): it spreads out as a golden wave and dissolves, with a
+// small burst of sparks; k runs 0..1 over about half a second.
+const easeOut = (k) => 1 - (1 - Math.max(0, Math.min(1, k))) ** 3;
+function ringPop(ctx, x, y, ry, k) {
+    if (k >= 1) return;
+    const e = easeOut(k);
+    ctx.save(); ctx.globalAlpha = 1 - k; ctx.strokeStyle = '#F2B33D'; ctx.lineWidth = 6 * (1 - k) + 1;
+    ctx.beginPath(); ctx.ellipse(x, y, ry * 0.32 * (1 + 1.4 * e), ry * (1 + 0.6 * e), 0, 0, 2 * Math.PI); ctx.stroke();
+    ctx.fillStyle = '#FFE3A0';
+    for (let j = 0; j < 10; j++) { const a = j * 2 * Math.PI / 10 + 0.4, r = 14 + 40 * e; ctx.beginPath(); ctx.arc(x + r * Math.cos(a), y + r * Math.sin(a), 3.2 * (1 - k) + 0.8, 0, 2 * Math.PI); ctx.fill(); }
+    ctx.restore();
+}
+// A spark that flies from (x, y) to the counter at (cx, cy) along an arc; k 0..1.
+function sparkTo(ctx, x, y, cx, cy, k) {
+    if (k >= 1) return;
+    const e = easeOut(k), mx = (x + cx) / 2, my = Math.min(y, cy) - 50;
+    const bx = (1 - e) ** 2 * x + 2 * (1 - e) * e * mx + e * e * cx, by = (1 - e) ** 2 * y + 2 * (1 - e) * e * my + e * e * cy;
+    ctx.save(); ctx.fillStyle = '#F2B33D'; ctx.shadowColor = '#F2B33D'; ctx.shadowBlur = 10; ctx.beginPath(); ctx.arc(bx, by, 4, 0, 2 * Math.PI); ctx.fill(); ctx.restore();
+}
+// Soft air curls left behind by the wings (owner's choice instead of a fiery trail): thin light
+// spirals that widen, drift back and fade within 0.8 s. trail: [{ t (ms), y }] of the bird; X: time to x.
+function airCurls(ctx, trail, now, X, size) {
+    const life = 800;
+    ctx.save(); ctx.lineCap = 'round';
+    for (const p of trail) {
+        const age = now - p.t; if (age < 40 || age > life) continue;
+        const k = age / life, side = p.i % 2 ? 1 : -1;
+        const cx = X(p.t) - size * 0.42 - 10 * k, cy = p.y + side * (size * 0.16 + 9 * easeOut(k));
+        const r = 2.5 + 9 * easeOut(k), a0 = p.i * 1.3;
+        ctx.beginPath();
+        for (let j = 0; j <= 14; j++) { const u = j / 14, a = a0 + side * u * 4.2, rr = r * (0.25 + 0.75 * u); const px = cx + rr * Math.cos(a), py = cy + rr * Math.sin(a) * 0.7; j ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }
+        const al = (1 - k) ** 1.4;
+        ctx.globalAlpha = 0.28 * al; ctx.strokeStyle = '#6FA3BF'; ctx.lineWidth = 2.2 * (1 - k) + 2; ctx.stroke();
+        ctx.globalAlpha = 0.9 * al; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.6 * (1 - k) + 0.7; ctx.stroke();
+    }
+    ctx.restore();
+}
+
+// A berry just picked: a ring that opens and fades, and six specks flying out. k: 0 → 1.
+function berryPop(ctx, x, y, k) {
+    ctx.save();
+    const e = 1 - (1 - k) ** 2;
+    ctx.globalAlpha = 1 - k;
+    ctx.strokeStyle = '#21A36E'; ctx.lineWidth = 3 * (1 - k) + 1;
+    ctx.beginPath(); ctx.arc(x, y, 12 + 18 * e, 0, 2 * Math.PI); ctx.stroke();
+    ctx.fillStyle = '#F2B33D';
+    for (let j = 0; j < 6; j++) { const a = j * Math.PI / 3 + 0.4, r = 14 + 22 * e; ctx.beginPath(); ctx.arc(x + r * Math.cos(a), y + r * Math.sin(a), 3 * (1 - k) + 1, 0, 2 * Math.PI); ctx.fill(); }
+    ctx.restore();
+}
+// A picked berry (owner's choice): the burst, a "+1" that rises and fades, and the berry flying in
+// an arc to the counter at c = { x, y }; age in seconds.
+function berryPicked(ctx, x, y, age, c) {
+    if (age >= 0.9) return;
+    if (age < 0.5) berryPop(ctx, x, y, age / 0.5);
+    ctx.save(); ctx.globalAlpha = 1 - age / 0.9; ctx.fillStyle = '#21A36E'; ctx.font = '800 18px "Nunito Sans", system-ui, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('+1', x, y - 22 - 40 * easeOut(age / 0.9)); ctx.restore();
+    if (age < 0.6) {
+        const k = easeOut(age / 0.6), mx = (x + c.x) / 2, my = Math.min(y, c.y) - 60;
+        const qx = (1 - k) ** 2 * x + 2 * (1 - k) * k * mx + k * k * c.x, qy = (1 - k) ** 2 * y + 2 * (1 - k) * k * my + k * k * c.y;
+        ctx.save(); ctx.translate(qx, qy); ctx.scale(1 - 0.4 * k, 1 - 0.4 * k); drawBerry(ctx, 0, 0, 'ahead'); ctx.restore();
+    }
+}
+// A missed berry: it jiggles, greys and falls, turning and shrinking, gone in 1.3 s.
+function berryMissed(ctx, x, y, age) {
+    if (age >= 1.3) return;
+    const k = age / 1.3, jig = age < 0.18 ? 3 * Math.sin(age * 90) : 0, fall = Math.max(0, age - 0.18);
+    ctx.save(); ctx.translate(x + jig, y + 260 * fall ** 2); ctx.rotate(1.6 * fall); ctx.scale(1 - 0.45 * k, 1 - 0.45 * k); ctx.globalAlpha = 1 - k ** 2;
+    drawBerry(ctx, 0, 0, age < 0.18 ? 'ahead' : 'missed'); ctx.restore();
+}
+
 // The sling: a wooden fork standing on the ground at x, with its rubber band. While loaded the band
 // runs to the back of the bird at (bx, by); after the launch it hangs straight between the prongs.
 function drawSling(ctx, x, forkY, groundY, loaded, bx, by) {
@@ -238,4 +308,4 @@ function keyName(key, shift = 0) {
     return key ? `${NAMES[(((key.tonic + Math.round(shift)) % 12) + 12) % 12]} ${key.mode}` : null;
 }
 
-module.exports = { makeFollower, voiceCentre, startShift, writtenKey, keyName, FOLLOW_TOL, HOLD_MS, drawBerry, STAIRS, flightStars, ringsFor, starsText, drawSky, drawRing, drawSling };
+module.exports = { makeFollower, voiceCentre, startShift, writtenKey, keyName, FOLLOW_TOL, HOLD_MS, drawBerry, STAIRS, flightStars, ringsFor, starsText, drawSky, drawRing, ringPop, sparkTo, airCurls, berryPop, berryPicked, berryMissed, drawSling };

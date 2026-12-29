@@ -29,7 +29,7 @@ function birdColors() {
  */
 function drawBird(ctx, x, y, size, st) {
     if (!P) return;
-    const c = birdColors(), p = Math.max(0, Math.min(1, st.puff || 0));
+    const c = st.colors ? { ...birdColors(), ...st.colors } : birdColors(), p = Math.max(0, Math.min(1, st.puff || 0));
     // Puffed up with the breath in: the whole bird grows a little and the body rounds out a lot.
     const k = size / 72 * (1 + 0.18 * p);
     ctx.save();

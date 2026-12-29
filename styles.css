@@ -1032,3 +1032,52 @@ body[data-vres] #result { width: min(560px, 100%); border-radius: 24px; padding:
 @keyframes vr-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .vr-row { animation: none; opacity: 1; } }
 .vh-rng { display: block; font-size: 10.5px; font-weight: 600; color: var(--muted); margin-top: 1px; }
+
+/* Long Flight in the game layout (owner's layout B): the sky fills the space under the white top bar,
+   no camera box, no numbers row; the small Stop sits at the bottom right. */
+body[data-game=note] #live, body[data-game=song] #live { position: absolute; inset: 56px 0 0 0; padding: 0; border-radius: 0 0 20px 20px; overflow: hidden; background: transparent; box-shadow: none; }
+body[data-game=note] #live .live-top, body[data-game=note] #live .live-bar, body[data-game=note] #live .live-legend, body[data-game=song] #live .live-top, body[data-game=song] #live .live-bar, body[data-game=song] #live .live-legend { display: none !important; }
+body[data-game=note] #v-ex #live-pitch, body[data-game=song] #v-ex #live-pitch { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; border-radius: 0 0 20px 20px; }
+body[data-game=note] #result, body[data-game=note] #more, body[data-game=note] #prep, body[data-game=song] #result, body[data-game=song] #more, body[data-game=song] #prep { display: none !important; }
+.gamebar { border-radius: 20px 20px 0 0; }
+.gb-rings { display: flex; align-items: center; gap: 6px; padding: 3px 12px 3px 8px; border-radius: 999px; background: var(--soft); }
+.gb-rings svg { width: 13px; height: 20px; }
+.gb-rings b { font-size: 18px; color: var(--text); min-width: 1.2em; text-align: center; }
+.gb-lives.bump .gb-rings b { animation: gb-bump .3s ease-out; }
+@keyframes gb-bump { 0% { transform: scale(1); } 35% { transform: scale(1.45); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .gb-lives.bump .gb-rings b { animation: none; } }
+
+
+
+/* The owner's layout B for Long Flight, Song Forest and the breathing games: before and after the
+   exercise, one card on the sky with its name on top, the small dark button under it, no camera box,
+   no steps strip. While Jazzper learns your quiet breath that line sits as a small pill above. */
+body[data-cprep] #v-ex .ex-side, body[data-cres] #v-ex .ex-side, body[data-cprep] #v-ex .steps, body[data-cres] #v-ex .steps,
+body[data-cprep] #band-line, body[data-cres] #coach, body[data-cprep] #btn-alt { display: none !important; }
+body[data-cprep] #v-ex .ex-body, body[data-cres] #v-ex .ex-body { grid-template-columns: minmax(0, 1fr); }
+body[data-cprep] #v-ex .ex-main, body[data-cres] #v-ex .ex-main { background: linear-gradient(#CDEEE4, #F1FAF6); border-radius: 20px; min-height: 540px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 28px 20px; position: relative; }
+html[data-theme=night] body[data-cprep] #v-ex .ex-main, html[data-theme=night] body[data-cres] #v-ex .ex-main { background: linear-gradient(#0F2723, #183A33); }
+body[data-cprep] #prep, body[data-cres] #result { width: min(680px, 100%); border-radius: 24px; padding: 22px 26px 18px; box-shadow: 0 14px 40px rgba(16,51,45,.14); flex: none; }
+body[data-cres] #more { width: min(680px, 100%); }
+body[data-cprep] #prep::before { content: attr(data-title); display: block; text-align: center; font-size: 28px; font-weight: 800; margin-bottom: 2px; }
+body[data-cprep][data-ex=note] #prep-text { display: none; }
+body[data-cprep][data-ex=note] #prep::after { content: '🫁 Breathe in  →  🎤 Sing one long “ah”  →  ◯ One ring a second'; display: block; text-align: center; font-size: 13px; font-weight: 700; color: var(--muted); margin-top: 6px; }
+body[data-cprep] #coach { width: min(680px, 100%); border-radius: 999px; padding: 8px 16px; min-height: 0; font-size: 14px; }
+body[data-cprep] #calib-line { font-size: 13px; text-align: center; }
+body[data-cprep] #v-ex .actions, body[data-cres] #v-ex .actions { position: static; background: none; padding: 0; margin: 0; justify-content: center; }
+body[data-cprep] #btn-record, body[data-cres] #btn-record { flex: none; width: auto; padding: 12px 26px; font-size: 18px; border-radius: 999px; background: #1d3b34; color: #fff; box-shadow: 0 6px 18px rgba(0,0,0,.18); }
+body[data-cprep] #btn-record:disabled { background: #8FA9A2; }
+body[data-cres] #btn-alt { background: none; border: 0; box-shadow: none; color: var(--teal-text); font-weight: 700; }
+body[data-cprep][data-ex=song] #prep-text { display: none; }
+body[data-game=breath] .gb-now, body[data-game=breath] .gb-hear { display: none; }
+/* The breathing games draw from the top of their canvas: start it under the white top bar. */
+body[data-game=breath] #game { top: 56px; height: calc(100% - 56px); }
+body[data-game=breath] #bigcue { padding-top: 76px; }
+/* The camera box on a problem only: it floats at the bottom left over the game or the card. */
+body[data-camwarn] #v-ex .ex-side { display: flex !important; position: absolute; left: 16px; bottom: 16px; width: 230px; z-index: 6; }
+body[data-camwarn] #v-ex .ex-side .devices, body[data-camwarn] #v-ex #devices { display: none !important; }
+body[data-camwarn] #v-ex { position: relative; }
+.set-text { align-items: center; gap: 6px; }
+.set-text span { margin-right: 6px; }
+.set-text button.on { background: var(--soft); border-color: var(--teal); color: var(--teal-text); font-weight: 700; }
