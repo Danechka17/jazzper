@@ -169,3 +169,18 @@ test('pitchMetrics: a note sung an octave low still counts as in tune on the cho
     // Auto: no octave shift
     assert.equal(analyseAttempt({ ...att, targetMidi: null }, null).pitch.octave, 0);
 });
+
+test('song: the same note twice on one breath (a dip in level between syllables) is two berries', () => {
+    const { makeFollower } = require('../src/flight');
+    const notes = [64, 64, 65, 67, 67, 65].map((midi, i) => ({ t: i * 0.6, midi }));
+    const f = makeFollower(notes);
+    let t = 0;
+    for (const n of notes) for (let k = 0; k < 600; k += 20) { t += 20; f.feed(t, n.midi, k >= 480 ? -40 : -24); } // a 6 dB+ dip at each syllable's end, the pitch kept
+    assert.deepStrictEqual(f.got.map((g) => g.i), [0, 1, 2, 3, 4, 5]);
+    assert.strictEqual(f.missed.length, 0);
+    // A slow fade on one long note is not a new syllable.
+    const g = makeFollower([{ t: 0, midi: 64 }, { t: 2, midi: 64 }]);
+    t = 0;
+    for (let k = 0; k < 2000; k += 20) { t += 20; g.feed(t, 64, -24 - 10 * k / 2000); }
+    assert.deepStrictEqual(g.got.map((x) => x.i), [0]);
+});

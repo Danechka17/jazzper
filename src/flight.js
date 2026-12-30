@@ -278,10 +278,19 @@ function makeFollower(notes, opts = {}) {
         if (Math.abs(d) <= 2.5 && last.every((x) => Math.abs(x - d) <= 0.6)) { f.shift += last.reduce((a, b) => a + b) / 3; take(f.ptr, t, null); return; }
         reanchor(t);
     }
-    f.feed = (t, m) => {
+    // db (optional): the level. The same note sung again on one breath ("Freu-de", "twin-kle") keeps
+    // its pitch: a new syllable shows as a dip in level (6 dB or more) and a rise back, so that starts a
+    // new note too, once the held one has been judged.
+    f.feed = (t, m, db = null) => {
         if (m == null || !Number.isFinite(m)) { f.hold = null; return; }
-        if (!f.hold || Math.abs(m - f.hold.m) > 0.5) f.hold = { m, since: t, used: false };
-        else f.hold.m += (m - f.hold.m) * 0.2;
+        const lv = Number.isFinite(db) ? db : null;
+        if (f.hold && f.hold.used && lv != null && f.hold.peak != null) {
+            if (lv <= f.hold.peak - 6) f.hold.dipAt = f.hold.dipAt ?? t;
+            else if (f.hold.dipAt != null && lv >= f.hold.peak - 3 && t - f.hold.dipAt >= 40 && t - f.hold.dipAt <= 500) f.hold = null;
+            else if (f.hold.dipAt != null && t - f.hold.dipAt > 500) { f.hold.dipAt = null; f.hold.peak = lv; } // a fade, not a new syllable
+        }
+        if (!f.hold || Math.abs(m - f.hold.m) > 0.5) f.hold = { m, since: t, used: false, peak: lv, dipAt: null };
+        else { f.hold.m += (m - f.hold.m) * 0.2; if (lv != null && f.hold.dipAt == null) f.hold.peak = f.hold.peak == null ? lv : Math.max(lv, f.hold.peak - 0.05); }
         if (!f.hold.used && t - f.hold.since >= HOLD_MS) { f.hold.used = true; judge(f.hold.m, t); }
     };
     // The singer's tempo against the song's: seconds sung per second written, from the last few

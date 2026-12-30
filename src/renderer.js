@@ -2225,7 +2225,7 @@ function tickSong(now, voiced) {
     // blip, e.g. the start beep picked up by the mic, must not arm the 8 s silence stop
     // (live: five songs ended by themselves this way before any singing).
     // The start beep (880 Hz, 150 ms) and its echo must not count as the first note: it would set the song's key (seen live: A5).
-    if (modeInfo.follow) { const f0 = voiced && now - modeInfo.start > SONG_DEAF_MS ? live.audio.at(-1)?.f0 : null; modeInfo.follow.feed(now, f0 ? hzToMidi(f0) : null); }
+    if (modeInfo.follow) { const f0 = voiced && now - modeInfo.start > SONG_DEAF_MS ? live.audio.at(-1)?.f0 : null; modeInfo.follow.feed(now, f0 ? hzToMidi(f0) : null, live.audio.at(-1)?.db); }
     if (voiced && now - modeInfo.start > SONG_DEAF_MS) {
         // A new phrase (voice after a pause of 0.35 s or more): remember the breath just taken.
         if (modeInfo.lastVoiced == null || now - modeInfo.lastVoiced > 350) modeInfo.breaths.push({ t: now, x: cameraState(now).ready ? gaugeValue(now) : null });
