@@ -75,6 +75,7 @@ function endSeries(text) {
 }
 const live = { audio: [], chest: [], abdomen: [], talking: [], pulse: [], br: [], hrv: [], eda: [] };
 // Song Forest's live scene (the app state is read through these each frame).
+const { drawBreathMap } = require('./songhills');
 const { songScene } = require('./songforest')({ $: (id) => $(id), live, since: (a, t) => since(a, t), medianOf: (a) => medianOf(a), birdY: (n, t) => birdY(n, t), gaugeValue: (n) => gaugeValue(n),
     zoneFor: (c) => zoneFor(c), suggestedNote: () => suggestedNote(), lessMotion: () => lessMotion(), counterAt: (g) => counterAt(g), bumpCounter: () => bumpCounter(),
     modeInfo: () => modeInfo, data: () => data, sdkRunning: () => sdkRunning });
@@ -615,7 +616,7 @@ function gaugeValue(now) {
     const c = data.calib;
     if (!c?.tidalAmp) return null;
     if ((mode === 'singing' || mode === 'recovering') && modeInfo.gaugeX != null) return modeInfo.gaugeX;
-    const seg = live.chest.filter((p) => p.t >= now - 4000);
+    const seg = since(live.chest, now - 4000);
     if (seg.length < 5) return null;
     const sg = c.sign || 1, cur = sg * seg.at(-1).v;
     const low = Math.min(...seg.map((p) => sg * p.v));
@@ -823,9 +824,16 @@ function stepNow() {
 // (records marked sample) keeps its own numbers and says so.
 const nextNo = (list) => ((list || []).filter((r) => !r.sample).at(-1)?.n || 0) + 1;
 const no = (r) => (r.sample ? `${r.n} · sample` : `${r.n}`);
+// Date words are slow to make and asked for many times a second: kept for the current day.
+const whenMemo = new Map();
 const whenText = (t) => {
+    const k = `${t}|${new Date().toDateString()}`;
+    if (whenMemo.has(k)) return whenMemo.get(k);
     const d = new Date(t), today = new Date().toDateString() === d.toDateString();
-    return (today ? 'today ' : `${d.toLocaleDateString([], { month: 'short', day: 'numeric' })}, `) + d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    const s = (today ? 'today ' : `${d.toLocaleDateString([], { month: 'short', day: 'numeric' })}, `) + d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    if (whenMemo.size > 200) whenMemo.clear();
+    whenMemo.set(k, s);
+    return s;
 };
 
 function go(v) {
@@ -961,15 +969,15 @@ function refreshButtons() {
     $('tab-progress').classList.toggle('on', view === 'progress');
     if (data.calib) {
         const q = data.calib.quality;
-        $('calib-status').textContent = `learned ${whenText(data.calib.at)}` + (q && !q.ok ? ' · it looked unreliable: learn it again' : '');
-    } else $('calib-status').textContent = 'not learned yet';
+        same($('calib-status')).textContent = `learned ${whenText(data.calib.at)}` + (q && !q.ok ? ' · it looked unreliable: learn it again' : '');
+    } else same($('calib-status')).textContent = 'not learned yet';
     if (!EX[view]) { renderHome(); return; }
-    $('ex-title').textContent = EX[view].title;
-    $('step-do').textContent = demo()?.act ? demo().act(EX[view].act) : EX[view].act;
+    same($('ex-title')).textContent = EX[view].title;
+    same($('step-do')).textContent = demo()?.act ? demo().act(EX[view].act) : EX[view].act;
     for (const li of document.querySelectorAll('.steps li')) li.className = li.dataset.s === step ? 'on' : (['prepare', 'do', 'result'].indexOf(li.dataset.s) < ['prepare', 'do', 'result'].indexOf(step) ? 'done' : '');
     // Step 1
     $('prep').hidden = step !== 'prepare';
-    $('prep-text').textContent = PREP_TEXT[view];
+    same($('prep-text')).textContent = PREP_TEXT[view];
     $('opt-note').hidden = view !== 'note';
     $('opt-song').hidden = view !== 'song';
     if (view === 'song' && step === 'prepare') renderSongPicks();
@@ -989,7 +997,7 @@ function refreshButtons() {
     if (view === 'belly' && !$('opt-belly').innerHTML) $('opt-belly').innerHTML = BELLY_SETUP;
     if (view === 'valley' && step !== 'do') renderValleyMap();
     if (view === 'calm') {
-        $('opt-calm').innerHTML = `<span class="feel-q">How do you feel right now?</span>${feelButtons(calmFeel)}<span class="muted">optional</span>`;
+        same($('opt-calm')).innerHTML = `<span class="feel-q">How do you feel right now?</span>${feelButtons(calmFeel)}<span class="muted">optional</span>`;
         for (const b of $('opt-calm').querySelectorAll('.feel-b')) b.onclick = () => { calmFeel = Number(b.dataset.f) === calmFeel ? null : Number(b.dataset.f); refreshButtons(); };
     }
     if (view === 'note') {
@@ -997,24 +1005,24 @@ function refreshButtons() {
         $('pick-note').hidden = true; // the note is chosen in the game, next to Hear (owner)
         $('prep').dataset.flow = noteTask === 'swell' ? `Sing one ${vowel()}: soft → loud → soft` : noteTask === 'one' ? `Sing one long ${vowel()} on the note` : `Sing one long ${vowel()}`;
         $('prep').dataset.goal = noteTask === 'swell' ? 'The bird flies the hill' : 'One ring a second';
-        $('pick-note-k').textContent = 'Note';
-        $('pick-note-hint').textContent = noteTask === 'swell' ? 'a comfortable middle note · soft, louder, soft again' : 'any octave counts · headphones help when you listen while singing';
+        same($('pick-note-k')).textContent = 'Note';
+        same($('pick-note-hint')).textContent = noteTask === 'swell' ? 'a comfortable middle note · soft, louder, soft again' : 'any octave counts · headphones help when you listen while singing';
         for (const b of document.querySelectorAll('[data-vowel]')) { const on = b.dataset.vowel === (VOWELS[data.vowel] ? data.vowel : 'ah'); b.classList.toggle('on', on); b.setAttribute('aria-checked', String(on)); }
     }
-    if (view === 'note') $('band-line').innerHTML = `${icon('target')} In-tune zone: <b>${bandName()}</b> <span class="muted">${data[bandKey(currentTarget())] > 30 ? '· it gets finer as your notes get longer' : '· the finest level'}</span>`;
+    if (view === 'note') same($('band-line')).innerHTML = `${icon('target')} In-tune zone: <b>${bandName()}</b> <span class="muted">${data[bandKey(currentTarget())] > 30 ? '· it gets finer as your notes get longer' : '· the finest level'}</span>`;
     $('ex-block').hidden = !exp;
-    if (exp) $('ex-block').textContent = `Block ${exp.block + 1} of ${exp.plan.length} · now: ${exp.labels[expCond()]}`;
+    if (exp) same($('ex-block')).textContent = `Block ${exp.block + 1} of ${exp.plan.length} · now: ${exp.labels[expCond()]}`;
     const blind = !!exp && exp.preset === 'noscreen' && expCond() === 'B';
     $('live').classList.toggle('blind', blind); document.body.classList.toggle('blind', blind && RUNNING.includes(mode));
     const cl = $('calib-line');
-    if (!EX[view].calib) cl.innerHTML = '';
-    else if (mode === 'calibrating') cl.innerHTML = '<b>Learning your quiet breath:</b> sit still and breathe normally… at the beep, take one big breath in and let it go.';
-    else if (calibMissed) cl.innerHTML = `<div class="calib-miss"><b>Let’s try that breath once more</b><span>The camera missed it this time; a small move or a word can do that. Sit still, breathe as usual, and take one big breath at the beep.</span>`
+    if (!EX[view].calib) same(cl).innerHTML = '';
+    else if (mode === 'calibrating') same(cl).innerHTML = '<b>Learning your quiet breath:</b> sit still and breathe normally… at the beep, take one big breath in and let it go.';
+    else if (calibMissed) same(cl).innerHTML = `<div class="calib-miss"><b>Let’s try that breath once more</b><span>The camera missed it this time; a small move or a word can do that. Sit still, breathe as usual, and take one big breath at the beep.</span>`
         + ` <button class="link" id="calib-skip2">or sing anyway</button></div>`;
-    else if (needCalib()) cl.innerHTML = `<b>First, Jazzper learns your quiet breath</b> (${CALIB_S} s): sit still, breathe normally, and at the beep take one big breath. Every breath is then measured against your own quiet one.`
+    else if (needCalib()) same(cl).innerHTML = `<b>First, Jazzper learns your quiet breath</b> (${CALIB_S} s): sit still, breathe normally, and at the beep take one big breath. Every breath is then measured against your own quiet one.`
         + (data.calib ? ` <span class="muted">Your last one is from ${whenText(data.calib.at)}; light and clothes may be different now.</span> <button class="link" id="calib-skip">use that one and start now</button>` : '');
-    else if (data.calib.quality?.ok === false) cl.innerHTML = `<span class="warn-text">Quiet breath learned ${whenText(data.calib.at)}, but the camera did not catch it clearly</span> <button class="link" id="calib-redo">learn again</button>`;
-    else cl.innerHTML = `<span class="ok-text">✓ Quiet breath learned ${whenText(data.calib.at)}</span> <button class="link" id="calib-redo">learn again</button>`;
+    else if (data.calib.quality?.ok === false) same(cl).innerHTML = `<span class="warn-text">Quiet breath learned ${whenText(data.calib.at)}, but the camera did not catch it clearly</span> <button class="link" id="calib-redo">learn again</button>`;
+    else same(cl).innerHTML = `<span class="ok-text">✓ Quiet breath learned ${whenText(data.calib.at)}</span> <button class="link" id="calib-redo">learn again</button>`;
     if ($('calib-skip')) $('calib-skip').onclick = () => { calibSkip = true; refreshButtons(); };
     if ($('calib-redo')) $('calib-redo').onclick = startCalibration;
     if ($('calib-skip2')) $('calib-skip2').onclick = () => { calibMissed = false; calibSkip = true; stickyCoach = null; refreshButtons(); };
@@ -1037,9 +1045,9 @@ function refreshButtons() {
         $('btn-record').classList.toggle('nodot', !/Start|Try again|Sing|Stop|Finish/.test(primaryNow.label) || /camera|breath/.test(primaryNow.label));
     }
     const alt = $('btn-alt');
-    if (exp && step === 'do') { alt.hidden = false; alt.textContent = 'Stop the experiment'; alt.onclick = () => finishExperiment(true); }
-    else if (step === 'result' && view !== 'exp') { alt.hidden = false; alt.textContent = view === 'note' ? 'Change the task' : view === 'song' ? 'Back to the start' : 'Back'; alt.onclick = () => { clearResult(); refreshButtons(); }; }
-    else if (step === 'do' && mode !== 'idle') { alt.hidden = false; alt.textContent = 'Cancel (Esc)'; alt.onclick = () => cancelRun(); }
+    if (exp && step === 'do') { alt.hidden = false; same(alt).textContent = 'Stop the experiment'; alt.onclick = () => finishExperiment(true); }
+    else if (step === 'result' && view !== 'exp') { alt.hidden = false; same(alt).textContent = view === 'note' ? 'Change the task' : view === 'song' ? 'Back to the start' : 'Back'; alt.onclick = () => { clearResult(); refreshButtons(); }; }
+    else if (step === 'do' && mode !== 'idle') { alt.hidden = false; same(alt).textContent = 'Cancel (Esc)'; alt.onclick = () => cancelRun(); }
     else alt.hidden = true;
     // The coach line: one instruction, only when it adds something
     $('coach').hidden = !$('bigcue').hidden; // the big cue says it already
@@ -1205,7 +1213,7 @@ function startCalm() {
     refreshButtons();
 }
 function calmSnap(now) {
-    const recent = (arr, ms) => arr.filter((p) => p.t >= now - ms);
+    const recent = (arr, ms) => since(arr, now - ms);
     const pulse = recent(live.pulse, 15000).filter((p) => p.c >= 40).map((p) => p.v);
     const hrv = recent(live.hrv, 15000).filter((h) => h.s).at(-1);
     // Live check: HRV confidence stayed at 10/100 for 4 min (stable needs 50). Keep the unsure
@@ -1294,7 +1302,7 @@ function calmPacePlan(now) {
     const sdkBpm = brs.length >= 3 ? brs[brs.length >> 1] : null;
     const own = sdkBpm ?? q.bpm;
     let unit = q.amp || data.calib?.tidalAmp || null;
-    if (!unit) { const vs = live.chest.filter((p) => p.t >= now - 30000).map((p) => sign * p.v); if (vs.length > 30) unit = (Math.max(...vs) - Math.min(...vs)) / 3; }
+    if (!unit) { const vs = since(live.chest, now - 30000).map((p) => sign * p.v); if (vs.length > 30) unit = (Math.max(...vs) - Math.min(...vs)) / 3; }
     const sched = paceSchedule(own, cm('paceMs'));
     return { sched, unit, sign, info: { own: own ?? null, ownFrom: sdkBpm != null ? 'sdk' : q.bpm != null ? 'trace' : 'none', from: sched.from, to: sched.to, unit: unit ?? null, unitFrom: q.amp ? 'quiet' : data.calib?.tidalAmp ? 'calib' : 'range' } };
 }
@@ -1508,7 +1516,17 @@ function finishValley(now) {
 // The top bar of the game: the level, what to do now, the feathers, the note now, Hear.
 const FEATHER = (lost) => `<svg viewBox="0 0 18 22" class="${lost ? 'lost' : ''}" aria-hidden="true"><path d="M9 1C15 6 14 15 9 21C4 15 3 6 9 1Z" fill="#14A38B"/><path d="M9 3V21" stroke="#fff" stroke-opacity=".7" stroke-width="1"/></svg>`;
 // The game's top bar: write a part only when it changes (it is refreshed every frame).
-function setBar(id, html) { const el = $(id); if (el.innerHTML !== html) el.innerHTML = html; }
+function setBar(id, html) { same($(id)).innerHTML = html; }
+// Writes the element only when the text or HTML really changed. Screens are refreshed many times a
+// second; rewriting the same HTML rebuilt its buttons, and a click landing on a rebuilt button was
+// lost ("learn again" could not be pressed). The written HTML is remembered, as the browser writes it
+// back in its own form.
+function same(el) {
+    return {
+        set innerHTML(v) { if (el._h === v && el._hs === el.innerHTML) return; el.innerHTML = v; el._h = v; el._hs = el.innerHTML; },
+        set textContent(v) { if (el.textContent !== v) el.textContent = v; },
+    };
+}
 function valleyBar(v, now) {
     const bar = $('gamebar'); bar.hidden = false;
     const lv = v.lv, solfa = lv.segs.map(([, , n]) => (v.key ? v.key.solfa(n) : '')).join(' ');
@@ -2511,11 +2529,11 @@ function renderSong(sg) {
     const showPhrase = (i) => {
         const p = ph.find((q) => q.i === i);
         if (!p) return;
-        drawBreathMap($('breathmap'), sg, i);
+        drawBreathMap($('breathmap'), sg, i, data.attempts);
         $('phrase-info').innerHTML = phraseInfo(sg, p);
         for (const c of document.querySelectorAll('.bm-cell.cur')) c.classList.toggle('sel', c.dataset.ph.split(',').map(Number).includes(i));
     };
-    drawBreathMap($('breathmap'), sg);
+    drawBreathMap($('breathmap'), sg, null, data.attempts);
     $('breathmap').onclick = (e) => {
         const cv = e.currentTarget, x = e.offsetX, hit = (cv._hits || []).find((h) => x >= h.x0 && x <= h.x1);
         if (hit) showPhrase(hit.p.i);
@@ -2576,63 +2594,6 @@ function marksLine(r) {
 // off pitch). Above each hill, the breath before it (camera, when it saw it; warm = smaller than the
 // breaths before your best notes) and its size; a warm notch at the foot where the breath came late
 // (a pause under 0.6 s). Seconds along the bottom. Click a hill to see that phrase.
-const HILL = {
-    day: { clean: ['#CDEFE4', '#14A38B'], air: ['#FBDDBF', '#E07B2A'], note: ['#F6CFE1', '#C2367A'], tune: ['#E2DDFA', '#6150D0'] },
-    night: { clean: ['#1E5547', '#3FD1B5'], air: ['#5E3C1E', '#F2A04B'], note: ['#552840', '#F07AB0'], tune: ['#35305E', '#B3A7FF'] },
-};
-function drawBreathMap(cv, sg, sel = null) {
-    const r = sg.result, ph = r.phrases;
-    const dpr = window.devicePixelRatio || 1, W = cv.clientWidth || 600, H = 196;
-    cv.width = W * dpr; cv.height = H * dpr; cv.style.height = `${H}px`;
-    const g = cv.getContext('2d');
-    g.scale(dpr, dpr);
-    const night = document.documentElement.dataset.theme === 'night', pal = HILL[night ? 'night' : 'day'];
-    const t0 = ph[0].onset - 900, t1 = ph.at(-1).offset + 500;
-    const X = (t) => 14 + ((W - 28) * (t - t0)) / (t1 - t0);
-    const top0 = 44, base = H - 34, maxLen = Math.max(...ph.map((p) => p.lenS), 1), Hh = (len) => 22 + (base - top0 - 22) * Math.min(1, len / maxLen);
-    const zone = inhaleZone(data.attempts, sg.calib?.at), maxB = Math.max(3, zone.ready ? zone.hi * 1.2 : 0);
-    const K = colors();
-    // Ground and seconds from the first phrase.
-    g.fillStyle = night ? '#1B3F38' : '#A9E2D2'; g.globalAlpha = 0.35; g.fillRect(0, base, W, 6); g.globalAlpha = 1;
-    g.font = '10.5px system-ui'; g.textAlign = 'center'; g.textBaseline = 'middle';
-    const durS = (ph.at(-1).offset - ph[0].onset) / 1000, step = durS > 60 ? 15 : durS > 30 ? 10 : 5;
-    for (let s = 0; s <= durS + 0.01; s += step) {
-        const x = X(ph[0].onset + s * 1000);
-        g.strokeStyle = K.grid; g.lineWidth = 1; g.beginPath(); g.moveTo(x, base + 6); g.lineTo(x, base + 10); g.stroke();
-        g.fillStyle = K.text; g.fillText(`${s} s`, x, base + 24);
-    }
-    cv._hits = [];
-    for (const p of ph) {
-        const x0 = X(p.onset), x1 = Math.max(X(p.offset), x0 + 18), hh = Hh(p.lenS), top = base - hh;
-        const kind = p.issues.includes('air') ? 'air' : p.issues.includes('note') ? 'note' : p.issues.includes('tune') ? 'tune' : 'clean';
-        const [fill, line] = pal[kind];
-        const rad = Math.min(14, (x1 - x0) / 2);
-        g.beginPath(); g.moveTo(x0, base); g.lineTo(x0, top + rad); g.quadraticCurveTo(x0, top, x0 + rad, top);
-        g.lineTo(x1 - rad, top); g.quadraticCurveTo(x1, top, x1, top + rad); g.lineTo(x1, base); g.closePath();
-        g.fillStyle = fill; g.fill();
-        g.lineWidth = p.i === sel ? 3 : 1.5; g.strokeStyle = p.i === sel ? K.ink : line; g.stroke();
-        // Out of air: the last stretch of the hill is shaded, where the voice gave out.
-        if (kind === 'air' && x1 - x0 > 24) { g.save(); g.clip(); g.fillStyle = line; g.globalAlpha = 0.28; g.fillRect(x1 - Math.min(18, (x1 - x0) * 0.25), top, 20, hh); g.restore(); }
-        const bn = (p.refNotes || []).length, label = bn ? `${p.refNotes.filter((x) => x.verdict !== 'wrong').length}/${bn}` : `${fmt(p.lenS)} s`;
-        g.font = '600 12px system-ui';
-        if (x1 - x0 >= 30 && hh >= 30) { g.fillStyle = K.ink; g.fillText(label, (x0 + x1) / 2, top + Math.min(hh / 2, 17)); }
-        g.font = '600 11px system-ui'; g.fillStyle = p.i === sel ? K.ink : K.text; g.fillText(String(p.i), (x0 + x1) / 2, base + 12 - 2);
-        if (p.breathX != null) {
-            const bx = x0, by = 14, rr = 8, fr = Math.min(1, p.breathX / maxB), low = zone.ready && p.breathX < zone.lo;
-            g.lineWidth = 2; g.strokeStyle = low ? K.warm : K.chest; g.beginPath(); g.arc(bx, by, rr, 0, 2 * Math.PI); g.stroke();
-            g.save(); g.beginPath(); g.arc(bx, by, rr - 1.5, 0, 2 * Math.PI); g.clip();
-            g.fillStyle = low ? K.warm : K.chest; g.fillRect(bx - rr, by + rr - 2 * rr * fr, 2 * rr, 2 * rr * fr); g.restore();
-            g.font = '10px system-ui'; g.fillStyle = K.text; g.fillText(p.breathX < 0.05 ? '<0.1×' : `${fmt(p.breathX)}×`, bx, by + rr + 9); // a tiny breath, not none
-        }
-        if (p.gapS != null && p.gapS < 0.6) {
-            // Breath came late: a small warm notch at the foot of the hill.
-            g.fillStyle = K.warm; g.beginPath(); g.moveTo(x0 - 6, base + 1); g.lineTo(x0 + 6, base + 1); g.lineTo(x0, base - 8); g.closePath(); g.fill();
-        }
-        if (p.marked) { g.font = '600 12px system-ui'; g.fillStyle = K.ink; g.fillText('✋', x1 - 6, top - 10); }
-        cv._hits.push({ x0: x0 - 6, x1: x1 + 2, p });
-    }
-    g.textAlign = 'left';
-}
 
 // Live "scales" in the belly test: which one moves more right now (range over the last 4 s).
 // Where each step of the test really happened. If the camera dropped, the step it dropped in was
@@ -2650,7 +2611,7 @@ function testPhases(steps, info) {
 // Size of the recent breathing swing: the 10th to 90th percentile of the last 4 s after taking out
 // slow drift (a straight line through the window), so one spike or a slow lean does not count as a breath.
 function swingNow(arr, now) {
-    const pts = arr.filter((p) => p.t >= now - 4000);
+    const pts = since(arr, now - 4000);
     if (pts.length < 20) return 0;
     const n = pts.length, t0 = pts[0].t;
     let sx = 0, sy = 0, sxx = 0, sxy = 0;
@@ -2845,7 +2806,7 @@ function tick(now, voiced, hz = null) {
         // Still = SDK says Ok AND the chest trace itself is calm (no walking / settling):
         // its range over the last 3 s must stay within 2.5 quiet breaths.
         const unit = data.calib?.tidalAmp || 1;
-        const recent = live.chest.filter((p) => p.t >= now - 3000).map((p) => p.v);
+        const recent = since(live.chest, now - 3000).map((p) => p.v);
         const calm = recent.length > 20 && Math.max(...recent) - Math.min(...recent) < 2.5 * unit;
         if (!calm) series.calmSince = null; else series.calmSince = series.calmSince ?? now;
         series.settleFrom = series.settleFrom ?? now;
@@ -4144,7 +4105,7 @@ async function init() {
         stopMic();
     });
     // Test hooks, used by tools/e2e.mjs and tools/drive.mjs.
-    window.__vlDebug = { live, get data() { return data; }, get modeInfo() { return modeInfo; }, save: () => { store.save(data); store.flush(); }, celebrate, sdkError: (c, m) => sdk && sdk.emit('error', c, m), setValid: (n) => { lastValid = n; }, camState: () => cameraState(), calibMissed: () => { calibMissed = true; refreshButtons(); } };
+    window.__vlDebug = { live, get data() { return data; }, get modeInfo() { return modeInfo; }, save: () => { store.save(data); store.flush(); }, celebrate, sdkError: (c, m) => sdk && sdk.emit('error', c, m), setValid: (n) => { lastValid = n; }, camState: () => cameraState(), calibMissed: () => { calibMissed = true; refreshButtons(); }, openAll: () => { const errs = []; const each = (kind, list) => { for (const it of list || []) { try { openItem(kind, it); } catch (e) { errs.push(`${kind} ${it.id}: ${e.message} @ ${(e.stack || "").split("\n")[1]?.trim()}`); } } }; each("att", data.attempts); each("song", data.songs); go("home"); return { n: (data.attempts || []).length + (data.songs || []).length, errs: errs.slice(0, 12) }; }, saveTimes: () => { store.compact(data); let t = performance.now(); const a = store.toJson(data); const t1 = performance.now() - t; t = performance.now(); const a2 = store.toJson(data); const t2 = performance.now() - t; t = performance.now(); const b = JSON.stringify(data); const t3 = performance.now() - t; return { same: a === b && a2 === b, first: Math.round(t1), cached: Math.round(t2), plain: Math.round(t3) }; } };
     renderAttempts();
     refreshButtons();
     requestAnimationFrame(frame);

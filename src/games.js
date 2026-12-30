@@ -5,6 +5,8 @@ const { drawSky } = require('./flight');
 const { drawBird } = require('./bird');
 const { inhales } = require('./analysis');
 
+// The points from t0 on (the series is in time order): found by halving, not by reading it all.
+function lastMs(a, t0) { let lo = 0, hi = a.length; while (lo < hi) { const m = (lo + hi) >> 1; if (a[m].t < t0) lo = m + 1; else hi = m; } return a.slice(lo); }
 function setup(canvas) {
     const dpr = window.devicePixelRatio || 1, w = canvas.clientWidth, h = canvas.clientHeight;
     if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) { canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); }
@@ -17,7 +19,7 @@ function setup(canvas) {
 // over the last 12 s (at least 1.5 quiet breaths, so quiet breathing stays small). Null without data.
 function breathLift(chest, now, calib) {
     const sign = calib?.sign || 1, unit = calib?.tidalAmp || 0;
-    const seg = chest.filter((p) => p.t >= now - 12000).map((p) => sign * p.v);
+    const seg = lastMs(chest, now - 12000).map((p) => sign * p.v);
     if (seg.length < 20) return null;
     const lo = Math.min(...seg), hi = Math.max(...seg), range = Math.max(hi - lo, 1.5 * unit, 1e-9);
     return Math.max(0, Math.min(1, (seg.at(-1) - lo) / range));
@@ -89,7 +91,7 @@ function quietBreathing(chest, from, to, sign = 1) {
  */
 function paceLift(chest, now, unit, sign = 1, cycMs = 10000) {
     const win = Math.max(12000, 1.5 * cycMs);
-    const seg = chest.filter((p) => p.t >= now - win).map((p) => sign * p.v);
+    const seg = lastMs(chest, now - win).map((p) => sign * p.v);
     if (seg.length < 20 || !(unit > 0)) return null;
     const k = 8, sm = [];
     let s = 0;

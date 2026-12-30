@@ -18,6 +18,26 @@ if (app.isPackaged) {
     if (lib) process.env.SMARTSPECTRA_CAPI_PATH = path.join(process.resourcesPath, 'smartspectra', lib);
 }
 const { bindSmartSpectraIpc } = require('@smartspectra/node-sdk/main');
+// Quitting while the SDK still winds a session down (its native teardown finishes on a worker thread
+// after the window has gone) crashed the app at exit ("napi_throw" in the log, 15 times). Every
+// teardown is noted here, and the app quits only once they are done (at most 8 s).
+const sdkTeardowns = new Set();
+{
+    const { SmartSpectraSDK } = require('@smartspectra/node-sdk');
+    const destroy = SmartSpectraSDK.prototype.destroy;
+    SmartSpectraSDK.prototype.destroy = function (...a) {
+        const p = Promise.resolve(destroy.apply(this, a));
+        sdkTeardowns.add(p); p.finally(() => sdkTeardowns.delete(p)).catch(() => {});
+        return p;
+    };
+}
+async function sdkSettled(ms = 8000) {
+    const t = Date.now();
+    while (Date.now() - t < ms) {
+        if (!sdkTeardowns.size) { await new Promise((r) => setTimeout(r, 300)); if (!sdkTeardowns.size) return; } // a port closing just now may start one
+        else await Promise.race([Promise.allSettled([...sdkTeardowns]), new Promise((r) => setTimeout(r, 500))]);
+    }
+}
 
 function readKeyFrom(file, name = 'SMARTSPECTRA_API_KEY') {
     try {
@@ -281,4 +301,11 @@ app.whenReady().then(() => {
     createWindow();
 });
 
-app.on('window-all-closed', () => app.quit());
+app.on('window-all-closed', () => { sdkSettled().finally(() => app.quit()); });
+// Cmd+Q quits without that event: hold the quit until the SDK has wound down, then quit for real.
+let sdkQuitHeld = false;
+app.on('will-quit', (e) => {
+    if (sdkQuitHeld || !sdkTeardowns.size) return;
+    e.preventDefault(); sdkQuitHeld = true;
+    sdkSettled().finally(() => app.quit());
+});

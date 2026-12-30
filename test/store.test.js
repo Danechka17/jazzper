@@ -22,3 +22,15 @@ test('store: compacting drops the copied flags, rounds curves, keeps everything 
     att.chest[0].v = 0.123456789; compact(d); // already compacted: left alone
     assert.strictEqual(att.chest[0].v, 0.123456789);
 });
+
+test('a save writes exactly what JSON.stringify writes, and a curve that changed is written anew', () => {
+    const { toJson } = require('../src/store');
+    const curve = (n, k = 1) => Array.from({ length: n }, (_, i) => ({ t: i * 20.5, v: Math.sin(i) * k, db: i % 7 ? -30 : null }));
+    const d = { consent: true, calib: { at: 1, x: undefined }, attempts: [{ id: 'a', audio: curve(300), chest: curve(80, 2), short: curve(10), result: { ok: true, pitch: null }, f: () => 1, u: undefined }, undefined, null],
+        songs: [{ audio: curve(60), name: 'é "q" \u2028' }], checks: [], valley: { best: { 1: 3 } }, missing: undefined };
+    assert.strictEqual(toJson(d), JSON.stringify(d));
+    assert.strictEqual(toJson(d), JSON.stringify(d)); // second time from the cached text
+    d.attempts[0].audio.push({ t: 99999, v: 1 });
+    d.attempts[0].chest = curve(90, 3);
+    assert.strictEqual(toJson(d), JSON.stringify(d));
+});
