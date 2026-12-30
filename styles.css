@@ -330,6 +330,10 @@ body[data-step=do] .ex-side .preview { width: 100%; }
 #prep-song { min-width: 260px; }
 .calib-line { font-size: 14px; padding: 10px 14px; border-radius: 12px; background: var(--panel2); }
 .calib-line:empty { display: none; }
+.calib-line:has(.calib-miss) { background: #FFF4E5; border: 1.5px solid #F2B33D; padding: 16px 18px; }
+.calib-miss { display: flex; flex-direction: column; gap: 6px; align-items: center; text-align: center; }
+.calib-miss b { font-size: 18px; }
+.calib-miss span { font-size: 14.5px; }
 .actions { display: flex; align-items: center; gap: 14px; }
 .actions .primary.big { flex: 1; }
 .alt { color: var(--muted); }
@@ -971,6 +975,15 @@ circle.k-voice { stroke: var(--k-voice); } circle.k-breath { stroke: var(--k-bre
 .gb-now b { font-size: 20px; color: var(--teal-text); min-width: 74px; }
 .gb-hear { display: flex; align-items: center; gap: 6px; border: 1px solid rgba(20,60,52,.15); background: #fff; border-radius: 999px; padding: 7px 14px; font-size: 14px; font-weight: 700; color: var(--text); cursor: pointer; }
 .gb-hear .ic { width: 14px; height: 14px; }
+.gb-aim { display: flex; align-items: center; gap: 6px; padding: 4px 8px; border-radius: 12px; background: #FFF4E5; }
+.gb-aim[hidden] { display: none; }
+.gb-aim span { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin-right: 2px; }
+.gb-aim b { font-size: 20px; color: #9A5B10; min-width: 44px; text-align: center; }
+.gb-step { border: 1px solid rgba(20,60,52,.18); background: #fff; border-radius: 999px; width: 30px; height: 30px; font-size: 18px; line-height: 1; cursor: pointer; color: var(--text); }
+.gb-step:disabled { opacity: .35; cursor: default; }
+html[data-theme=night] .gb-aim { background: rgba(242,179,61,.12); }
+html[data-theme=night] .gb-aim b { color: #F2C879; }
+body[data-game=breath] .gb-aim { display: none; }
 .gb-hear:disabled { opacity: .4; cursor: default; }
 .gb-hear kbd, body[data-game] #btn-record kbd { font-size: 11px; opacity: .7; }
 html[data-theme=night] .gamebar { background: rgba(16,38,34,.92); border-color: rgba(255,255,255,.08); }
@@ -1074,7 +1087,7 @@ body[data-cprep] #prep, body[data-cres] #result { width: min(680px, 100%); borde
 body[data-cres] #more { width: min(680px, 100%); }
 body[data-cprep] #prep::before { content: attr(data-title); display: block; text-align: center; font-size: 28px; font-weight: 800; margin-bottom: 2px; }
 body[data-cprep][data-ex=note] #prep-text { display: none; }
-body[data-cprep][data-ex=note] #prep::after { content: '🫁 Breathe in  →  🎤 Sing one long “ah”  →  ◯ One ring a second'; display: block; text-align: center; font-size: 13px; font-weight: 700; color: var(--muted); margin-top: 6px; }
+body[data-cprep][data-ex=note] #prep::after { content: '🫁 Breathe in  →  🎤 ' attr(data-flow) '  →  ◯ ' attr(data-goal); display: block; text-align: center; font-size: 13px; font-weight: 700; color: var(--muted); margin-top: 6px; }
 body[data-cprep] #coach { width: min(680px, 100%); border-radius: 999px; padding: 8px 16px; min-height: 0; font-size: 14px; }
 body[data-cprep] #calib-line { font-size: 13px; text-align: center; }
 body[data-cprep] #v-ex .actions, body[data-cres] #v-ex .actions { position: static; background: none; padding: 0; margin: 0; justify-content: center; }
