@@ -16,7 +16,7 @@ const electron = createRequire(path.join(root, 'package.json'))('electron');
 try { await fetch(`http://127.0.0.1:${port}/json`); console.log(`port ${port} is busy: close the other test window first`); process.exit(1); } catch { /* free */ }
 const env = { ...process.env, VOCAL_LAB_FAKE: '1', VOCAL_LAB_COACH_FAKE: '1', VOCAL_LAB_USERDATA: dir };
 delete env.ELECTRON_RUN_AS_NODE;
-const app = spawn(electron, ['.', `--remote-debugging-port=${port}`], { cwd: root, env, stdio: 'ignore' });
+const app = spawn(electron, ['.', `--remote-debugging-port=${port}`, '--mute-audio'], { cwd: root, env, stdio: 'ignore' });
 
 const sleep = (s) => new Promise((r) => setTimeout(r, s * 1000));
 let ws, id = 0;
@@ -127,7 +127,13 @@ try {
         await click('#btn-settings');
         if (!(await ev("document.querySelector('#camera').disabled && document.querySelector('#mic').disabled"))) throw new Error('devices were not locked during calibration');
         await click('#settings-close');
-        await until("/Start singing/.test(document.getElementById('btn-record').innerText)", 60, 'calibration to finish');
+        // The fake camera's quiet breath is not always clean: then the retry card shows (checked too).
+        await until("/Start singing|Try the breath again/.test(document.getElementById('btn-record').innerText)", 60, 'calibration to finish');
+        if (await ev("!!document.getElementById('calib-skip2')")) {
+            if (!/try that breath once more/i.test(await text('#calib-line'))) throw new Error('the retry card has no friendly title');
+            await click('#calib-skip2'); await sleep(0.3);
+            await until("/Start singing/.test(document.getElementById('btn-record').innerText)", 5, 'sing anyway');
+        }
         await click('#btn-record'); // the only press: from now on it listens for each note
         await sleep(0.6);
         if (!/Breathe in, then sing/.test(await text('#coach'))) throw new Error(`guide before the note: "${await text('#coach')}"`);
@@ -186,11 +192,14 @@ try {
         if (!/soft, louder, soft again/.test(await text('#pick-note-hint'))) throw new Error('no swell hint');
         await click('[data-vowel=oo]');
         // The fake voice sings the chosen note for 9 s, growing 14 dB louder in the middle and fading again.
-        await ev(`window.__vlFakeVoice = (t, mode, mi) => { if (mode !== 'armed' && mode !== 'singing') return null; const k = t - mi.start - 1500, tg = mi.live?.target;
+        await ev(`window.__vlFakeVoice = (t, mode, mi) => { if (mode !== 'armed' && mode !== 'singing') return null; const k = t - (mi.demo ? mi.demo.at + mi.demo.ms + 700 : mi.start + 1500), tg = mi.live?.target; window.__sawDemo ||= !!mi.demo;
             if (k < 0 || k > 9000 || tg == null) return { f0: null, db: -65 }; return { f0: 440 * Math.pow(2, (tg - 69) / 12), db: -36 + 14 * Math.sin(Math.PI * k / 9000) }; }; 1`);
+        await ev("document.getElementById('calib-skip2')?.click(); 1"); await sleep(0.3);
         await click('#btn-record');
-        await until("/Swell/.test(document.getElementById('gb-title').innerText)", 10, 'the swell title');
-        await until("window.__vlDebug.data.attempts.at(-1)?.task === 'swell'", 30, 'a swell take');
+        try { await until("/Swell/.test(document.getElementById('gb-title').innerText)", 10, 'the swell title'); }
+        catch (e) { throw new Error(`${e.message}; button: ${await text('#btn-record')}; calib: ${await text('#calib-line')}`); }
+        await until("window.__vlDebug.data.attempts.at(-1)?.task === 'swell'", 45, 'a swell take');
+        if (!(await ev('!!window.__sawDemo'))) throw new Error('no swell demo (soft, loud, soft) before singing');
         await ev('window.__vlFakeVoice = null; 1');
         const a = await ev('(() => { const a = window.__vlDebug.data.attempts.at(-1); return { vowel: a.vowel, lv: a.result.pitch?.level }; })()');
         if (a.vowel !== 'oo') throw new Error(`vowel not kept: ${a.vowel}`);

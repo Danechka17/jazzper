@@ -14,7 +14,7 @@ const { drawTimeline, drawProgress, drawLivePitch, drawRunPitch, PALETTE, colors
 const setLabel = (id, html) => { const b = $(id), l = b && b.querySelector('.lbl'); if (l) l.innerHTML = html; else if (b) b.innerHTML = html; };
 const store = require('./store');
 const { FakeSDK } = require('./fake-sdk');
-const { beep, chime, tone, mascot, celebrate, phrase } = require('./cheer');
+const { beep, chime, tone, swellTone, mascot, celebrate, phrase } = require('./cheer');
 const { SONGS, asMelody } = require('./songbook');
 const { songGrid, takeaway: songTakeaway, trend: songTrend } = require('./breathmap');
 const { breathLift, paceSchedule, paceState, paceHeight, quietBreathing, paceLift, onPacePath, paceCounts, PACE, drawBalloonGame, pathStars } = require('./games');
@@ -753,6 +753,7 @@ function noteGuide(now) {
 let view = 'home';
 let shown = null;           // what the result step shows: 'att' | 'song' | 'exp' | 'calm' | 'check' | 'belly'
 let calibSkip = false;      // "use my older calibration" for this session
+let calibMissed = false;    // the last try to learn the quiet breath did not come through (owner: say so kindly, with a big button)
 const EX = {
     note: { title: 'Long Flight', calib: true, act: 'Fly' },
     song: { title: 'Song Forest', calib: true, act: 'Sing' },
@@ -893,6 +894,7 @@ function primary() {
     if (mode === 'calibrating') return { label: 'Learning your quiet breath…', disabled: true };
     // On a result, "again" first goes back to Get ready, where the quiet breath is learned if needed.
     if (needCalib() && mode === 'idle' && !exp && shown && stepNow() === 'result') return { label: 'Try again', act: () => { clearResult(); selectedId = null; selectedSongId = null; selectedExpId = null; refreshButtons(); } };
+    if (calibMissed && mode === 'idle' && !exp && EX[view]?.calib) return { label: `Try the breath again · ${CALIB_S} s`, act: startCalibration };
     if (needCalib() && mode === 'idle' && !exp) return { label: `Learn my quiet breath · ${CALIB_S} s`, act: startCalibration };
     const again = shown && stepNow() === 'result';
     const SP = ' <kbd>space</kbd>';
@@ -992,7 +994,9 @@ function refreshButtons() {
     }
     if (view === 'note') {
         for (const b of document.querySelectorAll('.pick')) { b.classList.toggle('on', b.dataset.task === noteTask); b.setAttribute('aria-checked', String(b.dataset.task === noteTask)); }
-        $('pick-note').hidden = noteTask === 'free';
+        $('pick-note').hidden = true; // the note is chosen in the game, next to Hear (owner)
+        $('prep').dataset.flow = noteTask === 'swell' ? `Sing one ${vowel()}: soft → loud → soft` : noteTask === 'one' ? `Sing one long ${vowel()} on the note` : `Sing one long ${vowel()}`;
+        $('prep').dataset.goal = noteTask === 'swell' ? 'The bird flies the hill' : 'One ring a second';
         $('pick-note-k').textContent = 'Note';
         $('pick-note-hint').textContent = noteTask === 'swell' ? 'a comfortable middle note · soft, louder, soft again' : 'any octave counts · headphones help when you listen while singing';
         for (const b of document.querySelectorAll('[data-vowel]')) { const on = b.dataset.vowel === (VOWELS[data.vowel] ? data.vowel : 'ah'); b.classList.toggle('on', on); b.setAttribute('aria-checked', String(on)); }
@@ -1005,12 +1009,15 @@ function refreshButtons() {
     const cl = $('calib-line');
     if (!EX[view].calib) cl.innerHTML = '';
     else if (mode === 'calibrating') cl.innerHTML = '<b>Learning your quiet breath:</b> sit still and breathe normally… at the beep, take one big breath in and let it go.';
+    else if (calibMissed) cl.innerHTML = `<div class="calib-miss"><b>Let’s try that breath once more</b><span>The camera missed it this time; a small move or a word can do that. Sit still, breathe as usual, and take one big breath at the beep.</span>`
+        + ` <button class="link" id="calib-skip2">or sing anyway</button></div>`;
     else if (needCalib()) cl.innerHTML = `<b>First, Jazzper learns your quiet breath</b> (${CALIB_S} s): sit still, breathe normally, and at the beep take one big breath. Every breath is then measured against your own quiet one.`
         + (data.calib ? ` <span class="muted">Your last one is from ${whenText(data.calib.at)}; light and clothes may be different now.</span> <button class="link" id="calib-skip">use that one and start now</button>` : '');
     else if (data.calib.quality?.ok === false) cl.innerHTML = `<span class="warn-text">Quiet breath learned ${whenText(data.calib.at)}, but the camera did not catch it clearly</span> <button class="link" id="calib-redo">learn again</button>`;
     else cl.innerHTML = `<span class="ok-text">✓ Quiet breath learned ${whenText(data.calib.at)}</span> <button class="link" id="calib-redo">learn again</button>`;
     if ($('calib-skip')) $('calib-skip').onclick = () => { calibSkip = true; refreshButtons(); };
     if ($('calib-redo')) $('calib-redo').onclick = startCalibration;
+    if ($('calib-skip2')) $('calib-skip2').onclick = () => { calibMissed = false; calibSkip = true; stickyCoach = null; refreshButtons(); };
     // Step 2
     const liveOn = step === 'do' && ['note', 'song', 'exp'].includes(view) && mode !== 'expPrep' && !(exp && exp.waitManual && mode === 'idle');
     $('live').hidden = !liveOn;
@@ -1090,6 +1097,7 @@ function warmLeftMs(now) {
 }
 
 function startCalibration() {
+    calibMissed = false;
     stickyCoach = null; lastActivity = Date.now();
     showError(''); // an old "calibration looks unreliable" must not look like a new error
     mode = 'calibrating';
@@ -1538,6 +1546,10 @@ function noteBar(now) {
     const head = live.audio.at(-1), f = head && now - head.t < 300 ? head.f0 ?? head.fq : null;
     setBar('gb-now', f ? esc(midiName(Math.round(hzToMidi(f)))) : '—');
     $('gb-hear').disabled = noteTask === 'free' || mode === 'singing';
+    // The note to sing, chosen right here (owner: not on the step before): − and + between notes.
+    const aimOn = noteTask !== 'free' && L.target != null;
+    $('gb-aim').hidden = !aimOn;
+    if (aimOn) { setBar('gb-aim-n', esc(midiName(L.target))); $('gb-down').disabled = $('gb-up').disabled = mode === 'singing' || mode === 'recovering'; }
 }
 // Song Forest's top bar: the song, the berries picked (icon and number only), the note you sing now.
 const BERRY_ICON = '<svg viewBox="0 0 20 22" aria-hidden="true"><circle cx="10" cy="13" r="7" fill="#D1497F"/><circle cx="7.5" cy="10.5" r="2" fill="#fff" opacity=".55"/><path d="M10 6q1-4 5-4" stroke="#2F8F6B" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
@@ -1552,7 +1564,7 @@ function songBar(now) {
     setBar('gb-now', f0 ? esc(midiName(Math.round(hzToMidi(f0)))) : '—');
     $('gb-hear').disabled = true;
 }
-function noteHear() { $('hear-note').click(); }
+function noteHear() { if (noteTask === 'swell' && mode === 'armed') swellDemo(); else $('hear-note').click(); }
 const noteAtValley = (lv, s) => { for (const [a, b, n] of lv.segs) if (s >= a && s < b) return n; return lv.segs.at(-1)[2]; };
 function valleyHear() { const v = modeInfo?.v; if (mode === 'valley' && v && !modeInfo.next) v.hear(Date.now()); }
 function valleyCue(v, now) {
@@ -2762,6 +2774,8 @@ function startAttempt() {
     ensureBand();
     modeInfo.live = { target: tgt, half: data[bandKey(tgt)], fs: [], refHz: tgt != null ? midiToHz(tgt) : null, offSince: null, lostAt: null,
         best: grp.length ? Math.max(...grp.map(inTune)) : null };
+    // Swell: the first time in a run, hear and see it first (soft, loud, soft) before you sing.
+    if (modeInfo.flight && noteTask === 'swell' && !swellShown && tgt != null) { swellShown = true; swellDemo(); }
     document.activeElement?.blur?.();
     recStart(micStream);
     refreshButtons();
@@ -2798,7 +2812,7 @@ function stopAttempt() {
     else { mode = 'idle'; refreshButtons(); }
 }
 function startListening() {
-    listening = true; flash = null; sessionNotes = []; sessionFlights = []; runView = null; hop = null; flyEase = null;
+    listening = true; flash = null; swellShown = false; sessionNotes = []; sessionFlights = []; runView = null; hop = null; flyEase = null;
     startAttempt();
 }
 function pauseListening() {
@@ -3005,7 +3019,8 @@ function tick(now, voiced, hz = null) {
             if (!c.quality.ok && data.calib?.tidalAmp && data.calib.quality?.ok !== false) {
                 calibSkip = true;
                 showError('');
-                stickyCoach = { text: 'Jazzper keeps your earlier quiet breath', sub: `${why[0].toUpperCase()}${why.slice(1)}. You can sing now, or press “learn again” below and sit still.`, cls: 'warn' };
+                calibMissed = true;
+                stickyCoach = { text: 'Let’s try that once more', sub: 'Press “Try the breath again” (space). Or just sing: your earlier quiet breath is kept.', cls: 'warn' };
                 refreshButtons();
                 return;
             }
@@ -3014,9 +3029,10 @@ function tick(now, voiced, hz = null) {
             for (const a of data.attempts) a.result = analyseAttempt(a, a.calib || data.calib);
             renderAttempts();
             showError('');
+            calibMissed = !c.quality.ok;
             stickyCoach = c.quality.ok
                 ? { text: 'Quiet breath learned ✓', sub: view === 'note' ? 'Now press “Start singing” (space) and just sing.' : 'Now press the button below (space).', cls: 'go' }
-                : { text: 'Let’s learn it once more', sub: 'Sit still and press “learn again”, or just start.', cls: 'warn', why };
+                : { text: 'Let’s try that once more', sub: 'Press “Try the breath again” (space). Or just sing: breath sizes may be less exact.', cls: 'warn', why };
             refreshButtons();
         }
         return;
@@ -3646,27 +3662,54 @@ const BIRD_AHEAD_MS = 2500;
 // middle, soft again over SWELL_S), and a line shows your loudness, from how loud you started.
 const SWELL_RANGE_DB = 14; // the top of the hill
 function swellGuide(g, now, L) {
-    const { ctx, X } = g, on = modeInfo.onset, base = g.h - 8, top = 52;
-    if (!on) return;
-    const t1 = on + SWELL_S * 1000, y = (k) => base - top * Math.max(0, Math.min(1.15, k));
+    // The view squeezes the past to the left edge; the hill keeps one even scale (the future's) and
+    // slides off the left edge instead of folding there.
+    const { ctx } = g, xNow = g.X(now), pxMs = (g.X(now + 1000) - xNow) / 1000, X = (t) => xNow + (t - now) * pxMs;
+    const base = g.h - 16, top = Math.max(80, g.h * 0.55);
+    const dm = modeInfo.demo, demo = dm && now < dm.at + dm.ms + 400 ? dm : null;
+    // Where the hill starts: at the note's start while you sing; at the demo's start while it plays;
+    // otherwise just ahead of the sling, waiting.
+    const on = modeInfo.onset ?? (demo ? demo.at : now + 600);
+    const t1 = on + SWELL_S * 1000, y = (k) => base - top * Math.max(0, Math.min(1.1, k));
     ctx.save();
+    ctx.beginPath(); ctx.rect(g.left ?? 0, 0, g.w, g.h); ctx.clip();
     ctx.beginPath(); ctx.moveTo(X(on), base);
-    for (let i = 0; i <= 40; i++) { const t = on + (t1 - on) * i / 40; ctx.lineTo(X(t), y(Math.sin(Math.PI * i / 40))); }
+    for (let i = 0; i <= 48; i++) { const t = on + (t1 - on) * i / 48; ctx.lineTo(X(t), y(Math.sin(Math.PI * i / 48))); }
     ctx.lineTo(X(t1), base); ctx.closePath();
-    ctx.fillStyle = 'rgba(242,179,61,.18)'; ctx.fill();
-    ctx.strokeStyle = 'rgba(242,179,61,.75)'; ctx.lineWidth = 2; ctx.setLineDash([6, 5]); ctx.stroke(); ctx.setLineDash([]);
-    const pts = since(live.audio, on).filter((p) => Number.isFinite(p.db) && p.t <= (modeInfo.offset ?? now));
-    if (L.swBase == null && pts.length && pts.at(-1).t - on >= 500) L.swBase = medianOf(pts.filter((p) => p.t <= on + 500).map((p) => p.db));
-    if (L.swBase != null && pts.length > 2) {
-        ctx.beginPath(); let lv = null;
-        pts.forEach((p, i) => { lv = lv == null ? p.db : lv + (p.db - lv) * 0.15; const xy = [X(p.t), y((lv - L.swBase) / SWELL_RANGE_DB)]; if (i) ctx.lineTo(...xy); else ctx.moveTo(...xy); });
-        ctx.strokeStyle = '#D9822B'; ctx.lineWidth = 3.5; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke();
+    ctx.fillStyle = 'rgba(242,179,61,.16)'; ctx.fill();
+    ctx.strokeStyle = 'rgba(242,179,61,.8)'; ctx.lineWidth = 2.5; ctx.setLineDash([7, 6]); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = 'rgba(120,80,20,.8)'; ctx.font = '700 14px system-ui, sans-serif'; ctx.textAlign = 'left';
+    if (X(on) + 6 >= g.left) ctx.fillText('soft', X(on) + 6, base - 6);
+    if (X((on + t1) / 2) >= (g.left ?? 0) + 20) { ctx.textAlign = 'center'; ctx.fillText('loud', X((on + t1) / 2), base - top - 10); }
+    ctx.textAlign = 'right'; ctx.fillText('soft', X(t1) - 6, base - 6);
+    // The demo: a ghost bird flies the hill while the swell plays (soft, loud, soft).
+    if (demo && !modeInfo.onset && now >= demo.at && now <= demo.at + demo.ms) {
+        const k = (now - demo.at) / demo.ms;
+        ctx.globalAlpha = 0.5; drawBird(ctx, X(now), y(Math.sin(Math.PI * k)) - 18, Math.min(52, g.h * 0.2), { flying: true, t: now }); ctx.globalAlpha = 1;
     }
-    ctx.fillStyle = 'rgba(120,80,20,.75)'; ctx.font = '600 12px system-ui, sans-serif'; ctx.textAlign = 'left';
-    if (X(on) + 4 >= g.left) ctx.fillText('soft', X(on) + 4, base - 4);
-    ctx.textAlign = 'center'; ctx.fillText('loud', X((on + t1) / 2), base - top - 6);
-    ctx.textAlign = 'right'; ctx.fillText('soft', X(t1) - 4, base - 4);
+    // Your loudness while you sing, from how loud you started; the bird flies at it.
+    if (modeInfo.onset) {
+        const pts = since(live.audio, on).filter((p) => Number.isFinite(p.db) && p.t <= (modeInfo.offset ?? now));
+        if (L.swBase == null && pts.length && pts.at(-1).t - on >= 400) L.swBase = medianOf(pts.filter((p) => p.t <= on + 400).map((p) => p.db));
+        if (L.swBase != null && pts.length > 2) {
+            ctx.beginPath(); let lv = null;
+            pts.forEach((p, i) => { lv = lv == null ? p.db : lv + (p.db - lv) * 0.15; const xy = [X(p.t), y((lv - L.swBase) / SWELL_RANGE_DB)]; if (i) ctx.lineTo(...xy); else ctx.moveTo(...xy); });
+            ctx.strokeStyle = '#D9822B'; ctx.lineWidth = 3.5; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke();
+            L.swK = (lv - L.swBase) / SWELL_RANGE_DB;
+        }
+    }
     ctx.restore();
+    return { y };
+}
+// The swell to copy: the tone (soft, loud, soft) with the ghost bird on the hill. The microphone
+// does not listen meanwhile. Played once at the start of a run, and again with Hear.
+let swellShown = false;
+function swellDemo() {
+    const L = modeInfo.live;
+    if (!L || L.target == null || mode !== 'armed') return;
+    modeInfo.demo = { at: Date.now() + 150, ms: SWELL_S * 1000 };
+    modeInfo.muteUntil = modeInfo.demo.at + modeInfo.demo.ms + 500;
+    setTimeout(() => swellTone(midiToHz(L.target), SWELL_S * 1000), 100);
 }
 function birdScene(g, now, L, pts, singing) {
     const { ctx, X, Y, h } = g, size = Math.min(64, h * 0.26), xNow = X(now);
@@ -3683,7 +3726,8 @@ function birdScene(g, now, L, pts, singing) {
         const by = birdY(now, Y(g.rest ?? 0));
         if (g.flight) {
             // Long Flight: the bird sits in the sling; your breath in pulls it back. The rings show where to fly.
-            if (g.aim != null) for (let k = 1; k <= 5; k++) drawRing(ctx, X(now + k * 1000), Y(g.aim), ringRy(g, g.aim, L), 'preview');
+            if (noteTask === 'swell') swellGuide(g, now, L);
+            else if (g.aim != null) for (let k = 1; k <= 5; k++) drawRing(ctx, X(now + k * 1000), Y(g.aim), ringRy(g, g.aim, L), 'preview');
             const bx = xNow - 26 * puff, byy = by + 5 * puff;
             L.slingY = by;
             drawSling(ctx, xNow, by + size * 0.62, g.h - 4, true, bx - size * 0.45, byy + 6);
@@ -3733,7 +3777,7 @@ function birdScene(g, now, L, pts, singing) {
         const tf = modeInfo.onset + goal * 1000;
         if (X(tf) >= g.left) drawFlag(ctx, X(tf), 14, 44, L.goalAt ? 'goal ✓' : `goal ${goal} s`, !!L.goalAt);
     }
-    if (noteTask === 'swell') swellGuide(g, now, L);
+    const hill = noteTask === 'swell' ? swellGuide(g, now, L) : null;
     if (mode === 'singing' && inTuneNow && (!L.notes || !L.notes.length || now - L.notes.at(-1).t > 650)) {
         (L.notes = L.notes || []).push({ t: now, y, ch: '♪♫♩'[L.notes.length % 3], gold: !!L.goalAt });
         if (L.notes.length > 12) L.notes.shift();
@@ -3741,7 +3785,8 @@ function birdScene(g, now, L, pts, singing) {
     let fx = x;
     if (g.flight) {
         // A spring between the voice and the bird (the demo's smooth flight), and soft air curls behind.
-        const target = head ? Y(head.v) : Y(g.rest ?? 0), dt = Math.min(0.05, (now - (L.spT ?? now)) / 1000); L.spT = now;
+        // Swell: the bird flies at your loudness, on the hill (the note itself is checked, not shown as height).
+        const target = hill ? hill.y(L.swK ?? 0) - 18 : head ? Y(head.v) : Y(g.rest ?? 0), dt = Math.min(0.05, (now - (L.spT ?? now)) / 1000); L.spT = now;
         if (L.sy == null) { L.sy = target; L.svy = 0; }
         L.svy += (140 * (target - L.sy) - 17 * L.svy) * dt; L.sy += L.svy * dt;
         flyY = L.sy; flyTilt = Math.max(-0.4, Math.min(0.45, L.svy / 520 + (tired ? 0.25 : 0)));
@@ -3753,7 +3798,7 @@ function birdScene(g, now, L, pts, singing) {
         if (L.slingY != null && sx > -40) drawSling(ctx, sx, L.slingY + size * 0.62, g.h - 4, false);
         fx = x - 26 * (L.puff ?? 0) * Math.max(0, 1 - (now - L.flyAt) / 260);
         // One ring for each second in tune, on the note's height once it has settled.
-        if (cen != null) {
+        if (cen != null && !hill) {
             const end = mode === 'recovering' ? modeInfo.offset : now;
             const secNow = Math.max(0, (end - modeInfo.onset) / 1000), ry = ringRy(g, cen, L);
             const over = mode === 'recovering';
@@ -3933,11 +3978,14 @@ async function init() {
             const L = modeInfo.live, grp = data.attempts.filter((a) => a.result.ok && groupOf(a) === `t${m}`);
             Object.assign(L, { target: m, refHz: midiToHz(m), base: null, oks: [], fs: [], best: grp.length ? Math.max(...grp.map(inTune)) : null });
         }
-        if (d !== 0 || mode === 'armed') modeInfo.muteUntil = Date.now() + HEAR_MS + 500;
-        hearNote(m, HEAR_MS);
+        const ms = d === 0 ? HEAR_MS : 1200; // a step plays the new note briefly; Hear plays it long
+        if (d !== 0 || mode === 'armed') modeInfo.muteUntil = Date.now() + ms + 500;
+        hearNote(m, ms);
         refreshButtons();
     };
     $('lp-down').onclick = (e) => { liveRetarget(-1); e.currentTarget.blur(); };
+    $('gb-down').onclick = (e) => { liveRetarget(-1); e.currentTarget.blur(); };
+    $('gb-up').onclick = (e) => { liveRetarget(1); e.currentTarget.blur(); };
     $('lp-up').onclick = (e) => { liveRetarget(1); e.currentTarget.blur(); };
     $('lp-hear').onclick = (e) => { liveRetarget(0); e.currentTarget.blur(); };
     $('song-hear-b').onclick = () => { $('song-hear-st').textContent = ''; hearSongStart(); };
@@ -4044,6 +4092,7 @@ async function init() {
         if (mode === 'checkup' && (e.code === 'ArrowUp' || e.code === 'ArrowDown')) { e.preventDefault(); modeInfo.cu.answer(e.code === 'ArrowUp' ? 'up' : 'down'); return; }
         if (e.code === 'KeyH' && mode === 'valley') { e.preventDefault(); valleyHear(); return; }
         if (e.code === 'KeyH' && document.body.dataset.game === 'note' && !$('gb-hear').disabled) { e.preventDefault(); noteHear(); return; }
+        if ((e.code === 'ArrowUp' || e.code === 'ArrowDown') && document.body.dataset.game === 'note' && !$('gb-aim').hidden && !$('gb-up').disabled) { e.preventDefault(); $(e.code === 'ArrowUp' ? 'gb-up' : 'gb-down').click(); return; }
         // Esc is Back everywhere (owner), as Space is start and stop: the game's back arrow, else the page's Back.
         if (e.code === 'Escape') {
             e.preventDefault();
@@ -4084,7 +4133,7 @@ async function init() {
         stopMic();
     });
     // Test hooks, used by tools/e2e.mjs and tools/drive.mjs.
-    window.__vlDebug = { live, get data() { return data; }, get modeInfo() { return modeInfo; }, save: () => { store.save(data); store.flush(); }, celebrate, sdkError: (c, m) => sdk && sdk.emit('error', c, m), setValid: (n) => { lastValid = n; }, camState: () => cameraState() };
+    window.__vlDebug = { live, get data() { return data; }, get modeInfo() { return modeInfo; }, save: () => { store.save(data); store.flush(); }, celebrate, sdkError: (c, m) => sdk && sdk.emit('error', c, m), setValid: (n) => { lastValid = n; }, camState: () => cameraState(), calibMissed: () => { calibMissed = true; refreshButtons(); } };
     renderAttempts();
     refreshButtons();
     requestAnimationFrame(frame);

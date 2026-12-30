@@ -38,6 +38,22 @@ function tone(freq, ms = 900, vol = 0.14) {
         setTimeout(() => shut(ctx), ms + 300);
     } catch { /* no audio output */ }
 }
+// A swell to copy (messa di voce): one note, soft, growing loud in the middle, soft again.
+function swellTone(freq, ms = 8000, lo = 0.015, hi = 0.2) {
+    try {
+        const ctx = new AudioContext(), g = ctx.createGain(), t = ctx.currentTime + 0.05, N = 64;
+        const curve = new Float32Array(N);
+        for (let i = 0; i < N; i++) { const k = Math.sin(Math.PI * i / (N - 1)); curve[i] = lo + (hi - lo) * k * k; }
+        curve[N - 1] = 0.0001;
+        g.gain.setValueAtTime(0.0001, t - 0.04); g.gain.setValueCurveAtTime(curve, t, ms / 1000);
+        g.connect(ctx.destination);
+        for (const [f, v] of [[freq, 1], [freq * 2, 0.15]]) {
+            const o = ctx.createOscillator(), og = ctx.createGain();
+            o.type = 'sine'; o.frequency.value = f; og.gain.value = v; o.connect(og).connect(g); o.start(t); o.stop(t + ms / 1000 + 0.05);
+        }
+        setTimeout(() => shut(ctx), ms + 400);
+    } catch { /* no audio output */ }
+}
 // A phrase to sing back, played the way it is sung: one voice, each note held for its length, joined
 // legato (a short glide and a soft dip between notes), a gentle start and end. notes: [{ freq, ms }].
 // Returns stop().
@@ -91,4 +107,4 @@ function celebrate(title, sub = '') {
     el.onclick = () => { el.className = ''; };
 }
 
-module.exports = { beep, chime, tone, mascot, celebrate, phrase };
+module.exports = { beep, chime, tone, swellTone, mascot, celebrate, phrase };
