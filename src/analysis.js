@@ -191,6 +191,21 @@ function pitchMetrics(audio, onset, offset, targetMidi, { driftCents = 25, holdM
         if (sm[i].t > endTo) break;
         if (Math.abs(sm[i].v - tgtC) <= band) { onMs += Math.min(100, sm[i].t - sm[i - 1].t); foundAt = foundAt ?? sm[i].t; }
     }
+    // Found the chosen note late (a scoop or a search at the start): the time in tune counts from
+    // when the voice settled on it (0.3 s in the band) until it left again. The late find still
+    // costs the "in tune from start to end" star (lostCause 'start').
+    let settledAt = null, heldS = null;
+    if (lostAtStart && fixedTarget) {
+        let from = null;
+        for (const p of sm) {
+            if (p.t >= endTo) break;
+            if (Math.abs(p.v) <= band) { from = from ?? p.t; if (p.t - from >= 300) { settledAt = from; break; } } else from = null;
+        }
+        if (settledAt != null) {
+            const l2 = firstSustainedExcursion(sm.filter((p) => p.t >= settledAt && p.t < endTo), 0, band, holdMs);
+            heldS = ((l2 ? l2.t : endTo) - settledAt) / 1000;
+        }
+    }
     const lostCause = !lost ? null : lostAtStart ? 'start' : inTuneS >= 0.7 * noteS ? 'late' : 'early';
 
     const lv = rollingMedian(inRange(audio, onset + 300, offset).map((p) => p.db), 15);
@@ -223,7 +238,9 @@ function pitchMetrics(audio, onset, offset, targetMidi, { driftCents = 25, holdM
         driftDir: drift ? (drift.sign > 0 ? 'sharp' : 'flat') : null,
         levelDropAtS: levelDrop ? (levelDrop.t - onset) / 1000 : null,
         level,                                    // loudness: {startDb, endDb, peakDb, peakAtS}
-        inTuneS,                                  // seconds in tune (+-30 cents of the target) from note-on
+        inTuneS: heldS ?? inTuneS,                // seconds in tune (+-30 cents of the target) from note-on, or from when a late-found note settled
+        fromStartS: inTuneS,                      // seconds in tune counted from note-on only (0 when off at the start)
+        settledAtS: settledAt != null ? (settledAt - onset) / 1000 : null, // a late-found note: when the voice settled on it
         onNoteS: onMs / 1000,                     // all the time within the band, misses in between allowed
         foundAtS: foundAt != null ? (foundAt - onset) / 1000 : null, // when it first reached the note
         lostDir: lost ? (lost.sign > 0 ? 'sharp' : 'flat') : null,

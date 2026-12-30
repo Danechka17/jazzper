@@ -437,3 +437,23 @@ test('chest-only belly test: small chest swing in belly phases, big in chest pha
     assert.ok(chestOnlyBelly(d.chest, d.phases, { tidalAmp: 1 }).shallow);
     assert.equal(chestOnlyBelly([], { belly1: [0, 1] }, null), null);
 });
+
+test('a chosen note found late: the time in tune counts from when the voice settled on it', () => {
+    const { findPhrase, pitchMetrics } = require('../src/analysis');
+    const hz2 = (m, c = 0) => 440 * Math.pow(2, (m - 69 + c / 100) / 12);
+    const a = [];
+    for (let t = 0; t <= 15000; t += 20) {
+        if (t >= 1000 && t < 3200) a.push({ t, f0: hz2(67, -80 + 70 * (t - 1000) / 2200), db: -30 }); // a 2.2 s search up to G4
+        else if (t >= 3200 && t < 14900) a.push({ t, f0: hz2(67), db: -30 });
+        else a.push({ t, f0: null, db: -70 });
+    }
+    const ph = findPhrase(a), m = pitchMetrics(a, ph.onset, ph.offset, 67);
+    assert.strictEqual(m.lostCause, 'start');
+    assert.strictEqual(m.fromStartS, 0);
+    assert.ok(m.inTuneS > 11 && m.inTuneS < 12.5, String(m.inTuneS));
+    assert.ok(m.settledAtS > 1.5 && m.settledAtS < 2.6, String(m.settledAtS));
+    const { noteChecks } = require('../src/flight');
+    const c = noteChecks({ ok: true, phraseS: 13.9, pitch: { ...m, wobbleCents: 8 } });
+    assert.ok(c.find((x) => /goal/.test(x.text)).ok, 'the goal counts after finding the note');
+    assert.ok(!c.find((x) => /very start/.test(x.text)).ok, 'the late find costs one star');
+});

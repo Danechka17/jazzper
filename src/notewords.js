@@ -82,7 +82,7 @@ module.exports = function noteWords(getData) {
         const r = att.result, p = r.pitch, tgt = att.targetMidi != null, bw = breathWords(att);
         if (!p) return { cause: 'There was no clear pitch in this take, so only its length was measured.', tip: 'Sing an open “ah” on one comfortable note.' };
         if (!p.lostCause) return { cause: 'You stayed in tune until you stopped ✓', tip: nextStarTip(att) };
-        if (p.lostCause === 'start' && tgt && (p.onNoteS ?? 0) >= 1 && p.foundAtS != null) return { cause: `You found ${midiName(r.targetMidi)} after ${fmt(p.foundAtS)} s and were on it for ${fmt(p.onNoteS)} s in all. Stars count the time in tune from the start, so the next win is landing on it right away.`, tip: 'Hum the note quietly first, then start the “ah” on that same pitch.' };
+        if (p.lostCause === 'start' && tgt && (p.onNoteS ?? 0) >= 1 && p.foundAtS != null) return { cause: `You found ${midiName(r.targetMidi)} after ${fmt(p.settledAtS ?? p.foundAtS)} s and then held it for ${fmt(p.inTuneS)} s. The time counts from there; landing on it right away is one more star.`, tip: 'Hum the note quietly first, then start the “ah” on that same pitch.' };
         if (p.lostCause === 'start') return tgt
             ? { cause: `The note was off ${midiName(r.targetMidi)} from the start${Math.abs(p.startCents) >= 70 ? ` (you sang ${midiName(r.targetMidi + Math.round(p.startCents / 100))})` : ''}: that is about finding the note, not the breath.`, tip: 'Hum the note quietly first, then sing it.' }
             : { cause: 'The pitch moved away right after the start: that is about the note, not the breath.', tip: 'Start a little softer and let the note settle before you hold it.' };
@@ -99,6 +99,7 @@ module.exports = function noteWords(getData) {
             : /middle/.test(miss.text) ? `Make it about ${SWELL_S} s: grow for half of it, fade for the other half.` : 'Keep the note in place while it gets louder: louder tends to pull it up.';
         if (/goal/.test(miss.text)) return `Aim for ${GOAL_S} s at an easy volume: a calm breath in, then let the air out slowly.`;
         if (/even/.test(miss.text)) return 'Sing a little softer and keep the sound even, like a straight line.';
+        if (/very start/.test(miss.text)) return 'Hear the note again, breathe in, and start right on it: think the note before you sing.';
         if (/clean/.test(miss.text)) return 'End the note while the sound is still even: stop before the air runs out, no squeezing.';
         return 'Keep the same breath and the same easy sound.';
     }

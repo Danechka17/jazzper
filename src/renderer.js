@@ -3180,9 +3180,16 @@ function trackLive(now, hz) {
         const fs = L.fs.length ? [...L.fs].sort((x, y) => x - y) : [f0];
         L.refHz = fs[fs.length >> 1];
     }
+    const c = 1200 * Math.log2(f0 / L.refHz), inBand = Math.abs(c) <= (L.half || 30);
+    // A chosen note found late (a scoop, a search): the note is not lost before you are on it; the
+    // time (and the 8 s flag) counts from when you settled on it for 0.3 s, as in the result.
+    if (L.target != null && L.foundAt == null) {
+        if (inBand) { L.onSince = L.onSince ?? now; if (now - L.onSince >= 300) L.foundAt = L.onSince - modeInfo.onset < 1000 ? modeInfo.onset : L.onSince; }
+        else L.onSince = null;
+        if (L.foundAt == null) return;
+    }
     if (el < 700) return;
-    const c = 1200 * Math.log2(f0 / L.refHz);
-    if (Math.abs(c) > (L.half || 30)) { L.offSince = L.offSince ?? now; if (now - L.offSince >= 400) L.lostAt = L.offSince; } else L.offSince = null;
+    if (!inBand) { L.offSince = L.offSince ?? now; if (now - L.offSince >= 400) L.lostAt = L.offSince; } else L.offSince = null;
 }
 function slice(arr, t0, t1) { return arr.filter((p) => p.t >= t0 && p.t <= t1); }
 // Framing verdicts in [t0, t1], starting with the one in force at t0.
@@ -3287,7 +3294,7 @@ function renderResult(att, fresh = false) {
     const run = sessionFlights.includes(att.id) && sessionFlights.length > 1 ? sessionFlights.map((id) => data.attempts.find((a) => a.id === id)).filter(Boolean) : [];
     const flights = run.length ? `<div class="flights">${run.map((a, k) => `<button class="flight${a.id === att.id ? ' sel' : ''}" data-id="${a.id}">${k + 1} · ${a.result.targetMidi != null ? midiName(a.result.targetMidi) : ''} ${fmt(inTune(a))} s<span class="fs">${starsText(starsOf(a), 5)}</span></button>`).join('')}</div>` : '';
     const big = att.task === 'stairs' && p ? `On ${midiName(r.targetMidi)} for <b>${fmt(p.onNoteS ?? 0)} s</b> <span class="of">${(p.onNoteS ?? 0) >= 2 ? 'step passed ✓' : `of ${fmt(r.phraseS)} s · 2 s pass the step`}</span>`
-        : p && p.lostCause === 'start' && att.targetMidi != null && (p.onNoteS ?? 0) >= 1 && p.foundAtS != null ? `On ${midiName(r.targetMidi)} for <b>${fmt(p.onNoteS)} s</b> <span class="of">found after ${fmt(p.foundAtS)} s · in tune from the start: 0 s</span>`
+        : p && att.targetMidi != null && (p.onNoteS ?? 0) > p.inTuneS + 0.5 ? `On ${midiName(r.targetMidi)} for <b>${fmt(p.onNoteS)} s</b> <span class="of">of ${fmt(r.phraseS)} s${p.lostCause === 'start' && (p.settledAtS ?? p.foundAtS) != null ? ` · found it at ${fmt(p.settledAtS ?? p.foundAtS)} s` : ' · with a few slips'}</span>`
         : p ? `In tune for <b>${fmt(p.inTuneS)} s</b>${p.inTuneS < r.phraseS - 0.3 ? ` <span class="of">of ${fmt(r.phraseS)} s</span>` : ''}` : `Note held <b>${fmt(r.phraseS)} s</b>`;
     // The result as chosen for every exercise ("by phrase"): the stars, the headline, one line (praise
     // when it went well, else the one thing to try), the rows lit one by one (here: what each star is
@@ -3767,14 +3774,18 @@ function birdScene(g, now, L, pts, singing) {
     const tilt = Math.max(-0.35, Math.min(0.45, (prev ? (Y(head.v) - Y(prev.v)) / 40 : 0) + (tired ? 0.25 : 0)));
     let flyY = null, flyTilt = null;
     // The goal (lessons: a comfortable length, not the last breath): a flag at GOAL_S after note-on.
-    const sec = ((L.lostAt ?? now) - modeInfo.onset) / 1000;
+    // The 8 s goal. A chosen note: every second on it counts, a slip in between allowed (as the
+    // rings and the result count it); the flag waits ahead by the seconds still to go. Free flight:
+    // from note-on until the note is lost.
+    const tgtNote = L.target != null, onSec = (L.onMs || 0) / 1000;
+    const sec = tgtNote ? onSec : ((L.lostAt ?? now) - modeInfo.onset) / 1000;
     const goal = noteTask === 'swell' ? null : GOAL_S;
-    if (goal && mode === 'singing' && L.lostAt == null && !L.goalAt && sec > goal) {
+    if (goal && mode === 'singing' && (tgtNote || L.lostAt == null) && !L.goalAt && sec > goal) {
         L.goalAt = now;
         [659, 784, 988].forEach((f, i) => setTimeout(() => chime(f, 600, 0.07), i * 120));
     }
-    if (goal && (L.lostAt == null || L.goalAt)) {
-        const tf = modeInfo.onset + goal * 1000;
+    if (goal && (tgtNote || L.lostAt == null || L.goalAt)) {
+        const tf = L.goalAt ?? (tgtNote ? (mode === 'singing' ? now : modeInfo.offset ?? now) + (goal - onSec) * 1000 : modeInfo.onset + goal * 1000);
         if (X(tf) >= g.left) drawFlag(ctx, X(tf), 14, 44, L.goalAt ? 'goal ✓' : `goal ${goal} s`, !!L.goalAt);
     }
     const hill = noteTask === 'swell' ? swellGuide(g, now, L) : null;

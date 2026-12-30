@@ -36,7 +36,8 @@ function cleanEnd(p, len) {
 function noteChecks(r, task) {
     const p = r && r.ok ? r.pitch : null;
     if (!p) return [];
-    const len = r.phraseS || 0, inT = p.inTuneS || 0, all = !p.lostCause;
+    // on: all the time on the note, a miss in between allowed (as the rings count it); inT: without a miss.
+    const len = r.phraseS || 0, inT = p.inTuneS || 0, on = Math.max(inT, p.onNoteS ?? 0), all = !p.lostCause;
     if (task === 'swell') {
         const lv = p.level || {}, up = lv.peakDb - lv.startDb, down = lv.peakDb - lv.endDb, at = len > 0 ? lv.peakAtS / len : null;
         return [
@@ -48,11 +49,11 @@ function noteChecks(r, task) {
         ];
     }
     return [
-        { ok: inT >= 3, text: 'a real note: 3 s in tune' },
-        { ok: inT >= GOAL_S, text: `the goal: ${GOAL_S} s in tune` },
-        { ok: inT >= 3 && steadyOk(p), text: 'an even sound, no wobble' },
-        { ok: inT >= 3 && all, text: 'in tune to the end' },
-        { ok: inT >= 3 && cleanEnd(p, len), text: 'a clean ending, with air to spare' },
+        { ok: on >= 3, text: 'a real note: 3 s on it' },
+        { ok: on >= GOAL_S, text: `the goal: ${GOAL_S} s on the note` },
+        { ok: on >= 3 && steadyOk(p), text: 'an even sound, no wobble' },
+        { ok: on >= 3 && all, text: p.lostCause === 'start' ? 'on the note from the very start' : 'in tune to the end, no slips' },
+        { ok: on >= 3 && cleanEnd(p, len), text: 'a clean ending, with air to spare' },
     ];
 }
 // The stars: the first one is the gate (no real note, no stars); then one for each check passed.
