@@ -30,6 +30,8 @@ const { noteStars, noteChecks, GOAL_S, SWELL_S, ringsFor, starsText, drawSky, dr
 const { mountFeather } = require('./feather');
 const { setupInputs, preference, devicesFor, automaticMic, micConstraints, cameraConstraints } = require('./inputs');
 const { fmt, sgn, ICON, icon, ND, stat, tuneWord, spreadWord, steadyWord, breathSize, camWord, moveWord } = require('./words');
+// Long Flight in words (reads the takes from data, which is set later on load).
+const { zoneLine, inTune, groupOf, starsOf, groupName, vsLine, deltaS, tuneStory, breathWords, causeAdvice, nextStarTip, compareLine, bestOf } = require('./notewords')(() => data);
 const { setKeep, keepStart, keepStop, stopKeepCamera, recStart, recStop, listenBtn, wireListen, stopListening, takeBlob } = require('./listen');
 const { modelScore, goodModel, noteClip, ownRate } = require('./ownvoice');
 const { drawBird, drawFlag, drawNotes, feetBelow, makeBurst, drawBurst } = require('./bird');
@@ -72,6 +74,10 @@ function endSeries(text) {
     refreshButtons();
 }
 const live = { audio: [], chest: [], abdomen: [], talking: [], pulse: [], br: [], hrv: [], eda: [] };
+// Song Forest's live scene (the app state is read through these each frame).
+const { songScene } = require('./songforest')({ $: (id) => $(id), live, since: (a, t) => since(a, t), medianOf: (a) => medianOf(a), birdY: (n, t) => birdY(n, t), gaugeValue: (n) => gaugeValue(n),
+    zoneFor: (c) => zoneFor(c), suggestedNote: () => suggestedNote(), lessMotion: () => lessMotion(), counterAt: (g) => counterAt(g), bumpCounter: () => bumpCounter(),
+    modeInfo: () => modeInfo, data: () => data, sdkRunning: () => sdkRunning });
 // The microphone curve only grows, in time order, so the frames from t0 on are found by bisection:
 // drawing looks at the last seconds without walking a whole session of frames (15 000+ in a long one).
 // (Not for the camera traces: their updates may overlap in time.)
@@ -3239,111 +3245,6 @@ function finishAttempt(endAt = null) {
 
 // ---------------------------------------------------------------- rendering
 
-function zoneLine(att) {
-    const b = att.result.breath;
-    if (!b || b.prepDepthX == null) return '';
-    // Zone from the other attempts, so a note never judges itself.
-    const z = inhaleZone(data.attempts.filter((a) => a.id !== att.id), att.calib?.at);
-    const v = zoneVerdict(b.prepDepthX, z);
-    if (!v) return '';
-    const range = `${fmt(z.lo)}–${fmt(z.hi)}×`;
-    return v === 'in' ? `<br><b class="ok-text">in your zone ✓</b> (${range})` : `<br><b class="warn-text">${v === 'below' ? 'smaller' : 'bigger'} than your zone</b> (${range})`;
-}
-
-// Seconds in tune from note-on (falls back to the note length when there is no pitch).
-const inTune = (a) => a.result.pitch?.inTuneS ?? a.result.phraseS;
-// Takes are compared within a group: the same chosen target note, or all "Auto" takes (the note
-// was not aimed at, so it is your long note on any pitch).
-const groupOf = (a) => (a.task === 'swell' ? 's' : '') + (a.targetMidi != null ? `t${a.targetMidi}` : 'auto'); // a swell is its own kind of take
-// Stars for a flight, against the earlier flights on the same note (see flight.js).
-function starsOf(att) {
-    if (!att?.result.ok) return 0;
-    return noteStars(att.result, att.task);
-}
-const groupName = (a) => (a.targetMidi != null ? midiName(a.targetMidi) : 'any note');
-function vsLine(att) {
-    const bs = bestOf(att), nm = groupName(att);
-    const a = att.result;
-    if (!bs) return `<div class="vs muted">Your first take on ${nm}: it becomes your record to beat.</div>`;
-    const b = bs.result, d = inTune(att) - inTune(bs);
-    const br = a.breath?.prepDepthX != null && b.breath?.prepDepthX != null ? ` · breath in ${fmt(a.breath.prepDepthX)}× now, ${fmt(b.breath.prepDepthX)}× then` : '';
-    if (d >= 0.3) return `<div class="vs"><b class="ok-text">New record on ${nm} ✓</b> in tune ${fmt(inTune(att))} s, ${fmt(d)} s more than your previous best (take ${no(bs)}, dashed on the timeline)${br}.</div>`;
-    return `<div class="vs">Your best on ${nm}: take ${no(bs)}, in tune ${fmt(inTune(bs))} s (dashed on the timeline). This take: ${Math.abs(d) < 0.3 ? 'as good' : `${fmt(-d)} s short of it`}${br}.</div>`;
-}
-function deltaS(att) {
-    const bs = bestOf(att);
-    if (!bs) return '';
-    const d = inTune(att) - inTune(bs);
-    return `<span class="d${Math.abs(d) < 0.3 ? ' same' : d < 0 ? ' down' : ''}">${d >= 0 ? '+' : '−'}${fmt(Math.abs(d))} s vs your best (take ${no(bs)})</span>`;
-}
-// What the pitch did, in words, and the likely reason: lost late (last 30 % of the note) points to
-// the air running out; lost early or off from the start is about the note itself.
-function tuneStory(att) {
-    const r = att.result, p = r.pitch;
-    if (!p) return '';
-    const target = att.targetMidi != null;
-    if (!p.lostCause) return `<b class="ok-text">in tune to the end ✓</b>`;
-    if (p.lostCause === 'start') return target ? `<b class="warn-text">off ${midiName(r.targetMidi)} from the start</b> (${sgn(p.startCents)}¢${Math.abs(p.startCents) >= 70 ? `, you sang ${midiName(r.targetMidi + Math.round(p.startCents / 100))}` : ''}): the note itself, not the breath`
-        : '<b class="warn-text">the pitch moved away right after the start</b>: the note itself, not the breath';
-    const at = `went ${p.lostDir} at ${fmt(p.inTuneS)} s`;
-    if (p.lostCause === 'late') {
-        const z = r.breath?.prepDepthX != null ? zoneVerdict(r.breath.prepDepthX, inhaleZone(data.attempts.filter((a) => a.id !== att.id), att.calib?.at)) : null;
-        return `<b class="warn-text">${at}</b>, in the last third of the note: most likely the air running out${z === 'below' ? ', after a breath smaller than your zone' : ''}`;
-    }
-    return `<b class="warn-text">${at}</b>, early in the note: not from running out of air, ${target ? 'the pitch slid off the note' : 'the pitch slid away from where you started'}`;
-}
-
-// Breath before the note in words, compared with the breath before your best notes.
-function breathWords(att) {
-    const r = att.result, b = r.breath, cam = r.camera?.status;
-    if (!b || b.prepDepthX == null || b.prepClear === false || cam === 'none' || (cam === 'partial' && r.camera.where === 'before')) return null;
-    const z = inhaleZone(data.attempts.filter((a) => a.id !== att.id), att.calib?.at);
-    const v = zoneVerdict(b.prepDepthX, z);
-    const size = b.prepDepthX < 1.6 ? 'A small breath' : b.prepDepthX < 3 ? 'A medium breath' : 'A deep breath';
-    if (v === 'in') return { text: `${size}, like before your best notes ✓`, v, short: 'breath ✓' };
-    if (v === 'below') return { text: `${size}: smaller than before your best notes`, v, short: 'smaller breath' };
-    if (v === 'above') return { text: `${size}: bigger than before your best notes`, v, short: 'bigger breath' };
-    return { text: size, v: null, short: size.slice(2).toLowerCase() };
-}
-// Why the note ended, and one thing to try. Lost late (last 30 % of the note) points to the air;
-// lost early or off from the start is about the note itself.
-function causeAdvice(att) {
-    const r = att.result, p = r.pitch, tgt = att.targetMidi != null, bw = breathWords(att);
-    if (!p) return { cause: 'There was no clear pitch in this take, so only its length was measured.', tip: 'Sing an open “ah” on one comfortable note.' };
-    if (!p.lostCause) return { cause: 'You stayed in tune until you stopped ✓', tip: nextStarTip(att) };
-    if (p.lostCause === 'start' && tgt && (p.onNoteS ?? 0) >= 1 && p.foundAtS != null) return { cause: `You found ${midiName(r.targetMidi)} after ${fmt(p.foundAtS)} s and were on it for ${fmt(p.onNoteS)} s in all. Stars count the time in tune from the start, so the next win is landing on it right away.`, tip: 'Hum the note quietly first, then start the “ah” on that same pitch.' };
-    if (p.lostCause === 'start') return tgt
-        ? { cause: `The note was off ${midiName(r.targetMidi)} from the start${Math.abs(p.startCents) >= 70 ? ` (you sang ${midiName(r.targetMidi + Math.round(p.startCents / 100))})` : ''}: that is about finding the note, not the breath.`, tip: 'Hum the note quietly first, then sing it.' }
-        : { cause: 'The pitch moved away right after the start: that is about the note, not the breath.', tip: 'Start a little softer and let the note settle before you hold it.' };
-    const dir = p.lostDir === 'flat' ? 'slipped low' : p.lostDir === 'sharp' ? 'crept up' : 'moved off';
-    if (p.lostCause === 'late') return { cause: `Your voice ${dir} at ${fmt(p.inTuneS)} s, near the end: most likely the air was running out${bw?.v === 'below' ? ', after a smaller breath than before your best notes' : ''}.`, tip: 'Take a slightly deeper breath before the note, and let it out slowly.' };
-    return { cause: `Your voice ${dir} at ${fmt(p.inTuneS)} s while you still had air, so it was the note, not the breath.`, tip: 'Keep the sound steady and bright through the middle of the note.' };
-}
-// One thing to try, from the first star still missing (the swell has its own).
-function nextStarTip(att) {
-    const miss = noteChecks(att.result, att.task).find((c) => !c.ok);
-    if (!miss) return 'Five stars. Next time try another note, or another sound.';
-    if (att.task === 'swell') return /louder/.test(miss.text) ? 'Start really soft, then let the sound grow slowly, without pushing.'
-        : /soft/.test(miss.text) ? 'After the loudest point, let the sound get quieter just as slowly as it grew.'
-        : /middle/.test(miss.text) ? `Make it about ${SWELL_S} s: grow for half of it, fade for the other half.` : 'Keep the note in place while it gets louder: louder tends to pull it up.';
-    if (/goal/.test(miss.text)) return `Aim for ${GOAL_S} s at an easy volume: a calm breath in, then let the air out slowly.`;
-    if (/even/.test(miss.text)) return 'Sing a little softer and keep the sound even, like a straight line.';
-    if (/clean/.test(miss.text)) return 'End the note while the sound is still even: stop before the air runs out, no squeezing.';
-    return 'Keep the same breath and the same easy sound.';
-}
-function compareLine(att) {
-    const bs = bestOf(att), nm = groupName(att);
-    const prev = data.attempts.slice(0, data.attempts.indexOf(att)).filter((a) => a.result.ok && groupOf(a) === groupOf(att)).at(-1);
-    if (!bs) return `Your first long note on ${nm}: now it is the one to beat.`;
-    const d = inTune(att) - inTune(bs);
-    if (d >= 0.3) return `<b class="ok-text">New record on ${nm} ✓</b> ${fmt(d)} s longer than your best before (take ${no(bs)}).`;
-    const last = prev && prev !== bs ? ` · last time ${fmt(inTune(prev))} s` : '';
-    const today = new Date(att.createdAt).toDateString();
-    const first = data.attempts.find((a) => a.result.ok && groupOf(a) === groupOf(att) && new Date(a.createdAt).toDateString() === today);
-    const gain = first && first !== att ? inTune(att) - inTune(first) : 0;
-    const warm = gain >= 0.3 ? `<br><span class="ok-text">${icon('sparkle')} ${fmt(gain)} s longer than your first try today</span>` : '';
-    return `Your record on ${nm}: <b>${fmt(inTune(bs))} s</b> (take ${no(bs)})${last}.${warm}`;
-}
 function renderResult(att, fresh = false) {
     if (!att) { clearResult(); refreshButtons(); return; }
     if (fresh && att.result.ok) {
@@ -3366,26 +3267,36 @@ function renderResult(att, fresh = false) {
     const stars = att.exp ? '' : starsHtml(starsOf(att), 5);
     // What each star was for (a teacher's checklist): the ones still to get are the next thing to work on.
     const checks = att.exp ? [] : noteChecks(r, att.task);
-    const checkList = checks.length ? `<ul class="r-checks">${checks.map((c) => `<li class="${c.ok ? 'ok' : 'no'}">${c.ok ? '★' : '☆'} ${esc(c.text)}</li>`).join('')}</ul>` : '';
+
     const run = sessionFlights.includes(att.id) && sessionFlights.length > 1 ? sessionFlights.map((id) => data.attempts.find((a) => a.id === id)).filter(Boolean) : [];
     const flights = run.length ? `<div class="flights">${run.map((a, k) => `<button class="flight${a.id === att.id ? ' sel' : ''}" data-id="${a.id}">${k + 1} · ${a.result.targetMidi != null ? midiName(a.result.targetMidi) : ''} ${fmt(inTune(a))} s<span class="fs">${starsText(starsOf(a), 5)}</span></button>`).join('')}</div>` : '';
     const big = att.task === 'stairs' && p ? `On ${midiName(r.targetMidi)} for <b>${fmt(p.onNoteS ?? 0)} s</b> <span class="of">${(p.onNoteS ?? 0) >= 2 ? 'step passed ✓' : `of ${fmt(r.phraseS)} s · 2 s pass the step`}</span>`
         : p && p.lostCause === 'start' && att.targetMidi != null && (p.onNoteS ?? 0) >= 1 && p.foundAtS != null ? `On ${midiName(r.targetMidi)} for <b>${fmt(p.onNoteS)} s</b> <span class="of">found after ${fmt(p.foundAtS)} s · in tune from the start: 0 s</span>`
         : p ? `In tune for <b>${fmt(p.inTuneS)} s</b>${p.inTuneS < r.phraseS - 0.3 ? ` <span class="of">of ${fmt(r.phraseS)} s</span>` : ''}` : `Note held <b>${fmt(r.phraseS)} s</b>`;
+    // The result as chosen for every exercise ("by phrase"): the stars, the headline, one line (praise
+    // when it went well, else the one thing to try), the rows lit one by one (here: what each star is
+    // for), this run's flights, and the buttons. The why, the breath and the record go under "More".
+    const n5 = att.exp ? null : starsOf(att);
+    const one = n5 === 5 ? (att.task === 'swell' ? 'A clean swell: soft, loud, soft, and the note stayed put.' : 'Even, in tune, and a clean ending: that is a lesson-quality long note.') : ca.tip;
+    const rows = checks.map((c, k) => `<div class="vr-row ${c.ok ? "ok" : "no"}" style="--d:${0.25 + k * 0.18}s"><span>${esc(c.text[0].toUpperCase() + c.text.slice(1))}</span><span class="vr-r">${c.ok ? '<span class="vh-st">★</span>' : '<span class="vh-st"><i>★</i></span>'}</span></div>`).join('');
     const summary = [
-        `<div class="r-head">${stars}${checkList}<div class="r-big">${big}${cam.status === 'ok' ? `<span class="cam-ok" title="Breathing measured">${icon('camera')}${icon('check')}</span>` : ''}</div>${head}</div>`,
+        `<div class="vr lf-r">${stars}<div class="vr-h">${big}${cam.status === 'ok' ? `<span class="cam-ok" title="Breathing measured">${icon('camera')}${icon('check')}</span>` : ''}</div>${head}`,
+        `<div class="vr-l">${one}</div>`,
+        rows ? `<div class="vr-rows">${rows}</div>` : '',
+        flights,
+        `<div class="r-actions">${listenBtn(att.id)}${takeBtn(att.id)}<button id="btn-del" class="mini ghost" data-id="${att.id}">Not a note? Remove it</button></div></div>`,
+    ].join('');
+    const why = [
         att.task === 'swell' ? '' : `<div class="r-line">${compareLine(att)}</div>`,
         `<div class="r-why">${ca.cause}</div>`,
         breathLine,
-        `<div class="r-tip"><b>Next time:</b> ${ca.tip}</div>`,
-        `<div class="r-actions">${listenBtn(att.id)}${takeBtn(att.id)}<button id="btn-del" class="mini ghost" data-id="${att.id}">Not a note? Remove it</button></div>`,
-        flights,
     ].join('');
     const pu0 = pu?.before, pu1 = pu?.after, pd = pu0 != null && pu1 != null ? Math.round(pu1 - pu0) : null;
     const endWord = !p || !Number.isFinite(p.sagCents) ? null : p.sagCents < -15 ? 'slid a little low' : p.sagCents > 15 ? 'crept a little high' : 'held level';
     const endSub = [p?.driftAtS != null ? `started to drift at ${fmt(p.driftAtS)} s` : '', p?.breakAtS != null ? `voice cracked at ${fmt(p.breakAtS)} s (not counted)` : ''].filter(Boolean).join(' · ');
     const breathOk = !prepBad && b && b.prepDepthX != null && b.prepClear !== false;
     const more = [
+        why,
         '<div class="tiles">',
         stat('In tune', p ? `${fmt(p.inTuneS)} s <span class="of">of ${fmt(r.phraseS)} s</span>` : ND, p ? deltaS(att) || 'from the start of the note' : 'no clear pitch in this take', false, 'check'),
         stat('Breath before the note', breathOk ? breathSize(b.prepDepthX) : ND,
@@ -3532,13 +3443,6 @@ function garden() {
 }
 
 const current = () => data.attempts.find((a) => a.id === selectedId) || null;
-// The take this one is compared with: your best earlier take on the same note (most seconds in
-// tune). One earlier take may be a fluke; your record is what you are trying to beat.
-function bestOf(att) {
-    if (!att || !att.result.ok) return null;
-    const before = data.attempts.slice(0, data.attempts.indexOf(att)).filter((a) => a.result.ok && groupOf(a) === groupOf(att));
-    return before.length ? before.reduce((x, y) => (inTune(y) > inTune(x) ? y : x)) : null;
-}
 let legendKey = '';
 function setLegend(key, html) { if (key !== legendKey) { legendKey = key; $('legend').innerHTML = html; } }
 const LG = (cls, color, text) => `<span><i class="${cls}" style="${color ? `background:${color}` : ''}"></i>${text}</span>`;
@@ -3720,150 +3624,6 @@ function birdY(now, target) {
 
 // ---- Song Forest live: your voice flies the bird along the song; the next notes wait ahead as
 // berries (picked when you sing their note), and in the pauses the bird rests on a branch.
-const SONG_BACK_MS = 2500, SONG_AHEAD_MS = 8000; // the bird near the left: little empty sky behind it, the berries ahead in view
-function songScene(now) {
-    const mi = modeInfo, f = mi.follow;
-    // Only this take's voice: the last take's trail must not linger (the bird would drop in from it).
-    // Without a song nothing waits ahead, so most of the view is what you just sang.
-    const back = f ? SONG_BACK_MS : 8500, ahead = f ? SONG_AHEAD_MS : 2000;
-    // Quiet singing too (fq: a clear pitch under the loudness line), so soft passages are not holes in the curve.
-    // The tracker's octave slips are folded back, or the curve leaps off the scale and back.
-    const pts = foldOctaves(since(live.audio, Math.max(now - back, mi.start)).filter((p) => (p.f0 || p.fq)).map((p) => ({ t: p.t, v: hzToMidi(p.f0 || p.fq) })));
-    // The scale goes by sung sound only: runs of 0.15 s or more (a click or a breath gives a lone point).
-    const sung = [];
-    for (let i = 0, j = 0; i < pts.length; i = j) {
-        j = i + 1; while (j < pts.length && pts[j].t - pts[j - 1].t <= 60 && Math.abs(pts[j].v - pts[j - 1].v) <= 2) j++;
-        if (pts[j - 1].t - pts[i].t >= 150) sung.push(...pts.slice(i, j));
-    }
-    const recent = sung.slice(-60).map((p) => p.v);
-    const near = recent.length ? medianOf(recent) : (mi.songMid ?? (mi.voiceMid ??= suggestedNote())); // before you sing: where your voice usually is
-    // With a song: the scale is the melody's, in its current key and in the octave of your voice, and
-    // wide enough for all of it. Without one: it follows your voice. Either way it moves smoothly.
-    let want = near;
-    if (f) { // the octave changes only when your voice is clearly in another one (no flipping back and forth)
-        // (before your voice leaves the view: the scale is only ±span semitones high)
-        const c0 = f.centre(null), edge = Math.max(5, Math.max(7, Math.ceil(f.span / 2) + 2) - 1.5);
-        const nowV = sung.length ? medianOf(sung.slice(-15).map((p) => p.v)) : near;
-        const out = sung.length && now - sung.at(-1).t < 300 && mi.oct != null && Math.abs(c0 - 12 * mi.oct - nowV) > edge;
-        mi.outSince = out ? (mi.outSince ?? now) : null; // out of view for a moment (a slip, a laugh) does not flip the scale
-        if (mi.oct == null || Math.abs(c0 - 12 * mi.oct - near) > 8 || (out && now - mi.outSince > 700)) { mi.oct = Math.round((c0 - nowV) / 12); mi.outSince = null; }
-        want = c0 - 12 * mi.oct;
-    }
-    // Free singing: the scale holds all you sang in view (the lowest and highest tenth set aside),
-    // stays put while that fits, and moves or widens only when the voice nears an edge (a scale that
-    // follows every phrase slides the curve already drawn up and down).
-    if (!f) {
-        const vs = sung.map((p) => p.v).sort((a, b) => a - b);
-        const lo = vs.length ? vs[Math.floor(vs.length * 0.1)] : near - 3, hi = vs.length ? vs[Math.floor(vs.length * 0.9)] : near + 3;
-        const need = Math.min(12, Math.max(7, Math.ceil((hi - lo) / 2) + 2));
-        mi.freeSpan = Math.max(need, (mi.freeSpan ?? need) - (need < (mi.freeSpan ?? need) - 1 ? 0.01 : 0)); // widens at once, narrows slowly
-        // What you sing now always stays in view: when all of it does not fit, the older notes give way.
-        const room = mi.freeSpan - 1.5, aim = mi.freeAim, nowV = sung.length ? medianOf(sung.slice(-15).map((p) => p.v)) : near;
-        if (aim == null || lo < aim - room || hi > aim + room || Math.abs(nowV - aim) > room - 1)
-            mi.freeAim = Math.max(nowV - (room - 2), Math.min(nowV + (room - 2), (lo + hi) / 2));
-        want = mi.freeAim;
-    }
-    mi.songMid = (mi.songMid ?? want) + (want - (mi.songMid ?? want)) * (f ? 0.12 : 0.05);
-    const mid = Math.round(mi.songMid), span = f ? Math.max(7, Math.ceil(f.span / 2) + 2) : Math.round(mi.freeSpan);
-    // The background staff in the song's key as you sing it (C major in free singing); kept while
-    // the key and the octave stay, so the clef does not flip.
-    const tonic = f && mi.wkey ? (((mi.wkey.tonic + (f.key() ?? 0)) % 12) + 12) % 12 : 0, minor = !!(f && mi.wkey?.mode === 'minor');
-    const doM = mid - ((((mid - tonic) % 12) + 12) % 12);
-    // The clef is chosen again when the song has moved off the staff (the start guesses your voice;
-    // a low voice then sang under the lines in the treble clef).
-    const fit = fitKey(doM, [mid - doM], minor);
-    if (!mi.staffKey || mi.staffKey.doMidi !== doM || mi.staffKey.minor !== minor || (fit.clef !== mi.staffKey.clef && Math.abs(mi.staffKey.pos(mid - doM) - 4) > 4.5)) mi.staffKey = fit;
-    // No pitch line here (owner: the broken purple line looked bad): the bird is your voice, with soft air curls behind it.
-    // At the start the view begins where the song starts, so the bird sets off from the left (owner:
-    // it started in the middle with an empty sky behind it); it then moves right until there is
-    // `back` of song behind it, and stays there.
-    const t0 = Math.max(now - back, mi.start - 600), t1 = t0 + back + ahead;
-    const g = drawLivePitch($('live-pitch'), pts, { t0, t1, kind: 'notes', name: midiName, mid, span, staffKey: mi.staffKey, curve: false,
-        backdrop: (c, w, h) => drawSky(c, w, h, now) });
-    if (!g) return;
-    const { ctx, X, Y } = g;
-    let got = 0;
-    if (!f) $('live-rings').parentNode.hidden = true;
-    if (f) {
-        // The owner's chosen effects (the demo): a picked berry bursts with "+1" and flies to the
-        // counter, which jumps; a missed one jiggles, greys and falls. The streak grows the bird or
-        // colours it (the two modes take turns from take to take).
-        mi.pickAt ??= new Map(); mi.missAt ??= new Map(); mi.bumped ??= new Set();
-        for (const x of f.got) if (!mi.pickAt.has(x)) { mi.pickAt.set(x, now); mi.streak = (mi.streak || 0) + 1; mi.gulpAt = now; chime(1760, 70, 0.045); }
-        for (const x of f.missed) if (!mi.missAt.has(x)) { mi.missAt.set(x, now); mi.streak = 0; }
-        const cAt = counterAt(g), still = lessMotion();
-        for (const x of f.missed) {
-            if (x.t < now - SONG_BACK_MS) continue;
-            const age = (now - mi.missAt.get(x)) / 1000, bx = X(x.t), by = Y(f.at(x.i, mid));
-            if (still) { drawBerry(ctx, bx, by, 'missed'); continue; }
-            berryMissed(ctx, bx, by, age);
-        }
-        for (const x of f.got) {
-            const age = (now - mi.pickAt.get(x)) / 1000, bx = X(x.t), by = Y(f.at(x.i, mid));
-            if (still) { if (x.t >= now - SONG_BACK_MS) drawBerry(ctx, bx, by, 'got'); continue; }
-            if (age >= 0.6 && !mi.bumped.has(x)) { mi.bumped.add(x); bumpCounter(); }
-            berryPicked(ctx, bx, by, age, cAt);
-        }
-        got = f.got.length;
-        const kn = keyName(mi.wkey, f.key() ?? 0);
-        $('live-key').textContent = kn ? `Your key: ${kn}` : '';
-        $('live-key').title = f.shift == null ? (mi.keyFrom === 'checkup' ? 'Chosen from your check-up notes; your first note sets it' : mi.keyFrom === 'recent' ? 'Chosen from your recent singing; your first note sets it' : 'A middle key to start; your first note sets it') : 'Set by your first note';
-        // The next ones wait ahead, spaced as in the song; they glide up when you pick one.
-        const p0 = f.notes[Math.min(f.ptr, f.notes.length - 1)].t;
-        mi.berryOff = mi.berryOff == null ? p0 : mi.berryOff + (p0 - mi.berryOff) * 0.15;
-        mi.tempo = (mi.tempo ?? 1) + (f.tempo() - (mi.tempo ?? 1)) * 0.05; // the berries' spacing follows your tempo
-        // While you sing the next berry's note, it comes to the bird and is picked there (owner: berries
-        // seemed to pop late: the next one waited 0.65 s ahead and jumped back to the bird when picked).
-        const hd = f.hold && !f.hold.used && f.ptr < f.notes.length ? f.hold.m - f.at(f.ptr, mid) : null;
-        const onNext = hd != null && Math.abs(hd - 12 * Math.round(hd / 12)) <= FOLLOW_TOL;
-        mi.magnet = (mi.magnet ?? 0) + ((onNext ? 1 : 0) - (mi.magnet ?? 0)) * (onNext ? 0.35 : 0.15);
-        const lead = 450 * (1 - mi.magnet);
-        for (let j = f.notes.length - 1; j >= f.ptr; j--) {
-            const tt = now + lead + (f.notes[j].t - mi.berryOff) * 1000 * mi.tempo;
-            if (tt > t1 + 500) continue;
-            drawBerry(ctx, X(tt), Y(f.at(j, mid)), j === f.ptr ? 'next' : 'ahead', now);
-        }
-        $('live-rings').parentNode.hidden = false;
-        $('live-rings-k').textContent = 'Berries';
-        $('live-rings').textContent = `${got} / ${f.notes.length}`;
-    }
-    // The bird: at the head of your voice while you sing; on a branch in the pauses, puffing up with your breath.
-    const head = pts.at(-1), size = Math.min(54, g.h * 0.2), resting = !head || now - head.t > 350;
-    const y = birdY(now, Math.max(size * 0.6, Math.min(g.h - size * 0.6, head && !resting ? Y(head.v) : f && f.ptr < f.notes.length ? Y(f.at(f.ptr, mid)) : head ? Y(head.v) : Y(mid)))), x = X(now); // resting: at the next berry's height // never off the bottom or the top
-    if (resting) {
-        const bx = sdkRunning && data.calib?.tidalAmp ? gaugeValue(now) : null, z = zoneFor(data.calib?.at);
-        const puff = bx == null ? 0 : Math.min(1, bx / (z.ready ? z.hi : 3));
-        mi.puff = (mi.puff ?? 0) + (puff - (mi.puff ?? 0)) * 0.12;
-        ctx.save(); ctx.strokeStyle = '#8B6B4A'; ctx.lineWidth = 6; ctx.lineCap = 'round';
-        const fy = y + feetBelow(size, mi.puff) + 3;
-        ctx.beginPath(); ctx.moveTo(x - 58, fy + 4); ctx.lineTo(x + 40, fy - 2); ctx.stroke();
-        ctx.strokeStyle = '#7FCFB8'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(x - 30, fy + 2); ctx.quadraticCurveTo(x - 24, fy - 10, x - 12, fy - 12); ctx.stroke();
-        ctx.restore();
-        drawBird(ctx, x, y, size, { puff: mi.puff, t: now });
-    } else {
-        if (!lessMotion() && (!mi.trail?.length || now - mi.trail.at(-1).t >= 110)) { (mi.trail ??= []).push({ t: now, y, i: (mi.trailN = (mi.trailN || 0) + 1) }); if (mi.trail.length > 9) mi.trail.shift(); }
-        if (mi.trail) airCurls(ctx, mi.trail, now, X, size);
-        drawBird(ctx, x, y, size * streakScale(mi, f ? f.notes.length : 0, now, lessMotion()), { flying: true, t: now, colors: streakColors(mi, f ? f.notes.length : 0, now) });
-    }
-    // One short, big command on the sky (owner: too much small text, unclear what to do now). Only
-    // when there is something to do other than sing on: start, or breathe on the branch.
-    const cue = !mi.voicedAny ? (f ? 'Sing the first berry' : 'Sing!') : resting && now - (head?.t ?? 0) > 900 ? 'Breathe in' : '';
-    if (cue !== mi.cueText) { mi.cueText = cue; mi.cueAt = now; }
-    if (cue) bigSkyCue(ctx, g, cue, Math.min(1, (now - mi.cueAt) / 250));
-    $('live-legend').textContent = f ? (resting && mi.voicedAny ? 'rest on the branch and breathe in · the next berry is waiting'
-        : `A berry counts when you hold its note for ${(HOLD_MS / 1000).toFixed(2)} s, within ${FOLLOW_TOL} of a semitone (any octave) · your tempo`) : 'your voice, note by note · breathe where you normally would';
-}
-// A big command on the game's sky: bold, centred near the top, on a soft white pill.
-function bigSkyCue(ctx, g, text, a) {
-    const w = g.w, y = Math.max(56, g.h * 0.16);
-    ctx.save(); ctx.globalAlpha = a;
-    ctx.font = '800 40px "Nunito Sans", system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    const tw = ctx.measureText(text).width, ph = 66;
-    ctx.fillStyle = 'rgba(255,255,255,.82)';
-    ctx.beginPath(); ctx.roundRect(w / 2 - tw / 2 - 30, y - ph / 2, tw + 60, ph, ph / 2); ctx.fill();
-    ctx.fillStyle = '#1F5F4E'; ctx.fillText(text, w / 2, y + 2);
-    ctx.restore();
-}
 // Less motion: the system setting (and later the app's own switch in Settings).
 const lessMotion = () => !!data.lessMotion || (typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches);
 // Where the ring counter in the game's top bar is, in the canvas's own coordinates (sparks fly there).
@@ -4026,7 +3786,7 @@ function birdScene(g, now, L, pts, singing) {
             L.fallX = fx; L.fallY = yf;
             drawBird(ctx, fx, yf, size, { flying: false, tired: true, tilt: 0.45 + 0.6 * q, t: now });
         } else {
-            if (!L.burst) { L.burst = makeBurst(L.fallX ?? fx, L.fallY ?? y, now, size); modeInfo.muteUntil = now + 400; chime(523, 160, 0.04); }
+            if (!L.burst) { L.burst = makeBurst(L.fallX ?? fx, L.fallY ?? y, now, size); modeInfo.muteUntil = now + 400; } // no sound for a miss
             drawBurst(ctx, L.burst, now);
         }
     } else drawBird(ctx, fx, flyY ?? y, size, { flying: mode === 'singing', tired, tilt: flyTilt ?? tilt, t: now });

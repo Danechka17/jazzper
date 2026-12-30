@@ -198,8 +198,8 @@ try {
         await click('#btn-record'); // Pause
         await until("document.body.dataset.step === 'result'", 5, 'the result after Pause');
         if ((await ev("document.querySelectorAll('#result .r-stars .st').length")) !== 5) throw new Error('not five stars');
-        if (!/grew louder/.test(await text('#result .r-checks'))) throw new Error('no checklist');
-        if ((await ev("document.querySelectorAll('#result .r-checks li.ok').length")) < 3) throw new Error(`swell checks: ${await text('#result .r-checks')}`);
+        if (!/grew louder/i.test(await text('#result .vr-rows'))) throw new Error('no checklist');
+        if ((await ev("document.querySelectorAll('#result .vr-row.ok').length")) < 3) throw new Error(`swell checks: ${await text('#result .vr-rows')}`);
         await click('[data-vowel=ah]');
         await click('[data-task=free]');
     });
