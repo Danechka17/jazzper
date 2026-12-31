@@ -1106,3 +1106,9 @@ body[data-camwarn] #v-ex { position: relative; }
 .set-text { align-items: center; gap: 6px; }
 .set-text span { margin-right: 6px; }
 .set-text button.on { background: var(--soft); border-color: var(--teal); color: var(--teal-text); font-weight: 700; }
+
+/* The warm-up path (owner): the step to do next today, a soft peach highlight. */
+.tasks .task.next-up { background: #FFF1E6; border-color: #F4C7A1; box-shadow: 0 0 0 3px rgba(244,199,161,.35); position: relative; }
+.tasks .task.next-up::after { content: 'Next today'; position: absolute; top: 10px; right: 12px; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #B4622A; background: #FFE2CC; padding: 3px 8px; border-radius: 999px; }
+html[data-theme=night] .tasks .task.next-up { background: rgba(244,170,120,.10); border-color: rgba(244,170,120,.45); box-shadow: 0 0 0 3px rgba(244,170,120,.15); }
+html[data-theme=night] .tasks .task.next-up::after { color: #F6C49C; background: rgba(244,170,120,.18); }
