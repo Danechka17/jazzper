@@ -38,6 +38,31 @@ function tone(freq, ms = 900, vol = 0.14) {
         setTimeout(() => shut(ctx), ms + 300);
     } catch { /* no audio output */ }
 }
+// A quiet reference drone (owner's extra): the key's do, soft, held under the singing, so the ear
+// keeps its home note. drone(freq) starts or moves it (a short glide), drone(null) fades it out.
+let droneNode = null;
+function drone(freq, vol = 0.012) {
+    try {
+        if (freq == null) {
+            if (!droneNode) return;
+            const d = droneNode; droneNode = null;
+            d.g.gain.setTargetAtTime(0.0001, d.ctx.currentTime, 0.25);
+            setTimeout(() => shut(d.ctx), 1500);
+            return;
+        }
+        if (droneNode && Math.abs(droneNode.freq - freq) < 0.5) return;
+        if (!droneNode) {
+            const ctx = new AudioContext(), g = ctx.createGain(), oscs = [];
+            g.gain.setValueAtTime(0.0001, ctx.currentTime); g.gain.setTargetAtTime(vol, ctx.currentTime, 0.6);
+            g.connect(ctx.destination);
+            for (const [h, v] of [[1, 1], [2, 0.3], [3, 0.08]]) { const o = ctx.createOscillator(), og = ctx.createGain(); o.type = 'sine'; og.gain.value = v; o.connect(og).connect(g); o.start(); oscs.push([o, h]); }
+            droneNode = { ctx, g, oscs, freq: null };
+        }
+        const t = droneNode.ctx.currentTime;
+        for (const [o, h] of droneNode.oscs) { if (droneNode.freq == null) o.frequency.setValueAtTime(freq * h, t); else o.frequency.setTargetAtTime(freq * h, t, 0.08); }
+        droneNode.freq = freq;
+    } catch { /* no audio output */ }
+}
 // A swell to copy (messa di voce): one note, soft, growing loud in the middle, soft again.
 function swellTone(freq, ms = 8000, lo = 0.015, hi = 0.2) {
     try {
@@ -107,4 +132,4 @@ function celebrate(title, sub = '') {
     el.onclick = () => { el.className = ''; };
 }
 
-module.exports = { beep, chime, tone, swellTone, mascot, celebrate, phrase };
+module.exports = { beep, chime, tone, swellTone, drone, mascot, celebrate, phrase };

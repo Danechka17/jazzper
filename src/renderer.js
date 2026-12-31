@@ -14,7 +14,7 @@ const { drawTimeline, drawProgress, drawLivePitch, drawRunPitch, PALETTE, colors
 const setLabel = (id, html) => { const b = $(id), l = b && b.querySelector('.lbl'); if (l) l.innerHTML = html; else if (b) b.innerHTML = html; };
 const store = require('./store');
 const { FakeSDK } = require('./fake-sdk');
-const { beep, chime, tone, swellTone, mascot, celebrate, phrase } = require('./cheer');
+const { beep, chime, tone, swellTone, drone, mascot, celebrate, phrase } = require('./cheer');
 const { SONGS, asMelody } = require('./songbook');
 const { songGrid, takeaway: songTakeaway, trend: songTrend } = require('./breathmap');
 const { breathLift, paceSchedule, paceState, paceHeight, quietBreathing, paceLift, onPacePath, paceCounts, PACE, drawBalloonGame, pathStars } = require('./games');
@@ -529,7 +529,10 @@ async function startMic(replace = false) {
         const db = 20 * Math.log10(Math.max(rms, 1e-6));
         // voiced: a clear voice (songs, calibration, talking checks). pitched: also quiet singing,
         // kept as fq; the long note goes by a steady pitch instead of loudness (see noteTick).
-        const pitched = f0 && clarity > 0.8 && db > QUIET_DB, voiced = pitched && db > -50;
+        // The quiet "do" from the speakers reaches the microphone (about -46 dB here): a quiet sound on
+        // its pitch or one of its overtones is the drone, not you (your own do is louder).
+        const isDrone = droneOn != null && f0 && db < -38 && [1, 2, 3, 4].some((h) => Math.abs(1200 * Math.log2(f0 / (midiToHz(droneOn) * h))) < 60);
+        const pitched = f0 && !isDrone && clarity > 0.8 && db > QUIET_DB, voiced = pitched && db > -50;
         const t = Date.now() - halfWindowMs;
         live.audio.push(voiced ? { t, f0, db } : pitched ? { t, f0: null, db, fq: f0 } : { t, f0: null, db });
         trim(live.audio, t);
@@ -1055,7 +1058,6 @@ function refreshButtons() {
 }
 
 // ---- home and progress
-const inTuneOf = (a) => a.result.pitch?.inTuneS ?? a.result.phraseS;
 function weekStats() {
     // This calendar week from Monday, as the garden under it shows (not the last 7 days).
     const mon = new Date(); mon.setHours(0, 0, 0, 0); mon.setDate(mon.getDate() - ((mon.getDay() + 6) % 7));
@@ -1071,9 +1073,9 @@ function renderHome() {
     if (hb && !hb.innerHTML) hb.innerHTML = mascot('wave');
     if (view !== 'home') return;
     const ok = data.attempts.filter((a) => a.result.ok);
-    const best = ok.length ? ok.reduce((x, y) => (inTuneOf(y) > inTuneOf(x) ? y : x)) : null;
+    const best = ok.length ? ok.reduce((x, y) => (inTune(y) > inTune(x) ? y : x)) : null;
     const last = ok.at(-1);
-    $('last-note').innerHTML = best ? `Your record: <b>${fmt(inTuneOf(best))} s</b> in tune${last && last !== best ? ` · last: ${fmt(inTuneOf(last))} s` : ''}` : 'Not tried yet';
+    $('last-note').innerHTML = best ? `Your record: <b>${fmt(inTune(best))} s</b> in tune${last && last !== best ? ` · last: ${fmt(inTune(last))} s` : ''}` : 'Not tried yet';
     const sg = (data.songs || []).filter((x) => x.result.ok).at(-1);
     $('last-song').innerHTML = sg ? `${sg.title ? esc(sg.title) : `Song ${no(sg)}`}: <b>${sg.result.cleanN} of ${sg.result.phrases.length}</b> phrases clean to the end` : 'Not tried yet';
     const calm = (data.checks || []).filter((c) => c.kind === 'calm').at(-1);
@@ -1086,10 +1088,15 @@ function renderHome() {
     const today = new Date().toDateString();
     const nToday = data.attempts.filter((a) => new Date(a.createdAt).toDateString() === today && a.result.ok).length;
     const sToday = (data.songs || []).filter((x) => new Date(x.createdAt).toDateString() === today).length;
+    // The warm-up first (owner): a breathing exercise, then long notes, then the song. The step to do
+    // next today gets a soft peach highlight on the home screen.
+    const BREATH = ['calm', 'dandelion', 'sail', 'slide', 'belly'];
+    const bToday = (data.checks || []).some((c) => BREATH.includes(c.kind) && new Date(c.at).toDateString() === today);
     let text, btn, to;
-    if (nToday < 3) { text = nToday ? `${nToday} long note${nToday > 1 ? 's' : ''} so far today. A couple more to warm up, then sing your song.` : 'Warm up with three long notes, then sing your song.'; btn = 'Start with a long note'; to = 'note'; }
+    if (!bToday && !(nToday || sToday)) { text = 'Warm up your breath first: a 1.5-minute Dandelion, then a few long notes, then your song.'; btn = 'Warm up: Dandelion'; to = 'dandelion'; }
+    else if (nToday < 3) { text = nToday ? `${nToday} long note${nToday > 1 ? 's' : ''} so far today. A couple more to warm up, then sing your song.` : 'Warm up with three long notes, then sing your song.'; btn = 'Start with a long note'; to = 'note'; }
     else if (!sToday) { text = `Nice warm-up: ${nToday} long notes today. Now sing your song.`; btn = 'Sing a song'; to = 'song'; }
-    else { text = `Good practice today: ${nToday} long notes and ${sToday} song${sToday > 1 ? 's' : ''}.${best ? ` One more long note to beat ${fmt(inTuneOf(best))} s?` : ''}`; btn = 'One more long note'; to = 'note'; }
+    else { text = `Good practice today: ${nToday} long notes and ${sToday} song${sToday > 1 ? 's' : ''}.${best ? ` One more long note to beat ${fmt(inTune(best))} s?` : ''}`; btn = 'One more long note'; to = 'note'; }
     // First time: one clear way in, instead of a choice of four tasks.
     const first = !data.attempts.length && !(data.songs || []).length;
     if (first) { text = 'Start with one long note, about 2 minutes. Jazzper turns the camera on, learns your quiet breath, and then you just sing. The bird shows you what to do at every step.'; btn = 'Start here'; to = 'note'; }
@@ -1098,6 +1105,8 @@ function renderHome() {
     $('today-text').textContent = text;
     $('today-go').textContent = btn;
     $('today-go').onclick = () => go(to);
+    const nextUp = first ? null : ['calm', 'dandelion', 'sail', 'slide', 'belly'].includes(to) ? '.task.breath' : `.task[data-go="${to}"]`;
+    for (const el of document.querySelectorAll('.tasks .task')) el.classList.toggle('next-up', !!nextUp && el.matches(nextUp));
 }
 
 function warmLeftMs(now) {
@@ -1408,68 +1417,7 @@ function renderGame(c) {
 }
 // ---------------------------------------------------------------- Bird Valley
 let valleyLevel = null; // set on first view: the next level you have not landed yet (not level 1 after every restart)
-const valleyBest = (id) => data.valley?.best?.[id] || 0;
-const valleyOpen = (id) => id === 1 || valleyBest(id - 1) >= 1;
-// The level screen (owner's choice B, 2026-12-29): one card with the level to fly now (its notes on a
-// little staff, its stars, Fly), and the stages as a strip at the bottom; a stage opens its levels.
-// No paragraph of rules: three steps, Listen → Sing → Land.
-let valleyStage = null, valleyStageFor = null;
-function renderValleyMap() {
-    if (valleyLevel == null) valleyLevel = (VALLEY.find((l) => valleyOpen(l.id) && !valleyBest(l.id)) || VALLEY.filter((l) => valleyOpen(l.id)).at(-1) || VALLEY[0]).id;
-    if (!valleyOpen(valleyLevel)) valleyLevel = 1;
-    const lv = VALLEY.find((l) => l.id === valleyLevel) || VALLEY[0];
-    if (valleyStageFor !== lv.id) { valleyStage = lv.stage; valleyStageFor = lv.id; } // a new level shows its own stage
-    const total = VALLEY.reduce((x, l) => x + valleyBest(l.id), 0), st = valleyBest(lv.id);
-    const stars5 = (n) => `<span class="vh-st" aria-label="${n} of 5 stars">${'★'.repeat(n)}<i>${'★'.repeat(Math.max(0, 5 - n))}</i></span>`;
-    const node = (l) => {
-        const open = valleyOpen(l.id), n = valleyBest(l.id);
-        return `<button class="vm-n${l.id === valleyLevel ? ' on' : ''}" data-lv="${l.id}" ${open ? '' : 'disabled'} title="${esc(l.solfa || '')}" aria-label="Level ${l.id}, ${l.name}${open ? `, ${n} stars` : ', locked'}">`
-            + `<span class="vm-d">${open ? l.id : '🔒'}</span><span class="vm-t">${esc(l.name)}</span>${open ? stars5(n) : ''}</button>`;
-    };
-    const stages = VALLEY_STAGES.map((name, k) => {
-        const ls = VALLEY.filter((l) => l.stage === k), got = ls.reduce((x, l) => x + valleyBest(l.id), 0), open = ls.some((l) => valleyOpen(l.id));
-        return { k, name, ls, got, open };
-    }).filter((x) => x.ls.length);
-    const html = `<div class="vh">
-        <div class="vh-card">
-            <div class="vh-k">Level ${lv.id} · ${esc(VALLEY_STAGES[lv.stage] || '')}</div>
-            <div class="vh-n">${esc(lv.name)}</div>
-            <canvas id="vh-staff" class="vh-staff" aria-label="${esc(lv.solfa || '')}"></canvas>
-            <div class="vh-stars">${stars5(st)}</div>
-            <div class="vh-go"><button type="button" class="vh-fly" id="vh-fly"><span class="tri"></span>Fly<kbd>space</kbd></button><button type="button" class="vh-hear" id="vh-hear">▶ Hear the tune</button></div>
-            <div class="vh-how"><span>👂 Listen</span><b>→</b><span>🎤 Sing</span><b>→</b><span>🐦 Land</span></div>
-        </div>
-        ${stages.map((x) => `<div class="vm-stage vh-levels${x.k === valleyStage ? ' on' : ''}" data-stage="${x.k}"><div class="vm">${x.ls.map(node).join('')}</div></div>`).join('')}
-        <div class="vh-strip"><span class="vh-total">★ ${total} / ${VALLEY.length * 5}</span>${stages.map((x) => `<button type="button" class="vh-sg${x.k === valleyStage ? ' on' : ''}" data-sg="${x.k}" ${x.open ? '' : 'disabled'}>${x.k + 1} · ${esc(x.name)}<small class="vh-rng">levels ${x.ls[0].id}–${x.ls.at(-1).id}</small><i class="vh-bar"><i style="width:${Math.round(100 * x.got / (x.ls.length * 5))}%"></i></i></button>`).join('')}</div>
-    </div>`;
-    if ($('opt-valley').dataset.html !== html) {
-        $('opt-valley').innerHTML = html; $('opt-valley').dataset.html = html;
-        for (const b of $('opt-valley').querySelectorAll('[data-lv]')) b.onclick = () => { valleyLevel = Number(b.dataset.lv); refreshButtons(); };
-        for (const b of $('opt-valley').querySelectorAll('[data-sg]')) b.onclick = () => { valleyStage = Number(b.dataset.sg); refreshButtons(); };
-        $('vh-fly').onclick = () => $('btn-record').click();
-        $('vh-hear').onclick = () => { const base = suggestedNote(); phrase(lv.segs.map(([a, b, n]) => ({ freq: midiToHz(base + n), ms: (b - a) * 1000 }))); };
-        requestAnimationFrame(() => drawValleyStaff($('vh-staff'), lv, suggestedNote()));
-    }
-}
-// The level's tune on a little staff: clef, key signature, the notes with their syllables.
-function drawValleyStaff(cv, lv, base) {
-    if (!cv) return;
-    const { ctx, w, h } = setupCanvas(cv), key = fitKey(base, lv.segs.map((x) => x[2])), gap = 11;
-    const ps = lv.segs.map((x) => key.pos(x[2])), mid = (Math.max(8, ...ps) + Math.min(0, ...ps)) / 2;
-    const lineY = (p) => h / 2 - 8 - (p - mid) * gap / 2;
-    ctx.clearRect(0, 0, w, h);
-    ctx.strokeStyle = '#C7D8D3'; ctx.lineWidth = 1.3;
-    for (let l = 0; l < 5; l++) { ctx.beginPath(); ctx.moveTo(0, lineY(l * 2)); ctx.lineTo(w, lineY(l * 2)); ctx.stroke(); }
-    drawClef(ctx, key, 2, lineY, gap, '#8FA9A2');
-    const sw = drawSignature(ctx, key, 2 + gap * 3.3, lineY, gap, '#8FA9A2');
-    const x0 = 2 + gap * 3.3 + sw + gap * 1.5, dx = Math.min(90, (w - x0 - 16) / lv.segs.length);
-    lv.segs.forEach(([, , n], i) => {
-        const x = x0 + dx * (i + 0.5), nm = key.name(n);
-        drawNote(ctx, x, key.pos(n), lineY, gap, '#1d3b34', nm.sign, '#C7D8D3');
-        ctx.fillStyle = '#0F5C50'; ctx.font = '800 11px "Nunito Sans", system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.fillText(key.solfa(n), x, h - 8);
-    });
-}
+const { renderValleyMap, valleyBest } = require('./valleyview')({ data: () => data, level: () => valleyLevel, setLevel: (n) => { valleyLevel = n; }, refresh: () => refreshButtons(), suggestedNote: () => suggestedNote() });
 // A run: one press flies level after level. A landing goes on to the next level (bonus levels
 // after 8); a miss tries the same level again by itself; three misses in a row, or Stop, end the run.
 function startValley(level = null, run = null) {
@@ -3820,8 +3768,20 @@ function lagNote(now, ms) {
     const au = live.audio, mic = au.length > 1 ? au.at(-1).t - au.at(-2).t : 0;
     if ((gap > 50 || ms > 12 || mic > 60) && now - lagT > 1000) { lagT = now; lagN++; console.log(`[vocal-lab] lag #${lagN}: frame gap ${gap} ms, draw ${ms.toFixed(1)} ms, mic gap ${mic} ms, mode ${mode}, view ${view}, notes ${sessionNotes.length}, audio ${au.length}`); }
 }
+// The quiet "do" (owner's extra, on unless switched off in Settings): under Bird Valley's flights the
+// level's do, under Song Forest the song's do in your key. Low (G2 to G3), so it does not sit on the
+// sung notes; it fades out when the game ends or pauses.
+function droneMidi() {
+    if (data.drone === false || document.hidden) return null;
+    const low = (m) => { while (m > 55) m -= 12; while (m < 43) m += 12; return m; };
+    if (mode === 'valley' && modeInfo.v && !modeInfo.v.done && modeInfo.run?.base != null) return low(modeInfo.run.base);
+    if (mode === 'song' && modeInfo.follow && modeInfo.wkey) { const k = modeInfo.follow.key(); if (k != null) return low(48 + ((modeInfo.wkey.tonic + k) % 12 + 12) % 12); }
+    return null;
+}
+let droneOn = null;
 function frame() {
     const now = Date.now(), step = stepNow(), p0 = performance.now();
+    { const m = droneMidi(); if (m !== droneOn) { droneOn = m; drone(m == null ? null : midiToHz(m)); } }
     updateGuide(now);
     if (step === 'do' && !$('live').hidden) { drawLive(now); lagNote(now, performance.now() - p0); if (document.body.dataset.game === 'note') noteBar(now); if (document.body.dataset.game === 'song') songBar(now); }
     const game = (view === 'calm' && mode === 'calming') || (EX[view]?.game && (mode === 'game' || mode === 'checkup' || mode === 'valley'));
@@ -3972,9 +3932,11 @@ async function init() {
         window.vocalLab?.setZoom?.(data.zoom || 1);
         for (const b of document.querySelectorAll('[data-zoom]')) { const on = Number(b.dataset.zoom) === (data.zoom || 1); b.classList.toggle('on', on); b.setAttribute('aria-checked', String(on)); b.setAttribute('role', 'radio'); }
         $('set-still').checked = !!data.lessMotion;
+        $('set-drone').checked = data.drone !== false;
     };
     for (const b of document.querySelectorAll('[data-zoom]')) b.onclick = () => { data.zoom = Number(b.dataset.zoom); if (data.zoom === 1) delete data.zoom; store.save(data); applyDisplay(); };
     $('set-still').onchange = (e) => { data.lessMotion = e.target.checked || undefined; store.save(data); };
+    $('set-drone').onchange = (e) => { data.drone = e.target.checked ? undefined : false; store.save(data); };
     applyDisplay();
     $('consent-check').onchange = (e) => { $('consent-ok').disabled = !e.target.checked; $('consent-need').hidden = e.target.checked; };
     // "Save my takes": asked on the consent screen, changed in Settings.
@@ -4063,7 +4025,7 @@ async function init() {
         if ((e.code === 'Enter' || e.code === 'NumpadEnter') && mode === 'song') { e.preventDefault(); modeInfo.marks.push(Date.now()); modeInfo.markFlash = Date.now(); return; }
         if (mode === 'checkup' && (e.code === 'ArrowUp' || e.code === 'ArrowDown')) { e.preventDefault(); modeInfo.cu.answer(e.code === 'ArrowUp' ? 'up' : 'down'); return; }
         if (e.code === 'KeyH' && mode === 'valley') { e.preventDefault(); valleyHear(); return; }
-        if (e.code === 'KeyH' && document.body.dataset.game === 'note' && !$('gb-hear').disabled) { e.preventDefault(); noteHear(); return; }
+        if (e.code === 'KeyH' && ['note', 'valley'].includes(document.body.dataset.game) && !$('gb-hear').disabled) { e.preventDefault(); $('gb-hear').click(); return; }
         if ((e.code === 'ArrowUp' || e.code === 'ArrowDown') && document.body.dataset.game === 'note' && !$('gb-aim').hidden && !$('gb-up').disabled) { e.preventDefault(); $(e.code === 'ArrowUp' ? 'gb-up' : 'gb-down').click(); return; }
         // Esc is Back everywhere (owner), as Space is start and stop: the game's back arrow, else the page's Back.
         if (e.code === 'Escape') {

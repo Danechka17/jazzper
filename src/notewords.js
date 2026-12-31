@@ -22,7 +22,9 @@ module.exports = function noteWords(getData) {
     }
 
     // Seconds in tune from note-on (falls back to the note length when there is no pitch).
-    const inTune = (a) => a.result.pitch?.inTuneS ?? a.result.phraseS;
+    // A take's seconds: on a chosen note, all the time on it (slips allowed, as the goal counts it);
+    // otherwise the time in tune from note-on.
+    const inTune = (a) => { const p = a.result.pitch; if (!p) return a.result.phraseS; return a.targetMidi != null || a.result.targetMidi != null ? Math.max(p.inTuneS ?? 0, p.onNoteS ?? 0) : p.inTuneS; };
     // Takes are compared within a group: the same chosen target note, or all "Auto" takes (the note
     // was not aimed at, so it is your long note on any pitch).
     const groupOf = (a) => (a.task === 'swell' ? 's' : '') + (a.targetMidi != null ? `t${a.targetMidi}` : 'auto'); // a swell is its own kind of take
