@@ -1,7 +1,7 @@
 'use strict';
 // Runs the coach agent from the command line over prepared cases (no window, no camera).
 //   node tools/coach-run.cjs <cases.json | data.json> [--backend openai|local|claude] [--url http://127.0.0.1:8081/v1]
-//        [--profile v1|v2|v3] [--repeat N] [--only label-substring] [--out runs.jsonl] [--content] [--tag name] [--power power.csv]
+//        [--profile v1|v2|v3|v4] [--repeat N] [--only label-substring] [--out runs.jsonl] [--content] [--tag name] [--power power.csv]
 // cases.json comes from tools/coach-cases.cjs; a plain stored-data file is also accepted (one case).
 // Sentry: SENTRY_DSN in the environment (or in ./.env) sends real traces; VOCAL_LAB_SENTRY_DRYRUN=<file> writes envelopes.
 // --power samples the GPU's power draw with nvidia-smi every 200 ms, to put an energy figure on each run.
@@ -49,7 +49,7 @@ function makeBackend(kind) {
         const t0 = Date.now();
         let row;
         try {
-            const res = await runCoachAgent({ numbers: c.numbers, backend, tracer, runId, conversationId, profile: arg('profile', 'v3') });
+            const res = await runCoachAgent({ numbers: c.numbers, backend, tracer, runId, conversationId, profile: arg('profile', 'v4') });
             row = { run: n, label: c.label, pass: r + 1, runId, start: t0, end: Date.now(), source: res.source, fellBack: res.fellBack, failure: res.failure, model: res.model, focus: res.plan?.focus?.metric, ...res.stats, plan: res.plan };
         } catch (e) {
             row = { run: n, label: c.label, pass: r + 1, runId, start: t0, end: Date.now(), crashed: String(e?.message || e).slice(0, 200) };

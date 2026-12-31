@@ -529,9 +529,9 @@ async function startMic(replace = false) {
         const db = 20 * Math.log10(Math.max(rms, 1e-6));
         // voiced: a clear voice (songs, calibration, talking checks). pitched: also quiet singing,
         // kept as fq; the long note goes by a steady pitch instead of loudness (see noteTick).
-        // The quiet "do" from the speakers reaches the microphone (about -46 dB here): a quiet sound on
+        // The quiet "do" from the speakers reaches the microphone (about -50 dB here): a quiet sound on
         // its pitch or one of its overtones is the drone, not you (your own do is louder).
-        const isDrone = droneOn != null && f0 && db < -38 && [1, 2, 3, 4].some((h) => Math.abs(1200 * Math.log2(f0 / (midiToHz(droneOn) * h))) < 60);
+        const isDrone = droneOn != null && f0 && db < -44 && [1, 2, 3, 4].some((h) => Math.abs(1200 * Math.log2(f0 / (midiToHz(droneOn) * h))) < 60);
         const pitched = f0 && !isDrone && clarity > 0.8 && db > QUIET_DB, voiced = pitched && db > -50;
         const t = Date.now() - halfWindowMs;
         live.audio.push(voiced ? { t, f0, db } : pitched ? { t, f0: null, db, fq: f0 } : { t, f0: null, db });
@@ -1058,16 +1058,6 @@ function refreshButtons() {
 }
 
 // ---- home and progress
-function weekStats() {
-    // This calendar week from Monday, as the garden under it shows (not the last 7 days).
-    const mon = new Date(); mon.setHours(0, 0, 0, 0); mon.setDate(mon.getDate() - ((mon.getDay() + 6) % 7));
-    const since = mon.getTime(), days = new Set();
-    let s = 0;
-    for (const a of data.attempts) { const t = Date.parse(a.createdAt); if (t >= since) { days.add(new Date(t).toDateString()); if (a.result.ok) s += a.result.phraseS; } }
-    for (const g of data.songs || []) { const t = Date.parse(g.createdAt); if (t >= since) { days.add(new Date(t).toDateString()); if (g.result.ok) s += g.result.durS; } }
-    for (const c of data.checks || []) { const t = Date.parse(c.at); if (t >= since) days.add(new Date(t).toDateString()); }
-    return { days: days.size, minutes: Math.round(s / 60), seconds: Math.round(s) };
-}
 function renderHome() {
     const hb = document.querySelector('.hello .bird-slot');
     if (hb && !hb.innerHTML) hb.innerHTML = mascot('wave');
@@ -1624,67 +1614,8 @@ function finishCheckup(now) {
 }
 
 // ---------------------------------------------------------------- My voice: passport, habits, map
-const SKILLS = [
-    ['hear', 'Hear', 'Hear the difference between two notes', 'checkup'],
-    ['match', 'Match', 'Sing back a note you hear', 'checkup'],
-    ['move', 'Move', 'Step from note to note', 'checkup'],
-    ['hold', 'Hold', 'Keep a long note in tune', 'note'],
-    ['breath', 'Breath', 'Enough air to the end of a phrase', 'song'],
-];
-function levelDots(l) { return `<span class="lv" aria-label="${l == null ? 'not measured yet' : LEVELS[l]}">${[0, 1, 2, 3].map((k) => `<i class="${l != null && k <= l ? 'on' : ''}"></i>`).join('')}</span>`; }
-function passportHtml(pp, compact = false) {
-    const prev = (data.checkups || []).length >= 2 ? passport({ ...data, checkups: data.checkups.slice(0, -1) }) : null;
-    return `<div class="pass">${SKILLS.map(([k, name, what, goTo]) => {
-        const s = pp.skills[k], p = prev?.skills[k];
-        const delta = s.level != null && p?.level != null && s.level !== p.level ? `<span class="pass-d ${s.level > p.level ? 'up' : 'down'}">${s.level > p.level ? '▲' : '▼'} since last time</span>` : '';
-        return `<div class="pass-row"><span class="pass-k">${name}</span>${levelDots(s.level)}<span class="pass-w">${s.word || '—'}</span>${delta}`
-            + `<span class="pass-t muted">${s.level != null ? esc(s.text) : `${esc(what)}: <button class="link" data-me-go="${goTo}">${esc(s.need)}</button>`}</span></div>`;
-    }).join('')}</div>${compact ? '' : ''}`;
-}
-function wireMeGo(root) { for (const b of root.querySelectorAll('[data-me-go]')) b.onclick = () => go(b.dataset.meGo); }
-const EXP_FOR = { calm: 'calm', deep: 'belly' };
-function renderMe() {
-    const pp = passport(data), cu = (data.checkups || []).at(-1);
-    $('me-passport').innerHTML = `<div class="card-title">${icon('target')}<span>Vocal passport</span></div>`
-        + `<div class="muted small">${cu ? `Check-up ${whenText(cu.at)}${cu.sample ? ' (sample)' : ''} · long notes and songs up to now${data.checkups.some((c) => c.sample) || data.attempts.some((x) => x.sample) ? ', sample history included' : ''}` : 'From your long notes and songs. The check-up adds hearing, matching and moving.'}</div>`
-        + passportHtml(pp)
-        + `<div class="me-act"><button class="primary small-btn" data-me-go="checkup">${cu ? 'Check-up again' : 'Do the check-up'} · 4 min</button></div>`;
-    $('me-habits').innerHTML = `<div class="card-title">${icon('breath')}<span>Habits Jazzper noticed</span></div>`
-        + (pp.habits.length ? pp.habits.map((h) => `<div class="habit"><b>${esc(h.title)}</b> <span class="muted">· ${esc(h.evidence)}</span><div class="habit-tip">${esc(h.tip)} <button class="link" data-me-go="${h.go}">Practise →</button></div></div>`).join('')
-            : '<div class="muted">No repeated habit yet. A habit needs several notes that show it, never one bad take. Sing a few Long Flights and do the check-up.</div>')
-        + '<div class="muted small">Patterns in your practice, not a diagnosis.</div>';
-    renderMap();
-    renderOwnVoice();
-    renderCoach();
-    for (const id of ['me-passport', 'me-habits', 'me-map', 'me-voice', 'me-coach']) wireMeGo($(id));
-}
-function renderMap() {
-    const m = bodyMap(data), f = m.findings || [];
-    const zone = (z) => { const fs = f.filter((x) => x.zone === z); return fs.some((x) => x.verdict === 'helps') ? 'helps' : fs.some((x) => x.verdict === 'hurts') ? 'hurts' : fs.some((x) => x.verdict?.startsWith('maybe')) ? 'maybe' : fs.some((x) => x.verdict === 'none') ? 'none' : 'unknown'; };
-    const hearL = passport(data).skills.hear.level;
-    const body = `<svg class="body-map" viewBox="0 0 200 260" role="img" aria-label="Body and voice map">
-        <path class="bm-body" d="M100 18c16 0 26 12 26 28s-10 30-26 30-26-14-26-30 10-28 26-28zM86 80h28l4 16c22 4 40 14 46 34l14 70h-24l-10-52-6 104H62l-6-104-10 52H22l14-70c6-20 24-30 46-34z"/>
-        <circle class="bm-z ${hearL == null ? 'unknown' : hearL >= 2 ? 'helps' : 'maybe'}" cx="126" cy="46" r="9"><title>Ears: hearing</title></circle>
-        <circle class="bm-z ${zone('throat')}" cx="100" cy="88" r="9"><title>Voice: warm-up</title></circle>
-        <ellipse class="bm-z ${zone('chest')}" cx="100" cy="126" rx="30" ry="18"><title>Chest: breath</title></ellipse>
-        <circle class="bm-z ${zone('heart')}" cx="116" cy="124" r="8"><title>Heart: pulse, heart rhythm (HRV) and calm</title></circle>
-        <circle class="bm-z ${zone('skin')}" cx="34" cy="196" r="8"><title>Skin: calm or excited (EDA)</title></circle>
-        <ellipse class="bm-z unknown" cx="100" cy="172" rx="26" ry="15"><title>Belly: test it with an experiment</title></ellipse>
-        </svg>`;
-    const word = { helps: 'goes with better notes', hurts: 'goes with shorter notes', maybe: 'maybe helps', 'maybe-not': 'maybe hurts', none: 'no clear link', unknown: 'not enough data' };
-    const rows = f.map((x) => `<div class="map-row ${x.verdict}"><i class="bm-dot ${x.verdict.replace('-not', '')}"></i><div><b>${esc(x.name)}</b> <span class="map-v">${word[x.verdict]}</span><div class="muted">${esc(x.text)}</div>`
-        + (x.exp && x.verdict !== 'unknown' ? `<button class="link" data-exp="${EXP_FOR[x.exp] || x.exp}">Test it with an experiment →</button>` : '') + '</div></div>').join('');
-    const exps = (data.experiments || []).filter((e) => e.done).slice(-3).map((e) => {
-        const atts = expAttempts(e), cmp = compareConditions(atts.filter((a) => a.exp.cond === 'A').map((a) => a.result.phraseS), atts.filter((a) => a.exp.cond === 'B').map((a) => a.result.phraseS));
-        return `<div class="map-row exp"><i class="bm-dot ${cmp.ok && cmp.clear ? (cmp.diff > 0 ? 'helps' : 'hurts') : 'none'}"></i><div><b>Tested: ${esc(e.title)}</b><div class="muted">${cmp.ok ? `${esc(e.labels.A)}: ${fmt(cmp.meanA)} s · ${esc(e.labels.B)}: ${fmt(cmp.meanB)} s${cmp.clear ? ' · a clear difference' : ' · no clear difference'}` : 'not enough notes'}</div></div></div>`;
-    }).join('');
-    const bellyDone = (data.experiments || []).some((e) => e.done && e.preset === 'belly');
-    const bellyRow = bellyDone ? '' : '<div class="map-row unknown"><i class="bm-dot unknown"></i><div><b>Belly breath or chest breath</b> <span class="map-v">test it</span><div class="muted">The camera sees both; an experiment shows which one goes with your longer notes.</div><button class="link" data-exp="belly">Test it with an experiment →</button></div></div>';
-    $('me-map').innerHTML = `<div class="card-title">${icon('heart')}<span>Body &amp; voice map</span></div>`
-        + `<div class="map-wrap">${body}<div class="map-list">${m.need ? `<div class="muted">${m.need} more long note${m.need > 1 ? 's' : ''} with the camera on, and the map starts to fill in.</div>` : rows}${bellyRow}${exps}`
-        + `<div class="muted small">Your notes compared with your own notes on similar pitches. A pattern is not a cause: an experiment (A and B in random order) tells you what really helps you.</div></div></div>`;
-    for (const b of $('me-map').querySelectorAll('[data-exp]')) b.onclick = () => { go('exp'); const r = document.querySelector(`input[name=exp-preset][value=${b.dataset.exp}]`); if (r) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); } };
-}
+const { renderMe, passportHtml, wireMeGo } = require('./meview')({ data: () => data, go: (v) => go(v), whenText: (t) => whenText(t), expAttempts: (e) => expAttempts(e),
+    renderOwnVoice: () => renderOwnVoice(), renderCoach: () => renderCoach() });
 // ---------------------------------------------------------------- the coach
 // A plan from the singer's own numbers: offline rules always, Claude's deeper look on request.
 // Claude gets only the digest shown under "What is sent", after the singer agrees once.
@@ -3259,122 +3190,10 @@ function renderResult(att, fresh = false) {
     };
 }
 
-function attemptLine(a) {
-    const r = a.result;
-    if (!r.ok) return 'no note found';
-    const bw = breathWords(a);
-    const parts = [r.pitch ? `${fmt(r.pitch.inTuneS)} s in tune` : `${fmt(r.phraseS)} s`];
-    parts.push(bw ? bw.short : r.camera?.status === 'none' ? 'breath not seen' : '');
-    if (a.exp) parts.push(`experiment ${a.exp.cond}`);
-    return parts.filter(Boolean).join(' · ');
-}
-
-function renderAttempts() {
-    const list = $('attempts');
-    $('att-count').textContent = data.attempts.length ? `(${data.attempts.length})` : '';
-    list.innerHTML = '';
-    const prevId = bestOf(current() || data.attempts.at(-1))?.id;
-    data.attempts.forEach((a, i) => {
-        const d = document.createElement('div');
-        d.className = 'att' + (a.id === selectedId ? ' sel' : '') + (a.id === prevId ? ' prev' : '');
-        d.style.setProperty('--c', PALETTE[i % PALETTE.length]);
-        d.innerHTML = `<span class="t">${a.targetMidi != null ? midiName(a.targetMidi) : 'Any note'} <span class="muted">#${no(a)}</span></span>
-            <span class="muted">${whenText(a.createdAt)}</span>
-            <span class="m">${attemptLine(a)}</span>`;
-        d.onclick = () => openItem('att', a);
-        list.prepend(d); // newest first
-    });
-    renderRecords();
-    renderProgress();
-    renderInsight();
-    renderSongs();
-    renderExpList();
-}
-
-// Progress: every good take on one chart; the focus note is the shown take's, else the latest.
-let progressHits = [];
-function renderProgress() {
-    const ok = data.attempts.filter((a) => a.result.ok);
-    const fa = current() || ok.at(-1), focus = fa ? groupOf(fa) : null;
-    const items = ok.map((a) => {
-        const z = measuredInhale(a) ? zoneVerdict(a.result.breath.prepDepthX, inhaleZone(data.attempts.filter((b) => b.id !== a.id), a.calib?.at)) : null;
-        return { id: a.id, n: a.n, sample: a.sample, inTune: inTune(a), len: a.result.phraseS, zone: z || (measuredInhale(a) ? 'unknown' : null), focus: groupOf(a) === focus, sel: a.id === selectedId };
-    });
-    // A measured breath before the zone exists counts as "in" colour-wise only when a zone exists.
-    for (const it of items) if (it.zone === 'unknown') it.zone = null;
-    progressHits = drawProgress($('overlay'), items, { focusName: fa ? groupName(fa) : '' });
-    $('progress-title').textContent = `Long notes${fa ? ` on ${groupName(fa)}` : ''} · seconds in tune`;
-}
-
-function renderInsight() {
-    // Only attempts whose inhale before the note the camera could measure.
-    const ok = data.attempts.filter((a) => a.result.ok && a.result.breath && a.result.breath.prepDepthX != null
-        && a.result.camera?.status !== 'none' && !(a.result.camera?.status === 'partial' && a.result.camera.where === 'before'));
-    const el = $('insight');
-    if (ok.length < 4) { el.innerHTML = `${4 - ok.length} more long note${4 - ok.length === 1 ? '' : 's'} with the camera on, and you will see how your breath and your notes go together.`; return; }
-    const res = pearson(ok.map((a) => a.result.breath.prepDepthX), ok.map(inTune));
-    const lines = [];
-    // A pattern needs breaths of different sizes and enough notes: four small breaths of nearly the same
-    // size say nothing about deeper ones (a correlation of 4 points is mostly chance).
-    const sizes = new Set(ok.map((a) => breathSize(a.result.breath.prepDepthX)));
-    if (sizes.size < 2) lines.push(`So far every breath before a note was <b>${[...sizes][0]}</b>. Try one note after a deeper breath to see what changes.`);
-    else if (res && ok.length < 6) lines.push(`${6 - ok.length} more long note${6 - ok.length === 1 ? '' : 's'}, and you will see whether a deeper breath helps your notes.`);
-    else if (res) {
-        const a = Math.abs(res.r), strength = a > 0.7 ? 'A clear pattern' : a > 0.4 ? 'A pattern' : a > 0.2 && ok.length >= 8 ? 'A slight pattern' : null;
-        lines.push(strength ? `<b>${strength}:</b> after a deeper breath your notes stay in tune ${res.r > 0 ? 'longer' : 'shorter'} (${res.n} notes).`
-            : `So far, how deeply you breathe in and how long your notes stay in tune don’t go together (${res.n} notes): the note itself matters more for you right now.`);
-    }
-    const z = zoneFor(data.calib?.at);
-    if (z.ready) {
-        const mid = (z.lo + z.hi) / 2, size = mid < 1.6 ? 'small' : mid < 3 ? 'medium' : 'deep';
-        const pc = (x) => Math.max(0, Math.min(100, (100 * x) / 4));
-        lines.push(`Your best notes start after a <b>${size} breath</b>. ${Math.round(z.inZoneShare * 100)}% of your notes started with a breath like that.`
-            + `<div class="zone-bar" title="Breath before your best notes"><div class="zb-fill" style="left:${pc(z.lo)}%;width:${pc(z.hi) - pc(z.lo)}%"></div><span class="zb-q" style="left:${pc(1)}%">your quiet breath</span><span class="zb-l">small</span><span class="zb-m">medium</span><span class="zb-r">deep</span></div>`);
-    } else if (data.calib?.at && z.need) {
-        // Breath sizes are measured against the quiet breath, so the zone starts again after each one.
-        lines.push(`${icon('breath')} <b>${z.need} more long note${z.need === 1 ? '' : 's'}</b> and you will see which breath comes before your best notes. `
-            + '<span class="muted">It is counted from your latest quiet breath, because breath sizes are measured against it.</span>');
-    }
-    el.innerHTML = lines.join('<br>') + '<span class="muted small">A pattern in your practice, not a diagnosis.</span>';
-}
-function renderRecords() {
-    const el = $('records');
-    if (!el) return;
-    const ok = data.attempts.filter((a) => a.result.ok);
-    const best = ok.length ? ok.reduce((x, y) => (inTune(y) > inTune(x) ? y : x)) : null;
-    const weekAgo = Date.now() - 7 * 86400000;
-    const old = ok.filter((a) => Date.parse(a.createdAt) < weekAgo);
-    const oldBest = old.length ? Math.max(...old.map(inTune)) : null;
-    const gain = best && oldBest != null && Date.parse(best.createdAt) >= weekAgo ? inTune(best) - oldBest : 0;
-    const songs = (data.songs || []).filter((x) => x.result.ok);
-    // The song take with the most phrases clean to the end (a tie goes to the larger share).
-    const bs = songs.length ? songs.reduce((x, y) => (y.result.cleanN > x.result.cleanN || (y.result.cleanN === x.result.cleanN && y.result.cleanN / y.result.phrases.length > x.result.cleanN / x.result.phrases.length) ? y : x)) : null;
-    const w = weekStats();
-    const card = (ic, k, v, sub, extra = '') => `<div class="rec card"><div class="k">${icon(ic)}${k}</div><div class="v">${v}</div><div class="s muted">${sub}</div>${extra}</div>`;
-    el.innerHTML = card('trophy', 'Longest note in tune', best ? `${fmt(inTune(best))} s` : '—', best ? `${groupName(best)} · ${whenText(best.createdAt)}${gain >= 0.3 ? ` · <span class="ok-text">+${fmt(gain)} s this week</span>` : ''}` : 'sing a long note')
-        + card('music', 'Song phrases clean to the end', bs ? `${bs.result.cleanN} of ${bs.result.phrases.length}` : '—', bs ? (bs.title ? esc(bs.title) : `Song ${no(bs)}`) : 'sing a song')
-        + card('sprout', 'This week', `${w.days} practice day${w.days === 1 ? '' : 's'}`, w.seconds < 60 ? `${w.seconds} s of singing` : `${w.minutes} min of singing`, garden());
-    $('pr-week').textContent = '';
-}
-// One flower for every day you practised this week (Monday to Sunday). Missed days stay as soil:
-// nothing is lost, the week simply starts again.
-function garden() {
-    const now = new Date(), mon = new Date(now); mon.setHours(0, 0, 0, 0); mon.setDate(mon.getDate() - ((mon.getDay() + 6) % 7));
-    const days = new Set();
-    const add = (iso) => { const t = new Date(iso); if (t >= mon) days.add(t.toDateString()); };
-    data.attempts.forEach((a) => add(a.createdAt)); (data.songs || []).forEach((g) => add(g.createdAt)); (data.checks || []).forEach((c) => add(c.at));
-    const cells = Array.from({ length: 7 }, (_, i) => {
-        const d = new Date(mon); d.setDate(mon.getDate() + i);
-        const did = days.has(d.toDateString()), today = d.toDateString() === now.toDateString(), future = d > now && !today;
-        const pet = ['p1', 'p2', 'p3'][i % 3];
-        const pic = did ? `<svg viewBox="0 0 24 32" class="flower ${pet}"><path class="stem" d="M12 31V15"/><path class="lf" d="M12 24q-6-1-7-6q6 0 7 6z"/><g class="petals"><circle cx="12" cy="7" r="4"/><circle cx="17" cy="11" r="4"/><circle cx="7" cy="11" r="4"/><circle cx="9" cy="16" r="4"/><circle cx="15" cy="16" r="4"/></g><circle class="mid" cx="12" cy="12" r="3"/></svg>`
-            : `<svg viewBox="0 0 24 32" class="seed${today ? ' is-today' : ''}${future ? ' future' : ''}"><ellipse cx="12" cy="29" rx="7" ry="2.2"/>${today ? '<path class="stem" d="M12 28v-4"/><path class="lf" d="M12 25q-3-1-4-4q3 0 4 4z"/>' : ''}</svg>`;
-        return `<div class="g-day${did ? ' did' : ''}" title="${d.toLocaleDateString([], { weekday: 'long' })}${did ? ': you practised' : ''}" style="--i:${i}">${pic}<span>${'MTWTFSS'[i]}</span></div>`;
-    }).join('');
-    return `<div class="garden">${cells}</div>`;
-}
-
 const current = () => data.attempts.find((a) => a.id === selectedId) || null;
+const progress = require('./progressview')({ data: () => data, current, selectedId: () => selectedId, openItem: (k, x) => openItem(k, x), renderSongs: () => renderSongs(), renderExpList: () => renderExpList(),
+    zoneFor: (c) => zoneFor(c), no: (r) => no(r), whenText: (t) => whenText(t), words: { inTune, groupOf, groupName, breathWords, bestOf } });
+const { renderAttempts, weekStats } = progress;
 let legendKey = '';
 function setLegend(key, html) { if (key !== legendKey) { legendKey = key; $('legend').innerHTML = html; } }
 const LG = (cls, color, text) => `<span><i class="${cls}" style="${color ? `background:${color}` : ''}"></i>${text}</span>`;
@@ -3770,11 +3589,13 @@ function lagNote(now, ms) {
 }
 // The quiet "do" (owner's extra, on unless switched off in Settings): under Bird Valley's flights the
 // level's do, under Song Forest the song's do in your key. Low (G2 to G3), so it does not sit on the
-// sung notes; it fades out when the game ends or pauses.
+// sung notes; it fades out when the game ends or pauses. In Long Flight on a chosen note: that note.
 function droneMidi() {
     if (data.drone === false || document.hidden) return null;
     const low = (m) => { while (m > 55) m -= 12; while (m < 43) m += 12; return m; };
     if (mode === 'valley' && modeInfo.v && !modeInfo.v.done && modeInfo.run?.base != null) return low(modeInfo.run.base);
+    // Long Flight on a chosen note: that note, low (not under the swell, which is about loudness).
+    if (view === 'note' && !exp && noteTask !== 'swell' && ['armed', 'singing', 'recovering'].includes(mode) && modeInfo.live?.target != null) return low(modeInfo.live.target);
     if (mode === 'song' && modeInfo.follow && modeInfo.wkey) { const k = modeInfo.follow.key(); if (k != null) return low(48 + ((modeInfo.wkey.tonic + k) % 12 + 12) % 12); }
     return null;
 }
@@ -4014,7 +3835,7 @@ async function init() {
     $('mel-file').onchange = (e) => { const f = e.target.files?.[0]; if (f) loadMelodyFile(f); };
     $('overlay').onclick = (e) => {
         const b = e.target.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top;
-        const hit = progressHits.reduce((best, h) => { const d = Math.hypot(h.x - x, h.y - y); return d < 12 && (!best || d < best.d) ? { ...h, d } : best; }, null);
+        const hit = progress.hits().reduce((best, h) => { const d = Math.hypot(h.x - x, h.y - y); return d < 12 && (!best || d < best.d) ? { ...h, d } : best; }, null);
         if (hit) { const a = data.attempts.find((x) => x.id === hit.id); if (a) openItem('att', a); }
     };
     $('btn-delete').onclick = deleteAll;

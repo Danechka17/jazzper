@@ -122,7 +122,8 @@ function verifyPlan(plan, results, context = {}, { strict = true, level = strict
         if (!/\.how$/.test(field)) { const z = raw.match(ZERO_READING); if (z) add(field, 'zero-reading', z[0]); }
     }
     if (v3) for (const [i, s] of (plan.sessions || []).entries()) for (const [j, e] of (s.exercises || []).entries()) {
-        const rule = EX_FORBID[e.exercise], how = String(e.how || '');
+        // "no singing", "instead of singing": saying what the exercise is not is fine.
+        const rule = EX_FORBID[e.exercise], how = String(e.how || '').replace(/\b(?:no|not|without|instead of|rather than|don['’]t|do not)\s+(?:\w+\s+)?(?:sing(?:ing)?|hold(?:ing)?)\b/gi, ' ');
         if (rule && rule.re.test(how)) add(`sessions[${i}].exercises[${j}].how`, 'exercise-mismatch', `${EX_NAME[e.exercise]}: ${rule.why}`);
     }
     for (const [i, s] of (plan.sessions || []).entries()) for (const [j, e] of (s.exercises || []).entries()) {
@@ -134,7 +135,10 @@ function verifyPlan(plan, results, context = {}, { strict = true, level = strict
     if (n < 3 || n > 5) add('sessions', 'count', `${n} sessions, 3 to 5 wanted`);
     // The last plan: no review of a plan that does not exist, and no flipped verdict.
     const rv = String(plan.review || '') + ' ' + String(plan.summary || '');
-    if (!context.hasLastPlan && /\b(?:last|previous|earlier) plan\b/i.test(rv)) add('review', 'no-last-plan', 'speaks about a last plan that does not exist');
+    const lastPlanWords = /\b(?:last|previous|earlier|prior|past) plan\b/i;
+    // "No prior plan to reference" is honest: only a claim about one counts.
+    const claims = rv.replace(/\b(?:no|not any|without (?:a|an)?|there (?:is|was) no|there isn't (?:a|an)?|this is (?:your|the) first)\s+(?:\w+\s+){0,2}plan\b[^.]*/gi, ' ');
+    if (!context.hasLastPlan && lastPlanWords.test(claims)) add(lastPlanWords.test(String(plan.review || '')) ? 'review' : 'summary', 'no-last-plan', 'speaks about a last plan that does not exist');
     if (context.verdict === 'better' && /\b(?:did not|didn't|has not|hasn't|not) (?:help|improve|move)|\bworse\b/i.test(rv)) add('review', 'verdict-flipped', 'the last plan helped');
     if ((context.verdict === 'worse' || context.verdict === 'same') && /\b(?:has helped|helped|worked|works|improved)\b/i.test(rv) && !/\bnot\b|n't/i.test(rv)) add('review', 'verdict-flipped', `the last plan did not help (${context.verdict})`);
     return { ok: problems.length === 0, problems };

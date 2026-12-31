@@ -40,14 +40,26 @@ You have read-only tools over the singer's own stored practice numbers. Look at 
 - Plan 3 to 5 sessions, each with 2 or 3 exercises. Exercise ids: ${EXERCISES.map((e) => `${e} (${EX_NAME[e]})`).join(', ')}. Minutes per exercise between 2 and 8.
 - Warm, concrete, plain English, "you", never "I". One or two short sentences per field. No medical claims.`;
 
+// v4: the traces showed "Sing the Sailboat song": the model knew the exercises only by name. What each
+// one really asks for, and which time words the data can back.
+const EX_WHAT = { note: 'one long held note on "ah", as steady and in tune as you can', song: 'sing a song phrase by phrase, breathing between phrases',
+    calm: 'slow breathing with the kite: in through the nose, a longer breath out', dandelion: 'a big breath in, then blow the seeds away with one slow breath out',
+    sail: 'one long even "sss" hiss on the breath out', slide: 'glide the voice smoothly up and down like a siren', valley: 'hear a short tune, then sing it back',
+    checkup: 'the 4-minute check-up: hear, match and move between notes', belly: 'standing breathing test: does the belly or the chest move' };
+const V4_SYSTEM = AGENT_SYSTEM + `
+- What each exercise is (describe only this in "how"): ${EXERCISES.map((e) => `${e}: ${EX_WHAT[e]}`).join('; ')}.
+- Time words: only "this week" and "last week" (from the week comparison) or "recently". Never "month", "year" or a number of days the tools did not give.
+- A note is named as the tools name it ("A3"); cents are only the numbers given in cents.`;
 const toolDefs = TOOLS.map(({ name, description, parameters }) => ({ name, description, parameters }));
 const asText = (v) => JSON.stringify(v);
+const withoutReview = (s) => ({ ...s, required: s.required.filter((k) => k !== 'review'), properties: Object.fromEntries(Object.entries(s.properties).filter(([k]) => k !== 'review')) });
+const pick = (s, keys) => ({ ...s, required: keys, properties: Object.fromEntries(keys.map((k) => [k, s.properties[k]])) });
 
 /**
  * numbers: from extractNumbers(). backend: { name, provider, model, chat(req) }. tracer: from initTracing() or NOOP.
  * Returns { plan, source, fellBack, steps, toolCalls, verifier, usage, timings, errors }.
  */
-async function runCoachAgent({ numbers, backend, tracer = NOOP, maxSteps = MAX_STEPS, runId = `run-${Date.now().toString(36)}`, conversationId = runId, profile = 'v3', onProgress = () => {} }) {
+async function runCoachAgent({ numbers, backend, tracer = NOOP, maxSteps = MAX_STEPS, runId = `run-${Date.now().toString(36)}`, conversationId = runId, profile = 'v4', onProgress = () => {} }) {
     const convId = conversationId;
     const t0 = Date.now();
     const stats = { steps: 0, toolCalls: [], usage: { input: 0, output: 0, cached: 0 }, ttft: [], chats: [], badArgs: 0, unknownTools: 0, modelMs: 0, toolMs: 0, verifyMs: 0, rejections: [], attempts: 0, duplicateCalls: 0, noToolNudge: false, errors: [] };
@@ -98,14 +110,14 @@ async function runCoachAgent({ numbers, backend, tracer = NOOP, maxSteps = MAX_S
         });
     }
 
-    async function toolSpan(call) {
+    async function toolSpan(call, prof) {
         return tracer.span({ op: 'gen_ai.execute_tool', name: `execute_tool ${call.name}`, attributes: {
             'gen_ai.conversation.id': convId, 'gen_ai.operation.name': 'execute_tool', 'gen_ai.agent.name': AGENT_NAME, 'gen_ai.tool.name': call.name,
             'gen_ai.tool.description': TOOLS.find((t) => t.name === call.name)?.description?.slice(0, 200),
             'gen_ai.tool.call.arguments': JSON.stringify(call.args ?? {}) }, }, async (span) => {
             const t = Date.now();
             if (call.args && call.args.__unparsed) stats.badArgs++;
-            const result = runTool(numbers, call.name, call.args && call.args.__unparsed ? {} : call.args);
+            const result = runTool(numbers, call.name, call.args && call.args.__unparsed ? {} : call.args, { noteNames: prof === 'v4' });
             const ms = Date.now() - t, text = asText(result);
             stats.toolMs += ms;
             span.setAttributes({ 'gen_ai.tool.call.result': content ? text : undefined, 'jazzper.result_bytes': text.length, 'jazzper.latency_ms': ms, 'jazzper.tool_ok': !result.error });
@@ -121,7 +133,7 @@ async function runCoachAgent({ numbers, backend, tracer = NOOP, maxSteps = MAX_S
     }
 
     async function agentBody(span) {
-        const messages = [{ role: 'system', content: AGENT_SYSTEM }, { role: 'user', content: `Today is ${numbers.today}. Look at my practice numbers with your tools, then make my plan.` }];
+        const messages = [{ role: 'system', content: profile === 'v4' ? V4_SYSTEM : AGENT_SYSTEM }, { role: 'user', content: `Today is ${numbers.today}. Look at my practice numbers with your tools, then make my plan.` }];
         span.setAttribute('gen_ai.input.messages', content ? JSON.stringify([{ role: 'user', parts: [{ type: 'text', content: messages[1].content }] }]) : undefined);
         const seen = new Map(), results = [];
         let plan = null, fellBack = false, failure = null;
@@ -140,7 +152,7 @@ async function runCoachAgent({ numbers, backend, tracer = NOOP, maxSteps = MAX_S
                     let text;
                     if (seen.has(key)) { stats.duplicateCalls++; text = asText({ note: 'You already asked this; the answer is above.' }); }
                     else {
-                        const r = await toolSpan(c); seen.set(key, 'new'); results.push(r.result); text = r.text;
+                        const r = await toolSpan(c, profile); seen.set(key, 'new'); results.push(r.result); text = r.text;
                         stats.toolCalls.push({ name: c.name, ms: 0, bytes: text.length, error: !!r.result.error });
                     }
                     messages.push({ role: 'tool', id: c.id, name: c.name, content: text });
@@ -156,12 +168,19 @@ async function runCoachAgent({ numbers, backend, tracer = NOOP, maxSteps = MAX_S
             // 2. write, 3. verify (one repair round)
             const context = { hasLastPlan: !!numbers.profile.lastPlan, verdict: numbers.profile.lastPlan?.review?.verdict };
             onProgress('writing your plan');
-            messages.push({ role: 'user', content: 'Now write the plan as JSON, using only numbers from the tool results.' });
+            messages.push({ role: 'user', content: 'Now write the plan as JSON, using only numbers from the tool results.'
+                // v4: the traces showed the summary still speaking of "the last plan" when there was none.
+                + (profile === 'v4' && !context.hasLastPlan ? ' This is the first plan for this singer: there is no earlier plan, so do not mention one anywhere.' : '') });
+            // v4: with no last plan the schema has no "review" at all (the traces: the model, made to fill it,
+            // wrote about a plan that never was). A repair rewrites only the parts that failed, not the whole plan.
+            const v4 = profile === 'v4', schema = v4 && !context.hasLastPlan ? withoutReview(PLAN_SCHEMA) : PLAN_SCHEMA;
+            let draft = null, repairKeys = null;
             for (let attempt = 1; attempt <= 2 && !plan; attempt++) {
                 stats.attempts = attempt;
-                const res = await chatSpan(messages, { schema: PLAN_SCHEMA, label: attempt === 1 ? 'write' : 'repair', maxTokens: 1800 });
+                const partial = v4 && attempt === 2 && draft && repairKeys?.length && !repairKeys.includes('plan');
+                const res = await chatSpan(messages, { schema: partial ? pick(schema, repairKeys) : schema, label: attempt === 1 ? 'write' : 'repair', maxTokens: partial ? 900 : 1800 });
                 let parsed = null;
-                try { parsed = cleanPlan(JSON.parse(res.text)); } catch { parsed = null; }
+                try { const j = JSON.parse(res.text); parsed = cleanPlan(partial ? { ...draft, ...j } : j); if (parsed && v4 && !context.hasLastPlan) parsed.review = ''; } catch { parsed = null; }
                 // The verifier is a decision on generated content (Sentry's gen_ai.decide span), made by rules, not by a model.
                 const check = await tracer.span({ op: 'gen_ai.decide', name: `decide ${VERIFIER}`, attributes: { 'gen_ai.operation.name': 'decide', 'gen_ai.provider.name': 'jazzper', 'gen_ai.request.model': VERIFIER, 'gen_ai.agent.name': AGENT_NAME, 'gen_ai.conversation.id': convId, 'jazzper.attempt': attempt,
                     'gen_ai.input.messages': JSON.stringify([{ type: 'evaluation', state: content ? String(res.text || '').slice(0, 6000) : '[plan text not recorded]', questions: VERIFIER_QUESTIONS }]) } }, async (vs) => {
@@ -181,11 +200,16 @@ async function runCoachAgent({ numbers, backend, tracer = NOOP, maxSteps = MAX_S
                 });
                 if (check.ok) plan = parsed;
                 else {
-                    stats.rejections.push({ attempt, problems: check.problems.map((p) => ({ field: p.field, kind: p.kind, ...(content ? { detail: p.detail } : {}) })), ...(content ? { draft: String(res.text || '').slice(0, 8000) } : {}) });
+                    if (v4 && parsed) { draft = parsed; repairKeys = [...new Set(check.problems.map((p) => p.field.split(/[.[]/)[0]))].filter((k) => schema.properties[k]); }
+                    // Kept in the local run record (never sent) for a developer batch run: VOCAL_LAB_COACH_DETAIL=1.
+                    const keep = content || process.env.VOCAL_LAB_COACH_DETAIL === '1';
+                    stats.rejections.push({ attempt, problems: check.problems.map((p) => ({ field: p.field, kind: p.kind, ...(keep ? { detail: p.detail } : {}) })), ...(keep ? { draft: String(res.text || '').slice(0, 8000) } : {}) });
                     messages.push({ role: 'assistant', content: res.text }, { role: 'user', content: profile === 'v1'
                         ? `The check found problems:\n${describe(check.problems)}\nWrite the plan again as JSON. Use only numbers from the tool results, exactly as they are written there, and no "I".`
                         // v2: the traces showed the repair repeating the same plan; a small model needs the words to change, not field paths.
-                        : `The check found problems. Fix exactly these and keep everything else:\n${explain(check.problems, parsed)}\nWrite the whole plan again as JSON.` });
+                        : v4 && draft && repairKeys?.length
+                            ? `The check found problems. Fix exactly these:\n${explain(check.problems, parsed)}\nWrite only ${repairKeys.map((k) => `"${k}"`).join(' and ')} again as JSON, with the problems fixed; everything else stays as it is.`
+                            : `The check found problems. Fix exactly these and keep everything else:\n${explain(check.problems, parsed)}\nWrite the whole plan again as JSON.` });
                 }
             }
             if (!plan) { fellBack = true; failure = 'verifier'; tracer.message('Coach fell back to the rule-based plan', { level: 'warning', fingerprint: ['coach-fallback', 'verifier'], tags: { reason: 'verifier', model: String(backend.model).slice(0, 60) } }); }

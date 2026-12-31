@@ -5,6 +5,7 @@
 
 const { digest, METRICS } = require('../coach');
 const { median } = require('../profile');
+const { midiName } = require('../pitch');
 
 const DAY = 86400000;
 const r1 = (v, d = 1) => (v == null || !Number.isFinite(v) ? null : +v.toFixed(d));
@@ -62,11 +63,26 @@ const TOOLS = [
 function clampN(v, d) { const x = Math.round(+v); return Number.isFinite(x) ? Math.max(1, Math.min(20, x)) : d; }
 function strip(o) { const { t, ...rest } = o; return Object.fromEntries(Object.entries(rest).filter(([, v]) => v != null)); }
 
+// v4: the traces showed "60 cents" where 60 was a note number (the target, as MIDI): a note is given
+// by its name ("C4"), so no bare number in the answers can be mistaken for cents.
+function named(o) {
+    if (Array.isArray(o)) return o.map(named);
+    if (!o || typeof o !== 'object') return o;
+    const out = {};
+    for (const [k, v] of Object.entries(o)) {
+        if ((k === 'target' || k === 'targetMidi') && Number.isFinite(v)) out.note = midiName(v);
+        else out[k] = named(v);
+    }
+    return out;
+}
 /** Runs one tool by name over `numbers`. Unknown names and bad arguments return {error}, never throw. */
-function runTool(numbers, name, args = {}) {
+function runTool(numbers, name, args = {}, opts = {}) {
     const t = TOOLS.find((x) => x.name === name);
     if (!t) return { error: `Unknown tool "${name}". Tools: ${TOOLS.map((x) => x.name).join(', ')}.` };
-    try { return t.run(numbers, args && typeof args === 'object' ? args : {}); } catch (e) { return { error: String(e.message || e).slice(0, 120) }; }
+    try {
+        const out = t.run(numbers, args && typeof args === 'object' ? args : {});
+        return opts.noteNames ? named(out) : out;
+    } catch (e) { return { error: String(e.message || e).slice(0, 120) }; }
 }
 
 module.exports = { TOOLS, runTool, extractNumbers, METRICS };

@@ -179,8 +179,23 @@ test('song: the same note twice on one breath (a dip in level between syllables)
     assert.deepStrictEqual(f.got.map((g) => g.i), [0, 1, 2, 3, 4, 5]);
     assert.strictEqual(f.missed.length, 0);
     // A slow fade on one long note is not a new syllable.
-    const g = makeFollower([{ t: 0, midi: 64 }, { t: 2, midi: 64 }]);
+    const g = makeFollower([{ t: 0, midi: 64 }, { t: 4, midi: 64 }]); // (held 2 s: shorter than the written 4 s)
     t = 0;
     for (let k = 0; k < 2000; k += 20) { t += 20; g.feed(t, 64, -24 - 10 * k / 2000); }
+    assert.deepStrictEqual(g.got.map((x) => x.i), [0]);
+});
+
+test('song: the same note again with no break at all is picked once the held one has lasted its length', () => {
+    const { makeFollower } = require('../src/flight');
+    const notes = [64, 64, 65, 67, 67, 65, 64].map((midi, i) => ({ t: i * 0.6, midi }));
+    const f = makeFollower(notes);
+    let t = 0;
+    // Fully legato, steady level: each note held 0.6 s, the repeats with no dip and no gap.
+    for (const n of notes) for (let k = 0; k < 600; k += 20) { t += 20; f.feed(t, n.midi + 0.1 * Math.sin(t / 30), -24 + Math.sin(t / 90)); }
+    assert.deepStrictEqual(f.got.map((g) => g.i), [0, 1, 2, 3, 4, 5, 6]);
+    // A note held only half its length does not take the repeat.
+    const g = makeFollower(notes);
+    t = 0;
+    for (let k = 0; k < 300; k += 20) { t += 20; g.feed(t, 64, -24); }
     assert.deepStrictEqual(g.got.map((x) => x.i), [0]);
 });

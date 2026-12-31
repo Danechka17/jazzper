@@ -254,3 +254,24 @@ test('v3 meaning checks: depth in seconds, a measured zero, an instruction the e
     assert.ok(kinds(hold).includes('exercise-mismatch'));
     assert.deepEqual(kinds(base()).filter((k) => ['unit-meaning', 'zero-reading', 'exercise-mismatch'].includes(k)), []);
 });
+
+test('verifier: an honest "no earlier plan" is fine; a claim about a last plan that never was is not', () => {
+    const { verifyPlan } = require('../src/agent/verify');
+    const { METRICS } = require('../src/coach');
+    const base = { summary: '', patterns: [], focus: { metric: Object.keys(METRICS)[0], reason: '' }, sessions: [1, 2, 3].map(() => ({ title: 'S', exercises: [{ exercise: 'note', minutes: 5, how: 'Hold one note.' }] })), review: '', experiment: { preset: 'none', why: '' } };
+    const kinds = (summary) => verifyPlan({ ...base, summary }, [], { hasLastPlan: false }, { level: 3 }).problems.filter((p) => p.kind === 'no-last-plan');
+    assert.strictEqual(kinds('No prior plan to reference.').length, 0);
+    assert.strictEqual(kinds('There is no earlier plan yet.').length, 0);
+    assert.strictEqual(kinds('Your last plan helped a lot.').length, 1);
+    assert.strictEqual(kinds('Since the previous plan you improved.')[0].field, 'summary');
+});
+
+test('verifier: "no singing" in a hiss exercise is fine; "sing" is not', () => {
+    const { verifyPlan } = require('../src/agent/verify');
+    const { METRICS } = require('../src/coach');
+    const mk = (how) => ({ summary: '', patterns: [], focus: { metric: Object.keys(METRICS)[0], reason: '' }, sessions: [1, 2, 3].map(() => ({ title: 'S', exercises: [{ exercise: 'sail', minutes: 5, how }] })), review: '', experiment: { preset: 'none', why: '' } });
+    const n = (how) => verifyPlan(mk(how), [], { hasLastPlan: true }, { level: 3 }).problems.filter((p) => p.kind === 'exercise-mismatch').length;
+    assert.strictEqual(n('One long even "sss" hiss, no singing.'), 0);
+    assert.strictEqual(n('Hiss instead of singing.'), 0);
+    assert.strictEqual(n('Sing the Sailboat song.'), 3);
+});

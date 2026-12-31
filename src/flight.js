@@ -280,7 +280,7 @@ function makeFollower(notes, opts = {}) {
     }
     // db (optional): the level. The same note sung again on one breath ("Freu-de", "twin-kle") keeps
     // its pitch: a new syllable shows as a dip in level (6 dB or more) and a rise back, so that starts a
-    // new note too, once the held one has been judged.
+    // new note too, once the held one has been judged. With no dip at all, see legato().
     f.feed = (t, m, db = null) => {
         if (m == null || !Number.isFinite(m)) { f.hold = null; return; }
         const lv = Number.isFinite(db) ? db : null;
@@ -291,8 +291,20 @@ function makeFollower(notes, opts = {}) {
         }
         if (!f.hold || Math.abs(m - f.hold.m) > 0.5) f.hold = { m, since: t, used: false, peak: lv, dipAt: null };
         else { f.hold.m += (m - f.hold.m) * 0.2; if (lv != null && f.hold.dipAt == null) f.hold.peak = f.hold.peak == null ? lv : Math.max(lv, f.hold.peak - 0.05); }
-        if (!f.hold.used && t - f.hold.since >= HOLD_MS) { f.hold.used = true; judge(f.hold.m, t); }
+        if (!f.hold.used && t - f.hold.since >= HOLD_MS) {
+            f.hold.used = true; const n0 = f.got.length; judge(f.hold.m, t);
+            if (f.got.length > n0) { f.hold.took = f.got.at(-1).i; f.hold.tookAt = t; }
+        } else if (f.hold.used && f.hold.took != null) legato(t);
     };
+    // The same note again with no break at all ("ah-ah", a soft "l"): when the next note is the same
+    // pitch and the held one has lasted its written length (at the singer's tempo), the next berry is
+    // picked too, so a repeated note never merges into one.
+    function legato(t) {
+        const i = f.hold.took, j = f.ptr;
+        if (j !== i + 1 || j >= notes.length || Math.abs(notes[j].midi - notes[i].midi) > 0.4 || Math.abs(diff(f.hold.m, j)) > FOLLOW_TOL) return;
+        const dur = (notes[j].t - notes[i].t) * 1000 * f.tempo();
+        if (dur > 0 && t - f.hold.tookAt >= Math.max(HOLD_MS * 2, dur * 0.9)) { take(j, t, f.hold.m); f.hold.took = j; f.hold.tookAt = t; }
+    }
     // The singer's tempo against the song's: seconds sung per second written, from the last few
     // notes picked one after another (1 = as written, 1.3 = slower). Used to space the berries ahead.
     f.tempo = () => {
