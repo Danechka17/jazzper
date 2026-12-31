@@ -99,8 +99,51 @@ const HEDGE = /\b(?:may|might|could|can|try|trying|test (?:it|this|whether|if)|A
 const UP = /^(?:higher|increas\w*|up|rose|ris(?:en|ing)|gr[eo]w\w*|more|longer)$/i;
 const DIR_WORD = /\b(?:higher|increas\w*|up|rose|ris(?:en|ing)|gr[eo]w\w*|more|longer|lower|decreas\w*|down|dropp\w*|drops?|fell|fall\w*|less|fewer|shorter)\b/gi;
 const OTHER_ACTIVITY = /\b(?:calm-?downs?|breathing tests?|belly (?:breathing )?tests?|dandelion|sailboat|kite)\b/i, IN_SINGING = /\b(?:during|while|when) (?:you )?(?:singing|sing|songs?|the songs?|long notes|notes|phrases)\b/i;
-const sentences = (t) => String(t).split(/(?<=[.!?;])\s+/);
+// Every change told in a sentence, as { before, after }: "from a to b", "a → b", "now, up/down from was",
+// "now (this week) vs was (last week)".
+function changes(sen) {
+    const out = [], num = '(-?\\+?\\d+(?:\\.\\d+)?)';
+    for (const m of sen.matchAll(new RegExp(`\\bfrom\\s+${num}(?:(?!\\d)[^.;]){0,30}?\\bto\\s*${num}|${num}\\s*(?:[a-z%]+\\s*)?(?:→|->)\\s*${num}`, 'gi')))
+        out.push({ before: +(m[1] ?? m[3]), after: +(m[2] ?? m[4]), at: m.index, end: m.index + m[0].length, text: m[0] });
+    for (const m of sen.matchAll(new RegExp(`${num}\\s*(?:[a-z%]+)?(?:(?!\\d)[^.;]){0,40}?\\b(?:up|down|higher|lower|more|less|fewer|longer|shorter)\\s+(?:than|from)\\s+(?:(?:last week|the week before|before)['’]?s?\\s+)?\\(?\\s*${num}`, 'gi')))
+        out.push({ before: +m[2], after: +m[1], at: m.index, end: m.index + m[0].length, text: m[0] });
+    for (const m of sen.matchAll(new RegExp(`${num}(?:(?!\\d)[^.;]){0,25}?this week\\)?\\s*(?:vs\\.?|versus|compared with|against)\\s*${num}\\s*(?:[a-z%]+\\s*)?\\(?last week`, 'gi')))
+        out.push({ before: +m[2], after: +m[1], at: m.index, end: m.index + m[0].length, text: m[0] });
+    return out;
+}
+const sentences = (t) => String(t).split(/(?<!\bvs\.)(?<=[.!?;])\s+/); // "4.6 s (this week vs. 0 last week)" is one sentence
+// "Wobble has increased", "has not improved from last week": a change told in words, checked against the week
+// comparison tool. Less wobble and distance are better; more time in tune is better.
+const WEEK_METRIC = [[/\bwobble\b/i, 'medianWobbleCents', -1], [/\btime in tune\b|\bin-tune time\b/i, 'medianInTuneS', 1], [/\bdistance\b|\boff by\b/i, 'medianDistanceCents', -1]];
+function weekClaims(sen, wk, add, field) {
+    if (!wk || !(/\bweek\b/i.test(sen) || /\b(?:has|have)\b(?:\s+not)?\s+\w*(?:improv|increas|decreas|risen|dropped|fallen|grown|reduc)/i.test(sen))) return;
+    // "a clear improvement from last week" when last week has no notes at all: nothing to compare with.
+    if (!wk.lastWeek?.longNotes && /\b(?:from|than|since|over|compared with) last week\b/i.test(sen) && /improv|better|worse|increas|decreas|higher|lower/i.test(sen)) { add(field, 'wrong-verdict', 'a change since last week, but last week has no long notes'); return; }
+    let met = null;
+    for (const clause of sen.split(/,|;|\s+(?:and|but|while|despite|although|though)\s+/i)) {
+        met = WEEK_METRIC.find(([re]) => re.test(clause)) || (/\b(?:has|have|is|was)\b/i.test(clause) ? met : null); // "wobble is high and has not improved": the clause keeps the measure named before
+        if (!met) continue;
+        if (/\b(?:focus|try|aim|goal|work on|keep|practi[cs]e|to (?:reduce|improve|increase|lower|raise))\b/i.test(clause)) continue; // advice, not a finding
+        const t = clause.toLowerCase(), neg = /\b(?:not|no)\b|n['’]t\b/.test(t);
+        let claim = null;
+        if (/improv|better/.test(t)) claim = neg ? 'bad' : 'good';
+        else if (/worse/.test(t)) claim = neg ? 'good' : 'bad';
+        else if (!neg && /increas|\brose\b|risen|higher|\bmore\b|\bup\b|grew|grown/.test(t)) claim = 'up';
+        else if (!neg && /decreas|dropp|\bfell\b|fallen|lower|\bless\b|reduc|\bdown\b|smaller/.test(t)) claim = 'down';
+        if (!claim) continue;
+        const [, key, sign] = met, before = wk.lastWeek?.[key], now = wk.thisWeek?.[key];
+        if (!wk.lastWeek?.longNotes || before == null) { add(field, 'wrong-verdict', `a change since last week, but last week has no ${key} to compare with`); continue; }
+        if (now == null || now === before) continue;
+        // "Last week, wobble was lower": the clause speaks about last week against now.
+        const aboutLast = /\blast week\b/.test(sen.toLowerCase().slice(0, sen.toLowerCase().indexOf(clause.toLowerCase()) + clause.length)) && /\bwas\b/.test(t) && !/this week|from last week|than last week|since last week/.test(t);
+        let up = now > before; if (aboutLast) up = !up;
+        const good = sign > 0 ? now > before : now < before;
+        const ok = claim === 'up' ? up : claim === 'down' ? !up : claim === 'good' ? good : !good;
+        if (!ok) add(field, 'wrong-verdict', `${key}: ${before} last week, ${now} this week`);
+    }
+}
 function meaningProblems(plan, results, add) {
+    const wk = results.find((r) => r && r.thisWeek && r.lastWeek);
     const findings = results.flatMap((r) => r?.links?.findings || []);
     const verdict = Object.fromEntries(findings.map((f) => [f.id, f.verdict]));
     for (const [field, raw] of TEXT_FIELDS(plan)) {
@@ -112,7 +155,7 @@ function meaningProblems(plan, results, add) {
                 const m = sen.match(re);
                 if (m && verdict[id] !== 'helps' && verdict[id] !== 'maybe' && !(id === 'calm' && OTHER_ACTIVITY.test(sen) && !IN_SINGING.test(sen) && verdict[id] == null)) add(field, 'unsupported-link', `${m[0]}: the body map says ${verdict[id] || 'nothing'} for it`);
             }
-            for (const m of sen.matchAll(/(?:\bfrom\s+(-?\d+(?:\.\d+)?)\s*(?:[a-z%]+\s*)?to|(-?\d+(?:\.\d+)?)\s*(?:[a-z%]+\s*)?(?:→|->))\s*(-?\d+(?:\.\d+)?)/gi)) { // "from a to b", "a → b"; "-5 to -7" alone is a range
+            for (const m of sen.matchAll(/(?:\bfrom\s+(-?\d+(?:\.\d+)?)(?:(?!\d)[^.;]){0,30}?\bto|(-?\d+(?:\.\d+)?)\s*(?:[a-z%]+\s*)?(?:→|->))\s*(-?\d+(?:\.\d+)?)/gi)) { // "from a to b", "a → b"; "-5 to -7" alone is a range
                 const a = +(m[1] ?? m[2]), b = +m[3], before = sen.slice(0, m.index);
                 if (a === b || /\brange|between\b/i.test(before.slice(-40))) continue; // "from 1.0 to 1.7" as a range is not a change
                 if (a < 0 && b < 0) continue; // "-24 to -29": lower pitch, but a bigger distance; either word is right
@@ -129,6 +172,20 @@ function meaningProblems(plan, results, add) {
                 const up = UP.test(m[2]);
                 if (up ? now < was : now > was) add(field, 'wrong-direction', `${now} is ${now < was ? 'lower' : 'higher'} than ${was}, not "${m[2]}"`);
             }
+            // "a small improvement in wobble (12 → 13 cents)": better or worse depends on the measure. Less wobble,
+            // a smaller distance from the note and fewer phrases out of air are better; more time in tune is better.
+            const verdictWord = sen.match(/\b(?:improv\w*|better|worse\w*|got worse)\b/i);
+            if (verdictWord) for (const c of changes(sen)) {
+                const ctx = sen.slice(Math.max(0, c.at - 60), c.end + 12).toLowerCase();
+                const lowerBetter = /wobble|distance|off by|flat|sharp|out of air|cents/.test(ctx), higherBetter = /in tune|in-tune|hold|held|seconds|\bs\b|stars/.test(ctx) && !lowerBetter;
+                if (!lowerBetter && !higherBetter) continue;
+                const good = lowerBetter ? Math.abs(c.after) < Math.abs(c.before) : c.after > c.before;
+                if (Math.abs(c.after) === Math.abs(c.before)) continue;
+                const saysGood = /improv|better/i.test(verdictWord[0]);
+                if (saysGood && c.before === 0 && higherBetter) { add(field, 'wrong-verdict', `"${verdictWord[0]}" against 0, which means no data that week`); continue; }
+                if (saysGood !== good) add(field, 'wrong-verdict', `"${verdictWord[0]}" but ${c.text} is ${good ? 'better' : 'worse'}${lowerBetter ? ' (lower is better here)' : ''}`);
+            }
+            weekClaims(sen, wk, add, field);
             // "a breathing test shows low pulse during singing": the activity named first, then said to be singing.
             const wa = sen.match(new RegExp(`(${OTHER_ACTIVITY.source})[^.;]{0,90}?(${IN_SINGING.source})`, 'i'));
             if (wa && !HEDGE.test(wa[0])) add(field, 'wrong-activity', `${wa[1]} was measured on its own, not ${wa[2]}`);
@@ -205,6 +262,27 @@ function verifyPlan(plan, results, context = {}, { strict = true, level = strict
     return { ok: problems.length === 0, problems };
 }
 
+// v5: when the repair still fails on a few sentences of meaning, those sentences are taken out and the rest of
+// the plan is checked again, instead of throwing the whole plan away. Only finished text fields, at most 3 sentences.
+const TRIMMABLE = new Set(['unsupported-cause', 'unsupported-link', 'wrong-direction', 'wrong-verdict', 'wrong-activity', 'unit-meaning', 'time-span', 'number', 'wrong-unit', 'spelled-number', 'zero-reading']);
+const getAt = (o, f) => f.split('.').reduce((x, k) => { const m = k.match(/^(\w+)\[(\d+)\]$/); return m ? x?.[m[1]]?.[+m[2]] : x?.[k]; }, o);
+function setAt(o, f, v) { const ks = f.split('.'), last = ks.pop(); const parent = ks.length ? getAt(o, ks.join('.')) : o; const m = last.match(/^(\w+)\[(\d+)\]$/); if (m) parent[m[1]][+m[2]] = v; else parent[last] = v; }
+function trimPlan(plan, problems, results, context, opts) {
+    if (!problems.length || problems.some((p) => !TRIMMABLE.has(p.kind) || /\.title$|^sessions/.test(p.field))) return null;
+    const out = JSON.parse(JSON.stringify(plan));
+    let removed = 0;
+    for (const f of new Set(problems.map((p) => p.field))) {
+        const text = getAt(out, f);
+        if (typeof text !== 'string') return null;
+        const kept = sentences(text).filter((sen) => { const t = JSON.parse(JSON.stringify(out)); setAt(t, f, sen); return !verifyPlan(t, results, context, opts).problems.some((p) => p.field === f); });
+        removed += sentences(text).length - kept.length;
+        if (!kept.length && f === 'summary') return null; // a plan needs its summary
+        setAt(out, f, kept.join(' '));
+    }
+    if (removed > 3 || !verifyPlan(out, results, context, opts).ok) return null;
+    return { plan: out, removed };
+}
+
 const describe = (problems) => problems.slice(0, 8).map((p) => `- ${p.field}: ${p.kind} (${p.detail})`).join('\n');
 
 // v2 repair notes: the words that failed, quoted from the plan, and what to do instead.
@@ -226,6 +304,7 @@ const FIX = {
     'unsupported-link': (d) => `${d}; do not call it a reason. Say "may" and suggest the A/B experiment, or leave it out`,
     'wrong-direction': (d) => `${d}: say the direction the numbers really moved`,
     'wrong-activity': (d) => `${d}: say which activity the number comes from`,
+    'wrong-verdict': (d) => `${d}: call it better only when the measure really got better`,
 };
 function explain(problems, plan) {
     const fieldText = (f) => { try { return f.split('.').reduce((o, k) => { const m = k.match(/^(\w+)\[(\d+)\]$/); return m ? o?.[m[1]]?.[+m[2]] : o?.[k]; }, plan); } catch { return null; } };
@@ -235,4 +314,4 @@ function explain(problems, plan) {
     }).join('\n');
 }
 
-module.exports = { verifyPlan, dataNumbers, unitNumbers, describe, explain };
+module.exports = { verifyPlan, trimPlan, dataNumbers, unitNumbers, describe, explain };

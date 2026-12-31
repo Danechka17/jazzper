@@ -7,7 +7,7 @@
 // Every step is a Sentry span (gen_ai.invoke_agent > gen_ai.chat / gen_ai.execute_tool / verify).
 
 const { TOOLS, runTool } = require('./tools');
-const { verifyPlan, describe, explain, dataNumbers } = require('./verify');
+const { verifyPlan, trimPlan, describe, explain, dataNumbers } = require('./verify');
 const { PLAN_SCHEMA, cleanPlan, offlineCoach, EXERCISES, EX_NAME } = require('../coach');
 const { NOOP } = require('./trace');
 
@@ -26,7 +26,7 @@ const VERIFIER_QUESTIONS = {
 };
 const KIND_TO_Q = { number: 'numbers_grounded', 'wrong-unit': 'numbers_grounded', 'spelled-number': 'numbers_grounded', date: 'dates_grounded', 'time-span': 'no_invented_time_span', 'first-person': 'second_person',
     shape: 'plan_shape', exercise: 'plan_shape', minutes: 'plan_shape', metric: 'plan_shape', count: 'plan_shape', 'no-last-plan': 'honest_review', 'verdict-flipped': 'honest_review',
-    'unit-meaning': 'meaning_grounded', 'zero-reading': 'meaning_grounded', 'exercise-mismatch': 'meaning_grounded', 'unsupported-cause': 'meaning_grounded', 'unsupported-link': 'meaning_grounded', 'wrong-direction': 'meaning_grounded', 'wrong-activity': 'meaning_grounded' };
+    'unit-meaning': 'meaning_grounded', 'zero-reading': 'meaning_grounded', 'exercise-mismatch': 'meaning_grounded', 'unsupported-cause': 'meaning_grounded', 'unsupported-link': 'meaning_grounded', 'wrong-direction': 'meaning_grounded', 'wrong-activity': 'meaning_grounded', 'wrong-verdict': 'meaning_grounded' };
 const verifierAnswers = (kinds) => Object.fromEntries(Object.keys(VERIFIER_QUESTIONS).map((q) => [q, { type: 'boolean', probability: kinds.some((k) => KIND_TO_Q[k] === q) ? 0 : 1 }]));
 // Neutral messages -> Sentry's {role, parts}, with tool calls and their answers linked by id.
 const toParts = (msgs) => msgs.map((m) => m.role === 'tool'
@@ -57,7 +57,7 @@ const V4_SYSTEM = AGENT_SYSTEM + `
 const V5_SYSTEM = V4_SYSTEM.replace(/^- Find the one or two patterns.*$/m, `- Find the one or two patterns that matter most and say only what the numbers show.
 - The app measures pitch, wobble, time in tune, the breath before a note (depth), running out of air, pulse, HRV, skin (EDA), calm-down results and whether the chest stays up. It does not measure tension, posture, support, nerves or tiredness: never give those as a reason.
 - Call a body link a reason only when the voice profile's links say "helps" or "maybe" for it. Otherwise say "may" and suggest the A/B experiment.
-- When a number changed, say the direction right (41 → 37 is lower). Say which activity each number comes from: a calm-down or a breathing test is not singing.`);
+- When a number changed, say the direction right (41 → 37 is lower), and call it better only when it is: less wobble, a smaller distance from the note and fewer phrases out of air are better; more time in tune is better. Say which activity each number comes from: a calm-down or a breathing test is not singing.`);
 // v5: the first v5 runs still gave "a deeper breath" as the reason when this singer's map found no link:
 // the write step now spells out, for this singer, which links may be called a reason.
 const LINK_SAYS = { helps: 'helps', maybe: 'maybe helps', 'maybe-not': 'maybe hurts', hurts: 'hurts', none: 'no clear link', unknown: 'not enough data' };
@@ -195,7 +195,7 @@ async function runCoachAgent({ numbers, backend, tracer = NOOP, maxSteps = MAX_S
             // v4: with no last plan the schema has no "review" at all (the traces: the model, made to fill it,
             // wrote about a plan that never was). A repair rewrites only the parts that failed, not the whole plan.
             const v4 = late, schema = v4 && !context.hasLastPlan ? withoutReview(PLAN_SCHEMA) : PLAN_SCHEMA;
-            let draft = null, repairKeys = null;
+            let draft = null, repairKeys = null, lastCheck = null;
             for (let attempt = 1; attempt <= 2 && !plan; attempt++) {
                 stats.attempts = attempt;
                 const partial = v4 && attempt === 2 && draft && repairKeys?.length && !repairKeys.includes('plan');
@@ -219,6 +219,7 @@ async function runCoachAgent({ numbers, backend, tracer = NOOP, maxSteps = MAX_S
                     }
                     return v;
                 });
+                lastCheck = check;
                 if (check.ok) plan = parsed;
                 else {
                     if (v4 && parsed) { draft = parsed; repairKeys = [...new Set(check.problems.map((p) => p.field.split(/[.[]/)[0]))].filter((k) => schema.properties[k]); }
@@ -233,6 +234,11 @@ async function runCoachAgent({ numbers, backend, tracer = NOOP, maxSteps = MAX_S
                             : `The check found problems. Fix exactly these and keep everything else:\n${explain(check.problems, parsed)}\nWrite the whole plan again as JSON.` });
                 }
             }
+            // v5: the repair failed on a few sentences only: they go, the rest of the model's plan stays.
+            if (!plan && profile === 'v5' && draft && lastCheck) {
+                const t = trimPlan(draft, lastCheck.problems, results, context, { level: 4 });
+                if (t) { plan = t.plan; stats.trimmed = t.removed; }
+            }
             if (!plan) { fellBack = true; failure = 'verifier'; tracer.message('Coach fell back to the rule-based plan', { level: 'warning', fingerprint: ['coach-fallback', 'verifier'], tags: { reason: 'verifier', model: String(backend.model).slice(0, 60) } }); }
         } catch (err) {
             fellBack = true; failure = 'error';
@@ -245,7 +251,7 @@ async function runCoachAgent({ numbers, backend, tracer = NOOP, maxSteps = MAX_S
             'gen_ai.usage.input_tokens': stats.usage.input, 'gen_ai.usage.output_tokens': stats.usage.output, 'gen_ai.usage.total_tokens': stats.usage.input + stats.usage.output,
             'gen_ai.usage.cache_read.input_tokens': stats.usage.cached || undefined, 'gen_ai.cost.total_tokens': backend.costUsd ? backend.costUsd(stats.usage) : 0,
             'jazzper.steps': stats.steps, 'jazzper.early_write': !!stats.earlyWrite, 'jazzper.tool_calls': stats.toolCalls.length, 'jazzper.unknown_tools': stats.unknownTools, 'jazzper.bad_tool_args': stats.badArgs, 'jazzper.duplicate_calls': stats.duplicateCalls, 'jazzper.verifier.attempts': stats.attempts,
-            'jazzper.verifier.rejections': stats.rejections.length, 'jazzper.fell_back': fellBack, 'jazzper.failure': failure || undefined,
+            'jazzper.verifier.rejections': stats.rejections.length, 'jazzper.verifier.trimmed_sentences': stats.trimmed || undefined, 'jazzper.fell_back': fellBack, 'jazzper.failure': failure || undefined,
             'jazzper.model_ms': stats.modelMs, 'jazzper.tool_ms': stats.toolMs, 'jazzper.verify_ms': stats.verifyMs, 'jazzper.total_ms': stats.totalMs,
             'gen_ai.output.messages': content ? JSON.stringify([{ role: 'assistant', parts: [{ type: 'text', content: JSON.stringify(plan).slice(0, 6000) }] }]) : undefined });
         return { plan, source: fellBack ? 'jazzper' : 'agent', fellBack, failure, backend: backend.name, model: backend.model, stats };

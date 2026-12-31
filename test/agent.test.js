@@ -292,3 +292,33 @@ test('verifier v5: causes the app does not measure, links the map does not back,
     assert.deepEqual(kinds('You did the belly test five times.', 3), ['spelled-number']);
     assert.deepEqual(kinds('You sing flat, likely from chest tension.', 3), []); // v4 never looked
 });
+
+test('verifier v5: "improvement" for a worse number; a failing sentence can be trimmed, a failing summary cannot', () => {
+    const { trimPlan } = require('../src/agent/verify');
+    const { METRICS } = require('../src/coach');
+    const results = [{ links: { findings: [{ id: 'depth', verdict: 'none' }] } }, { values: [12, 13, 41, 37] }];
+    const mk = (summary, why) => ({ summary, patterns: [{ title: 'Wobble', evidence: 'Wobble is 13 cents.', why }], focus: { metric: Object.keys(METRICS)[0], reason: '' }, sessions: [1, 2, 3].map(() => ({ title: 'S', exercises: [{ exercise: 'note', minutes: 5, how: 'Hold one note.' }] })), review: '', experiment: { preset: 'none', why: '' } });
+    const kinds = (p) => verifyPlan(p, results, { hasLastPlan: true }, { level: 4 }).problems.map((x) => x.kind);
+    assert.deepEqual(kinds(mk('A small improvement in wobble (12 → 13 cents).', '')), ['wrong-verdict']);
+    assert.deepEqual(kinds(mk('Wobble improved from 41 to 37 cents.', '')), []);
+    const bad = mk('Your wobble is 13 cents.', 'Keep it steady. A deeper breath helps your tuning.');
+    const v = verifyPlan(bad, results, { hasLastPlan: true }, { level: 4 });
+    const t = trimPlan(bad, v.problems, results, { hasLastPlan: true }, { level: 4 });
+    assert.strictEqual(t.removed, 1);
+    assert.strictEqual(t.plan.patterns[0].why, 'Keep it steady.');
+    const badSummary = mk('A deeper breath helps your tuning.', '');
+    assert.strictEqual(trimPlan(badSummary, verifyPlan(badSummary, results, { hasLastPlan: true }, { level: 4 }).problems, results, { hasLastPlan: true }, { level: 4 }), null);
+});
+
+test('verifier v5: a change told in words is checked against the week comparison', () => {
+    const { METRICS } = require('../src/coach');
+    const wk = { thisWeek: { longNotes: 12, medianWobbleCents: 10, medianInTuneS: 4.3, medianDistanceCents: 7 }, lastWeek: { longNotes: 12, medianWobbleCents: 13, medianInTuneS: 4.3, medianDistanceCents: 4 } };
+    const none = { thisWeek: { longNotes: 60, medianInTuneS: 4.6 }, lastWeek: { longNotes: 0, medianInTuneS: null } };
+    const base = { patterns: [], focus: { metric: Object.keys(METRICS)[0], reason: '' }, sessions: [1, 2, 3].map(() => ({ title: 'S', exercises: [{ exercise: 'note', minutes: 5, how: 'Hold one note.' }] })), review: '', experiment: { preset: 'none', why: '' } };
+    const kinds = (summary, w = wk) => verifyPlan({ ...base, summary }, [w], { hasLastPlan: true }, { level: 4 }).problems.filter((p) => p.kind !== 'number').map((p) => p.kind);
+    assert.deepEqual(kinds('Wobble is high and has not improved from last week.'), ['wrong-verdict']);
+    assert.deepEqual(kinds('Wobble has gone down since last week.'), []);
+    assert.deepEqual(kinds('The distance from the note has increased this week.'), []);
+    assert.deepEqual(kinds('This is a clear improvement from last week.', none), ['wrong-verdict']);
+    assert.deepEqual(kinds('This week, focus on reducing wobble.'), []);
+});
