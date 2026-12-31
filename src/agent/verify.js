@@ -69,6 +69,8 @@ const SPAN = /\b(?:weeks?|months?|years?)\b/i;
 // Breath depth is a ratio to your quiet breath, never seconds ("a deeper breath (1.9 seconds)" was seen live).
 const DEPTH_SECONDS = /\b(?:depth|deep(?:er|est)?)\b[^.;]{0,60}?\b\d+(?:[.,]\d+)?\s*(?:s|secs?|seconds?)\b/i;
 // A measured zero ("wobble at 0 cents") is almost always a missing value, not a perfect result.
+// v5: "breath depth ... values around 1.4 to 3.6 seconds" (a range, and further away); time in tune in between is fine.
+const PREP_SECONDS = /\b(?:prep(?:aration)?|depth)\b(?:(?!in tune|time|hold|held|last|long)[^.;]){0,70}?\b\d+(?:[.,]\d+)?(?:\s*(?:to|–|-)\s*\d+(?:[.,]\d+)?)?\s*(?:s|secs?|seconds?)\b/i;
 const ZERO_READING = /(?<![\d.])0(?:[.,]0+)?\s*(?:cents?|¢|seconds?|secs?|s)\b/i;
 // What each exercise really asks for: an instruction it does not have confuses the singer.
 const EX_FORBID = {
@@ -76,8 +78,65 @@ const EX_FORBID = {
     dandelion: { re: /\bsing(?:ing)?\b/i, why: 'the dandelion is blown, not sung' },
     sail: { re: /\bsing(?:ing)?\b/i, why: 'the sailboat is a long "sss" hiss, not singing' },
 };
+// v5: what the numbers mean. The traces of accepted v4 plans showed causes the app never measures
+// ("likely from chest tension"), a body link called a reason when the map found none, a change told
+// the wrong way round ("higher than last week (41 → 37)"), and a calm-down result moved into singing.
+const SPELL = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, fifteen: 15, twenty: 20, thirty: 30, forty: 40, fifty: 50 };
+const SPELLED_ANY = new RegExp(`\\b(${Object.keys(SPELL).join('|')})\\b(?=\\s+(?:cents?|seconds?|percent|times|days|sessions?|notes?|songs?|tests?|calm-?downs?|breaths?)\\b)`, 'gi');
+const UNMEASURED = /\b(?:tension|tense|posture|(?:breath |vocal )?support|nerves|nervous|stress(?:ed)?|fatigue|tired(?:ness)?|throat|jaw|diaphragm)\b/i;
+// The body links (voice profile > links.findings) and the words that name each one.
+const FACTOR_WORDS = {
+    depth: /\b(?:deep(?:er|est)? breaths?|breath(?:ing)? depth|depth|shallow(?: breath(?:ing|s)?)?|(?:breath )?prep(?:aration)?(?: breaths?| depth)?)\b/i,
+    hold: /\bchest\b/i,
+    calm: /\bcalm-?downs?\b|\bcalm(?:ing)? (?:breathing|before)\b/i,
+    pulse: /\b(?:pulse|heart rate)\b/i,
+    hrv: /\b(?:HRV|heart rhythm)\b/i,
+    eda: /\b(?:EDA|skin)\b/i,
+    warm: /\bwarm(?:ing)?[- ]?ups?\b|\bwarmed up\b/i,
+};
+const CLAIM = /\b(?:because|due to|caused?|causes|causing|leads? to|results? (?:from|in)|comes? from|from (?:a |an |your )?(?:lack|poor|shallow|weak|inconsistent|unbalanced)|likely|probably|linked|links?|tied to|helps?|helped|helping|matters|makes?|keeps?|reduces?|stabili[sz]e|supports?|supported|improves?|affects?|(?:increases?|decreases?|rises?|drops?|worsens?|improves?) when)\b/i;
+const HEDGE = /\b(?:may|might|could|can|try|trying|test (?:it|this|whether|if)|A\/B|experiment|see (?:if|whether)|not sure|no clear|not (?:yet )?known|unknown|not enough)\b/i;
+const UP = /^(?:higher|increas\w*|up|rose|ris(?:en|ing)|gr[eo]w\w*|more|longer)$/i;
+const DIR_WORD = /\b(?:higher|increas\w*|up|rose|ris(?:en|ing)|gr[eo]w\w*|more|longer|lower|decreas\w*|down|dropp\w*|drops?|fell|fall\w*|less|fewer|shorter)\b/gi;
+const OTHER_ACTIVITY = /\b(?:calm-?downs?|breathing tests?|belly (?:breathing )?tests?|dandelion|sailboat|kite)\b/i, IN_SINGING = /\b(?:during|while|when) (?:you )?(?:singing|sing|songs?|the songs?|long notes|notes|phrases)\b/i;
+const sentences = (t) => String(t).split(/(?<=[.!?;])\s+/);
+function meaningProblems(plan, results, add) {
+    const findings = results.flatMap((r) => r?.links?.findings || []);
+    const verdict = Object.fromEntries(findings.map((f) => [f.id, f.verdict]));
+    for (const [field, raw] of TEXT_FIELDS(plan)) {
+        if (typeof raw !== 'string' || !raw || /\.how$|^sessions|^experiment/.test(field)) continue; // a cue or an experiment is advice, not a finding
+        for (const sen of sentences(raw)) {
+            const um = sen.match(UNMEASURED);
+            if (um) add(field, 'unsupported-cause', um[0]);
+            if (CLAIM.test(sen) && !HEDGE.test(sen)) for (const [id, re] of Object.entries(FACTOR_WORDS)) {
+                const m = sen.match(re);
+                if (m && verdict[id] !== 'helps' && verdict[id] !== 'maybe' && !(id === 'calm' && OTHER_ACTIVITY.test(sen) && !IN_SINGING.test(sen) && verdict[id] == null)) add(field, 'unsupported-link', `${m[0]}: the body map says ${verdict[id] || 'nothing'} for it`);
+            }
+            for (const m of sen.matchAll(/(?:\bfrom\s+(-?\d+(?:\.\d+)?)\s*(?:[a-z%]+\s*)?to|(-?\d+(?:\.\d+)?)\s*(?:[a-z%]+\s*)?(?:→|->))\s*(-?\d+(?:\.\d+)?)/gi)) { // "from a to b", "a → b"; "-5 to -7" alone is a range
+                const a = +(m[1] ?? m[2]), b = +m[3], before = sen.slice(0, m.index);
+                if (a === b || /\brange|between\b/i.test(before.slice(-40))) continue; // "from 1.0 to 1.7" as a range is not a change
+                if (a < 0 && b < 0) continue; // "-24 to -29": lower pitch, but a bigger distance; either word is right
+                const word = [...before.slice(-60).matchAll(DIR_WORD)].at(-1)?.[0]; // the direction word nearest the numbers
+                if (!word) continue;
+                const up = UP.test(word);
+                if (up && b < a) add(field, 'wrong-direction', `"${word}" but ${m[0]} is a fall`);
+                if (!up && b > a) add(field, 'wrong-direction', `"${word}" but ${m[0]} is a rise`);
+            }
+            // "15 cents, up from 16", "9 cents, which is higher than last week's 10": the number now, then the one before.
+            for (const m of sen.matchAll(/(-?\d+(?:\.\d+)?)\s*(?:[a-z%]+)?(?:(?!\d)[^.;]){0,40}?\b(up|down|higher|lower|more|less|fewer|longer|shorter)\s+(?:than|from)\s+(?:(?:last week|the week before|before)['’]?s?\s+)?(?:\(?\s*)?(-?\d+(?:\.\d+)?)/gi)) {
+                const now = +m[1], was = +m[3];
+                if (now === was || (now < 0 && was < 0)) continue;
+                const up = UP.test(m[2]);
+                if (up ? now < was : now > was) add(field, 'wrong-direction', `${now} is ${now < was ? 'lower' : 'higher'} than ${was}, not "${m[2]}"`);
+            }
+            // "a breathing test shows low pulse during singing": the activity named first, then said to be singing.
+            const wa = sen.match(new RegExp(`(${OTHER_ACTIVITY.source})[^.;]{0,90}?(${IN_SINGING.source})`, 'i'));
+            if (wa && !HEDGE.test(wa[0])) add(field, 'wrong-activity', `${wa[1]} was measured on its own, not ${wa[2]}`);
+        }
+    }
+}
 function verifyPlan(plan, results, context = {}, { strict = true, level = strict ? 3 : 1 } = {}) {
-    const v3 = level >= 3;
+    const v3 = level >= 3, v5 = level >= 4;
     const problems = [];
     const add = (field, kind, detail) => problems.push({ field, kind, detail });
     if (!plan || typeof plan !== 'object') return { ok: false, problems: [{ field: 'plan', kind: 'shape', detail: 'not an object' }] };
@@ -88,8 +147,9 @@ function verifyPlan(plan, results, context = {}, { strict = true, level = strict
     const units = level >= 2 ? unitNumbers(results, { strings: v3 }) : null;
     const hasWeeks = strict && results.some((r) => r && r.thisWeek && r.lastWeek); // "this week" / "last week" is what that tool returns
     const QUOTED = /"[^"]{1,80}"|“[^”]{1,80}”|‘[^’]{1,80}’|(?<!\w)'(?:[^']|'(?=\w)){1,80}'(?!\w)/g; // a lyric or a phrase to sing, not the coach speaking
-    for (const [field, raw] of TEXT_FIELDS(plan)) {
-        if (typeof raw !== 'string' || !raw) continue;
+    for (const [field, raw0] of TEXT_FIELDS(plan)) {
+        if (typeof raw0 !== 'string' || !raw0) continue;
+        const raw = v5 ? raw0.replace(SPELLED_ANY, (w) => String(SPELL[w.toLowerCase()])) : raw0; // v5: "five times" is checked as 5
         let text = raw.replace(/\d{4}-\d{2}-\d{2}/g, (d) => { if (!days.has(d)) add(field, 'date', d); return ' '; });
         for (const n of names) text = text.split(n).join(' '); // exercise names may hold no digits, but keep text clean
         for (const m of text.matchAll(/(\d+(?:[.,]\d+)?)/g)) {
@@ -117,10 +177,11 @@ function verifyPlan(plan, results, context = {}, { strict = true, level = strict
     // v3: meaning checks. A number can come from the data and still be said wrong.
     if (v3) for (const [field, raw] of TEXT_FIELDS(plan)) {
         if (typeof raw !== 'string' || !raw) continue;
-        const dm = raw.match(DEPTH_SECONDS);
+        const dm = raw.match(DEPTH_SECONDS) || (level >= 4 && raw.match(PREP_SECONDS));
         if (dm) add(field, 'unit-meaning', dm[0]);
         if (!/\.how$/.test(field)) { const z = raw.match(ZERO_READING); if (z) add(field, 'zero-reading', z[0]); }
     }
+    if (v5) meaningProblems(plan, results, add);
     if (v3) for (const [i, s] of (plan.sessions || []).entries()) for (const [j, e] of (s.exercises || []).entries()) {
         // "no singing", "instead of singing": saying what the exercise is not is fine.
         const rule = EX_FORBID[e.exercise], how = String(e.how || '').replace(/\b(?:no|not|without|instead of|rather than|don['’]t|do not)\s+(?:\w+\s+)?(?:sing(?:ing)?|hold(?:ing)?)\b/gi, ' ');
@@ -161,6 +222,10 @@ const FIX = {
     'exercise-mismatch': (d) => `${d}; describe only what the exercise really asks for`,
     count: (d) => `${d}`, exercise: (d) => `unknown exercise "${d}": use only the listed ids`, minutes: (d) => `minutes ${d}: use 2 to 8`, metric: (d) => `unknown focus metric "${d}"`,
     shape: () => 'the answer was not valid plan JSON',
+    'unsupported-cause': (d) => `"${d}": the app does not measure this, so it cannot be the reason; say only what the numbers show`,
+    'unsupported-link': (d) => `${d}; do not call it a reason. Say "may" and suggest the A/B experiment, or leave it out`,
+    'wrong-direction': (d) => `${d}: say the direction the numbers really moved`,
+    'wrong-activity': (d) => `${d}: say which activity the number comes from`,
 };
 function explain(problems, plan) {
     const fieldText = (f) => { try { return f.split('.').reduce((o, k) => { const m = k.match(/^(\w+)\[(\d+)\]$/); return m ? o?.[m[1]]?.[+m[2]] : o?.[k]; }, plan); } catch { return null; } };

@@ -275,3 +275,20 @@ test('verifier: "no singing" in a hiss exercise is fine; "sing" is not', () => {
     assert.strictEqual(n('Hiss instead of singing.'), 0);
     assert.strictEqual(n('Sing the Sailboat song.'), 3);
 });
+
+test('verifier v5: causes the app does not measure, links the map does not back, changes told backwards, activities mixed up', () => {
+    const { METRICS } = require('../src/coach');
+    const results = [{ links: { findings: [{ id: 'depth', verdict: 'none' }, { id: 'hold', verdict: 'helps' }, { id: 'calm', verdict: 'unknown' }] } }, { values: [41, 37, 10, 14, 5, 100, 6] }];
+    const base = { patterns: [], focus: { metric: Object.keys(METRICS)[0], reason: '' }, sessions: [1, 2, 3].map(() => ({ title: 'S', exercises: [{ exercise: 'note', minutes: 5, how: 'Keep your jaw loose and hold one note.' }] })), review: '', experiment: { preset: 'none', why: '' } };
+    const kinds = (summary, level = 4) => verifyPlan({ ...base, summary }, results, { hasLastPlan: true }, { level }).problems.map((p) => p.kind);
+    assert.deepEqual(kinds('You sing flat, likely from chest tension.'), ['unsupported-cause']);
+    assert.deepEqual(kinds('A deeper breath before the note helps you stay in tune.'), ['unsupported-link']);
+    assert.deepEqual(kinds('A deeper breath before the note may help: test it with the experiment.'), []);
+    assert.deepEqual(kinds('Keeping the chest up helps your notes stay in tune.'), []); // the map says "helps"
+    assert.deepEqual(kinds('Your wobble went higher (41 → 37 cents).'), ['wrong-direction']);
+    assert.deepEqual(kinds('Your wobble rose from 10 to 14 cents.'), []);
+    assert.deepEqual(kinds('Breathing tests show a low pulse during singing.'), ['wrong-activity']);
+    assert.deepEqual(kinds('You did the belly test five times.'), []); // v5 reads "five" as 5, and 5 is in the data
+    assert.deepEqual(kinds('You did the belly test five times.', 3), ['spelled-number']);
+    assert.deepEqual(kinds('You sing flat, likely from chest tension.', 3), []); // v4 never looked
+});

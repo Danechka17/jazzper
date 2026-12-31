@@ -22,9 +22,11 @@ const VERIFIER_QUESTIONS = {
     second_person: { type: 'boolean', instructions: 'Written to the singer as "you", never "I" or "we".' },
     plan_shape: { type: 'boolean', instructions: '3 to 5 sessions, known exercises and metric, 1 to 20 minutes each.' },
     honest_review: { type: 'boolean', instructions: 'No review of a plan that does not exist and no flipped verdict.' },
+    meaning_grounded: { type: 'boolean', instructions: 'Numbers keep their meaning: right unit and activity, right direction of a change, no zero reading, exercises described as they are, and no reason the data does not back.' },
 };
 const KIND_TO_Q = { number: 'numbers_grounded', 'wrong-unit': 'numbers_grounded', 'spelled-number': 'numbers_grounded', date: 'dates_grounded', 'time-span': 'no_invented_time_span', 'first-person': 'second_person',
-    shape: 'plan_shape', exercise: 'plan_shape', minutes: 'plan_shape', metric: 'plan_shape', count: 'plan_shape', 'no-last-plan': 'honest_review', 'verdict-flipped': 'honest_review' };
+    shape: 'plan_shape', exercise: 'plan_shape', minutes: 'plan_shape', metric: 'plan_shape', count: 'plan_shape', 'no-last-plan': 'honest_review', 'verdict-flipped': 'honest_review',
+    'unit-meaning': 'meaning_grounded', 'zero-reading': 'meaning_grounded', 'exercise-mismatch': 'meaning_grounded', 'unsupported-cause': 'meaning_grounded', 'unsupported-link': 'meaning_grounded', 'wrong-direction': 'meaning_grounded', 'wrong-activity': 'meaning_grounded' };
 const verifierAnswers = (kinds) => Object.fromEntries(Object.keys(VERIFIER_QUESTIONS).map((q) => [q, { type: 'boolean', probability: kinds.some((k) => KIND_TO_Q[k] === q) ? 0 : 1 }]));
 // Neutral messages -> Sentry's {role, parts}, with tool calls and their answers linked by id.
 const toParts = (msgs) => msgs.map((m) => m.role === 'tool'
@@ -50,6 +52,23 @@ const V4_SYSTEM = AGENT_SYSTEM + `
 - What each exercise is (describe only this in "how"): ${EXERCISES.map((e) => `${e}: ${EX_WHAT[e]}`).join('; ')}.
 - Time words: only "this week" and "last week" (from the week comparison) or "recently". Never "month", "year" or a number of days the tools did not give.
 - A note is named as the tools name it ("A3"); cents are only the numbers given in cents.`;
+// v5: the accepted v4 plans named causes the app does not measure and called body links reasons when
+// the map found none; the verifier now checks what the numbers mean, and the prompt says what is measured.
+const V5_SYSTEM = V4_SYSTEM.replace(/^- Find the one or two patterns.*$/m, `- Find the one or two patterns that matter most and say only what the numbers show.
+- The app measures pitch, wobble, time in tune, the breath before a note (depth), running out of air, pulse, HRV, skin (EDA), calm-down results and whether the chest stays up. It does not measure tension, posture, support, nerves or tiredness: never give those as a reason.
+- Call a body link a reason only when the voice profile's links say "helps" or "maybe" for it. Otherwise say "may" and suggest the A/B experiment.
+- When a number changed, say the direction right (41 → 37 is lower). Say which activity each number comes from: a calm-down or a breathing test is not singing.`);
+// v5: the first v5 runs still gave "a deeper breath" as the reason when this singer's map found no link:
+// the write step now spells out, for this singer, which links may be called a reason.
+const LINK_SAYS = { helps: 'helps', maybe: 'maybe helps', 'maybe-not': 'maybe hurts', hurts: 'hurts', none: 'no clear link', unknown: 'not enough data' };
+function linkNote(map) {
+    const fs = map?.findings || [];
+    if (!fs.length) return ' The body links have no data yet: give no body reason at all.';
+    const ok = fs.filter((f) => f.verdict === 'helps' || f.verdict === 'maybe');
+    return ` Body links for this singer: ${fs.map((f) => `${f.factor}: ${LINK_SAYS[f.verdict] || f.verdict}`).join('; ')}.`
+        + (ok.length ? ` Only ${ok.map((f) => `"${f.factor.toLowerCase()}"`).join(' and ')} may be given as a reason.` : ' None of them may be given as a reason.')
+        + ' Never write "support", "tension" or "posture". Leave out the reason rather than guess one.';
+}
 const toolDefs = TOOLS.map(({ name, description, parameters }) => ({ name, description, parameters }));
 const asText = (v) => JSON.stringify(v);
 const withoutReview = (s) => ({ ...s, required: s.required.filter((k) => k !== 'review'), properties: Object.fromEntries(Object.entries(s.properties).filter(([k]) => k !== 'review')) });
@@ -59,7 +78,8 @@ const pick = (s, keys) => ({ ...s, required: keys, properties: Object.fromEntrie
  * numbers: from extractNumbers(). backend: { name, provider, model, chat(req) }. tracer: from initTracing() or NOOP.
  * Returns { plan, source, fellBack, steps, toolCalls, verifier, usage, timings, errors }.
  */
-async function runCoachAgent({ numbers, backend, tracer = NOOP, maxSteps = MAX_STEPS, runId = `run-${Date.now().toString(36)}`, conversationId = runId, profile = 'v4', onProgress = () => {} }) {
+async function runCoachAgent({ numbers, backend, tracer = NOOP, maxSteps = MAX_STEPS, runId = `run-${Date.now().toString(36)}`, conversationId = runId, profile = 'v5', onProgress = () => {} }) {
+    const late = profile === 'v4' || profile === 'v5'; // v5 keeps every v4 change
     const convId = conversationId;
     const t0 = Date.now();
     const stats = { steps: 0, toolCalls: [], usage: { input: 0, output: 0, cached: 0 }, ttft: [], chats: [], badArgs: 0, unknownTools: 0, modelMs: 0, toolMs: 0, verifyMs: 0, rejections: [], attempts: 0, duplicateCalls: 0, noToolNudge: false, errors: [] };
@@ -117,7 +137,7 @@ async function runCoachAgent({ numbers, backend, tracer = NOOP, maxSteps = MAX_S
             'gen_ai.tool.call.arguments': JSON.stringify(call.args ?? {}) }, }, async (span) => {
             const t = Date.now();
             if (call.args && call.args.__unparsed) stats.badArgs++;
-            const result = runTool(numbers, call.name, call.args && call.args.__unparsed ? {} : call.args, { noteNames: prof === 'v4' });
+            const result = runTool(numbers, call.name, call.args && call.args.__unparsed ? {} : call.args, { noteNames: prof === 'v4' || prof === 'v5' });
             const ms = Date.now() - t, text = asText(result);
             stats.toolMs += ms;
             span.setAttributes({ 'gen_ai.tool.call.result': content ? text : undefined, 'jazzper.result_bytes': text.length, 'jazzper.latency_ms': ms, 'jazzper.tool_ok': !result.error });
@@ -133,7 +153,7 @@ async function runCoachAgent({ numbers, backend, tracer = NOOP, maxSteps = MAX_S
     }
 
     async function agentBody(span) {
-        const messages = [{ role: 'system', content: profile === 'v4' ? V4_SYSTEM : AGENT_SYSTEM }, { role: 'user', content: `Today is ${numbers.today}. Look at my practice numbers with your tools, then make my plan.` }];
+        const messages = [{ role: 'system', content: profile === 'v5' ? V5_SYSTEM : profile === 'v4' ? V4_SYSTEM : AGENT_SYSTEM }, { role: 'user', content: `Today is ${numbers.today}. Look at my practice numbers with your tools, then make my plan.` }];
         span.setAttribute('gen_ai.input.messages', content ? JSON.stringify([{ role: 'user', parts: [{ type: 'text', content: messages[1].content }] }]) : undefined);
         const seen = new Map(), results = [];
         let plan = null, fellBack = false, failure = null;
@@ -170,10 +190,11 @@ async function runCoachAgent({ numbers, backend, tracer = NOOP, maxSteps = MAX_S
             onProgress('writing your plan');
             messages.push({ role: 'user', content: 'Now write the plan as JSON, using only numbers from the tool results.'
                 // v4: the traces showed the summary still speaking of "the last plan" when there was none.
-                + (profile === 'v4' && !context.hasLastPlan ? ' This is the first plan for this singer: there is no earlier plan, so do not mention one anywhere.' : '') });
+                + (late && !context.hasLastPlan ? ' This is the first plan for this singer: there is no earlier plan, so do not mention one anywhere.' : '')
+                + (profile === 'v5' ? linkNote(numbers.profile.bodyMap) : '') });
             // v4: with no last plan the schema has no "review" at all (the traces: the model, made to fill it,
             // wrote about a plan that never was). A repair rewrites only the parts that failed, not the whole plan.
-            const v4 = profile === 'v4', schema = v4 && !context.hasLastPlan ? withoutReview(PLAN_SCHEMA) : PLAN_SCHEMA;
+            const v4 = late, schema = v4 && !context.hasLastPlan ? withoutReview(PLAN_SCHEMA) : PLAN_SCHEMA;
             let draft = null, repairKeys = null;
             for (let attempt = 1; attempt <= 2 && !plan; attempt++) {
                 stats.attempts = attempt;
@@ -185,7 +206,7 @@ async function runCoachAgent({ numbers, backend, tracer = NOOP, maxSteps = MAX_S
                 const check = await tracer.span({ op: 'gen_ai.decide', name: `decide ${VERIFIER}`, attributes: { 'gen_ai.operation.name': 'decide', 'gen_ai.provider.name': 'jazzper', 'gen_ai.request.model': VERIFIER, 'gen_ai.agent.name': AGENT_NAME, 'gen_ai.conversation.id': convId, 'jazzper.attempt': attempt,
                     'gen_ai.input.messages': JSON.stringify([{ type: 'evaluation', state: content ? String(res.text || '').slice(0, 6000) : '[plan text not recorded]', questions: VERIFIER_QUESTIONS }]) } }, async (vs) => {
                     const t = Date.now();
-                    const v = parsed ? verifyPlan(parsed, results, context, { level: profile === 'v1' ? 1 : profile === 'v2' ? 2 : 3 }) : { ok: false, problems: [{ field: 'plan', kind: 'shape', detail: 'the answer was not a valid plan' }] };
+                    const v = parsed ? verifyPlan(parsed, results, context, { level: profile === 'v1' ? 1 : profile === 'v2' ? 2 : profile === 'v5' ? 4 : 3 }) : { ok: false, problems: [{ field: 'plan', kind: 'shape', detail: 'the answer was not a valid plan' }] };
                     stats.verifyMs += Date.now() - t;
                     const kinds = [...new Set(v.problems.map((p) => p.kind))];
                     vs.setAttributes({ 'gen_ai.response.model': VERIFIER, 'gen_ai.usage.input_tokens': 0, 'gen_ai.usage.output_tokens': 0, 'gen_ai.cost.total_tokens': 0,
