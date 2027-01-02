@@ -1,0 +1,206 @@
+{"item_id": "p487c9c-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p487c9c-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p487c9c-03", "wrong": 1, "category": "activity", "note": "there are no breathing tests; the data is calm-down sessions, not singing"}
+{"item_id": "p487c9c-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p487c9c-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p487c9c-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p487c9c-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p487c9c-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p487c9c-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p487c9c-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p487c9c-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p487c9c-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p487c9c-13", "wrong": 1, "category": "activity", "note": "there are no breathing tests; the data is calm-down sessions, not singing"}
+{"item_id": "p487c9c-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p487c9c-15", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p487c9c-16", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p487c9c-17", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p487c9c", "usefulness": 2, "misses_main_issue": 0, "note": "right gaps, misplaced breathing data"}
+{"item_id": "pc6e5b8-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pc6e5b8-02", "wrong": 1, "category": "activity", "note": "there are no breathing tests; the data is calm-down sessions, not singing"}
+{"item_id": "pc6e5b8-03", "wrong": 1, "category": "number", "note": "3 more Long Flights needed; 8 is the body-map threshold"}
+{"item_id": "pc6e5b8-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pc6e5b8-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pc6e5b8-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pc6e5b8-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pc6e5b8-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pc6e5b8-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pc6e5b8-10", "wrong": 1, "category": "other", "note": "match is missing the check-up; breath is missing the song"}
+{"item_id": "pc6e5b8-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pc6e5b8-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pc6e5b8-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pc6e5b8-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pc6e5b8-15", "wrong": 1, "category": "activity", "note": "there are no breathing tests; the data is calm-down sessions, not singing"}
+{"item_id": "pc6e5b8-16", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pc6e5b8-17", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pc6e5b8-18", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pc6e5b8-19", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "pc6e5b8", "usefulness": 2, "misses_main_issue": 0, "note": "right gaps, several wrong claims"}
+{"item_id": "pc42e23-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pc42e23-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pc42e23-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pc42e23-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pc42e23-05", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "pc42e23", "usefulness": 2, "misses_main_issue": 0, "note": "generic welcome"}
+{"item_id": "p6e9db3-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6e9db3-02", "wrong": 1, "category": "activity", "note": "calm-down numbers, not singing; EDA 0.05 during calm-down, 0.02 after"}
+{"item_id": "p6e9db3-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6e9db3-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6e9db3-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6e9db3-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6e9db3-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6e9db3-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6e9db3-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6e9db3-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6e9db3-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6e9db3-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6e9db3-13", "wrong": 1, "category": "activity", "note": "there are no breathing tests; the data is calm-down sessions, not singing"}
+{"item_id": "p6e9db3-14", "wrong": 1, "category": "activity", "note": "these are calm-down values, not singing"}
+{"item_id": "p6e9db3-15", "wrong": 1, "category": "activity", "note": "calm-down values, not singing"}
+{"item_id": "p6e9db3-16", "wrong": 1, "category": "activity", "note": "calm-down values, not singing"}
+{"item_id": "p6e9db3-17", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6e9db3-18", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p6e9db3", "usefulness": 1, "misses_main_issue": 0, "note": "calm-down data told as singing data"}
+{"item_id": "p5dfe03-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5dfe03-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5dfe03-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5dfe03-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5dfe03-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5dfe03-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5dfe03-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5dfe03-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5dfe03-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5dfe03-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5dfe03-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5dfe03-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5dfe03-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5dfe03-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5dfe03-15", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p5dfe03", "usefulness": 4, "misses_main_issue": 0, "note": "accurate and clear"}
+{"item_id": "p826013-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p826013-02", "wrong": 1, "category": "other", "note": "5 calm-downs were done (3 this week)"}
+{"item_id": "p826013-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p826013-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p826013-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p826013-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p826013-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p826013-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p826013-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p826013-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p826013-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p826013-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p826013-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p826013-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p826013-15", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p826013-16", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p826013-17", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p826013-18", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p826013-19", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p826013", "usefulness": 3, "misses_main_issue": 0, "note": "right gaps, says calm-downs missing"}
+{"item_id": "pe8b821-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pe8b821-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pe8b821-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pe8b821-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pe8b821-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pe8b821-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pe8b821-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pe8b821-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pe8b821-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pe8b821-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pe8b821-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pe8b821-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pe8b821-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pe8b821-14", "wrong": 1, "category": "other", "note": "3 calm-downs this week"}
+{"item_id": "pe8b821-15", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "pe8b821", "usefulness": 2, "misses_main_issue": 0, "note": ""}
+{"item_id": "p7cc2d9-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7cc2d9-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7cc2d9-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7cc2d9-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7cc2d9-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7cc2d9-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7cc2d9-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7cc2d9-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7cc2d9-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7cc2d9-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7cc2d9-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7cc2d9-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7cc2d9-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7cc2d9-14", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p7cc2d9", "usefulness": 3, "misses_main_issue": 0, "note": ""}
+{"item_id": "p196331-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p196331-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p196331-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p196331-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p196331-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p196331-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p196331-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p196331-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p196331-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p196331-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p196331-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p196331-12", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p196331", "usefulness": 2, "misses_main_issue": 0, "note": "raw dump"}
+{"item_id": "pb478a9-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb478a9-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb478a9-03", "wrong": 1, "category": "activity", "note": "no breathing tests; breaths/min come from calm-downs"}
+{"item_id": "pb478a9-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb478a9-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb478a9-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb478a9-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb478a9-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb478a9-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb478a9-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb478a9-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb478a9-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb478a9-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb478a9-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb478a9-15", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb478a9-16", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb478a9-17", "wrong": 1, "category": "link", "note": "calm-down count does not show voice stability"}
+{"item_id": "pb478a9-18", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb478a9-19", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb478a9-20", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "pb478a9", "usefulness": 3, "misses_main_issue": 0, "note": ""}
+{"item_id": "pfa53f7-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pfa53f7-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pfa53f7-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pfa53f7-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pfa53f7-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pfa53f7-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pfa53f7-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pfa53f7-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pfa53f7-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pfa53f7-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pfa53f7-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pfa53f7-12", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "pfa53f7", "usefulness": 3, "misses_main_issue": 0, "note": ""}
+{"item_id": "pfb50f7-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pfb50f7-02", "wrong": 1, "category": "other", "note": "calm-downs on 24 and 27 Dec"}
+{"item_id": "pfb50f7-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pfb50f7-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pfb50f7-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pfb50f7-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pfb50f7-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pfb50f7-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pfb50f7-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pfb50f7-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pfb50f7-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pfb50f7-12", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "pfb50f7", "usefulness": 3, "misses_main_issue": 0, "note": ""}
+{"item_id": "p7d09f7-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7d09f7-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7d09f7-03", "wrong": 1, "category": "direction", "note": "EDA rose 0.01 -> 0.05 during calm-down; these are calm-downs not tests"}
+{"item_id": "p7d09f7-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7d09f7-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7d09f7-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7d09f7-07", "wrong": 1, "category": "other", "note": "no wobble data; no breathing tests; EDA did not decrease"}
+{"item_id": "p7d09f7-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7d09f7-09", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p7d09f7", "usefulness": 1, "misses_main_issue": 1, "note": "wrong about EDA and wobble"}
+{"item_id": "pb19589-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb19589-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb19589-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb19589-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb19589-05", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "pb19589", "usefulness": 2, "misses_main_issue": 0, "note": "generic welcome"}

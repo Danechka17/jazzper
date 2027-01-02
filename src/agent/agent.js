@@ -3,11 +3,12 @@
 // plan, and a verifier that checks every number before the singer sees it.
 //   gather: the model calls tools until it has what it needs (at most MAX_STEPS model calls)
 //   write:  one more call, constrained to the plan schema
-//   verify: every number and claim against the tool results; one repair round; else Jazzper's own plan
+//   verify: every number and claim against the tool results; one repair round (v4+: only the failing fields);
+//   v5: up to 3 still-failing sentences are trimmed and checked again; else Jazzper's own plan
 // Every step is a Sentry span (gen_ai.invoke_agent > gen_ai.chat / gen_ai.execute_tool / verify).
 
 const { TOOLS, runTool } = require('./tools');
-const { verifyPlan, trimPlan, describe, explain, dataNumbers } = require('./verify');
+const { verifyPlan, trimPlan, describe, explain, dataNumbers, sentences } = require('./verify');
 const { PLAN_SCHEMA, cleanPlan, offlineCoach, EXERCISES, EX_NAME } = require('../coach');
 const { NOOP } = require('./trace');
 
@@ -69,6 +70,32 @@ function linkNote(map) {
         + (ok.length ? ` Only ${ok.map((f) => `"${f.factor.toLowerCase()}"`).join(' and ')} may be given as a reason.` : ' None of them may be given as a reason.')
         + ' Never write "support", "tension" or "posture". Leave out the reason rather than guess one.';
 }
+// Evaluation options (all off by default: a plain run is unchanged). Each ablation removes exactly one part of v5.
+const MIN_GATHER_TOOLS = 3; // of the 7 read-only tools
+const ABLATIONS = ['semantic', 'linknote', 'partial', 'trim'];
+const GATHER_MODES = ['model', 'fixed'];
+function checkOptions(ablate, gather) {
+    const list = [...new Set(ablate || [])];
+    const bad = list.filter((a) => !ABLATIONS.includes(a));
+    if (bad.length) throw new Error(`Unknown ablation: ${bad.join(', ')} (known: ${ABLATIONS.join(', ')})`);
+    if (!GATHER_MODES.includes(gather)) throw new Error(`Unknown gather mode: ${gather} (known: ${GATHER_MODES.join(', ')})`);
+    return new Set(list);
+}
+// Completeness of a finished plan: sentences in its text fields, patterns, sessions, exercises.
+function planCompleteness(plan) {
+    const texts = [plan?.summary, plan?.focus?.reason, plan?.review, plan?.experiment?.why, ...(plan?.patterns || []).flatMap((x) => [x.title, x.evidence, x.why])];
+    const sessionsList = plan?.sessions || [];
+    return { sentences: texts.reduce((n, t) => n + (typeof t === 'string' && t.trim() ? sentences(t.trim()).filter((x) => x.trim()).length : 0), 0),
+        patterns: (plan?.patterns || []).length, sessions: sessionsList.length, exercises: sessionsList.reduce((n, s) => n + (s.exercises || []).length, 0) };
+}
+/** The rule-based plan as a run record, scored like an agent run: no model, no tools, source 'rules'. */
+function runRules({ numbers }) {
+    const t0 = Date.now();
+    const plan = cleanPlan(offlineCoach(numbers.profile));
+    const stats = { ablate: [], gather: 'none', steps: 0, toolCalls: [], usage: { input: 0, output: 0, cached: 0 }, ttft: [], chats: [], badArgs: 0, unknownTools: 0, modelMs: 0, toolMs: 0, verifyMs: 0, rejections: [], attempts: 0, duplicateCalls: 0, noToolNudge: false, errors: [] };
+    stats.totalMs = Date.now() - t0; stats.completeness = planCompleteness(plan);
+    return { plan, source: 'rules', fellBack: false, failure: null, backend: 'rules', model: 'rules', stats };
+}
 const toolDefs = TOOLS.map(({ name, description, parameters }) => ({ name, description, parameters }));
 const asText = (v) => JSON.stringify(v);
 const withoutReview = (s) => ({ ...s, required: s.required.filter((k) => k !== 'review'), properties: Object.fromEntries(Object.entries(s.properties).filter(([k]) => k !== 'review')) });
@@ -78,18 +105,21 @@ const pick = (s, keys) => ({ ...s, required: keys, properties: Object.fromEntrie
  * numbers: from extractNumbers(). backend: { name, provider, model, chat(req) }. tracer: from initTracing() or NOOP.
  * Returns { plan, source, fellBack, steps, toolCalls, verifier, usage, timings, errors }.
  */
-async function runCoachAgent({ numbers, backend, tracer = NOOP, maxSteps = MAX_STEPS, runId = `run-${Date.now().toString(36)}`, conversationId = runId, profile = 'v5', onProgress = () => {} }) {
+async function runCoachAgent({ numbers, backend, tracer = NOOP, maxSteps = MAX_STEPS, runId = `run-${Date.now().toString(36)}`, conversationId = runId, profile = 'v5', onProgress = () => {}, ablate = [], gather = 'model' }) {
+    const abl = checkOptions(ablate, gather);
+    const ablateList = [...abl];
+    const verifyLevel = profile === 'v1' ? 1 : profile === 'v2' ? 2 : profile === 'v5' && !abl.has('semantic') ? 4 : 3;
     const late = profile === 'v4' || profile === 'v5'; // v5 keeps every v4 change
     const convId = conversationId;
     const t0 = Date.now();
-    const stats = { steps: 0, toolCalls: [], usage: { input: 0, output: 0, cached: 0 }, ttft: [], chats: [], badArgs: 0, unknownTools: 0, modelMs: 0, toolMs: 0, verifyMs: 0, rejections: [], attempts: 0, duplicateCalls: 0, noToolNudge: false, errors: [] };
+    const stats = { ablate: ablateList, gather, steps: 0, toolCalls: [], usage: { input: 0, output: 0, cached: 0 }, ttft: [], chats: [], badArgs: 0, unknownTools: 0, modelMs: 0, toolMs: 0, verifyMs: 0, rejections: [], attempts: 0, duplicateCalls: 0, noToolNudge: false, errors: [] };
     const content = tracer.content;
     const sdk = tracer.sdk;
     if (sdk?.setConversationId) sdk.setConversationId(convId);
 
     const run = (span) => agentBody(span);
     return tracer.span({ op: 'gen_ai.invoke_agent', name: `invoke_agent ${AGENT_NAME}`, attributes: {
-        'gen_ai.tool.definitions': JSON.stringify(toolDefs.map((t) => ({ name: t.name, description: t.description }))), 'jazzper.run_id': runId, 'jazzper.agent_profile': profile,
+        'gen_ai.tool.definitions': JSON.stringify(toolDefs.map((t) => ({ name: t.name, description: t.description }))), 'jazzper.run_id': runId, 'jazzper.agent_profile': profile, 'jazzper.agent.ablate': ablateList.join(',') || undefined, 'jazzper.agent.gather': gather,
         'gen_ai.operation.name': 'invoke_agent', 'gen_ai.agent.name': AGENT_NAME, 'gen_ai.conversation.id': convId, 'gen_ai.provider.name': backend.provider, 'gen_ai.request.model': backend.model,
         'gen_ai.system_instructions': content ? AGENT_SYSTEM : undefined, 'jazzper.backend': backend.name } }, run);
 
@@ -160,7 +190,17 @@ async function runCoachAgent({ numbers, backend, tracer = NOOP, maxSteps = MAX_S
         try {
             // 1. gather
             onProgress('looking at your numbers');
-            for (let i = 0; i < maxSteps - 2; i++) {
+            if (gather === 'fixed') {
+                // Deterministic gathering: the code calls every tool and the write call sees the same messages the model would have seen.
+                const calls = TOOLS.map((t, i) => ({ id: `fixed-${i + 1}`, name: t.name, args: {} }));
+                messages.push({ role: 'assistant', content: '', toolCalls: calls });
+                for (const c of calls) {
+                    const r = await toolSpan(c, profile); seen.set(c.name + asText({}), 'old'); results.push(r.result);
+                    stats.toolCalls.push({ name: c.name, ms: 0, bytes: r.text.length, error: !!r.result.error });
+                    messages.push({ role: 'tool', id: c.id, name: c.name, content: r.text });
+                }
+                stats.earlyWrite = true;
+            } else for (let i = 0; i < maxSteps - 2; i++) {
                 const res = await chatSpan(messages, { tools: toolDefs, label: `gather-${i + 1}`, maxTokens: 400 });
                 if (!res.toolCalls.length) {
                     if (!results.length && !stats.noToolNudge) { stats.noToolNudge = true; messages.push({ role: 'assistant', content: res.text || '' }, { role: 'user', content: 'You have not looked at any numbers yet. Call get_voice_profile and get_last_plan_review first.' }); continue; }
@@ -185,20 +225,26 @@ async function runCoachAgent({ numbers, backend, tracer = NOOP, maxSteps = MAX_S
                     for (const k of seen.keys()) seen.set(k, 'old');
                 }
             }
+            // Behaviour check, not an error: the model comparison showed two models that never saw the tools (their chat
+            // templates dropped them) and wrote plans from almost no data without a single error. A run that read
+            // fewer than MIN_GATHER_TOOLS different tools is reported as its own issue, grouped per model.
+            stats.distinctTools = new Set(stats.toolCalls.map((t) => t.name)).size;
+            stats.thinGather = stats.distinctTools < MIN_GATHER_TOOLS;
+            if (stats.thinGather) tracer.message('Coach wrote a plan from too little data', { level: 'warning', fingerprint: ['coach-thin-gather', String(backend.model).slice(0, 60)], tags: { tools_read: String(stats.distinctTools), tools_available: String(TOOLS.length), model: String(backend.model).slice(0, 60), gather } });
             // 2. write, 3. verify (one repair round)
             const context = { hasLastPlan: !!numbers.profile.lastPlan, verdict: numbers.profile.lastPlan?.review?.verdict };
             onProgress('writing your plan');
             messages.push({ role: 'user', content: 'Now write the plan as JSON, using only numbers from the tool results.'
                 // v4: the traces showed the summary still speaking of "the last plan" when there was none.
                 + (late && !context.hasLastPlan ? ' This is the first plan for this singer: there is no earlier plan, so do not mention one anywhere.' : '')
-                + (profile === 'v5' ? linkNote(numbers.profile.bodyMap) : '') });
+                + (profile === 'v5' && !abl.has('linknote') ? linkNote(numbers.profile.bodyMap) : '') });
             // v4: with no last plan the schema has no "review" at all (the traces: the model, made to fill it,
             // wrote about a plan that never was). A repair rewrites only the parts that failed, not the whole plan.
             const v4 = late, schema = v4 && !context.hasLastPlan ? withoutReview(PLAN_SCHEMA) : PLAN_SCHEMA;
             let draft = null, repairKeys = null, lastCheck = null;
             for (let attempt = 1; attempt <= 2 && !plan; attempt++) {
                 stats.attempts = attempt;
-                const partial = v4 && attempt === 2 && draft && repairKeys?.length && !repairKeys.includes('plan');
+                const partial = v4 && !abl.has('partial') && attempt === 2 && draft && repairKeys?.length && !repairKeys.includes('plan');
                 const res = await chatSpan(messages, { schema: partial ? pick(schema, repairKeys) : schema, label: attempt === 1 ? 'write' : 'repair', maxTokens: partial ? 900 : 1800 });
                 let parsed = null;
                 try { const j = JSON.parse(res.text); parsed = cleanPlan(partial ? { ...draft, ...j } : j); if (parsed && v4 && !context.hasLastPlan) parsed.review = ''; } catch { parsed = null; }
@@ -206,7 +252,7 @@ async function runCoachAgent({ numbers, backend, tracer = NOOP, maxSteps = MAX_S
                 const check = await tracer.span({ op: 'gen_ai.decide', name: `decide ${VERIFIER}`, attributes: { 'gen_ai.operation.name': 'decide', 'gen_ai.provider.name': 'jazzper', 'gen_ai.request.model': VERIFIER, 'gen_ai.agent.name': AGENT_NAME, 'gen_ai.conversation.id': convId, 'jazzper.attempt': attempt,
                     'gen_ai.input.messages': JSON.stringify([{ type: 'evaluation', state: content ? String(res.text || '').slice(0, 6000) : '[plan text not recorded]', questions: VERIFIER_QUESTIONS }]) } }, async (vs) => {
                     const t = Date.now();
-                    const v = parsed ? verifyPlan(parsed, results, context, { level: profile === 'v1' ? 1 : profile === 'v2' ? 2 : profile === 'v5' ? 4 : 3 }) : { ok: false, problems: [{ field: 'plan', kind: 'shape', detail: 'the answer was not a valid plan' }] };
+                    const v = parsed ? verifyPlan(parsed, results, context, { level: verifyLevel }) : { ok: false, problems: [{ field: 'plan', kind: 'shape', detail: 'the answer was not a valid plan' }] };
                     stats.verifyMs += Date.now() - t;
                     const kinds = [...new Set(v.problems.map((p) => p.kind))];
                     vs.setAttributes({ 'gen_ai.response.model': VERIFIER, 'gen_ai.usage.input_tokens': 0, 'gen_ai.usage.output_tokens': 0, 'gen_ai.cost.total_tokens': 0,
@@ -229,14 +275,14 @@ async function runCoachAgent({ numbers, backend, tracer = NOOP, maxSteps = MAX_S
                     messages.push({ role: 'assistant', content: res.text }, { role: 'user', content: profile === 'v1'
                         ? `The check found problems:\n${describe(check.problems)}\nWrite the plan again as JSON. Use only numbers from the tool results, exactly as they are written there, and no "I".`
                         // v2: the traces showed the repair repeating the same plan; a small model needs the words to change, not field paths.
-                        : v4 && draft && repairKeys?.length
+                        : v4 && !abl.has('partial') && draft && repairKeys?.length
                             ? `The check found problems. Fix exactly these:\n${explain(check.problems, parsed)}\nWrite only ${repairKeys.map((k) => `"${k}"`).join(' and ')} again as JSON, with the problems fixed; everything else stays as it is.`
                             : `The check found problems. Fix exactly these and keep everything else:\n${explain(check.problems, parsed)}\nWrite the whole plan again as JSON.` });
                 }
             }
             // v5: the repair failed on a few sentences only: they go, the rest of the model's plan stays.
-            if (!plan && profile === 'v5' && draft && lastCheck) {
-                const t = trimPlan(draft, lastCheck.problems, results, context, { level: 4 });
+            if (!plan && profile === 'v5' && !abl.has('trim') && draft && lastCheck) {
+                const t = trimPlan(draft, lastCheck.problems, results, context, { level: verifyLevel });
                 if (t) { plan = t.plan; stats.trimmed = t.removed; }
             }
             if (!plan) { fellBack = true; failure = 'verifier'; tracer.message('Coach fell back to the rule-based plan', { level: 'warning', fingerprint: ['coach-fallback', 'verifier'], tags: { reason: 'verifier', model: String(backend.model).slice(0, 60) } }); }
@@ -247,15 +293,16 @@ async function runCoachAgent({ numbers, backend, tracer = NOOP, maxSteps = MAX_S
         }
         if (fellBack) plan = cleanPlan(offlineCoach(numbers.profile));
         stats.totalMs = Date.now() - t0;
+        stats.completeness = planCompleteness(plan);
         span.setAttributes({
             'gen_ai.usage.input_tokens': stats.usage.input, 'gen_ai.usage.output_tokens': stats.usage.output, 'gen_ai.usage.total_tokens': stats.usage.input + stats.usage.output,
             'gen_ai.usage.cache_read.input_tokens': stats.usage.cached || undefined, 'gen_ai.cost.total_tokens': backend.costUsd ? backend.costUsd(stats.usage) : 0,
-            'jazzper.steps': stats.steps, 'jazzper.early_write': !!stats.earlyWrite, 'jazzper.tool_calls': stats.toolCalls.length, 'jazzper.unknown_tools': stats.unknownTools, 'jazzper.bad_tool_args': stats.badArgs, 'jazzper.duplicate_calls': stats.duplicateCalls, 'jazzper.verifier.attempts': stats.attempts,
-            'jazzper.verifier.rejections': stats.rejections.length, 'jazzper.verifier.trimmed_sentences': stats.trimmed || undefined, 'jazzper.fell_back': fellBack, 'jazzper.failure': failure || undefined,
+            'jazzper.steps': stats.steps, 'jazzper.early_write': !!stats.earlyWrite, 'jazzper.tool_calls': stats.toolCalls.length, 'jazzper.gather.distinct_tools': stats.distinctTools, 'jazzper.gather.thin': !!stats.thinGather, 'jazzper.unknown_tools': stats.unknownTools, 'jazzper.bad_tool_args': stats.badArgs, 'jazzper.duplicate_calls': stats.duplicateCalls, 'jazzper.verifier.attempts': stats.attempts,
+            'jazzper.verifier.rejections': stats.rejections.length, 'jazzper.verifier.trimmed_sentences': stats.trimmed || undefined, 'jazzper.plan.sentences': stats.completeness.sentences, 'jazzper.plan.patterns': stats.completeness.patterns, 'jazzper.plan.sessions': stats.completeness.sessions, 'jazzper.plan.exercises': stats.completeness.exercises, 'jazzper.fell_back': fellBack, 'jazzper.failure': failure || undefined,
             'jazzper.model_ms': stats.modelMs, 'jazzper.tool_ms': stats.toolMs, 'jazzper.verify_ms': stats.verifyMs, 'jazzper.total_ms': stats.totalMs,
             'gen_ai.output.messages': content ? JSON.stringify([{ role: 'assistant', parts: [{ type: 'text', content: JSON.stringify(plan).slice(0, 6000) }] }]) : undefined });
         return { plan, source: fellBack ? 'jazzper' : 'agent', fellBack, failure, backend: backend.name, model: backend.model, stats };
     }
 }
 
-module.exports = { runCoachAgent, AGENT_SYSTEM, AGENT_NAME, VERIFIER_QUESTIONS, verifierAnswers, toParts };
+module.exports = { runCoachAgent, runRules, planCompleteness, ABLATIONS, MIN_GATHER_TOOLS, AGENT_SYSTEM, AGENT_NAME, VERIFIER_QUESTIONS, verifierAnswers, toParts };

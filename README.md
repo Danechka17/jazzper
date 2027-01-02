@@ -247,6 +247,12 @@ into numbers-only cases, `node tools/coach-run.cjs cases.json --repeat 2 --out r
 `--profile v1` to `v4` are the earlier versions, kept for comparison), `node tools/coach-report.cjs runs.jsonl` sums
 them up, and `node tools/coach-recheck.cjs cases.json runs.jsonl` checks the plans of an earlier run again with the
 current verifier.
+Options for the evaluation study (all off by default; a plain run is the frozen v5): `--ablate semantic,linknote,partial,trim`
+runs v5 without one part (the meaning checks, the body-link note, partial repair, trimming); `--gather fixed` calls all
+seven tools from code instead of letting the model choose; `--rules` writes Jazzper's rule-based plan for each case with
+source `rules` and no model. Every run record also holds the plan's size (`completeness`: sentences, patterns, sessions,
+exercises), and the same numbers and the options go to the Sentry agent span (`jazzper.plan.*`, `jazzper.agent.ablate`,
+`jazzper.agent.gather`).
 
 ### Developer modes
 

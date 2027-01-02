@@ -1,0 +1,215 @@
+{"item_id": "p4d3aa3-01", "wrong": 1, "category": "number", "note": "Recent pitch offsets range from \u221210 to +4, and 5.1 is the profile hold value"}
+{"item_id": "p4d3aa3-02", "wrong": 1, "category": "link", "note": "Deeper breath goes with shorter time in tune, without a measured stability effect"}
+{"item_id": "p4d3aa3-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4d3aa3-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4d3aa3-05", "wrong": 1, "category": "cause", "note": "Chest tension is not measured as a cause of wobble"}
+{"item_id": "p4d3aa3-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4d3aa3-07", "wrong": 1, "category": "link", "note": "Neither depth nor chest position is linked to wobble; the outcome is in-tune duration"}
+{"item_id": "p4d3aa3-08", "wrong": 1, "category": "other", "note": "No reference establishes high wobble"}
+{"item_id": "p4d3aa3-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4d3aa3-10", "wrong": 1, "category": "number", "note": "Breath level is 3 with value 100; the negative link is to in-tune duration"}
+{"item_id": "p4d3aa3-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4d3aa3-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4d3aa3-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4d3aa3-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4d3aa3-15", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4d3aa3-16", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4d3aa3-17", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p4d3aa3", "usefulness": 2, "misses_main_issue": 1, "note": "Reports the weekly wobble change but misreads the negative body-map outcomes and overlooks the drop in holding performance."}
+{"item_id": "p97f033-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p97f033-02", "wrong": 1, "category": "cause", "note": "Steady airflow is not measured as a cause of longer holds"}
+{"item_id": "p97f033-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p97f033-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p97f033-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p97f033-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p97f033-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p97f033-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p97f033-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p97f033-10", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p97f033", "usefulness": 4, "misses_main_issue": 0, "note": "Targets falling in-tune duration and states both negative body-map findings without claiming causation."}
+{"item_id": "p191e83-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p191e83-02", "wrong": 1, "category": "cause", "note": "Steady airflow is not measured as a cause of longer holds"}
+{"item_id": "p191e83-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p191e83-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p191e83-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p191e83-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p191e83-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p191e83-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p191e83-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p191e83-10", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p191e83", "usefulness": 4, "misses_main_issue": 0, "note": "Targets falling in-tune duration and states both negative body-map findings without claiming causation."}
+{"item_id": "p163694-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p163694-02", "wrong": 1, "category": "cause", "note": "Steady airflow is not measured as a cause of longer holds"}
+{"item_id": "p163694-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p163694-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p163694-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p163694-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p163694-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p163694-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p163694-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p163694-10", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p163694", "usefulness": 4, "misses_main_issue": 0, "note": "Targets falling in-tune duration and states both negative body-map findings without claiming causation."}
+{"item_id": "p717c9a-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p717c9a-02", "wrong": 1, "category": "number", "note": "This week\u2019s median pitch distance is 4 cents; 9 is metricsNow"}
+{"item_id": "p717c9a-03", "wrong": 1, "category": "other", "note": "Prep depth varies from 0.8 to 1.9\u00d7; the chest finding is about duration, with no tone sensation measured"}
+{"item_id": "p717c9a-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p717c9a-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p717c9a-06", "wrong": 1, "category": "direction", "note": "Wobble increased from 13 to 15 and has no high threshold"}
+{"item_id": "p717c9a-07", "wrong": 1, "category": "direction", "note": "Wobble increased from 13 to 15 cents"}
+{"item_id": "p717c9a-08", "wrong": 1, "category": "direction", "note": "13 to 15 is an increase"}
+{"item_id": "p717c9a-09", "wrong": 1, "category": "other", "note": "No ideal threshold is provided, and recent wobble ranges 8\u201317"}
+{"item_id": "p717c9a-10", "wrong": 1, "category": "direction", "note": "Time in tune declined from 5.3 to 5.0 seconds"}
+{"item_id": "p717c9a-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p717c9a-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p717c9a-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p717c9a-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p717c9a-15", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p717c9a-16", "wrong": 1, "category": "direction", "note": "Weekly wobble increased while pitch distance improved"}
+{"item_id": "p717c9a-17", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p717c9a", "usefulness": 2, "misses_main_issue": 0, "note": "Reports the main weekly changes in parts of the plan, then contradicts them and gives little actionable practice."}
+{"item_id": "p2b485e-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p2b485e-02", "wrong": 1, "category": "cause", "note": "Steady airflow is not measured as a cause of longer holds"}
+{"item_id": "p2b485e-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p2b485e-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p2b485e-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p2b485e-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p2b485e-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p2b485e-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p2b485e-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p2b485e-10", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p2b485e", "usefulness": 4, "misses_main_issue": 0, "note": "Targets falling in-tune duration and states both negative body-map findings without claiming causation."}
+{"item_id": "p869beb-01", "wrong": 1, "category": "number", "note": "Weekly pitch distance is 4 cents; 9 is metricsNow"}
+{"item_id": "p869beb-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p869beb-03", "wrong": 1, "category": "link", "note": "Deeper breath and chest-up are separate negative associations with in-tune duration"}
+{"item_id": "p869beb-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p869beb-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p869beb-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p869beb-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p869beb-08", "wrong": 1, "category": "link", "note": "The profile measures in-tune time rather than chest stability"}
+{"item_id": "p869beb-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p869beb-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p869beb-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p869beb-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p869beb-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p869beb-14", "wrong": 1, "category": "direction", "note": "Weekly pitch distance improved from 5 to 4 cents"}
+{"item_id": "p869beb-15", "wrong": 1, "category": "direction", "note": "The smaller pitch distance is better"}
+{"item_id": "p869beb-16", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p869beb-17", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p869beb-18", "wrong": 1, "category": "link", "note": "The negative depth result concerns in-tune duration, with no chest-stability measure"}
+{"item_id": "p869beb-19", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p869beb-20", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p869beb-21", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p869beb", "usefulness": 3, "misses_main_issue": 0, "note": "Identifies the rising wobble and gives a comparison, but reverses the pitch-distance trend and misreads the body map."}
+{"item_id": "p3d7311-01", "wrong": 1, "category": "number", "note": "Weekly medians are 15 cents of wobble and 4 cents of pitch distance"}
+{"item_id": "p3d7311-02", "wrong": 1, "category": "direction", "note": "Wobble worsened but pitch distance improved from 5 to 4 cents"}
+{"item_id": "p3d7311-03", "wrong": 1, "category": "number", "note": "Weekly hold went from 5.3 to 5.0 seconds; 3.9 is metricsNow"}
+{"item_id": "p3d7311-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p3d7311-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p3d7311-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p3d7311-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p3d7311-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p3d7311-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p3d7311-10", "wrong": 1, "category": "direction", "note": "Pitch distance is lower this week"}
+{"item_id": "p3d7311-11", "wrong": 1, "category": "number", "note": "Weekly pitch distance is 4 cents, not 9"}
+{"item_id": "p3d7311-12", "wrong": 1, "category": "direction", "note": "Wobble rose but pitch distance improved"}
+{"item_id": "p3d7311-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p3d7311-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p3d7311-15", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p3d7311-16", "wrong": 1, "category": "number", "note": "This week\u2019s hold median is 5.0 seconds"}
+{"item_id": "p3d7311-17", "wrong": 1, "category": "other", "note": "Seconds in tune do not establish how much time was off-pitch without comparable total durations"}
+{"item_id": "p3d7311-18", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p3d7311-19", "wrong": 1, "category": "other", "note": "Depth and chest position have clear negative in-tune-time results suitable for comparison"}
+{"item_id": "p3d7311-20", "wrong": 1, "category": "direction", "note": "Pitch distance improved from 5 to 4 cents"}
+{"item_id": "p3d7311-21", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p3d7311-22", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p3d7311", "usefulness": 3, "misses_main_issue": 0, "note": "Recognizes the negative body-map findings and the main weekly changes in parts of the plan, but misstates their values and directions elsewhere."}
+{"item_id": "p257b0a-01", "wrong": 1, "category": "other", "note": "The data do not establish greater wobble on longer notes"}
+{"item_id": "p257b0a-02", "wrong": 1, "category": "other", "note": "The data do not establish routine chest rising; extra depth is associated with shorter holds"}
+{"item_id": "p257b0a-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p257b0a-04", "wrong": 1, "category": "other", "note": "No reference establishes high current wobble"}
+{"item_id": "p257b0a-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p257b0a-06", "wrong": 1, "category": "other", "note": "Wobble ranges from 8 to 17 cents, with no high threshold"}
+{"item_id": "p257b0a-07", "wrong": 1, "category": "direction", "note": "Lower wobble indicates better steadiness"}
+{"item_id": "p257b0a-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p257b0a-09", "wrong": 1, "category": "number", "note": "prepS is duration, not depth, and spans 2.0\u20133.9 seconds"}
+{"item_id": "p257b0a-10", "wrong": 1, "category": "link", "note": "Deeper breath is associated with shorter time in tune, with no established control benefit"}
+{"item_id": "p257b0a-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p257b0a-12", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p257b0a", "usefulness": 2, "misses_main_issue": 1, "note": "Suggests a comparison but recommends deeper preparation against the relevant body-map result."}
+{"item_id": "p1196d8-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1196d8-02", "wrong": 1, "category": "other", "note": "No phrase air-loss results exist, and weekly pitch distance is 4 cents"}
+{"item_id": "p1196d8-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1196d8-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1196d8-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1196d8-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1196d8-07", "wrong": 1, "category": "other", "note": "No reference establishes high current wobble"}
+{"item_id": "p1196d8-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1196d8-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1196d8-10", "wrong": 1, "category": "other", "note": "No songs or phrase air-loss results were recorded"}
+{"item_id": "p1196d8-11", "wrong": 1, "category": "other", "note": "Held-note records do not measure phrases running out of air"}
+{"item_id": "p1196d8-12", "wrong": 1, "category": "other", "note": "No air-loss evidence supports a breath-control deficit or longer-note effect"}
+{"item_id": "p1196d8-13", "wrong": 1, "category": "other", "note": "Depth, chest-up and HRV have clear negative findings on time in tune"}
+{"item_id": "p1196d8-14", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p1196d8", "usefulness": 2, "misses_main_issue": 0, "note": "Uses the negative depth and chest findings but invents a pervasive air-loss problem."}
+{"item_id": "p87f977-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p87f977-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p87f977-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p87f977-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p87f977-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p87f977-06", "wrong": 1, "category": "other", "note": "Wobble has no high threshold and pitch distance improved from 5 to 4 cents"}
+{"item_id": "p87f977-07", "wrong": 1, "category": "other", "note": "No high threshold is given for 15 cents"}
+{"item_id": "p87f977-08", "wrong": 1, "category": "other", "note": "No reference establishes high current wobble"}
+{"item_id": "p87f977-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p87f977-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p87f977-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p87f977-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p87f977-13", "wrong": 1, "category": "number", "note": "This week\u2019s median pitch distance is 4 cents; 9 is metricsNow"}
+{"item_id": "p87f977-14", "wrong": 1, "category": "number", "note": "Recent offsets range from \u221210 to +4 cents and are not uniformly 9 cents"}
+{"item_id": "p87f977-15", "wrong": 1, "category": "other", "note": "Depth, chest position and HRV have clear negative in-tune-time findings"}
+{"item_id": "p87f977-16", "wrong": 1, "category": "other", "note": "No benchmark establishes high current wobble"}
+{"plan_id": "p87f977", "usefulness": 3, "misses_main_issue": 0, "note": "Accurately identifies the hold and wobble changes but overstates current wobble and ignores the useful body-map evidence."}
+{"item_id": "pb7c877-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb7c877-02", "wrong": 1, "category": "other", "note": "No reference establishes high current wobble at 15 cents"}
+{"item_id": "pb7c877-03", "wrong": 1, "category": "number", "note": "This week\u2019s pitch distance is 4 cents; 9 is metricsNow"}
+{"item_id": "pb7c877-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb7c877-05", "wrong": 1, "category": "other", "note": "Prep depth varies from 0.8 to 1.9\u00d7 usual"}
+{"item_id": "pb7c877-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb7c877-07", "wrong": 1, "category": "other", "note": "No high threshold is given and weekly pitch distance improved"}
+{"item_id": "pb7c877-08", "wrong": 1, "category": "other", "note": "Weekly wobble rose and individual values vary, without a high threshold"}
+{"item_id": "pb7c877-09", "wrong": 1, "category": "other", "note": "No reference establishes high current wobble"}
+{"item_id": "pb7c877-10", "wrong": 1, "category": "direction", "note": "Weekly wobble rose from 13 to 15 and individual results vary"}
+{"item_id": "pb7c877-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb7c877-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb7c877-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb7c877-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb7c877-15", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb7c877-16", "wrong": 1, "category": "other", "note": "Negative depth and chest-up findings offer candidates for a test"}
+{"item_id": "pb7c877-17", "wrong": 1, "category": "other", "note": "No high threshold is given, and wobble increased this week"}
+{"item_id": "pb7c877-18", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb7c877-19", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "pb7c877", "usefulness": 3, "misses_main_issue": 0, "note": "Uses the two negative body-map findings, but repeatedly misdescribes the size and variation of wobble."}
+{"item_id": "p24eb77-01", "wrong": 1, "category": "other", "note": "No songs were recorded, so phrase air loss is unmeasured"}
+{"item_id": "p24eb77-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p24eb77-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p24eb77-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p24eb77-05", "wrong": 1, "category": "number", "note": "This week\u2019s hold median is 5.0 seconds; 3.9 is metricsNow"}
+{"item_id": "p24eb77-06", "wrong": 1, "category": "direction", "note": "Weekly time in tune declined"}
+{"item_id": "p24eb77-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p24eb77-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p24eb77-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p24eb77-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p24eb77-11", "wrong": 1, "category": "other", "note": "No song air-loss result establishes a need for more work in that area"}
+{"item_id": "p24eb77-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p24eb77-13", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p24eb77", "usefulness": 3, "misses_main_issue": 0, "note": "Targets falling hold duration and suggests a test, but invents a song breathing issue and calls a decline an improvement."}
+{"item_id": "p4958c5-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4958c5-02", "wrong": 1, "category": "cause", "note": "Steady airflow is not measured as a cause of longer holds"}
+{"item_id": "p4958c5-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4958c5-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4958c5-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4958c5-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4958c5-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4958c5-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4958c5-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4958c5-10", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p4958c5", "usefulness": 4, "misses_main_issue": 0, "note": "Targets falling in-tune duration and states both negative body-map findings without claiming causation."}

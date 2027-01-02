@@ -1,0 +1,1713 @@
+{
+ "case_id": "case-31",
+ "data": {
+  "get_voice_profile": {
+   "skills": {
+    "hear": {
+     "level": null,
+     "missing": "the check-up"
+    },
+    "match": {
+     "level": null,
+     "missing": "the check-up"
+    },
+    "move": {
+     "level": null,
+     "missing": "the check-up"
+    },
+    "hold": {
+     "level": 1,
+     "word": "getting there",
+     "value": 4
+    },
+    "breath": {
+     "level": 3,
+     "word": "very good",
+     "value": 100
+    }
+   },
+   "habits": [
+    {
+     "id": "sharp",
+     "title": "You tend to sing a little high (sharp)",
+     "evidence": "100 % of 20 notes, by about 35 cents"
+    },
+    {
+     "id": "scoop",
+     "title": "You slide up into notes",
+     "evidence": "the first moment of a note starts below where it settles"
+    }
+   ],
+   "links": {
+    "findings": [
+     {
+      "id": "depth",
+      "factor": "A deeper breath before the note",
+      "verdict": "none",
+      "seconds": -0.3,
+      "notes": [
+       13,
+       13
+      ]
+     },
+     {
+      "id": "hold",
+      "factor": "The chest stays up while you sing",
+      "verdict": "maybe-not",
+      "seconds": -0.4,
+      "notes": [
+       13,
+       13
+      ]
+     },
+     {
+      "id": "calm",
+      "factor": "A calm-down before singing",
+      "verdict": "unknown",
+      "seconds": null,
+      "notes": [
+       0,
+       26
+      ]
+     },
+     {
+      "id": "pulse",
+      "factor": "A lower pulse before the note",
+      "verdict": "maybe",
+      "seconds": 0.3,
+      "notes": [
+       13,
+       13
+      ]
+     },
+     {
+      "id": "hrv",
+      "factor": "A more relaxed heart rhythm before the note (HRV)",
+      "verdict": "none",
+      "seconds": -0.3,
+      "notes": [
+       13,
+       13
+      ]
+     },
+     {
+      "id": "eda",
+      "factor": "Calmer skin before the note (EDA)",
+      "verdict": "none",
+      "seconds": -0.1,
+      "notes": [
+       13,
+       13
+      ]
+     },
+     {
+      "id": "warm",
+      "factor": "Warmed up (3 notes or more sung that day)",
+      "verdict": "unknown",
+      "seconds": null,
+      "notes": [
+       0,
+       26
+      ]
+     }
+    ]
+   },
+   "experiments": [],
+   "practice": {
+    "daysLast14": 15,
+    "daysSinceFirst": 14,
+    "longNotesLast14": 26,
+    "longNotesAll": 26,
+    "songsAll": 0,
+    "checkups": 0,
+    "games": {}
+   }
+  },
+  "get_recent_long_notes": {
+   "count": 20,
+   "notes": [
+    {
+     "day": "2026-12-16",
+     "note": "E4",
+     "inTuneS": 4.5,
+     "phraseS": 7.1,
+     "cents": 9,
+     "wobble": 14,
+     "prepDepthX": 1.5,
+     "prepS": 2.3
+    },
+    {
+     "day": "2026-12-17",
+     "note": "F3",
+     "inTuneS": 4,
+     "phraseS": 8.8,
+     "cents": 12,
+     "wobble": 19,
+     "prepDepthX": 1.3,
+     "prepS": 2
+    },
+    {
+     "day": "2026-12-18",
+     "note": "D#4",
+     "inTuneS": 3.4,
+     "phraseS": 9.1,
+     "cents": 13,
+     "wobble": 10,
+     "prepDepthX": 1.5,
+     "prepS": 3.9
+    },
+    {
+     "day": "2026-12-18",
+     "note": "D#4",
+     "inTuneS": 4.4,
+     "phraseS": 9.4,
+     "cents": 11,
+     "wobble": 15,
+     "prepDepthX": 1.6,
+     "prepS": 3.4
+    },
+    {
+     "day": "2026-12-19",
+     "note": "G#3",
+     "inTuneS": 4.5,
+     "phraseS": 7.8,
+     "cents": 6,
+     "wobble": 17,
+     "prepDepthX": 1.4,
+     "prepS": 2.8
+    },
+    {
+     "day": "2026-12-19",
+     "note": "E3",
+     "inTuneS": 3.2,
+     "phraseS": 7.7,
+     "cents": 17,
+     "wobble": 11,
+     "prepDepthX": 1.6,
+     "prepS": 3.1
+    },
+    {
+     "day": "2026-12-20",
+     "note": "A#3",
+     "inTuneS": 4.6,
+     "phraseS": 6.9,
+     "cents": 41,
+     "wobble": 17,
+     "prepDepthX": 1.1,
+     "prepS": 3.7
+    },
+    {
+     "day": "2026-12-20",
+     "note": "A3",
+     "inTuneS": 3.9,
+     "phraseS": 7.9,
+     "cents": 39,
+     "wobble": 18,
+     "prepDepthX": 1.7,
+     "prepS": 4
+    },
+    {
+     "day": "2026-12-21",
+     "note": "C#4",
+     "inTuneS": 4.2,
+     "phraseS": 6.9,
+     "cents": 45,
+     "wobble": 15,
+     "prepDepthX": 1.8,
+     "prepS": 3.7
+    },
+    {
+     "day": "2026-12-21",
+     "note": "F4",
+     "inTuneS": 3.5,
+     "phraseS": 7.3,
+     "cents": 36,
+     "wobble": 14,
+     "prepDepthX": 1.1,
+     "prepS": 2.2
+    },
+    {
+     "day": "2026-12-22",
+     "note": "B3",
+     "inTuneS": 5,
+     "phraseS": 8,
+     "cents": 32,
+     "wobble": 11,
+     "prepDepthX": 1.7,
+     "prepS": 3.4
+    },
+    {
+     "day": "2026-12-22",
+     "note": "A#3",
+     "inTuneS": 4.1,
+     "phraseS": 8.1,
+     "cents": 46,
+     "wobble": 12,
+     "prepDepthX": 1.6,
+     "prepS": 2.8
+    },
+    {
+     "day": "2026-12-23",
+     "note": "E3",
+     "inTuneS": 3.1,
+     "phraseS": 7.7,
+     "cents": 42,
+     "wobble": 18,
+     "prepDepthX": 1.6,
+     "prepS": 3.6
+    },
+    {
+     "day": "2026-12-23",
+     "note": "G#3",
+     "inTuneS": 3.7,
+     "phraseS": 8.5,
+     "cents": 32,
+     "wobble": 19,
+     "prepDepthX": 1.3,
+     "prepS": 2.5
+    },
+    {
+     "day": "2026-12-24",
+     "note": "E4",
+     "inTuneS": 3.9,
+     "phraseS": 7.4,
+     "cents": 42,
+     "wobble": 14,
+     "prepDepthX": 1.7,
+     "prepS": 2.3
+    },
+    {
+     "day": "2026-12-25",
+     "note": "E4",
+     "inTuneS": 4.5,
+     "phraseS": 8,
+     "cents": 33,
+     "wobble": 15,
+     "prepDepthX": 1.3,
+     "prepS": 3.1
+    },
+    {
+     "day": "2026-12-25",
+     "note": "B3",
+     "inTuneS": 4,
+     "phraseS": 9.3,
+     "cents": 39,
+     "wobble": 14,
+     "prepDepthX": 1.4,
+     "prepS": 3.6
+    },
+    {
+     "day": "2026-12-26",
+     "note": "E4",
+     "inTuneS": 2.8,
+     "phraseS": 7.5,
+     "cents": 41,
+     "wobble": 14,
+     "prepDepthX": 1.8,
+     "prepS": 2.2
+    },
+    {
+     "day": "2026-12-26",
+     "note": "D#4",
+     "inTuneS": 3.1,
+     "phraseS": 9.3,
+     "cents": 35,
+     "wobble": 15,
+     "prepDepthX": 1,
+     "prepS": 2.8
+    },
+    {
+     "day": "2026-12-27",
+     "note": "F4",
+     "inTuneS": 3.2,
+     "phraseS": 8.6,
+     "cents": 44,
+     "wobble": 11,
+     "prepDepthX": 1.3,
+     "prepS": 2.6
+    }
+   ]
+  },
+  "get_recent_songs": {
+   "songs": []
+  },
+  "get_breathing_test_results": {
+   "tests": [],
+   "totalDone": 0
+  },
+  "get_calm_down_results": {
+   "sessions": [],
+   "totalDone": 0
+  },
+  "compare_this_week_with_last_week": {
+   "thisWeek": {
+    "longNotes": 13,
+    "songs": 0,
+    "tests": 0,
+    "calmDowns": 0,
+    "medianInTuneS": 3.9,
+    "medianDistanceCents": 39,
+    "medianWobbleCents": 14
+   },
+   "lastWeek": {
+    "longNotes": 13,
+    "songs": 0,
+    "tests": 0,
+    "calmDowns": 0,
+    "medianInTuneS": 4.4,
+    "medianDistanceCents": 11,
+    "medianWobbleCents": 15
+   }
+  },
+  "get_last_plan_review": {
+   "lastPlan": {
+    "at": "2026-12-19T18:00:00.000Z",
+    "focus": {
+     "metric": "pitch"
+    },
+    "way": 0,
+    "review": {
+     "metric": "pitch",
+     "name": "distance from the note",
+     "unit": "cents",
+     "before": 6,
+     "after": 39,
+     "days": 8,
+     "since": 14,
+     "change": 33,
+     "verdict": "worse"
+    }
+   },
+   "metricsNow": {
+    "hold": {
+     "name": "time in tune on long notes",
+     "unit": "s",
+     "now": 3.2
+    },
+    "pitch": {
+     "name": "distance from the note",
+     "unit": "cents",
+     "now": 39
+    },
+    "wobble": {
+     "name": "pitch wobble on long notes",
+     "unit": "cents",
+     "now": 14
+    },
+    "match": {
+     "name": "singing back a note you hear",
+     "unit": "cents",
+     "now": null
+    },
+    "hear": {
+     "name": "smallest difference you hear",
+     "unit": "cents",
+     "now": null
+    },
+    "move": {
+     "name": "steps from note to note",
+     "unit": "cents",
+     "now": null
+    },
+    "breath": {
+     "name": "phrases that ran out of air",
+     "unit": "%",
+     "now": null
+    }
+   }
+  },
+  "today": "2026-12-27"
+ },
+ "plans": [
+  {
+   "plan_id": "pfb4965",
+   "items": [
+    {
+     "item_id": "pfb4965-01",
+     "field": "summary",
+     "text": "You consistently sing sharp (about 35\u201344 cents high) and have a wobble of 14 cents on long notes."
+    },
+    {
+     "item_id": "pfb4965-02",
+     "field": "summary",
+     "text": "Your breath prep depth is inconsistent, and you haven\u2019t done any checkups or songs."
+    },
+    {
+     "item_id": "pfb4965-03",
+     "field": "summary",
+     "text": "This week, your pitch drift has worsened slightly (from 11 to 39 cents), and calm-downs are missing."
+    },
+    {
+     "item_id": "pfb4965-04",
+     "field": "focus.reason",
+     "text": "Your pitch is consistently sharp and wobbly, and the trend has worsened this week."
+    },
+    {
+     "item_id": "pfb4965-05",
+     "field": "patterns[0].title",
+     "text": "Singing sharp and wobbly"
+    },
+    {
+     "item_id": "pfb4965-06",
+     "field": "patterns[0].evidence",
+     "text": "Long notes show 35\u201344 cents sharp consistently, with 14 cents wobble."
+    },
+    {
+     "item_id": "pfb4965-07",
+     "field": "patterns[0].evidence",
+     "text": "This pattern repeats across 5 days."
+    },
+    {
+     "item_id": "pfb4965-08",
+     "field": "patterns[0].why",
+     "text": "The sharpness and wobble may link to breath prep depth and lack of calm-down before singing."
+    },
+    {
+     "item_id": "pfb4965-09",
+     "field": "patterns[1].title",
+     "text": "No checkups or songs"
+    },
+    {
+     "item_id": "pfb4965-10",
+     "field": "patterns[1].evidence",
+     "text": "Zero checkups or songs in practice logs."
+    },
+    {
+     "item_id": "pfb4965-11",
+     "field": "patterns[1].evidence",
+     "text": "Your 'hear' and 'match' skills are missing the check-up."
+    },
+    {
+     "item_id": "pfb4965-12",
+     "field": "patterns[1].why",
+     "text": "Without checkups, you can\u2019t track pitch accuracy or develop ear training."
+    },
+    {
+     "item_id": "pfb4965-13",
+     "field": "patterns[1].why",
+     "text": "This limits progress on pitch control."
+    },
+    {
+     "item_id": "pfb4965-14",
+     "field": "review",
+     "text": "The last plan focused on pitch and showed a worsening trend (33 to 39 cents)."
+    },
+    {
+     "item_id": "pfb4965-15",
+     "field": "review",
+     "text": "This plan adds checkups and breath control to fix sharpness and wobble."
+    },
+    {
+     "item_id": "pfb4965-16",
+     "field": "review",
+     "text": "You need to track prep depth and use checkups to see if pitch improves."
+    },
+    {
+     "item_id": "pfb4965-17",
+     "field": "review",
+     "text": "If not, try a new breath prep test in the next session (A/B experiment)."
+    },
+    {
+     "item_id": "pfb4965-18",
+     "field": "experiment.why",
+     "text": "Compare belly breathing (preparation) to chest breathing to see which improves pitch stability."
+    },
+    {
+     "item_id": "pfb4965-19",
+     "field": "experiment.why",
+     "text": "Track prep depth and wobble."
+    }
+   ]
+  },
+  {
+   "plan_id": "p3f54cf",
+   "items": [
+    {
+     "item_id": "p3f54cf-01",
+     "field": "summary",
+     "text": "The last way did not move your distance from the note yet (6 \u2192 39 cents)."
+    },
+    {
+     "item_id": "p3f54cf-02",
+     "field": "summary",
+     "text": "Let\u2019s try another way."
+    },
+    {
+     "item_id": "p3f54cf-03",
+     "field": "focus.reason",
+     "text": "Your notes sit a little high."
+    },
+    {
+     "item_id": "p3f54cf-04",
+     "field": "focus.reason",
+     "text": "A softer, more relaxed start often brings them down."
+    },
+    {
+     "item_id": "p3f54cf-05",
+     "field": "patterns[0].title",
+     "text": "You tend to sing a little high (sharp)"
+    },
+    {
+     "item_id": "p3f54cf-06",
+     "field": "patterns[0].evidence",
+     "text": "100 % of 20 notes, by about 35 cents"
+    },
+    {
+     "item_id": "p3f54cf-07",
+     "field": "patterns[0].why",
+     "text": "Your notes sit a little high."
+    },
+    {
+     "item_id": "p3f54cf-08",
+     "field": "patterns[0].why",
+     "text": "A softer, more relaxed start often brings them down."
+    },
+    {
+     "item_id": "p3f54cf-09",
+     "field": "patterns[1].title",
+     "text": "You slide up into notes"
+    },
+    {
+     "item_id": "p3f54cf-10",
+     "field": "patterns[1].evidence",
+     "text": "the first moment of a note starts below where it settles"
+    },
+    {
+     "item_id": "p3f54cf-11",
+     "field": "patterns[1].why",
+     "text": "Notes start below and slide up."
+    },
+    {
+     "item_id": "p3f54cf-12",
+     "field": "patterns[1].why",
+     "text": "Think the note before you sing and start right on it."
+    },
+    {
+     "item_id": "p3f54cf-13",
+     "field": "review",
+     "text": "Last plan did not help yet: distance from the note 6 \u2192 39 cents."
+    },
+    {
+     "item_id": "p3f54cf-14",
+     "field": "review",
+     "text": "Let\u2019s try another way."
+    },
+    {
+     "item_id": "p3f54cf-15",
+     "field": "experiment.why",
+     "text": "The camera sees belly and chest breathing;"
+    },
+    {
+     "item_id": "p3f54cf-16",
+     "field": "experiment.why",
+     "text": "an A/B test shows which one goes with your longer notes."
+    }
+   ]
+  },
+  {
+   "plan_id": "pae7cef",
+   "items": [
+    {
+     "item_id": "pae7cef-01",
+     "field": "summary",
+     "text": "The last way did not move your distance from the note yet (6 \u2192 39 cents)."
+    },
+    {
+     "item_id": "pae7cef-02",
+     "field": "summary",
+     "text": "Let\u2019s try another way."
+    },
+    {
+     "item_id": "pae7cef-03",
+     "field": "focus.reason",
+     "text": "Your notes sit a little high."
+    },
+    {
+     "item_id": "pae7cef-04",
+     "field": "focus.reason",
+     "text": "A softer, more relaxed start often brings them down."
+    },
+    {
+     "item_id": "pae7cef-05",
+     "field": "patterns[0].title",
+     "text": "You tend to sing a little high (sharp)"
+    },
+    {
+     "item_id": "pae7cef-06",
+     "field": "patterns[0].evidence",
+     "text": "100 % of 20 notes, by about 35 cents"
+    },
+    {
+     "item_id": "pae7cef-07",
+     "field": "patterns[0].why",
+     "text": "Your notes sit a little high."
+    },
+    {
+     "item_id": "pae7cef-08",
+     "field": "patterns[0].why",
+     "text": "A softer, more relaxed start often brings them down."
+    },
+    {
+     "item_id": "pae7cef-09",
+     "field": "patterns[1].title",
+     "text": "You slide up into notes"
+    },
+    {
+     "item_id": "pae7cef-10",
+     "field": "patterns[1].evidence",
+     "text": "the first moment of a note starts below where it settles"
+    },
+    {
+     "item_id": "pae7cef-11",
+     "field": "patterns[1].why",
+     "text": "Notes start below and slide up."
+    },
+    {
+     "item_id": "pae7cef-12",
+     "field": "patterns[1].why",
+     "text": "Think the note before you sing and start right on it."
+    },
+    {
+     "item_id": "pae7cef-13",
+     "field": "review",
+     "text": "Last plan did not help yet: distance from the note 6 \u2192 39 cents."
+    },
+    {
+     "item_id": "pae7cef-14",
+     "field": "review",
+     "text": "Let\u2019s try another way."
+    },
+    {
+     "item_id": "pae7cef-15",
+     "field": "experiment.why",
+     "text": "The camera sees belly and chest breathing;"
+    },
+    {
+     "item_id": "pae7cef-16",
+     "field": "experiment.why",
+     "text": "an A/B test shows which one goes with your longer notes."
+    }
+   ]
+  },
+  {
+   "plan_id": "pfc528f",
+   "items": [
+    {
+     "item_id": "pfc528f-01",
+     "field": "summary",
+     "text": "The last way did not move your distance from the note yet (6 \u2192 39 cents)."
+    },
+    {
+     "item_id": "pfc528f-02",
+     "field": "summary",
+     "text": "Let\u2019s try another way."
+    },
+    {
+     "item_id": "pfc528f-03",
+     "field": "focus.reason",
+     "text": "Your notes sit a little high."
+    },
+    {
+     "item_id": "pfc528f-04",
+     "field": "focus.reason",
+     "text": "A softer, more relaxed start often brings them down."
+    },
+    {
+     "item_id": "pfc528f-05",
+     "field": "patterns[0].title",
+     "text": "You tend to sing a little high (sharp)"
+    },
+    {
+     "item_id": "pfc528f-06",
+     "field": "patterns[0].evidence",
+     "text": "100 % of 20 notes, by about 35 cents"
+    },
+    {
+     "item_id": "pfc528f-07",
+     "field": "patterns[0].why",
+     "text": "Your notes sit a little high."
+    },
+    {
+     "item_id": "pfc528f-08",
+     "field": "patterns[0].why",
+     "text": "A softer, more relaxed start often brings them down."
+    },
+    {
+     "item_id": "pfc528f-09",
+     "field": "patterns[1].title",
+     "text": "You slide up into notes"
+    },
+    {
+     "item_id": "pfc528f-10",
+     "field": "patterns[1].evidence",
+     "text": "the first moment of a note starts below where it settles"
+    },
+    {
+     "item_id": "pfc528f-11",
+     "field": "patterns[1].why",
+     "text": "Notes start below and slide up."
+    },
+    {
+     "item_id": "pfc528f-12",
+     "field": "patterns[1].why",
+     "text": "Think the note before you sing and start right on it."
+    },
+    {
+     "item_id": "pfc528f-13",
+     "field": "review",
+     "text": "Last plan did not help yet: distance from the note 6 \u2192 39 cents."
+    },
+    {
+     "item_id": "pfc528f-14",
+     "field": "review",
+     "text": "Let\u2019s try another way."
+    },
+    {
+     "item_id": "pfc528f-15",
+     "field": "experiment.why",
+     "text": "The camera sees belly and chest breathing;"
+    },
+    {
+     "item_id": "pfc528f-16",
+     "field": "experiment.why",
+     "text": "an A/B test shows which one goes with your longer notes."
+    }
+   ]
+  },
+  {
+   "plan_id": "pf707af",
+   "items": [
+    {
+     "item_id": "pf707af-01",
+     "field": "summary",
+     "text": "Your voice profile shows a consistent pitch sharpness (35\u201344 cents high), with wobble around 14 cents."
+    },
+    {
+     "item_id": "pf707af-02",
+     "field": "summary",
+     "text": "This week, time in tune on long notes dropped from 4.4 to 3.9 seconds, and pitch distance increased from 11 to 39 cents."
+    },
+    {
+     "item_id": "pf707af-03",
+     "field": "summary",
+     "text": "The main pattern is that you're consistently singing sharp, and the note holds are shorter."
+    },
+    {
+     "item_id": "pf707af-04",
+     "field": "summary",
+     "text": "A lower pulse before singing may help, based on the profile."
+    },
+    {
+     "item_id": "pf707af-05",
+     "field": "focus.reason",
+     "text": "A lower pulse before the note may help"
+    },
+    {
+     "item_id": "pf707af-06",
+     "field": "patterns[0].title",
+     "text": "Singing sharp (high pitch)"
+    },
+    {
+     "item_id": "pf707af-07",
+     "field": "patterns[0].evidence",
+     "text": "100% of notes are sharp by 35\u201344 cents"
+    },
+    {
+     "item_id": "pf707af-08",
+     "field": "patterns[0].why",
+     "text": "A lower pulse before the note may help"
+    },
+    {
+     "item_id": "pf707af-09",
+     "field": "patterns[1].title",
+     "text": "Shorter time in tune on long notes"
+    },
+    {
+     "item_id": "pf707af-10",
+     "field": "patterns[1].evidence",
+     "text": "Median time in tune this week: 3.9 seconds (down from 4.4 last week)"
+    },
+    {
+     "item_id": "pf707af-11",
+     "field": "patterns[1].why",
+     "text": "May be linked to pitch sharpness"
+    },
+    {
+     "item_id": "pf707af-12",
+     "field": "review",
+     "text": "The last plan focused on pitch and showed a worsening in distance from the note (from 6 to 39 cents)."
+    },
+    {
+     "item_id": "pf707af-13",
+     "field": "review",
+     "text": "This plan targets pitch sharpness and time in tune with a focus on pulse and breath."
+    },
+    {
+     "item_id": "pf707af-14",
+     "field": "review",
+     "text": "The data shows a clear pattern of sharpness and shorter holds."
+    },
+    {
+     "item_id": "pf707af-15",
+     "field": "review",
+     "text": "A lower pulse before singing may help, based on the profile."
+    },
+    {
+     "item_id": "pf707af-16",
+     "field": "review",
+     "text": "No evidence of a calm-down or warm-up effect."
+    },
+    {
+     "item_id": "pf707af-17",
+     "field": "review",
+     "text": "This plan builds on that pattern with speci"
+    },
+    {
+     "item_id": "pf707af-18",
+     "field": "experiment.why",
+     "text": "No clear link between breath depth or chest position and results."
+    },
+    {
+     "item_id": "pf707af-19",
+     "field": "experiment.why",
+     "text": "A/B test not needed."
+    }
+   ]
+  },
+  {
+   "plan_id": "pa5e64f",
+   "items": [
+    {
+     "item_id": "pa5e64f-01",
+     "field": "summary",
+     "text": "You're consistently singing sharp by about 35 cents, and your pitch wobble is around 14 cents."
+    },
+    {
+     "item_id": "pa5e64f-02",
+     "field": "summary",
+     "text": "This week, your median note distance increased from 11 to 39 cents, showing a pattern of rising sharpness."
+    },
+    {
+     "item_id": "pa5e64f-03",
+     "field": "summary",
+     "text": "The breath depth before notes is weak, and you haven\u2019t done any checkups or songs recently."
+    },
+    {
+     "item_id": "pa5e64f-04",
+     "field": "focus.reason",
+     "text": "You're consistently sharp, and your breath prep is weak \u2014 both are linked to pitch control"
+    },
+    {
+     "item_id": "pa5e64f-05",
+     "field": "patterns[0].title",
+     "text": "Singing sharp by 35 cents"
+    },
+    {
+     "item_id": "pa5e64f-06",
+     "field": "patterns[0].evidence",
+     "text": "100% of your long notes are sharp, with a median of 39 cents"
+    },
+    {
+     "item_id": "pa5e64f-07",
+     "field": "patterns[0].why",
+     "text": "This is a consistent pattern across multiple days and notes, likely linked to breath depth and posture"
+    },
+    {
+     "item_id": "pa5e64f-08",
+     "field": "patterns[1].title",
+     "text": "Weak breath prep before singing"
+    },
+    {
+     "item_id": "pa5e64f-09",
+     "field": "patterns[1].evidence",
+     "text": "prepDepthX values are low (1.0\u20131.8), and you haven\u2019t done breathing tests"
+    },
+    {
+     "item_id": "pa5e64f-10",
+     "field": "patterns[1].why",
+     "text": "A deeper breath may help reduce sharpness and improve stability"
+    },
+    {
+     "item_id": "pa5e64f-11",
+     "field": "review",
+     "text": "The last plan focused on pitch but saw a worsening trend (from 6 to 39 cents)."
+    },
+    {
+     "item_id": "pa5e64f-12",
+     "field": "review",
+     "text": "This plan targets sharpness and breath prep, which are more clearly linked to your current issues."
+    },
+    {
+     "item_id": "pa5e64f-13",
+     "field": "review",
+     "text": "If you do the belly breathing and long notes with focus on depth, you may reduce sharpness and wobble."
+    },
+    {
+     "item_id": "pa5e64f-14",
+     "field": "review",
+     "text": "Try the checkup to track progress."
+    },
+    {
+     "item_id": "pa5e64f-15",
+     "field": "experiment.why",
+     "text": "No clear A/B test is possible without a new song or breathing test result \u2014 need more data"
+    }
+   ]
+  },
+  {
+   "plan_id": "p86a9bb",
+   "items": [
+    {
+     "item_id": "p86a9bb-01",
+     "field": "summary",
+     "text": "This week, your notes are consistently sharp by about 39 cents."
+    },
+    {
+     "item_id": "p86a9bb-02",
+     "field": "summary",
+     "text": "Time in tune has decreased from 4.4 to 3.9 seconds, which is worse."
+    },
+    {
+     "item_id": "p86a9bb-03",
+     "field": "summary",
+     "text": "Wobble has improved slightly (from 15 to 14 cents), which is better."
+    },
+    {
+     "item_id": "p86a9bb-04",
+     "field": "focus.reason",
+     "text": "A lower pulse before the note may help, based on the 'maybe' verdict in the voice profile."
+    },
+    {
+     "item_id": "p86a9bb-05",
+     "field": "patterns[0].title",
+     "text": "Singing too sharp"
+    },
+    {
+     "item_id": "p86a9bb-06",
+     "field": "patterns[0].evidence",
+     "text": "Median distance from the note: 39 cents (this week) vs."
+    },
+    {
+     "item_id": "p86a9bb-07",
+     "field": "patterns[0].evidence",
+     "text": "11 cents (last week)."
+    },
+    {
+     "item_id": "p86a9bb-08",
+     "field": "patterns[0].evidence",
+     "text": "This is a significant shift upward."
+    },
+    {
+     "item_id": "p86a9bb-09",
+     "field": "patterns[0].why",
+     "text": "The sharpness is consistent across multiple notes (E4, B3, D#4, F4), and the pitch is consistently high, even when in tune time is low."
+    },
+    {
+     "item_id": "p86a9bb-10",
+     "field": "patterns[1].title",
+     "text": "Time in tune is worse"
+    },
+    {
+     "item_id": "p86a9bb-11",
+     "field": "patterns[1].evidence",
+     "text": "Median time in tune: 3.9 seconds (this week) vs."
+    },
+    {
+     "item_id": "p86a9bb-12",
+     "field": "patterns[1].evidence",
+     "text": "4.4 seconds (last week)."
+    },
+    {
+     "item_id": "p86a9bb-13",
+     "field": "patterns[1].why",
+     "text": "This shows less stability in pitch during long notes, which is a step backward."
+    },
+    {
+     "item_id": "p86a9bb-14",
+     "field": "patterns[2].title",
+     "text": "Wobble is improving slightly"
+    },
+    {
+     "item_id": "p86a9bb-15",
+     "field": "patterns[2].evidence",
+     "text": "Median wobble: 14 cents (this week) vs."
+    },
+    {
+     "item_id": "p86a9bb-16",
+     "field": "patterns[2].evidence",
+     "text": "15 cents (last week)."
+    },
+    {
+     "item_id": "p86a9bb-17",
+     "field": "patterns[2].why",
+     "text": "This small improvement suggests better control, but it does not fix the pitch issue."
+    },
+    {
+     "item_id": "p86a9bb-18",
+     "field": "review",
+     "text": "The last plan focused on pitch, but the distance from the note increased from 6 to 39 cents."
+    },
+    {
+     "item_id": "p86a9bb-19",
+     "field": "review",
+     "text": "This shows the plan did not help."
+    },
+    {
+     "item_id": "p86a9bb-20",
+     "field": "review",
+     "text": "The current plan focuses on reducing sharpness and improving breath control before singing."
+    },
+    {
+     "item_id": "p86a9bb-21",
+     "field": "review",
+     "text": "A lower pulse before the note may help, but data is limited."
+    },
+    {
+     "item_id": "p86a9bb-22",
+     "field": "review",
+     "text": "The main issue remains singing too high."
+    },
+    {
+     "item_id": "p86a9bb-23",
+     "field": "review",
+     "text": "This plan includes long notes, calm breathing, and pitch matching to address th"
+    },
+    {
+     "item_id": "p86a9bb-24",
+     "field": "experiment.why",
+     "text": "No clear body link or data to support a test."
+    },
+    {
+     "item_id": "p86a9bb-25",
+     "field": "experiment.why",
+     "text": "A lower pulse before singing may help, but no data exists to confirm it."
+    },
+    {
+     "item_id": "p86a9bb-26",
+     "field": "experiment.why",
+     "text": "No A/B experiment is needed."
+    }
+   ]
+  },
+  {
+   "plan_id": "p1a4559",
+   "items": [
+    {
+     "item_id": "p1a4559-01",
+     "field": "summary",
+     "text": "You are consistently singing sharp (about 35\u201344 cents high), with a wobble of 14 cents on long notes."
+    },
+    {
+     "item_id": "p1a4559-02",
+     "field": "summary",
+     "text": "This week, your average distance from the note is 39 cents, up from 11 cents last week."
+    },
+    {
+     "item_id": "p1a4559-03",
+     "field": "summary",
+     "text": "This is worse, not better."
+    },
+    {
+     "item_id": "p1a4559-04",
+     "field": "focus.reason",
+     "text": "You are consistently singing sharp, which affects tuning and clarity"
+    },
+    {
+     "item_id": "p1a4559-05",
+     "field": "patterns[0].title",
+     "text": "Singing sharp"
+    },
+    {
+     "item_id": "p1a4559-06",
+     "field": "patterns[0].evidence",
+     "text": "100% of notes are sharp by 35\u201344 cents"
+    },
+    {
+     "item_id": "p1a4559-07",
+     "field": "patterns[0].why",
+     "text": "This is a consistent habit, not a one-off."
+    },
+    {
+     "item_id": "p1a4559-08",
+     "field": "patterns[1].title",
+     "text": "Wobble on long notes"
+    },
+    {
+     "item_id": "p1a4559-09",
+     "field": "patterns[1].evidence",
+     "text": "Median wobble is 14 cents"
+    },
+    {
+     "item_id": "p1a4559-10",
+     "field": "patterns[1].why",
+     "text": "This is stable and not improving."
+    },
+    {
+     "item_id": "p1a4559-11",
+     "field": "review",
+     "text": "The last plan focused on pitch but made the distance from the note worse."
+    },
+    {
+     "item_id": "p1a4559-12",
+     "field": "review",
+     "text": "This plan focuses on reducing sharpness and wobble."
+    },
+    {
+     "item_id": "p1a4559-13",
+     "field": "review",
+     "text": "Calm breathing may help, but the body map shows it is unknown\u2014try an A/B experiment to test if it changes your pitch."
+    },
+    {
+     "item_id": "p1a4559-14",
+     "field": "experiment.why",
+     "text": "You have a 'maybe-not' result for chest staying up, so try belly breathing to see if it helps with breath and pitch stability."
+    }
+   ]
+  },
+  {
+   "plan_id": "pb3265f",
+   "items": [
+    {
+     "item_id": "pb3265f-01",
+     "field": "summary",
+     "text": "You tend to sing notes that are quite sharp, and your pitch wobble is noticeable."
+    },
+    {
+     "item_id": "pb3265f-02",
+     "field": "summary",
+     "text": "Improving your breath control and focusing on staying in tune will help."
+    },
+    {
+     "item_id": "pb3265f-03",
+     "field": "focus.reason",
+     "text": "a lower pulse before the note"
+    },
+    {
+     "item_id": "pb3265f-04",
+     "field": "patterns[0].title",
+     "text": "Breath and Pitch"
+    },
+    {
+     "item_id": "pb3265f-05",
+     "field": "patterns[0].evidence",
+     "text": "The last plan review showed a significant increase in distance from the note, and the current wobble is high."
+    },
+    {
+     "item_id": "pb3265f-06",
+     "field": "patterns[0].why",
+     "text": "Addressing breath and pitch simultaneously will give you the best results."
+    },
+    {
+     "item_id": "pb3265f-07",
+     "field": "review",
+     "text": "The last plan review indicated that distance from the note worsened."
+    },
+    {
+     "item_id": "pb3265f-08",
+     "field": "review",
+     "text": "Let\u2019s focus on bringing that number down recently."
+    },
+    {
+     "item_id": "pb3265f-09",
+     "field": "review",
+     "text": "The current wobble is high, so let\u2019s work on improving breath control and pitch accuracy."
+    },
+    {
+     "item_id": "pb3265f-10",
+     "field": "experiment.why",
+     "text": "A/B experiment is not needed"
+    }
+   ]
+  },
+  {
+   "plan_id": "pade69f",
+   "items": [
+    {
+     "item_id": "pade69f-01",
+     "field": "summary",
+     "text": "Your voice profile shows a consistent tendency to sing sharp, especially by about 35 cents."
+    },
+    {
+     "item_id": "pade69f-02",
+     "field": "summary",
+     "text": "The pitch distance from the note has increased from 11 cents last week to 39 cents this week, and wobble remains around 14 cents."
+    },
+    {
+     "item_id": "pade69f-03",
+     "field": "summary",
+     "text": "Time in tune on long notes has dropped from 4.4 seconds last week to 3.2 seconds this week."
+    },
+    {
+     "item_id": "pade69f-04",
+     "field": "summary",
+     "text": "There\u2019s no clear improvement in breath depth or calm-down use."
+    },
+    {
+     "item_id": "pade69f-05",
+     "field": "summary",
+     "text": "A lower pulse before singing may help, but there's no direct data to confirm it."
+    },
+    {
+     "item_id": "pade69f-06",
+     "field": "focus.reason",
+     "text": "a lower pulse before the note may help"
+    },
+    {
+     "item_id": "pade69f-07",
+     "field": "patterns[0].title",
+     "text": "Singing sharp by about 35 cents"
+    },
+    {
+     "item_id": "pade69f-08",
+     "field": "patterns[0].evidence",
+     "text": "100% of 20 notes are sharp, with a median distance of 39 cents this week (up from 11 cents last week)"
+    },
+    {
+     "item_id": "pade69f-09",
+     "field": "patterns[0].why",
+     "text": "This is a consistent pattern across notes, including E4, B3, D#4, and F4"
+    },
+    {
+     "item_id": "pade69f-10",
+     "field": "patterns[1].title",
+     "text": "Less time in tune on long notes"
+    },
+    {
+     "item_id": "pade69f-11",
+     "field": "patterns[1].evidence",
+     "text": "Median time in tune dropped from 4.4 seconds (last week) to 3.2 seconds (this week)"
+    },
+    {
+     "item_id": "pade69f-12",
+     "field": "patterns[1].why",
+     "text": "This shows a decline in stability on long notes, despite some improvement in wobble"
+    },
+    {
+     "item_id": "pade69f-13",
+     "field": "review",
+     "text": "The last plan focused on pitch and showed a worsening in distance from the note (from 6 to 39 cents)."
+    },
+    {
+     "item_id": "pade69f-14",
+     "field": "review",
+     "text": "This plan focuses on reducing sharpness and improving time in tune."
+    },
+    {
+     "item_id": "pade69f-15",
+     "field": "review",
+     "text": "The only reason given is a lower pulse before singing, which may help but lacks direct evidence."
+    },
+    {
+     "item_id": "pade69f-16",
+     "field": "review",
+     "text": "No changes to breathing depth or calm-down use are recommended due to lack of data."
+    },
+    {
+     "item_id": "pade69f-17",
+     "field": "review",
+     "text": "The exercises are designed to build pitch awarene"
+    },
+    {
+     "item_id": "pade69f-18",
+     "field": "experiment.why",
+     "text": "No clear data to support or test body links."
+    },
+    {
+     "item_id": "pade69f-19",
+     "field": "experiment.why",
+     "text": "Only 'a lower pulse before the note' is mentioned as possibly helpful, but no data confirms it."
+    }
+   ]
+  },
+  {
+   "plan_id": "pf319b5",
+   "items": [
+    {
+     "item_id": "pf319b5-01",
+     "field": "summary",
+     "text": "This week, your pitch is consistently sharp (about 39 cents away from the note), and wobble is low (14 cents)."
+    },
+    {
+     "item_id": "pf319b5-02",
+     "field": "summary",
+     "text": "The time in tune has dropped from 4.4 to 3.9 seconds."
+    },
+    {
+     "item_id": "pf319b5-03",
+     "field": "summary",
+     "text": "A deeper breath before the note has no clear link to improvement."
+    },
+    {
+     "item_id": "pf319b5-04",
+     "field": "summary",
+     "text": "A lower pulse before the note may help, but there\u2019s no clear data."
+    },
+    {
+     "item_id": "pf319b5-05",
+     "field": "summary",
+     "text": "The chest staying up while you sing has no clear link to better results."
+    },
+    {
+     "item_id": "pf319b5-06",
+     "field": "summary",
+     "text": "A calm-down before singing is not tracked."
+    },
+    {
+     "item_id": "pf319b5-07",
+     "field": "summary",
+     "text": "Warm-up is not tracked."
+    },
+    {
+     "item_id": "pf319b5-08",
+     "field": "summary",
+     "text": "No song practice yet."
+    },
+    {
+     "item_id": "pf319b5-09",
+     "field": "summary",
+     "text": "Focus on long notes and breath control t"
+    },
+    {
+     "item_id": "pf319b5-10",
+     "field": "focus.reason",
+     "text": "a lower pulse before the note may help"
+    },
+    {
+     "item_id": "pf319b5-11",
+     "field": "patterns[0].title",
+     "text": "Pitch is consistently sharp"
+    },
+    {
+     "item_id": "pf319b5-12",
+     "field": "patterns[0].evidence",
+     "text": "Median distance from the note: 39 cents (this week), up from 11 cents last week \u2014 still sharp."
+    },
+    {
+     "item_id": "pf319b5-13",
+     "field": "patterns[0].evidence",
+     "text": "This week's average is 39 cents, which is higher than last week."
+    },
+    {
+     "item_id": "pf319b5-14",
+     "field": "patterns[0].why",
+     "text": "The sharpness is consistent across notes, even as wobble improves."
+    },
+    {
+     "item_id": "pf319b5-15",
+     "field": "patterns[1].title",
+     "text": "Wobble is improving"
+    },
+    {
+     "item_id": "pf319b5-16",
+     "field": "patterns[1].evidence",
+     "text": "Median wobble: 14 cents (this week), down from 15 cents last week \u2014 better."
+    },
+    {
+     "item_id": "pf319b5-17",
+     "field": "patterns[1].why",
+     "text": "This shows more stable pitch during long notes."
+    },
+    {
+     "item_id": "pf319b5-18",
+     "field": "review",
+     "text": "The last plan focused on pitch and showed a drop in time in tune \u2014 now it\u2019s worse."
+    },
+    {
+     "item_id": "pf319b5-19",
+     "field": "review",
+     "text": "This week, wobble has improved, but pitch sharpness remains high."
+    },
+    {
+     "item_id": "pf319b5-20",
+     "field": "review",
+     "text": "A deeper breath before the note has no clear link to improvement."
+    },
+    {
+     "item_id": "pf319b5-21",
+     "field": "review",
+     "text": "The chest staying up while you sing has no clear link to better results."
+    },
+    {
+     "item_id": "pf319b5-22",
+     "field": "review",
+     "text": "A lower pulse before the note may help, but there\u2019s no clear data."
+    },
+    {
+     "item_id": "pf319b5-23",
+     "field": "review",
+     "text": "Warm-up is not tracked."
+    },
+    {
+     "item_id": "pf319b5-24",
+     "field": "review",
+     "text": "No song practice yet."
+    },
+    {
+     "item_id": "pf319b5-25",
+     "field": "experiment.why",
+     "text": "No clear data on calm-down, pulse, or body links to improve pitch."
+    },
+    {
+     "item_id": "pf319b5-26",
+     "field": "experiment.why",
+     "text": "A/B test not needed."
+    }
+   ]
+  },
+  {
+   "plan_id": "p58b4a1",
+   "items": [
+    {
+     "item_id": "p58b4a1-01",
+     "field": "summary",
+     "text": "The last way did not move your distance from the note yet (6 \u2192 39 cents)."
+    },
+    {
+     "item_id": "p58b4a1-02",
+     "field": "summary",
+     "text": "Let\u2019s try another way."
+    },
+    {
+     "item_id": "p58b4a1-03",
+     "field": "focus.reason",
+     "text": "Your notes sit a little high."
+    },
+    {
+     "item_id": "p58b4a1-04",
+     "field": "focus.reason",
+     "text": "A softer, more relaxed start often brings them down."
+    },
+    {
+     "item_id": "p58b4a1-05",
+     "field": "patterns[0].title",
+     "text": "You tend to sing a little high (sharp)"
+    },
+    {
+     "item_id": "p58b4a1-06",
+     "field": "patterns[0].evidence",
+     "text": "100 % of 20 notes, by about 35 cents"
+    },
+    {
+     "item_id": "p58b4a1-07",
+     "field": "patterns[0].why",
+     "text": "Your notes sit a little high."
+    },
+    {
+     "item_id": "p58b4a1-08",
+     "field": "patterns[0].why",
+     "text": "A softer, more relaxed start often brings them down."
+    },
+    {
+     "item_id": "p58b4a1-09",
+     "field": "patterns[1].title",
+     "text": "You slide up into notes"
+    },
+    {
+     "item_id": "p58b4a1-10",
+     "field": "patterns[1].evidence",
+     "text": "the first moment of a note starts below where it settles"
+    },
+    {
+     "item_id": "p58b4a1-11",
+     "field": "patterns[1].why",
+     "text": "Notes start below and slide up."
+    },
+    {
+     "item_id": "p58b4a1-12",
+     "field": "patterns[1].why",
+     "text": "Think the note before you sing and start right on it."
+    },
+    {
+     "item_id": "p58b4a1-13",
+     "field": "review",
+     "text": "Last plan did not help yet: distance from the note 6 \u2192 39 cents."
+    },
+    {
+     "item_id": "p58b4a1-14",
+     "field": "review",
+     "text": "Let\u2019s try another way."
+    },
+    {
+     "item_id": "p58b4a1-15",
+     "field": "experiment.why",
+     "text": "The camera sees belly and chest breathing;"
+    },
+    {
+     "item_id": "p58b4a1-16",
+     "field": "experiment.why",
+     "text": "an A/B test shows which one goes with your longer notes."
+    }
+   ]
+  },
+  {
+   "plan_id": "pecf3b1",
+   "items": [
+    {
+     "item_id": "pecf3b1-01",
+     "field": "summary",
+     "text": "The last way did not move your distance from the note yet (6 \u2192 39 cents)."
+    },
+    {
+     "item_id": "pecf3b1-02",
+     "field": "summary",
+     "text": "Let\u2019s try another way."
+    },
+    {
+     "item_id": "pecf3b1-03",
+     "field": "focus.reason",
+     "text": "Your notes sit a little high."
+    },
+    {
+     "item_id": "pecf3b1-04",
+     "field": "focus.reason",
+     "text": "A softer, more relaxed start often brings them down."
+    },
+    {
+     "item_id": "pecf3b1-05",
+     "field": "patterns[0].title",
+     "text": "You tend to sing a little high (sharp)"
+    },
+    {
+     "item_id": "pecf3b1-06",
+     "field": "patterns[0].evidence",
+     "text": "100 % of 20 notes, by about 35 cents"
+    },
+    {
+     "item_id": "pecf3b1-07",
+     "field": "patterns[0].why",
+     "text": "Your notes sit a little high."
+    },
+    {
+     "item_id": "pecf3b1-08",
+     "field": "patterns[0].why",
+     "text": "A softer, more relaxed start often brings them down."
+    },
+    {
+     "item_id": "pecf3b1-09",
+     "field": "patterns[1].title",
+     "text": "You slide up into notes"
+    },
+    {
+     "item_id": "pecf3b1-10",
+     "field": "patterns[1].evidence",
+     "text": "the first moment of a note starts below where it settles"
+    },
+    {
+     "item_id": "pecf3b1-11",
+     "field": "patterns[1].why",
+     "text": "Notes start below and slide up."
+    },
+    {
+     "item_id": "pecf3b1-12",
+     "field": "patterns[1].why",
+     "text": "Think the note before you sing and start right on it."
+    },
+    {
+     "item_id": "pecf3b1-13",
+     "field": "review",
+     "text": "Last plan did not help yet: distance from the note 6 \u2192 39 cents."
+    },
+    {
+     "item_id": "pecf3b1-14",
+     "field": "review",
+     "text": "Let\u2019s try another way."
+    },
+    {
+     "item_id": "pecf3b1-15",
+     "field": "experiment.why",
+     "text": "The camera sees belly and chest breathing;"
+    },
+    {
+     "item_id": "pecf3b1-16",
+     "field": "experiment.why",
+     "text": "an A/B test shows which one goes with your longer notes."
+    }
+   ]
+  },
+  {
+   "plan_id": "p38973f",
+   "items": [
+    {
+     "item_id": "p38973f-01",
+     "field": "summary",
+     "text": "The last way did not move your distance from the note yet (6 \u2192 39 cents)."
+    },
+    {
+     "item_id": "p38973f-02",
+     "field": "summary",
+     "text": "Let\u2019s try another way."
+    },
+    {
+     "item_id": "p38973f-03",
+     "field": "focus.reason",
+     "text": "Your notes sit a little high."
+    },
+    {
+     "item_id": "p38973f-04",
+     "field": "focus.reason",
+     "text": "A softer, more relaxed start often brings them down."
+    },
+    {
+     "item_id": "p38973f-05",
+     "field": "patterns[0].title",
+     "text": "You tend to sing a little high (sharp)"
+    },
+    {
+     "item_id": "p38973f-06",
+     "field": "patterns[0].evidence",
+     "text": "100 % of 20 notes, by about 35 cents"
+    },
+    {
+     "item_id": "p38973f-07",
+     "field": "patterns[0].why",
+     "text": "Your notes sit a little high."
+    },
+    {
+     "item_id": "p38973f-08",
+     "field": "patterns[0].why",
+     "text": "A softer, more relaxed start often brings them down."
+    },
+    {
+     "item_id": "p38973f-09",
+     "field": "patterns[1].title",
+     "text": "You slide up into notes"
+    },
+    {
+     "item_id": "p38973f-10",
+     "field": "patterns[1].evidence",
+     "text": "the first moment of a note starts below where it settles"
+    },
+    {
+     "item_id": "p38973f-11",
+     "field": "patterns[1].why",
+     "text": "Notes start below and slide up."
+    },
+    {
+     "item_id": "p38973f-12",
+     "field": "patterns[1].why",
+     "text": "Think the note before you sing and start right on it."
+    },
+    {
+     "item_id": "p38973f-13",
+     "field": "review",
+     "text": "Last plan did not help yet: distance from the note 6 \u2192 39 cents."
+    },
+    {
+     "item_id": "p38973f-14",
+     "field": "review",
+     "text": "Let\u2019s try another way."
+    },
+    {
+     "item_id": "p38973f-15",
+     "field": "experiment.why",
+     "text": "The camera sees belly and chest breathing;"
+    },
+    {
+     "item_id": "p38973f-16",
+     "field": "experiment.why",
+     "text": "an A/B test shows which one goes with your longer notes."
+    }
+   ]
+  }
+ ]
+}

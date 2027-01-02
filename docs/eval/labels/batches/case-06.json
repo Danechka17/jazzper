@@ -1,0 +1,1150 @@
+{
+ "case_id": "case-06",
+ "data": {
+  "get_voice_profile": {
+   "skills": {
+    "hear": {
+     "level": null,
+     "missing": "the check-up"
+    },
+    "match": {
+     "level": null,
+     "missing": "the check-up"
+    },
+    "move": {
+     "level": null,
+     "missing": "the check-up"
+    },
+    "hold": {
+     "level": null,
+     "missing": "3 more Long Flights"
+    },
+    "breath": {
+     "level": 0,
+     "word": "just starting",
+     "value": 0
+    }
+   },
+   "habits": [
+    {
+     "id": "air",
+     "title": "Song phrases run out of air",
+     "evidence": "72 % of 32 phrases"
+    }
+   ],
+   "links": {
+    "notesNeeded": 8
+   },
+   "experiments": [],
+   "practice": {
+    "daysLast14": 6,
+    "daysSinceFirst": 10,
+    "longNotesLast14": 0,
+    "longNotesAll": 0,
+    "songsAll": 7,
+    "checkups": 0,
+    "games": {}
+   }
+  },
+  "get_recent_long_notes": {
+   "count": 0,
+   "notes": []
+  },
+  "get_recent_songs": {
+   "songs": [
+    {
+     "day": "2026-12-16",
+     "durS": 60,
+     "phrases": 8,
+     "outOfAir": 4,
+     "tuningCents": 15,
+     "breathOk": 0.7
+    },
+    {
+     "day": "2026-12-17",
+     "durS": 60,
+     "phrases": 8,
+     "outOfAir": 4,
+     "tuningCents": 25,
+     "breathOk": 0.7
+    },
+    {
+     "day": "2026-12-18",
+     "durS": 60,
+     "phrases": 8,
+     "outOfAir": 4,
+     "tuningCents": 29,
+     "breathOk": 0.7
+    },
+    {
+     "day": "2026-12-19",
+     "durS": 60,
+     "phrases": 8,
+     "outOfAir": 5,
+     "tuningCents": 20,
+     "breathOk": 0.7
+    },
+    {
+     "day": "2026-12-20",
+     "durS": 60,
+     "phrases": 8,
+     "outOfAir": 6,
+     "tuningCents": 23,
+     "breathOk": 0.7
+    },
+    {
+     "day": "2026-12-21",
+     "durS": 60,
+     "phrases": 8,
+     "outOfAir": 6,
+     "tuningCents": 29,
+     "breathOk": 0.7
+    },
+    {
+     "day": "2026-12-22",
+     "durS": 60,
+     "phrases": 8,
+     "outOfAir": 6,
+     "tuningCents": 31,
+     "breathOk": 0.7
+    }
+   ]
+  },
+  "get_breathing_test_results": {
+   "tests": [],
+   "totalDone": 0
+  },
+  "get_calm_down_results": {
+   "sessions": [],
+   "totalDone": 0
+  },
+  "compare_this_week_with_last_week": {
+   "thisWeek": {
+    "longNotes": 0,
+    "songs": 2,
+    "tests": 0,
+    "calmDowns": 0,
+    "medianInTuneS": null,
+    "medianDistanceCents": null,
+    "medianWobbleCents": null
+   },
+   "lastWeek": {
+    "longNotes": 0,
+    "songs": 5,
+    "tests": 0,
+    "calmDowns": 0,
+    "medianInTuneS": null,
+    "medianDistanceCents": null,
+    "medianWobbleCents": null
+   }
+  },
+  "get_last_plan_review": {
+   "lastPlan": null,
+   "metricsNow": {
+    "hold": {
+     "name": "time in tune on long notes",
+     "unit": "s",
+     "now": null
+    },
+    "pitch": {
+     "name": "distance from the note",
+     "unit": "cents",
+     "now": null
+    },
+    "wobble": {
+     "name": "pitch wobble on long notes",
+     "unit": "cents",
+     "now": null
+    },
+    "match": {
+     "name": "singing back a note you hear",
+     "unit": "cents",
+     "now": null
+    },
+    "hear": {
+     "name": "smallest difference you hear",
+     "unit": "cents",
+     "now": null
+    },
+    "move": {
+     "name": "steps from note to note",
+     "unit": "cents",
+     "now": null
+    },
+    "breath": {
+     "name": "phrases that ran out of air",
+     "unit": "%",
+     "now": 72
+    }
+   }
+  },
+  "today": "2026-12-27"
+ },
+ "plans": [
+  {
+   "plan_id": "p975e6c",
+   "items": [
+    {
+     "item_id": "p975e6c-01",
+     "field": "summary",
+     "text": "Your voice profile shows a strong pattern of running out of air during song phrases (72% of phrases), and you\u2019re missing 3 Long Flight exercises."
+    },
+    {
+     "item_id": "p975e6c-02",
+     "field": "summary",
+     "text": "Breath control is just starting (level 0), and no long notes or checkups have been done this week."
+    },
+    {
+     "item_id": "p975e6c-03",
+     "field": "summary",
+     "text": "This week\u2019s practice is down from last week (2 songs vs 5), suggesting a drop in consistency."
+    },
+    {
+     "item_id": "p975e6c-04",
+     "field": "summary",
+     "text": "The main body link is breath control failing during phrases, which may be linked to not practicing long notes or breath holds."
+    },
+    {
+     "item_id": "p975e6c-05",
+     "field": "focus.reason",
+     "text": "Weak breath support causes phrases to run out of air, and long notes help build that strength."
+    },
+    {
+     "item_id": "p975e6c-06",
+     "field": "patterns[0].title",
+     "text": "Air runs out in 72% of phrases"
+    },
+    {
+     "item_id": "p975e6c-07",
+     "field": "patterns[0].evidence",
+     "text": "72% of 32 phrases ran out of air"
+    },
+    {
+     "item_id": "p975e6c-08",
+     "field": "patterns[0].why",
+     "text": "This suggests breath support is weak during song phrases, especially when singing longer lines."
+    },
+    {
+     "item_id": "p975e6c-09",
+     "field": "patterns[1].title",
+     "text": "Missing 3 Long Flights"
+    },
+    {
+     "item_id": "p975e6c-10",
+     "field": "patterns[1].evidence",
+     "text": "Missing 3 more Long Flights in hold skills"
+    },
+    {
+     "item_id": "p975e6c-11",
+     "field": "patterns[1].why",
+     "text": "Long notes build breath control and stamina, which directly helps with sustained phrases."
+    },
+    {
+     "item_id": "p975e6c-12",
+     "field": "review",
+     "text": "You\u2019re missing long notes and breath practice, which directly affects your ability to sustain phrases."
+    },
+    {
+     "item_id": "p975e6c-13",
+     "field": "review",
+     "text": "Since 72% of phrases run out of air, focus on breath and long notes first."
+    },
+    {
+     "item_id": "p975e6c-14",
+     "field": "review",
+     "text": "The plan starts with simple, consistent breath work and builds to checking progress."
+    },
+    {
+     "item_id": "p975e6c-15",
+     "field": "review",
+     "text": "If you do not improve in the next session, try one more Long Flight session with a 10-second hold to test if it helps \u2014 this is an A/B ex"
+    },
+    {
+     "item_id": "p975e6c-16",
+     "field": "experiment.why",
+     "text": "If breath runs out of air in more than 50% of phrases after the next session, try a 10-second Long Flight hold to test if it improves breath control."
+    }
+   ]
+  },
+  {
+   "plan_id": "p866ac7",
+   "items": [
+    {
+     "item_id": "p866ac7-01",
+     "field": "summary",
+     "text": "Welcome!"
+    },
+    {
+     "item_id": "p866ac7-02",
+     "field": "summary",
+     "text": "Let\u2019s find out how your voice works today."
+    },
+    {
+     "item_id": "p866ac7-03",
+     "field": "focus.reason",
+     "text": "First Jazzper needs a few notes from you: the check-up and three Long Flights fill in your passport."
+    },
+    {
+     "item_id": "p866ac7-04",
+     "field": "patterns[0].title",
+     "text": "Song phrases run out of air"
+    },
+    {
+     "item_id": "p866ac7-05",
+     "field": "patterns[0].evidence",
+     "text": "72 % of 32 phrases"
+    },
+    {
+     "item_id": "p866ac7-06",
+     "field": "patterns[0].why",
+     "text": "Phrases run out of air."
+    },
+    {
+     "item_id": "p866ac7-07",
+     "field": "patterns[0].why",
+     "text": "A calm breath before each phrase and slower air help."
+    },
+    {
+     "item_id": "p866ac7-08",
+     "field": "experiment.why",
+     "text": "The camera sees belly and chest breathing;"
+    },
+    {
+     "item_id": "p866ac7-09",
+     "field": "experiment.why",
+     "text": "an A/B test shows which one goes with your longer notes."
+    }
+   ]
+  },
+  {
+   "plan_id": "p746787",
+   "items": [
+    {
+     "item_id": "p746787-01",
+     "field": "summary",
+     "text": "No long notes practiced recently."
+    },
+    {
+     "item_id": "p746787-02",
+     "field": "summary",
+     "text": "Songs this week had 2 sessions, 8 phrases each, with 72% of phrases running out of air."
+    },
+    {
+     "item_id": "p746787-03",
+     "field": "summary",
+     "text": "Tuning was between 20 and 31 cents off."
+    },
+    {
+     "item_id": "p746787-04",
+     "field": "summary",
+     "text": "No breathing tests or calm-downs done."
+    },
+    {
+     "item_id": "p746787-05",
+     "field": "summary",
+     "text": "No checkups."
+    },
+    {
+     "item_id": "p746787-06",
+     "field": "summary",
+     "text": "This week\u2019s song practice is down from last week\u2019s 5 sessions."
+    },
+    {
+     "item_id": "p746787-07",
+     "field": "summary",
+     "text": "No data on time in tune, wobble, or pitch distance."
+    },
+    {
+     "item_id": "p746787-08",
+     "field": "focus.reason",
+     "text": "72% of phrases ran out of air"
+    },
+    {
+     "item_id": "p746787-09",
+     "field": "patterns[0].title",
+     "text": "Phrases run out of air"
+    },
+    {
+     "item_id": "p746787-10",
+     "field": "patterns[0].evidence",
+     "text": "72% of song phrases ran out of air recently"
+    },
+    {
+     "item_id": "p746787-11",
+     "field": "patterns[0].why",
+     "text": "This shows breath control is a key issue in song practice"
+    },
+    {
+     "item_id": "p746787-12",
+     "field": "patterns[1].title",
+     "text": "Tuning inconsistency"
+    },
+    {
+     "item_id": "p746787-13",
+     "field": "patterns[1].evidence",
+     "text": "Tuning ranged from 20 to 31 cents off"
+    },
+    {
+     "item_id": "p746787-14",
+     "field": "patterns[1].why",
+     "text": "Singer is not consistently in tune during song phrases"
+    },
+    {
+     "item_id": "p746787-15",
+     "field": "experiment.why",
+     "text": "No data on body links or breathing tests;"
+    },
+    {
+     "item_id": "p746787-16",
+     "field": "experiment.why",
+     "text": "cannot test a body link"
+    }
+   ]
+  },
+  {
+   "plan_id": "p4b8547",
+   "items": [
+    {
+     "item_id": "p4b8547-01",
+     "field": "summary",
+     "text": "Your voice profile shows a pattern of running out of air during song phrases (72% of phrases), and you're missing 3 Long Flight exercises."
+    },
+    {
+     "item_id": "p4b8547-02",
+     "field": "summary",
+     "text": "Breath control is just starting (level 0), and no long notes have been practiced in the last 14 days."
+    },
+    {
+     "item_id": "p4b8547-03",
+     "field": "summary",
+     "text": "This week, focus on building breath support and practicing long notes to improve stamina and control."
+    },
+    {
+     "item_id": "p4b8547-04",
+     "field": "focus.reason",
+     "text": "Breath control is foundational for holding phrases and singing longer without running out of air."
+    },
+    {
+     "item_id": "p4b8547-05",
+     "field": "patterns[0].title",
+     "text": "Running out of air in songs"
+    },
+    {
+     "item_id": "p4b8547-06",
+     "field": "patterns[0].evidence",
+     "text": "72% of 32 phrases ran out of air"
+    },
+    {
+     "item_id": "p4b8547-07",
+     "field": "patterns[0].why",
+     "text": "This suggests a lack of breath support during phrases, which is linked to short breaths and poor stamina."
+    },
+    {
+     "item_id": "p4b8547-08",
+     "field": "patterns[1].title",
+     "text": "Missing Long Flight practice"
+    },
+    {
+     "item_id": "p4b8547-09",
+     "field": "patterns[1].evidence",
+     "text": "Missing 3 more Long Flights"
+    },
+    {
+     "item_id": "p4b8547-10",
+     "field": "patterns[1].why",
+     "text": "Long notes build breath control and vocal stamina, which directly supports longer song phrases."
+    },
+    {
+     "item_id": "p4b8547-11",
+     "field": "review",
+     "text": "No previous plan exists to compare."
+    },
+    {
+     "item_id": "p4b8547-12",
+     "field": "review",
+     "text": "This plan focuses on breath and long notes to fix the 72% out-of-air issue and build stamina."
+    },
+    {
+     "item_id": "p4b8547-13",
+     "field": "review",
+     "text": "If you feel more in control of your breath, keep this focus."
+    },
+    {
+     "item_id": "p4b8547-14",
+     "field": "review",
+     "text": "If not, try adding a 1-minute belly breath before each session to test if it helps."
+    },
+    {
+     "item_id": "p4b8547-15",
+     "field": "experiment.why",
+     "text": "No clear improvement path yet."
+    },
+    {
+     "item_id": "p4b8547-16",
+     "field": "experiment.why",
+     "text": "Try adding belly breathing before each session to test if it helps with breath control."
+    }
+   ]
+  },
+  {
+   "plan_id": "p73b007",
+   "items": [
+    {
+     "item_id": "p73b007-01",
+     "field": "summary",
+     "text": "Your voice profile shows a strong pattern of running out of air during song phrases (72% of phrases), and you haven\u2019t done any long notes or checkups yet."
+    },
+    {
+     "item_id": "p73b007-02",
+     "field": "summary",
+     "text": "The breathing and holding skills are underdeveloped."
+    },
+    {
+     "item_id": "p73b007-03",
+     "field": "summary",
+     "text": "This week, focus on breath control and steady note holding to build endurance and confidence."
+    },
+    {
+     "item_id": "p73b007-04",
+     "field": "focus.reason",
+     "text": "Breath control is needed to support sustained notes and smooth song phrases."
+    },
+    {
+     "item_id": "p73b007-05",
+     "field": "patterns[0].title",
+     "text": "Running out of air in songs"
+    },
+    {
+     "item_id": "p73b007-06",
+     "field": "patterns[0].evidence",
+     "text": "72% of 32 song phrases ran out of air recently"
+    },
+    {
+     "item_id": "p73b007-07",
+     "field": "patterns[0].why",
+     "text": "This shows a lack of breath support during singing, which affects both flow and tone stability."
+    },
+    {
+     "item_id": "p73b007-08",
+     "field": "patterns[1].title",
+     "text": "No long notes practice"
+    },
+    {
+     "item_id": "p73b007-09",
+     "field": "patterns[1].evidence",
+     "text": "0 long notes in the last 14 days"
+    },
+    {
+     "item_id": "p73b007-10",
+     "field": "patterns[1].why",
+     "text": "Long notes build breath control and tuning focus\u2014your voice needs this foundation."
+    },
+    {
+     "item_id": "p73b007-11",
+     "field": "experiment.why",
+     "text": "No clear A/B test data is available yet\u2014focus on building consistent breath habits first."
+    }
+   ]
+  },
+  {
+   "plan_id": "p1463c7",
+   "items": [
+    {
+     "item_id": "p1463c7-01",
+     "field": "summary",
+     "text": "Your voice profile shows a pattern of running out of air in 72% of song phrases, and you haven\u2019t done any long notes or checkups."
+    },
+    {
+     "item_id": "p1463c7-02",
+     "field": "summary",
+     "text": "Recently, song practice dropped from 5 to 2, and no long notes have been attempted."
+    },
+    {
+     "item_id": "p1463c7-03",
+     "field": "focus.reason",
+     "text": "72% of phrases run out of air \u2014 this is the key issue to fix first"
+    },
+    {
+     "item_id": "p1463c7-04",
+     "field": "patterns[0].title",
+     "text": "Out of air in 72% of phrases"
+    },
+    {
+     "item_id": "p1463c7-05",
+     "field": "patterns[0].evidence",
+     "text": "72% of 32 phrases ran out of air in the last 5 days"
+    },
+    {
+     "item_id": "p1463c7-06",
+     "field": "patterns[0].why",
+     "text": "This is the strongest pattern and directly affects singing flow and confidence."
+    },
+    {
+     "item_id": "p1463c7-07",
+     "field": "patterns[1].title",
+     "text": "No long notes or checkups"
+    },
+    {
+     "item_id": "p1463c7-08",
+     "field": "patterns[1].evidence",
+     "text": "longNotesLast14: 0, checkups: 0"
+    },
+    {
+     "item_id": "p1463c7-09",
+     "field": "patterns[1].why",
+     "text": "Missing long note practice limits breath and pitch control development."
+    },
+    {
+     "item_id": "p1463c7-10",
+     "field": "review",
+     "text": "No previous plan exists to review."
+    },
+    {
+     "item_id": "p1463c7-11",
+     "field": "review",
+     "text": "This plan focuses on breath control and flow, based on the pattern of 72% of phrases running out of air."
+    },
+    {
+     "item_id": "p1463c7-12",
+     "field": "review",
+     "text": "Start with Long Flight to build breath stamina, then use Song Forest to apply it in real phrases."
+    },
+    {
+     "item_id": "p1463c7-13",
+     "field": "review",
+     "text": "Add checkups to track progress."
+    },
+    {
+     "item_id": "p1463c7-14",
+     "field": "review",
+     "text": "If after 3 days you still run out of air in more than 50% of phrases, try an A/B test: sing one phrase with full breath vs."
+    },
+    {
+     "item_id": "p1463c7-15",
+     "field": "review",
+     "text": "one wi"
+    },
+    {
+     "item_id": "p1463c7-16",
+     "field": "experiment.why",
+     "text": "No A/B test data exists yet \u2014 you can start one after 3 days of practice"
+    }
+   ]
+  },
+  {
+   "plan_id": "p394f1e",
+   "items": [
+    {
+     "item_id": "p394f1e-01",
+     "field": "summary",
+     "text": "This week, singing phrases ran out of air in 72% of cases, and there were no long notes or checkups."
+    },
+    {
+     "item_id": "p394f1e-02",
+     "field": "summary",
+     "text": "The last week had more songs (5 vs 2), but no improvement in breath or tuning."
+    },
+    {
+     "item_id": "p394f1e-03",
+     "field": "summary",
+     "text": "No long notes were practiced."
+    },
+    {
+     "item_id": "p394f1e-04",
+     "field": "summary",
+     "text": "The voice profile shows a need for more long notes (8 needed), and the habit of running out of air is strong (72% of phrases)."
+    },
+    {
+     "item_id": "p394f1e-05",
+     "field": "focus.reason",
+     "text": "72% of phrases ran out of air recently"
+    },
+    {
+     "item_id": "p394f1e-06",
+     "field": "patterns[0].title",
+     "text": "Phrases run out of air"
+    },
+    {
+     "item_id": "p394f1e-07",
+     "field": "patterns[0].evidence",
+     "text": "72% of 32 phrases ran out of air recently"
+    },
+    {
+     "item_id": "p394f1e-08",
+     "field": "patterns[0].why",
+     "text": "This is a consistent pattern in recent song practice"
+    },
+    {
+     "item_id": "p394f1e-09",
+     "field": "patterns[1].title",
+     "text": "No long notes practiced"
+    },
+    {
+     "item_id": "p394f1e-10",
+     "field": "patterns[1].evidence",
+     "text": "0 long notes in the last 14 days"
+    },
+    {
+     "item_id": "p394f1e-11",
+     "field": "patterns[1].why",
+     "text": "The profile requires 8 more long notes"
+    },
+    {
+     "item_id": "p394f1e-12",
+     "field": "experiment.why",
+     "text": "No body links data;"
+    },
+    {
+     "item_id": "p394f1e-13",
+     "field": "experiment.why",
+     "text": "no A/B test needed"
+    }
+   ]
+  },
+  {
+   "plan_id": "p98fb5c",
+   "items": [
+    {
+     "item_id": "p98fb5c-01",
+     "field": "summary",
+     "text": "Focus on improving breath control and reducing phrases that run out of air during singing."
+    },
+    {
+     "item_id": "p98fb5c-02",
+     "field": "summary",
+     "text": "Gradually increase the time spent on long notes and songs."
+    },
+    {
+     "item_id": "p98fb5c-03",
+     "field": "focus.reason",
+     "text": "phrases that run out of air"
+    },
+    {
+     "item_id": "p98fb5c-04",
+     "field": "patterns[0].title",
+     "text": "phrases that run out of air"
+    },
+    {
+     "item_id": "p98fb5c-05",
+     "field": "patterns[0].evidence",
+     "text": "72%"
+    },
+    {
+     "item_id": "p98fb5c-06",
+     "field": "patterns[0].why",
+     "text": "may"
+    },
+    {
+     "item_id": "p98fb5c-07",
+     "field": "experiment.why",
+     "text": "may"
+    }
+   ]
+  },
+  {
+   "plan_id": "pa75cf7",
+   "items": [
+    {
+     "item_id": "pa75cf7-01",
+     "field": "summary",
+     "text": "No long notes practiced this week."
+    },
+    {
+     "item_id": "pa75cf7-02",
+     "field": "summary",
+     "text": "Song phrases ran out of air in 72% of cases."
+    },
+    {
+     "item_id": "pa75cf7-03",
+     "field": "summary",
+     "text": "No breathing tests or calm-downs done."
+    },
+    {
+     "item_id": "pa75cf7-04",
+     "field": "summary",
+     "text": "No checkups."
+    },
+    {
+     "item_id": "pa75cf7-05",
+     "field": "summary",
+     "text": "This week\u2019s singing has no data on pitch, wobble, or time in tune."
+    },
+    {
+     "item_id": "pa75cf7-06",
+     "field": "summary",
+     "text": "Last week had 5 songs, this week had 2."
+    },
+    {
+     "item_id": "pa75cf7-07",
+     "field": "summary",
+     "text": "No improvement in breath control or pitch stability seen in data."
+    },
+    {
+     "item_id": "pa75cf7-08",
+     "field": "focus.reason",
+     "text": "Phrases ran out of air in 72% of cases"
+    },
+    {
+     "item_id": "pa75cf7-09",
+     "field": "patterns[0].title",
+     "text": "Phrases run out of air"
+    },
+    {
+     "item_id": "pa75cf7-10",
+     "field": "patterns[0].evidence",
+     "text": "72% of 32 phrases ran out of air"
+    },
+    {
+     "item_id": "pa75cf7-11",
+     "field": "patterns[0].why",
+     "text": "This shows a consistent breath control issue during song phrases"
+    },
+    {
+     "item_id": "pa75cf7-12",
+     "field": "patterns[1].title",
+     "text": "No long notes practiced"
+    },
+    {
+     "item_id": "pa75cf7-13",
+     "field": "patterns[1].evidence",
+     "text": "0 long notes this week"
+    },
+    {
+     "item_id": "pa75cf7-14",
+     "field": "patterns[1].why",
+     "text": "Missing long note practice limits progress on pitch and breath control"
+    },
+    {
+     "item_id": "pa75cf7-15",
+     "field": "experiment.why",
+     "text": "No body links or breathing test data to support an experiment"
+    }
+   ]
+  },
+  {
+   "plan_id": "p6625f7",
+   "items": [
+    {
+     "item_id": "p6625f7-01",
+     "field": "summary",
+     "text": "No long notes practiced recently."
+    },
+    {
+     "item_id": "p6625f7-02",
+     "field": "summary",
+     "text": "Song phrases frequently run out of air (72% of phrases)."
+    },
+    {
+     "item_id": "p6625f7-03",
+     "field": "summary",
+     "text": "This week had 2 songs, last week had 5."
+    },
+    {
+     "item_id": "p6625f7-04",
+     "field": "summary",
+     "text": "No breathing tests or calm-downs done."
+    },
+    {
+     "item_id": "p6625f7-05",
+     "field": "summary",
+     "text": "No checkups."
+    },
+    {
+     "item_id": "p6625f7-06",
+     "field": "summary",
+     "text": "Voice profile shows need for 8 more long notes."
+    },
+    {
+     "item_id": "p6625f7-07",
+     "field": "summary",
+     "text": "Pitch wobble and tuning distance not measured."
+    },
+    {
+     "item_id": "p6625f7-08",
+     "field": "summary",
+     "text": "No data on time in tune, match, or hear skills."
+    },
+    {
+     "item_id": "p6625f7-09",
+     "field": "focus.reason",
+     "text": "Phrases frequently run out of air"
+    },
+    {
+     "item_id": "p6625f7-10",
+     "field": "patterns[0].title",
+     "text": "Frequent running out of air"
+    },
+    {
+     "item_id": "p6625f7-11",
+     "field": "patterns[0].evidence",
+     "text": "72% of song phrases ran out of air recently"
+    },
+    {
+     "item_id": "p6625f7-12",
+     "field": "patterns[0].why",
+     "text": "This suggests breath control during singing is a key issue"
+    },
+    {
+     "item_id": "p6625f7-13",
+     "field": "patterns[1].title",
+     "text": "Low song practice volume"
+    },
+    {
+     "item_id": "p6625f7-14",
+     "field": "patterns[1].evidence",
+     "text": "Only 2 songs this week vs 5 last week"
+    },
+    {
+     "item_id": "p6625f7-15",
+     "field": "patterns[1].why",
+     "text": "Less singing may mean less practice of breath and pitch control"
+    },
+    {
+     "item_id": "p6625f7-16",
+     "field": "experiment.why",
+     "text": "No body links data available"
+    }
+   ]
+  },
+  {
+   "plan_id": "pdfbaf7",
+   "items": [
+    {
+     "item_id": "pdfbaf7-01",
+     "field": "summary",
+     "text": "No long notes practiced recently."
+    },
+    {
+     "item_id": "pdfbaf7-02",
+     "field": "summary",
+     "text": "Songs have been sung in recent days, but 72% of phrases ran out of air."
+    },
+    {
+     "item_id": "pdfbaf7-03",
+     "field": "summary",
+     "text": "Tuning is drifting (20\u201331 cents off)."
+    },
+    {
+     "item_id": "pdfbaf7-04",
+     "field": "focus.reason",
+     "text": "72% of phrases ran out of air"
+    },
+    {
+     "item_id": "pdfbaf7-05",
+     "field": "patterns[0].title",
+     "text": "Phrases run out of air"
+    },
+    {
+     "item_id": "pdfbaf7-06",
+     "field": "patterns[0].evidence",
+     "text": "72% of 32 phrases ran out of air"
+    },
+    {
+     "item_id": "pdfbaf7-07",
+     "field": "patterns[0].why",
+     "text": "This shows breath control is weak during song phrases"
+    },
+    {
+     "item_id": "pdfbaf7-08",
+     "field": "patterns[1].title",
+     "text": "Tuning drifting"
+    },
+    {
+     "item_id": "pdfbaf7-09",
+     "field": "patterns[1].evidence",
+     "text": "Tuning cents ranged from 20 to 31"
+    },
+    {
+     "item_id": "pdfbaf7-10",
+     "field": "patterns[1].why",
+     "text": "Voice is consistently off tune, especially in recent songs"
+    },
+    {
+     "item_id": "pdfbaf7-11",
+     "field": "experiment.why",
+     "text": "No data to test body links or breathing patterns yet"
+    }
+   ]
+  },
+  {
+   "plan_id": "p0a2bf7",
+   "items": [
+    {
+     "item_id": "p0a2bf7-01",
+     "field": "summary",
+     "text": "No long notes practiced recently."
+    },
+    {
+     "item_id": "p0a2bf7-02",
+     "field": "summary",
+     "text": "Songs have been sung in recent days, but 72% of phrases ran out of air."
+    },
+    {
+     "item_id": "p0a2bf7-03",
+     "field": "summary",
+     "text": "Tuning is unstable (20\u201331 cents off)."
+    },
+    {
+     "item_id": "p0a2bf7-04",
+     "field": "summary",
+     "text": "No breathing tests or calm-downs done."
+    },
+    {
+     "item_id": "p0a2bf7-05",
+     "field": "summary",
+     "text": "No checkups."
+    },
+    {
+     "item_id": "p0a2bf7-06",
+     "field": "summary",
+     "text": "This week\u2019s practice shows no improvement compared to last week in singing duration or stability."
+    },
+    {
+     "item_id": "p0a2bf7-07",
+     "field": "focus.reason",
+     "text": "Phrases ran out of air in 72% of cases"
+    },
+    {
+     "item_id": "p0a2bf7-08",
+     "field": "patterns[0].title",
+     "text": "Phrases run out of air"
+    },
+    {
+     "item_id": "p0a2bf7-09",
+     "field": "patterns[0].evidence",
+     "text": "72% of 32 phrases ran out of air in recent song sessions"
+    },
+    {
+     "item_id": "p0a2bf7-10",
+     "field": "patterns[0].why",
+     "text": "This shows a lack of breath control during song phrases"
+    },
+    {
+     "item_id": "p0a2bf7-11",
+     "field": "patterns[1].title",
+     "text": "Tuning inconsistency"
+    },
+    {
+     "item_id": "p0a2bf7-12",
+     "field": "patterns[1].evidence",
+     "text": "Tuning ranged from 20 to 31 cents off in recent songs"
+    },
+    {
+     "item_id": "p0a2bf7-13",
+     "field": "patterns[1].why",
+     "text": "The voice is not staying in tune across phrases"
+    },
+    {
+     "item_id": "p0a2bf7-14",
+     "field": "experiment.why",
+     "text": "No body links or experiments available."
+    },
+    {
+     "item_id": "p0a2bf7-15",
+     "field": "experiment.why",
+     "text": "Focus is on breath and tuning through direct practice."
+    }
+   ]
+  },
+  {
+   "plan_id": "pcfc92d",
+   "items": [
+    {
+     "item_id": "pcfc92d-01",
+     "field": "summary",
+     "text": "First plan"
+    },
+    {
+     "item_id": "pcfc92d-02",
+     "field": "focus.reason",
+     "text": "longNotesLast14"
+    },
+    {
+     "item_id": "pcfc92d-03",
+     "field": "patterns[0].title",
+     "text": "Out of air"
+    },
+    {
+     "item_id": "pcfc92d-04",
+     "field": "patterns[0].evidence",
+     "text": "72 % of 32 phrases"
+    },
+    {
+     "item_id": "pcfc92d-05",
+     "field": "patterns[0].why",
+     "text": "Increase breath control"
+    },
+    {
+     "item_id": "pcfc92d-06",
+     "field": "patterns[1].title",
+     "text": "Tuning"
+    },
+    {
+     "item_id": "pcfc92d-07",
+     "field": "patterns[1].evidence",
+     "text": "31 cents"
+    },
+    {
+     "item_id": "pcfc92d-08",
+     "field": "patterns[1].why",
+     "text": "Improve in-tune singing"
+    },
+    {
+     "item_id": "pcfc92d-09",
+     "field": "experiment.why",
+     "text": "no"
+    }
+   ]
+  },
+  {
+   "plan_id": "p8a48f7",
+   "items": [
+    {
+     "item_id": "p8a48f7-01",
+     "field": "summary",
+     "text": "Welcome!"
+    },
+    {
+     "item_id": "p8a48f7-02",
+     "field": "summary",
+     "text": "Let\u2019s find out how your voice works today."
+    },
+    {
+     "item_id": "p8a48f7-03",
+     "field": "focus.reason",
+     "text": "First Jazzper needs a few notes from you: the check-up and three Long Flights fill in your passport."
+    },
+    {
+     "item_id": "p8a48f7-04",
+     "field": "patterns[0].title",
+     "text": "Song phrases run out of air"
+    },
+    {
+     "item_id": "p8a48f7-05",
+     "field": "patterns[0].evidence",
+     "text": "72 % of 32 phrases"
+    },
+    {
+     "item_id": "p8a48f7-06",
+     "field": "patterns[0].why",
+     "text": "Phrases run out of air."
+    },
+    {
+     "item_id": "p8a48f7-07",
+     "field": "patterns[0].why",
+     "text": "A calm breath before each phrase and slower air help."
+    },
+    {
+     "item_id": "p8a48f7-08",
+     "field": "experiment.why",
+     "text": "The camera sees belly and chest breathing;"
+    },
+    {
+     "item_id": "p8a48f7-09",
+     "field": "experiment.why",
+     "text": "an A/B test shows which one goes with your longer notes."
+    }
+   ]
+  }
+ ]
+}

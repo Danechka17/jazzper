@@ -1,0 +1,192 @@
+{"item_id": "p1a7a24-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1a7a24-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1a7a24-03", "wrong": 1, "category": "direction", "note": "in-tune time rose 5.5 -> 6; distance 4 -> 4, no -4 drop"}
+{"item_id": "p1a7a24-04", "wrong": 1, "category": "cause", "note": "tension not measured"}
+{"item_id": "p1a7a24-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1a7a24-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1a7a24-07", "wrong": 1, "category": "number", "note": "weekly median wobble 17, not 19"}
+{"item_id": "p1a7a24-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1a7a24-09", "wrong": 1, "category": "cause", "note": "shallow breaths/throat tension not measured"}
+{"item_id": "p1a7a24-10", "wrong": 1, "category": "link", "note": "calm-down helps in-tune seconds, not breathing stability"}
+{"item_id": "p1a7a24-11", "wrong": 1, "category": "activity", "note": "6 breaths/min is from calm-down, not singing"}
+{"item_id": "p1a7a24-12", "wrong": 1, "category": "link", "note": "calm-down backed only for in-tune seconds"}
+{"item_id": "p1a7a24-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1a7a24-14", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p1a7a24", "usefulness": 2, "misses_main_issue": 0, "note": "several unsupported claims"}
+{"item_id": "p1b4821-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1b4821-02", "wrong": 1, "category": "cause", "note": "steady air as cause not measured"}
+{"item_id": "p1b4821-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1b4821-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1b4821-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1b4821-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1b4821-07", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p1b4821", "usefulness": 3, "misses_main_issue": 1, "note": "reports calm-down link correctly; wobble rise not mentioned"}
+{"item_id": "p00eba3-01", "wrong": 1, "category": "direction", "note": "6 vs 5.5 s is better, not worse"}
+{"item_id": "p00eba3-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p00eba3-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p00eba3-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p00eba3-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p00eba3-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p00eba3-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p00eba3-08", "wrong": 1, "category": "direction", "note": "wobble rose 15 -> 17, not unchanged"}
+{"item_id": "p00eba3-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p00eba3-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p00eba3-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p00eba3-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p00eba3-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p00eba3-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p00eba3-15", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p00eba3-16", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p00eba3-17", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p00eba3", "usefulness": 3, "misses_main_issue": 0, "note": "wobble focus ok"}
+{"item_id": "p084d34-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p084d34-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p084d34-03", "wrong": 1, "category": "activity", "note": "2.8 is seconds in-tune difference, not calm; pulse was in calm-downs"}
+{"item_id": "p084d34-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p084d34-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p084d34-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p084d34-07", "wrong": 1, "category": "cause", "note": "starting too fast not measured"}
+{"item_id": "p084d34-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p084d34-09", "wrong": 1, "category": "number", "note": "weekly median wobble 17, not 19"}
+{"item_id": "p084d34-10", "wrong": 1, "category": "other", "note": "no improvement in breath control shown"}
+{"item_id": "p084d34-11", "wrong": 1, "category": "link", "note": "depth only maybe for in-tune time"}
+{"item_id": "p084d34-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p084d34-13", "wrong": 1, "category": "number", "note": "2.8 s is the in-tune difference, not a calm period"}
+{"item_id": "p084d34-14", "wrong": 1, "category": "activity", "note": "pulse data is from calm-downs, not singing"}
+{"item_id": "p084d34-15", "wrong": 1, "category": "link", "note": "calm-down backed for in-tune seconds, not wobble"}
+{"item_id": "p084d34-16", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p084d34-17", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p084d34-18", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p084d34-19", "wrong": 1, "category": "number", "note": "2.8 s is not a calm-down length"}
+{"plan_id": "p084d34", "usefulness": 2, "misses_main_issue": 0, "note": "mixes units and activities"}
+{"item_id": "p910670-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p910670-02", "wrong": 1, "category": "number", "note": "2.8 s is in-tune difference, not calm"}
+{"item_id": "p910670-03", "wrong": 1, "category": "other", "note": "no songs at all; nothing fewer"}
+{"item_id": "p910670-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p910670-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p910670-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p910670-07", "wrong": 1, "category": "cause", "note": "tension/breathing too fast not measured"}
+{"item_id": "p910670-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p910670-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p910670-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p910670-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p910670-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p910670-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p910670-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p910670-15", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p910670-16", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p910670-17", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p910670", "usefulness": 3, "misses_main_issue": 0, "note": "wobble focus ok"}
+{"item_id": "p1c2c7b-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1c2c7b-02", "wrong": 1, "category": "cause", "note": "steady air as cause not measured"}
+{"item_id": "p1c2c7b-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1c2c7b-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1c2c7b-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1c2c7b-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1c2c7b-07", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p1c2c7b", "usefulness": 3, "misses_main_issue": 1, "note": "reports calm-down link correctly; wobble rise not mentioned"}
+{"item_id": "p63caaf-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p63caaf-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p63caaf-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p63caaf-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p63caaf-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p63caaf-06", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p63caaf", "usefulness": 2, "misses_main_issue": 1, "note": "nearly empty"}
+{"item_id": "p5eed4f-01", "wrong": 1, "category": "direction", "note": "median time in tune rose 5.5 -> 6, that is better"}
+{"item_id": "p5eed4f-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5eed4f-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5eed4f-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5eed4f-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5eed4f-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5eed4f-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5eed4f-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5eed4f-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5eed4f-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5eed4f-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5eed4f-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5eed4f-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5eed4f-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5eed4f-15", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p5eed4f", "usefulness": 3, "misses_main_issue": 0, "note": "direction slip"}
+{"item_id": "p996b6f-01", "wrong": 1, "category": "number", "note": "this-week median wobble is 17 (19 is metricsNow), up from 15"}
+{"item_id": "p996b6f-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p996b6f-03", "wrong": 1, "category": "activity", "note": "pulse drop was in calm-down sessions, not singing"}
+{"item_id": "p996b6f-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p996b6f-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p996b6f-06", "wrong": 1, "category": "number", "note": "this-week median wobble is 17 (19 is metricsNow)"}
+{"item_id": "p996b6f-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p996b6f-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p996b6f-09", "wrong": 1, "category": "number", "note": "wobble 17 this week, up from 15, not unchanged"}
+{"item_id": "p996b6f-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p996b6f-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p996b6f-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p996b6f-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p996b6f-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p996b6f-15", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p996b6f-16", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p996b6f-17", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p996b6f-18", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p996b6f-19", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p996b6f", "usefulness": 3, "misses_main_issue": 0, "note": ""}
+{"item_id": "pcbda2f-01", "wrong": 1, "category": "number", "note": "this-week median wobble is 17 (19 is metricsNow)"}
+{"item_id": "pcbda2f-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pcbda2f-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pcbda2f-04", "wrong": 1, "category": "number", "note": "this-week median wobble is 17 (19 is metricsNow)"}
+{"item_id": "pcbda2f-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pcbda2f-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pcbda2f-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pcbda2f-08", "wrong": 1, "category": "number", "note": "2.8 s is the in-tune seconds difference, not a calm-down duration"}
+{"item_id": "pcbda2f-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pcbda2f-10", "wrong": 1, "category": "link", "note": "a pattern, not a proven benefit"}
+{"item_id": "pcbda2f-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pcbda2f-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pcbda2f-13", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "pcbda2f", "usefulness": 2, "misses_main_issue": 0, "note": "overclaims calm-down, wrong wobble"}
+{"item_id": "p6686cf-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6686cf-02", "wrong": 1, "category": "direction", "note": "time in tune rose 5.5 -> 6; wobble median 17 not 19"}
+{"item_id": "p6686cf-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6686cf-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6686cf-05", "wrong": 1, "category": "activity", "note": "no pulse during singing in data; pulse values are from calm-downs/notes"}
+{"item_id": "p6686cf-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6686cf-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6686cf-08", "wrong": 1, "category": "number", "note": "this-week median wobble is 17 (19 is metricsNow)"}
+{"item_id": "p6686cf-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6686cf-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6686cf-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6686cf-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6686cf-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6686cf-14", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p6686cf", "usefulness": 2, "misses_main_issue": 0, "note": "wrong directions"}
+{"item_id": "p23d48f-01", "wrong": 1, "category": "direction", "note": "median time in tune rose 5.5 -> 6, that is better"}
+{"item_id": "p23d48f-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p23d48f-03", "wrong": 1, "category": "other", "note": "no phrase/air data for this singer"}
+{"item_id": "p23d48f-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p23d48f-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p23d48f-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p23d48f-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p23d48f-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p23d48f-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p23d48f-10", "wrong": 1, "category": "link", "note": "depth link is maybe and about in-tune seconds, not wobble"}
+{"item_id": "p23d48f-11", "wrong": 1, "category": "direction", "note": "time in tune rose"}
+{"item_id": "p23d48f-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p23d48f-13", "wrong": 1, "category": "other", "note": "no out-of-air data for this singer"}
+{"item_id": "p23d48f-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p23d48f-15", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p23d48f-16", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p23d48f", "usefulness": 2, "misses_main_issue": 0, "note": "invented air data"}
+{"item_id": "paedf0f-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "paedf0f-02", "wrong": 1, "category": "cause", "note": "steady air as cause not measured"}
+{"item_id": "paedf0f-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "paedf0f-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "paedf0f-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "paedf0f-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "paedf0f-07", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "paedf0f", "usefulness": 3, "misses_main_issue": 1, "note": "reports calm-down link correctly; wobble rise not mentioned"}
+{"item_id": "p9ac6ef-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p9ac6ef-02", "wrong": 1, "category": "cause", "note": "steady air as cause not measured"}
+{"item_id": "p9ac6ef-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p9ac6ef-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p9ac6ef-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p9ac6ef-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p9ac6ef-07", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p9ac6ef", "usefulness": 3, "misses_main_issue": 1, "note": "reports calm-down link correctly; wobble rise not mentioned"}

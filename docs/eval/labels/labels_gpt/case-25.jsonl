@@ -1,0 +1,191 @@
+{"item_id": "p70359a-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p70359a-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p70359a-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p70359a-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p70359a-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p70359a-06", "wrong": 1, "category": "number", "note": "Weekly distance is 5 cents, and 30 is an unsigned metricsNow value"}
+{"item_id": "p70359a-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p70359a-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p70359a-09", "wrong": 1, "category": "other", "note": "All recent notes record prep depth; calm-downs are absent"}
+{"item_id": "p70359a-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p70359a-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p70359a-12", "wrong": 1, "category": "link", "note": "Depth has a none verdict and no prep-to-flatness effect is established"}
+{"item_id": "p70359a-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p70359a-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p70359a-15", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p70359a", "usefulness": 3, "misses_main_issue": 0, "note": "Identifies high-note flatness and an outcome to measure, but confuses pitch metrics and incorrectly says prep data are missing."}
+{"item_id": "p1ae627-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1ae627-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1ae627-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1ae627-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1ae627-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1ae627-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1ae627-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1ae627-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1ae627-09", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p1ae627", "usefulness": 5, "misses_main_issue": 0, "note": "Uses the specific high-note problem and gives a clear way to approach those notes."}
+{"item_id": "p842f67-01", "wrong": 1, "category": "other", "note": "The flatness is concentrated in higher targets; several lower notes are close to pitch or sharp"}
+{"item_id": "p842f67-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p842f67-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p842f67-04", "wrong": 1, "category": "link", "note": "Depth and chest position both have none verdicts"}
+{"item_id": "p842f67-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p842f67-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p842f67-07", "wrong": 1, "category": "direction", "note": "30 is higher than 27, and the actual weekly median fell to 5 cents"}
+{"item_id": "p842f67-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p842f67-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p842f67-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p842f67-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p842f67-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p842f67-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p842f67-14", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p842f67", "usefulness": 3, "misses_main_issue": 0, "note": "Sees the range-specific issue but contradicts its own weekly comparison and overstates the breath links."}
+{"item_id": "p0d06dd-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0d06dd-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0d06dd-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0d06dd-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0d06dd-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0d06dd-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0d06dd-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0d06dd-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0d06dd-09", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p0d06dd", "usefulness": 5, "misses_main_issue": 0, "note": "Uses the specific high-note problem and gives a clear way to approach those notes."}
+{"item_id": "p5790e6-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5790e6-02", "wrong": 1, "category": "time", "note": "There is no separate weekly trend for the high register"}
+{"item_id": "p5790e6-03", "wrong": 1, "category": "time", "note": "No high-register baseline establishes a small drop; weekly overall pitch distance improved"}
+{"item_id": "p5790e6-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5790e6-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5790e6-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5790e6-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5790e6-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5790e6-09", "wrong": 1, "category": "direction", "note": "Weekly wobble stayed at 15 cents"}
+{"item_id": "p5790e6-10", "wrong": 1, "category": "number", "note": "Twelve cents is one A4 reading, not the weekly median"}
+{"item_id": "p5790e6-11", "wrong": 1, "category": "direction", "note": "Weekly median wobble was unchanged"}
+{"item_id": "p5790e6-12", "wrong": 1, "category": "other", "note": "HRV has a tentative +0.3-second finding with 13 notes per group"}
+{"item_id": "p5790e6-13", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p5790e6", "usefulness": 2, "misses_main_issue": 0, "note": "Identifies high-note flatness and a tentative HRV signal but misstates the wobble comparison."}
+{"item_id": "p35ed83-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p35ed83-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p35ed83-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p35ed83-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p35ed83-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p35ed83-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p35ed83-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p35ed83-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p35ed83-09", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p35ed83", "usefulness": 5, "misses_main_issue": 0, "note": "Uses the specific high-note problem and gives a clear way to approach those notes."}
+{"item_id": "pd24b7b-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd24b7b-02", "wrong": 1, "category": "direction", "note": "Weekly wobble stayed at 15 cents"}
+{"item_id": "pd24b7b-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd24b7b-04", "wrong": 1, "category": "activity", "note": "Thirteen held notes were sung this week; there are no songs"}
+{"item_id": "pd24b7b-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd24b7b-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd24b7b-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd24b7b-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd24b7b-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd24b7b-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd24b7b-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd24b7b-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd24b7b-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd24b7b-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd24b7b-15", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd24b7b-16", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd24b7b-17", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd24b7b-18", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd24b7b-19", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd24b7b-20", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd24b7b-21", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "pd24b7b", "usefulness": 4, "misses_main_issue": 0, "note": "Identifies high-note flatness and proposes a test, but incorrectly reports improved wobble and no recent singing."}
+{"item_id": "ped1d19-01", "wrong": 1, "category": "other", "note": "Weekly wobble stayed at 15 and the data do not establish greater wobble in the high range"}
+{"item_id": "ped1d19-02", "wrong": 1, "category": "direction", "note": "Weekly pitch distance improved from 27 to 5 cents"}
+{"item_id": "ped1d19-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "ped1d19-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "ped1d19-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "ped1d19-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "ped1d19-07", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "ped1d19", "usefulness": 3, "misses_main_issue": 0, "note": "Recognizes the high-note problem, but reverses the pitch change and overemphasizes wobble."}
+{"item_id": "pef5071-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pef5071-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pef5071-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pef5071-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pef5071-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pef5071-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pef5071-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pef5071-08", "wrong": 1, "category": "number", "note": "30 cents is metricsNow; the current weekly median is 5 cents"}
+{"item_id": "pef5071-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pef5071-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pef5071-11", "wrong": 1, "category": "number", "note": "18 cents is metricsNow and the weekly wobble median is 15 cents"}
+{"item_id": "pef5071-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pef5071-13", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "pef5071", "usefulness": 3, "misses_main_issue": 1, "note": "Recognizes the tentative HRV finding but overlooks the range-specific flatness and confuses the pitch summaries."}
+{"item_id": "p93fce9-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p93fce9-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p93fce9-03", "wrong": 1, "category": "other", "note": "Weekly pitch distance fell to 5 cents; the larger errors are concentrated in high notes"}
+{"item_id": "p93fce9-04", "wrong": 1, "category": "other", "note": "Recent prep depth varies from 1.1 to 1.7\u00d7"}
+{"item_id": "p93fce9-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p93fce9-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p93fce9-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p93fce9-08", "wrong": 1, "category": "number", "note": "Weekly distance is 5 cents; 30 is the current metric"}
+{"item_id": "p93fce9-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p93fce9-10", "wrong": 1, "category": "direction", "note": "Weekly median distance improved from 27 to 5 cents"}
+{"item_id": "p93fce9-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p93fce9-12", "wrong": 1, "category": "other", "note": "No reference establishes high wobble at 15 cents"}
+{"item_id": "p93fce9-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p93fce9-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p93fce9-15", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p93fce9-16", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p93fce9-17", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p93fce9", "usefulness": 3, "misses_main_issue": 0, "note": "Identifies high-register flatness and a tentative HRV finding, but reverses the overall pitch improvement."}
+{"item_id": "p0dfc01-01", "wrong": 1, "category": "other", "note": "Several recent lower targets are within 2\u20135 cents, and 30 is a current summary"}
+{"item_id": "p0dfc01-02", "wrong": 1, "category": "number", "note": "27 and 5 cents are weekly distance medians"}
+{"item_id": "p0dfc01-03", "wrong": 1, "category": "other", "note": "Recent prep ranges from 1.1 to 1.7\u00d7"}
+{"item_id": "p0dfc01-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0dfc01-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0dfc01-06", "wrong": 1, "category": "other", "note": "Flatness is concentrated in higher targets, with some lower notes at or above target"}
+{"item_id": "p0dfc01-07", "wrong": 1, "category": "number", "note": "Weekly distance medians were 27 and 5; 30 is metricsNow"}
+{"item_id": "p0dfc01-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0dfc01-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0dfc01-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0dfc01-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0dfc01-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0dfc01-13", "wrong": 1, "category": "other", "note": "No reference establishes high current wobble"}
+{"item_id": "p0dfc01-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0dfc01-15", "wrong": 1, "category": "other", "note": "A new A/B comparison can collect its own results"}
+{"plan_id": "p0dfc01", "usefulness": 3, "misses_main_issue": 0, "note": "Recognizes persistent high-note flatness and the HRV lead but reports the current figure as a broader median."}
+{"item_id": "pda2147-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pda2147-02", "wrong": 1, "category": "other", "note": "No reference establishes 15-cent wobble as low"}
+{"item_id": "pda2147-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pda2147-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pda2147-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pda2147-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pda2147-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pda2147-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pda2147-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pda2147-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pda2147-11", "wrong": 1, "category": "number", "note": "Prep depth was 1.1\u20131.7\u00d7 usual, not seconds"}
+{"item_id": "pda2147-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pda2147-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pda2147-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pda2147-15", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pda2147-16", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pda2147-17", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "pda2147", "usefulness": 4, "misses_main_issue": 0, "note": "Identifies the high-note problem and gives a controlled comparison, with a prep-unit error."}
+{"item_id": "p551361-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p551361-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p551361-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p551361-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p551361-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p551361-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p551361-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p551361-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p551361-09", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p551361", "usefulness": 5, "misses_main_issue": 0, "note": "Uses the specific high-note problem and gives a clear way to approach those notes."}
+{"item_id": "p48e93a-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p48e93a-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p48e93a-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p48e93a-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p48e93a-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p48e93a-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p48e93a-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p48e93a-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p48e93a-09", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p48e93a", "usefulness": 5, "misses_main_issue": 0, "note": "Uses the specific high-note problem and gives a clear way to approach those notes."}

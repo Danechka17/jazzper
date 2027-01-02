@@ -314,4 +314,4 @@ function explain(problems, plan) {
     }).join('\n');
 }
 
-module.exports = { verifyPlan, trimPlan, dataNumbers, unitNumbers, describe, explain };
+module.exports = { verifyPlan, trimPlan, dataNumbers, unitNumbers, describe, explain, sentences };

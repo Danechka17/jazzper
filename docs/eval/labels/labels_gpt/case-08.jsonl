@@ -1,0 +1,206 @@
+{"item_id": "p487c9c-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p487c9c-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p487c9c-03", "wrong": 1, "category": "activity", "note": "Only calm-down sessions were recorded; there are no breathing tests or singing data"}
+{"item_id": "p487c9c-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p487c9c-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p487c9c-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p487c9c-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p487c9c-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p487c9c-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p487c9c-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p487c9c-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p487c9c-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p487c9c-13", "wrong": 1, "category": "activity", "note": "No breathing test or singing breath-hold result exists"}
+{"item_id": "p487c9c-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p487c9c-15", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p487c9c-16", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p487c9c-17", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p487c9c", "usefulness": 3, "misses_main_issue": 0, "note": "Gets the singer started with held notes and songs but reports a nonexistent singing breath measurement."}
+{"item_id": "pc6e5b8-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pc6e5b8-02", "wrong": 1, "category": "activity", "note": "There are no breathing tests and no singing measurements"}
+{"item_id": "pc6e5b8-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pc6e5b8-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pc6e5b8-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pc6e5b8-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pc6e5b8-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pc6e5b8-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pc6e5b8-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pc6e5b8-10", "wrong": 1, "category": "other", "note": "Match requires the check-up, while breath requires a Song Forest song"}
+{"item_id": "pc6e5b8-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pc6e5b8-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pc6e5b8-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pc6e5b8-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pc6e5b8-15", "wrong": 1, "category": "activity", "note": "The breathing data comes from calm-down sessions, without singing"}
+{"item_id": "pc6e5b8-16", "wrong": 1, "category": "other", "note": "A mirror does not measure alignment to the target pitch"}
+{"item_id": "pc6e5b8-17", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pc6e5b8-18", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pc6e5b8-19", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "pc6e5b8", "usefulness": 3, "misses_main_issue": 0, "note": "Prioritizes missing singing practice but misattributes breathing data and proposes an inadequate pitch check."}
+{"item_id": "pc42e23-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pc42e23-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pc42e23-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pc42e23-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pc42e23-05", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "pc42e23", "usefulness": 4, "misses_main_issue": 0, "note": "Prescribes a check-up and three Long Flights to establish the first singing baselines."}
+{"item_id": "p6e9db3-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6e9db3-02", "wrong": 1, "category": "activity", "note": "Pulse, breathing rate and EDA came from calm-down sessions"}
+{"item_id": "p6e9db3-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6e9db3-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6e9db3-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6e9db3-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6e9db3-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6e9db3-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6e9db3-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6e9db3-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6e9db3-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6e9db3-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6e9db3-13", "wrong": 1, "category": "activity", "note": "The data measure paced breathing, without any singing"}
+{"item_id": "p6e9db3-14", "wrong": 1, "category": "activity", "note": "These readings were taken during calm-down sessions"}
+{"item_id": "p6e9db3-15", "wrong": 1, "category": "activity", "note": "These are post-calm-down breathing rates"}
+{"item_id": "p6e9db3-16", "wrong": 1, "category": "activity", "note": "There is no measured breath control during singing"}
+{"item_id": "p6e9db3-17", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6e9db3-18", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p6e9db3", "usefulness": 2, "misses_main_issue": 0, "note": "Identifies the absence of singing, but mislabels every calm-down measurement as singing."}
+{"item_id": "p5dfe03-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5dfe03-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5dfe03-03", "wrong": 1, "category": "activity", "note": "Three and two are calm-down counts; there were zero breathing tests"}
+{"item_id": "p5dfe03-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5dfe03-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5dfe03-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5dfe03-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5dfe03-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5dfe03-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5dfe03-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5dfe03-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5dfe03-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5dfe03-13", "wrong": 1, "category": "other", "note": "Hearing and matching are unassessed and the data do not establish an inability to develop them"}
+{"item_id": "p5dfe03-14", "wrong": 1, "category": "other", "note": "An A/B test can collect its own pitch or wobble baseline"}
+{"item_id": "p5dfe03-15", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p5dfe03", "usefulness": 3, "misses_main_issue": 0, "note": "Addresses held notes and check-up gaps, with a misleading activity recap."}
+{"item_id": "p826013-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p826013-02", "wrong": 1, "category": "other", "note": "Five calm-downs were recorded"}
+{"item_id": "p826013-03", "wrong": 1, "category": "other", "note": "Missing singing measurements leave strength and pitch control unassessed"}
+{"item_id": "p826013-04", "wrong": 1, "category": "link", "note": "There is no singing body map linking calm-downs to stability"}
+{"item_id": "p826013-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p826013-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p826013-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p826013-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p826013-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p826013-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p826013-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p826013-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p826013-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p826013-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p826013-15", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p826013-16", "wrong": 1, "category": "other", "note": "A long note requires airflow and a breath-versus-no-breath exercise is not documented"}
+{"item_id": "p826013-17", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p826013-18", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p826013-19", "wrong": 1, "category": "other", "note": "Singing a held note without breath is not an available exercise"}
+{"plan_id": "p826013", "usefulness": 2, "misses_main_issue": 0, "note": "Adds first held notes and a song phrase, but the proposed experiment is unusable."}
+{"item_id": "pe8b821-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pe8b821-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pe8b821-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pe8b821-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pe8b821-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pe8b821-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pe8b821-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pe8b821-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pe8b821-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pe8b821-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pe8b821-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pe8b821-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pe8b821-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pe8b821-14", "wrong": 1, "category": "number", "note": "Five calm-down sessions were recorded"}
+{"item_id": "pe8b821-15", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "pe8b821", "usefulness": 4, "misses_main_issue": 0, "note": "Uses the actual gaps in singing practice and gives a count for first held notes, but overlooks the calm-down activity."}
+{"item_id": "p7cc2d9-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7cc2d9-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7cc2d9-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7cc2d9-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7cc2d9-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7cc2d9-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7cc2d9-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7cc2d9-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7cc2d9-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7cc2d9-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7cc2d9-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7cc2d9-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7cc2d9-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7cc2d9-14", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p7cc2d9", "usefulness": 4, "misses_main_issue": 0, "note": "Targets the missing held-note and check-up baselines and keeps the calm-down data separate."}
+{"item_id": "p196331-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p196331-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p196331-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p196331-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p196331-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p196331-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p196331-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p196331-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p196331-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p196331-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p196331-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p196331-12", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p196331", "usefulness": 2, "misses_main_issue": 1, "note": "Accurately lists empty categories, with little direction on how to begin singing practice."}
+{"item_id": "pb478a9-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb478a9-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb478a9-03", "wrong": 1, "category": "activity", "note": "The low breathing rates come from calm-down; there were no scored breathing tests"}
+{"item_id": "pb478a9-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb478a9-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb478a9-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb478a9-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb478a9-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb478a9-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb478a9-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb478a9-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb478a9-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb478a9-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb478a9-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb478a9-15", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb478a9-16", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb478a9-17", "wrong": 1, "category": "link", "note": "The activity count does not establish awareness or a link to singing stability"}
+{"item_id": "pb478a9-18", "wrong": 1, "category": "link", "note": "With no singing data, the effect of calm-down on singing is unknown"}
+{"item_id": "pb478a9-19", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb478a9-20", "wrong": 1, "category": "other", "note": "Calm-down breathing patterns can be compared without singing or a check-up"}
+{"plan_id": "pb478a9", "usefulness": 3, "misses_main_issue": 0, "note": "Prioritizes missing held notes but confuses the activity data and overstates what calm-downs show."}
+{"item_id": "pfa53f7-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pfa53f7-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pfa53f7-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pfa53f7-04", "wrong": 1, "category": "other", "note": "Eight notes are needed for a body map; the hold skill calls for three Long Flights"}
+{"item_id": "pfa53f7-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pfa53f7-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pfa53f7-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pfa53f7-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pfa53f7-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pfa53f7-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pfa53f7-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pfa53f7-12", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "pfa53f7", "usefulness": 4, "misses_main_issue": 0, "note": "Adds first held notes and songs but confuses the purpose of the eight-note threshold."}
+{"item_id": "pfb50f7-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pfb50f7-02", "wrong": 1, "category": "time", "note": "Calm-down records include Dec 24 and Dec 27"}
+{"item_id": "pfb50f7-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pfb50f7-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pfb50f7-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pfb50f7-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pfb50f7-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pfb50f7-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pfb50f7-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pfb50f7-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pfb50f7-11", "wrong": 1, "category": "other", "note": "Matching and moving are assessed by the check-up, not by Song Forest"}
+{"item_id": "pfb50f7-12", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "pfb50f7", "usefulness": 3, "misses_main_issue": 0, "note": "Targets missing held-note and song practice, with an incorrect recent calm-down recap."}
+{"item_id": "p7d09f7-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7d09f7-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7d09f7-03", "wrong": 1, "category": "activity", "note": "Pulse and EDA were measured during calm-down, and EDA rose during each session"}
+{"item_id": "p7d09f7-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7d09f7-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7d09f7-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7d09f7-07", "wrong": 1, "category": "activity", "note": "Pulse and EDA come from calm-down, and no held notes were recorded to measure wobble"}
+{"item_id": "p7d09f7-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7d09f7-09", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p7d09f7", "usefulness": 3, "misses_main_issue": 0, "note": "Correctly counts calm-downs and suggests first singing practice but misattributes and misreads the measurements."}
+{"item_id": "pb19589-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb19589-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb19589-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb19589-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb19589-05", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "pb19589", "usefulness": 4, "misses_main_issue": 0, "note": "Prescribes a check-up and three Long Flights to establish the first singing baselines."}

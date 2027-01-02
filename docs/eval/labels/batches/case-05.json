@@ -1,0 +1,1129 @@
+{
+ "case_id": "case-05",
+ "data": {
+  "get_voice_profile": {
+   "skills": {
+    "hear": {
+     "level": null,
+     "missing": "the check-up"
+    },
+    "match": {
+     "level": null,
+     "missing": "the check-up"
+    },
+    "move": {
+     "level": null,
+     "missing": "the check-up"
+    },
+    "hold": {
+     "level": null,
+     "missing": "3 more Long Flights"
+    },
+    "breath": {
+     "level": 3,
+     "word": "very good",
+     "value": 0
+    }
+   },
+   "habits": [],
+   "links": {
+    "notesNeeded": 8
+   },
+   "experiments": [],
+   "practice": {
+    "daysLast14": 2,
+    "daysSinceFirst": 5,
+    "longNotesLast14": 0,
+    "longNotesAll": 0,
+    "songsAll": 2,
+    "checkups": 0,
+    "games": {}
+   }
+  },
+  "get_recent_long_notes": {
+   "count": 0,
+   "notes": []
+  },
+  "get_recent_songs": {
+   "songs": [
+    {
+     "day": "2026-12-22",
+     "durS": 60,
+     "phrases": 8,
+     "outOfAir": 0,
+     "tuningCents": 27,
+     "breathOk": 0.7
+    },
+    {
+     "day": "2026-12-23",
+     "durS": 60,
+     "phrases": 8,
+     "outOfAir": 0,
+     "tuningCents": 34,
+     "breathOk": 0.7
+    }
+   ]
+  },
+  "get_breathing_test_results": {
+   "tests": [],
+   "totalDone": 0
+  },
+  "get_calm_down_results": {
+   "sessions": [],
+   "totalDone": 0
+  },
+  "compare_this_week_with_last_week": {
+   "thisWeek": {
+    "longNotes": 0,
+    "songs": 2,
+    "tests": 0,
+    "calmDowns": 0,
+    "medianInTuneS": null,
+    "medianDistanceCents": null,
+    "medianWobbleCents": null
+   },
+   "lastWeek": {
+    "longNotes": 0,
+    "songs": 0,
+    "tests": 0,
+    "calmDowns": 0,
+    "medianInTuneS": null,
+    "medianDistanceCents": null,
+    "medianWobbleCents": null
+   }
+  },
+  "get_last_plan_review": {
+   "lastPlan": null,
+   "metricsNow": {
+    "hold": {
+     "name": "time in tune on long notes",
+     "unit": "s",
+     "now": null
+    },
+    "pitch": {
+     "name": "distance from the note",
+     "unit": "cents",
+     "now": null
+    },
+    "wobble": {
+     "name": "pitch wobble on long notes",
+     "unit": "cents",
+     "now": null
+    },
+    "match": {
+     "name": "singing back a note you hear",
+     "unit": "cents",
+     "now": null
+    },
+    "hear": {
+     "name": "smallest difference you hear",
+     "unit": "cents",
+     "now": null
+    },
+    "move": {
+     "name": "steps from note to note",
+     "unit": "cents",
+     "now": null
+    },
+    "breath": {
+     "name": "phrases that ran out of air",
+     "unit": "%",
+     "now": 0
+    }
+   }
+  },
+  "today": "2026-12-27"
+ },
+ "plans": [
+  {
+   "plan_id": "p6a453d",
+   "items": [
+    {
+     "item_id": "p6a453d-01",
+     "field": "summary",
+     "text": "Welcome!"
+    },
+    {
+     "item_id": "p6a453d-02",
+     "field": "summary",
+     "text": "Let\u2019s find out how your voice works today."
+    },
+    {
+     "item_id": "p6a453d-03",
+     "field": "focus.reason",
+     "text": "First Jazzper needs a few notes from you: the check-up and three Long Flights fill in your passport."
+    },
+    {
+     "item_id": "p6a453d-04",
+     "field": "experiment.why",
+     "text": "The camera sees belly and chest breathing;"
+    },
+    {
+     "item_id": "p6a453d-05",
+     "field": "experiment.why",
+     "text": "an A/B test shows which one goes with your longer notes."
+    }
+   ]
+  },
+  {
+   "plan_id": "p4c5fc5",
+   "items": [
+    {
+     "item_id": "p4c5fc5-01",
+     "field": "summary",
+     "text": "Your voice profile shows missing 'check-up' skills and needs 3 more Long Flights to build hold strength."
+    },
+    {
+     "item_id": "p4c5fc5-02",
+     "field": "summary",
+     "text": "No long notes or songs in the last 14 days."
+    },
+    {
+     "item_id": "p4c5fc5-03",
+     "field": "summary",
+     "text": "Breathing is very good, but no practice data for checkups or long notes."
+    },
+    {
+     "item_id": "p4c5fc5-04",
+     "field": "summary",
+     "text": "This week\u2019s focus is on building hold and adding checkups."
+    },
+    {
+     "item_id": "p4c5fc5-05",
+     "field": "focus.reason",
+     "text": "You need more long notes to build strength and control, and you\u2019re missing check-up practice to monitor progress."
+    },
+    {
+     "item_id": "p4c5fc5-06",
+     "field": "patterns[0].title",
+     "text": "No long notes in 14 days"
+    },
+    {
+     "item_id": "p4c5fc5-07",
+     "field": "patterns[0].evidence",
+     "text": "longNotesLast14: 0"
+    },
+    {
+     "item_id": "p4c5fc5-08",
+     "field": "patterns[0].why",
+     "text": "This shows a gap in sustained note practice, which is needed to build vocal strength and control."
+    },
+    {
+     "item_id": "p4c5fc5-09",
+     "field": "patterns[1].title",
+     "text": "Missing check-up skill"
+    },
+    {
+     "item_id": "p4c5fc5-10",
+     "field": "patterns[1].evidence",
+     "text": "hear.level: null, missing: 'the check-up'"
+    },
+    {
+     "item_id": "p4c5fc5-11",
+     "field": "patterns[1].why",
+     "text": "You haven\u2019t practiced self-checking your pitch, which is key to knowing if you\u2019re in tune."
+    },
+    {
+     "item_id": "p4c5fc5-12",
+     "field": "review",
+     "text": "This plan builds on your strong breathing and adds long notes and checkups."
+    },
+    {
+     "item_id": "p4c5fc5-13",
+     "field": "review",
+     "text": "Since no long notes were done in the last 14 days, this is a key fix."
+    },
+    {
+     "item_id": "p4c5fc5-14",
+     "field": "review",
+     "text": "Checkups will help you track progress."
+    },
+    {
+     "item_id": "p4c5fc5-15",
+     "field": "review",
+     "text": "If you repeat this plan for 3 days, you\u2019ll have 3 more Long Flights and 6 checkups \u2014 which matches your goal of 3 more Long Flights and adds self-monitoring skills."
+    },
+    {
+     "item_id": "p4c5fc5-16",
+     "field": "experiment.why",
+     "text": "No clear A/B test data exists yet."
+    },
+    {
+     "item_id": "p4c5fc5-17",
+     "field": "experiment.why",
+     "text": "Add checkups and long notes to build data."
+    },
+    {
+     "item_id": "p4c5fc5-18",
+     "field": "experiment.why",
+     "text": "If you do this for 3 days, you\u2019ll have more data to compare next week."
+    }
+   ]
+  },
+  {
+   "plan_id": "pd71bad",
+   "items": [
+    {
+     "item_id": "pd71bad-01",
+     "field": "summary",
+     "text": "No long notes practiced recently, no checkups or calm-downs."
+    },
+    {
+     "item_id": "pd71bad-02",
+     "field": "summary",
+     "text": "Songs have been sung but with tuning issues (up to 34 cents off)."
+    },
+    {
+     "item_id": "pd71bad-03",
+     "field": "summary",
+     "text": "Breathing is rated 'very good' (value 0)."
+    },
+    {
+     "item_id": "pd71bad-04",
+     "field": "summary",
+     "text": "No recent breathing or calm-down tests."
+    },
+    {
+     "item_id": "pd71bad-05",
+     "field": "summary",
+     "text": "This week's practice shows no long notes, no checkups, and only 2 songs."
+    },
+    {
+     "item_id": "pd71bad-06",
+     "field": "summary",
+     "text": "The main pattern is lack of long note practice and missing check-up skills, which are essential for pitch control and breath use."
+    },
+    {
+     "item_id": "pd71bad-07",
+     "field": "focus.reason",
+     "text": "Long notes are needed to build steady pitch and breath control, which are missing from practice."
+    },
+    {
+     "item_id": "pd71bad-08",
+     "field": "patterns[0].title",
+     "text": "Missing long notes practice"
+    },
+    {
+     "item_id": "pd71bad-09",
+     "field": "patterns[0].evidence",
+     "text": "Long notes count: 0 this week, 0 last week."
+    },
+    {
+     "item_id": "pd71bad-10",
+     "field": "patterns[0].evidence",
+     "text": "Long notes all: 0."
+    },
+    {
+     "item_id": "pd71bad-11",
+     "field": "patterns[0].evidence",
+     "text": "Profile shows '3 more Long Flights' needed."
+    },
+    {
+     "item_id": "pd71bad-12",
+     "field": "patterns[0].why",
+     "text": "Long notes build breath control and pitch stability."
+    },
+    {
+     "item_id": "pd71bad-13",
+     "field": "patterns[0].why",
+     "text": "Without them, tuning and breath flow are untested."
+    },
+    {
+     "item_id": "pd71bad-14",
+     "field": "patterns[1].title",
+     "text": "No check-up practice"
+    },
+    {
+     "item_id": "pd71bad-15",
+     "field": "patterns[1].evidence",
+     "text": "Hear and match skills missing."
+    },
+    {
+     "item_id": "pd71bad-16",
+     "field": "patterns[1].evidence",
+     "text": "Checkup count: 0."
+    },
+    {
+     "item_id": "pd71bad-17",
+     "field": "patterns[1].evidence",
+     "text": "Profile says 'missing: the check-up'."
+    },
+    {
+     "item_id": "pd71bad-18",
+     "field": "patterns[1].why",
+     "text": "Checkups train active listening and pitch matching."
+    },
+    {
+     "item_id": "pd71bad-19",
+     "field": "patterns[1].why",
+     "text": "Without them, singing in tune is hard to improve."
+    },
+    {
+     "item_id": "pd71bad-20",
+     "field": "experiment.why",
+     "text": "No data to compare A/B."
+    },
+    {
+     "item_id": "pd71bad-21",
+     "field": "experiment.why",
+     "text": "Start with fundamentals: long notes and checkups."
+    },
+    {
+     "item_id": "pd71bad-22",
+     "field": "experiment.why",
+     "text": "Add a breath test later if needed."
+    }
+   ]
+  },
+  {
+   "plan_id": "p99cd75",
+   "items": [
+    {
+     "item_id": "p99cd75-01",
+     "field": "summary",
+     "text": "No long notes practiced recently."
+    },
+    {
+     "item_id": "p99cd75-02",
+     "field": "summary",
+     "text": "Last week had no songs or long notes."
+    },
+    {
+     "item_id": "p99cd75-03",
+     "field": "summary",
+     "text": "No breathing or calm-down tests done."
+    },
+    {
+     "item_id": "p99cd75-04",
+     "field": "summary",
+     "text": "No checkups."
+    },
+    {
+     "item_id": "p99cd75-05",
+     "field": "summary",
+     "text": "Voice profile shows missing 'check-up' and '3 more Long Flights' needed."
+    },
+    {
+     "item_id": "p99cd75-06",
+     "field": "summary",
+     "text": "No metrics from recent sessions to compare."
+    },
+    {
+     "item_id": "p99cd75-07",
+     "field": "focus.reason",
+     "text": "Long notes are needed to build steady pitch and breath control."
+    },
+    {
+     "item_id": "p99cd75-08",
+     "field": "focus.reason",
+     "text": "No data exists yet."
+    },
+    {
+     "item_id": "p99cd75-09",
+     "field": "patterns[0].title",
+     "text": "No long note practice"
+    },
+    {
+     "item_id": "p99cd75-10",
+     "field": "patterns[0].evidence",
+     "text": "Recent long notes count: 0."
+    },
+    {
+     "item_id": "p99cd75-11",
+     "field": "patterns[0].evidence",
+     "text": "Long notes all: 0."
+    },
+    {
+     "item_id": "p99cd75-12",
+     "field": "patterns[0].evidence",
+     "text": "No data from long notes to assess pitch, wobble, or breath depth."
+    },
+    {
+     "item_id": "p99cd75-13",
+     "field": "patterns[0].why",
+     "text": "Missing long note practice means no data on tuning, wobble, or breath control during sustained notes."
+    },
+    {
+     "item_id": "p99cd75-14",
+     "field": "patterns[1].title",
+     "text": "No song practice with data"
+    },
+    {
+     "item_id": "p99cd75-15",
+     "field": "patterns[1].evidence",
+     "text": "Songs practiced: 2 (on 2026-12-22 and 2026-12-23), but no tuning or breath data available."
+    },
+    {
+     "item_id": "p99cd75-16",
+     "field": "patterns[1].evidence",
+     "text": "Out of air: 0, breathOk: 0.7 in both cases."
+    },
+    {
+     "item_id": "p99cd75-17",
+     "field": "patterns[1].why",
+     "text": "Only two songs with minimal data;"
+    },
+    {
+     "item_id": "p99cd75-18",
+     "field": "patterns[1].why",
+     "text": "no trend in tuning or breath control seen."
+    },
+    {
+     "item_id": "p99cd75-19",
+     "field": "experiment.why",
+     "text": "No data from breathing or calm-down tests to compare."
+    },
+    {
+     "item_id": "p99cd75-20",
+     "field": "experiment.why",
+     "text": "No body links or prior metrics to test."
+    }
+   ]
+  },
+  {
+   "plan_id": "p5a6f9d",
+   "items": [
+    {
+     "item_id": "p5a6f9d-01",
+     "field": "summary",
+     "text": "Your voice profile shows missing 'check-up' skills and no long notes practiced in the last 14 days."
+    },
+    {
+     "item_id": "p5a6f9d-02",
+     "field": "summary",
+     "text": "Breathing is strong (level 3), but no long notes or checkups have been done recently."
+    },
+    {
+     "item_id": "p5a6f9d-03",
+     "field": "summary",
+     "text": "This week, focus on building long notes and adding checkups to improve control and awareness."
+    },
+    {
+     "item_id": "p5a6f9d-04",
+     "field": "focus.reason",
+     "text": "You need more long notes to build control and stability in your voice."
+    },
+    {
+     "item_id": "p5a6f9d-05",
+     "field": "patterns[0].title",
+     "text": "No long notes in practice"
+    },
+    {
+     "item_id": "p5a6f9d-06",
+     "field": "patterns[0].evidence",
+     "text": "longNotesLast14: 0, longNotesAll: 0"
+    },
+    {
+     "item_id": "p5a6f9d-07",
+     "field": "patterns[0].why",
+     "text": "Long notes are needed to build breath control and stability, which are missing from your practice."
+    },
+    {
+     "item_id": "p5a6f9d-08",
+     "field": "patterns[1].title",
+     "text": "No checkups done"
+    },
+    {
+     "item_id": "p5a6f9d-09",
+     "field": "patterns[1].evidence",
+     "text": "checkups: 0"
+    },
+    {
+     "item_id": "p5a6f9d-10",
+     "field": "patterns[1].why",
+     "text": "Checkups help you hear and match your pitch\u2014this is a key missing skill."
+    },
+    {
+     "item_id": "p5a6f9d-11",
+     "field": "review",
+     "text": "This plan focuses on the two biggest gaps: long notes and pitch checkups."
+    },
+    {
+     "item_id": "p5a6f9d-12",
+     "field": "review",
+     "text": "Since you haven\u2019t done any long notes or checkups in a while, starting with those will build a foundation."
+    },
+    {
+     "item_id": "p5a6f9d-13",
+     "field": "review",
+     "text": "If you do not improve in the next week, try adding a breathing test after each session to see if breath control supports pitch stability."
+    },
+    {
+     "item_id": "p5a6f9d-14",
+     "field": "review",
+     "text": "You can test this by doing a breathing test after each Long Flight session and no"
+    },
+    {
+     "item_id": "p5a6f9d-15",
+     "field": "experiment.why",
+     "text": "You haven\u2019t done any breathing tests or checkups recently."
+    },
+    {
+     "item_id": "p5a6f9d-16",
+     "field": "experiment.why",
+     "text": "Try adding one breathing test after each long note session to see if breath control improves pitch stability."
+    }
+   ]
+  },
+  {
+   "plan_id": "pb7aaa5",
+   "items": [
+    {
+     "item_id": "pb7aaa5-01",
+     "field": "summary",
+     "text": "Welcome!"
+    },
+    {
+     "item_id": "pb7aaa5-02",
+     "field": "summary",
+     "text": "Let\u2019s find out how your voice works today."
+    },
+    {
+     "item_id": "pb7aaa5-03",
+     "field": "focus.reason",
+     "text": "First Jazzper needs a few notes from you: the check-up and three Long Flights fill in your passport."
+    },
+    {
+     "item_id": "pb7aaa5-04",
+     "field": "experiment.why",
+     "text": "The camera sees belly and chest breathing;"
+    },
+    {
+     "item_id": "pb7aaa5-05",
+     "field": "experiment.why",
+     "text": "an A/B test shows which one goes with your longer notes."
+    }
+   ]
+  },
+  {
+   "plan_id": "pbdaed3",
+   "items": [
+    {
+     "item_id": "pbdaed3-01",
+     "field": "summary",
+     "text": "No long notes practiced this week."
+    },
+    {
+     "item_id": "pbdaed3-02",
+     "field": "summary",
+     "text": "Last week had no songs or long notes either."
+    },
+    {
+     "item_id": "pbdaed3-03",
+     "field": "summary",
+     "text": "All practice was in songs (2 sessions), with tuning at 27 and 34 cents \u2014 higher than ideal."
+    },
+    {
+     "item_id": "pbdaed3-04",
+     "field": "summary",
+     "text": "No breathing tests or calm-downs."
+    },
+    {
+     "item_id": "pbdaed3-05",
+     "field": "summary",
+     "text": "No checkups."
+    },
+    {
+     "item_id": "pbdaed3-06",
+     "field": "summary",
+     "text": "Voice profile shows missing 'check-up' and '3 more Long Flights' needed."
+    },
+    {
+     "item_id": "pbdaed3-07",
+     "field": "summary",
+     "text": "No previous plan to reference."
+    },
+    {
+     "item_id": "pbdaed3-08",
+     "field": "focus.reason",
+     "text": "Tuning is inconsistent in recent songs, showing a need for better pitch matching and stability."
+    },
+    {
+     "item_id": "pbdaed3-09",
+     "field": "patterns[0].title",
+     "text": "No long note practice"
+    },
+    {
+     "item_id": "pbdaed3-10",
+     "field": "patterns[0].evidence",
+     "text": "Long notes count: 0 this week, 0 last week."
+    },
+    {
+     "item_id": "pbdaed3-11",
+     "field": "patterns[0].evidence",
+     "text": "No long note data in recent history."
+    },
+    {
+     "item_id": "pbdaed3-12",
+     "field": "patterns[0].why",
+     "text": "Missing long notes, which are key for pitch stability and breath control."
+    },
+    {
+     "item_id": "pbdaed3-13",
+     "field": "patterns[1].title",
+     "text": "Tuning not consistent"
+    },
+    {
+     "item_id": "pbdaed3-14",
+     "field": "patterns[1].evidence",
+     "text": "Songs this week: 27 and 34 cents off tune \u2014 higher than ideal, especially 34 cents."
+    },
+    {
+     "item_id": "pbdaed3-15",
+     "field": "patterns[1].why",
+     "text": "Tuning variability suggests need for more in-tune practice, especially on sustained notes."
+    },
+    {
+     "item_id": "pbdaed3-16",
+     "field": "experiment.why",
+     "text": "No data to compare body links or breathing patterns."
+    },
+    {
+     "item_id": "pbdaed3-17",
+     "field": "experiment.why",
+     "text": "No recent breathing or calm-down results to test."
+    }
+   ]
+  },
+  {
+   "plan_id": "p0008a3",
+   "items": [
+    {
+     "item_id": "p0008a3-01",
+     "field": "summary",
+     "text": "No long notes practiced recently."
+    },
+    {
+     "item_id": "p0008a3-02",
+     "field": "summary",
+     "text": "Songs were sung recently, with tuning in the 27\u201334 cents range."
+    },
+    {
+     "item_id": "p0008a3-03",
+     "field": "summary",
+     "text": "No breathing tests or calm-downs done."
+    },
+    {
+     "item_id": "p0008a3-04",
+     "field": "summary",
+     "text": "No checkups or long note holds."
+    },
+    {
+     "item_id": "p0008a3-05",
+     "field": "summary",
+     "text": "No data on wobble, time in tune, or distance from note."
+    },
+    {
+     "item_id": "p0008a3-06",
+     "field": "summary",
+     "text": "No body links data."
+    },
+    {
+     "item_id": "p0008a3-07",
+     "field": "summary",
+     "text": "This week\u2019s focus is on building consistency in long notes and checkups to improve pitch stability and breath control."
+    },
+    {
+     "item_id": "p0008a3-08",
+     "field": "focus.reason",
+     "text": "Tuning varies in songs, so improving pitch accuracy is needed."
+    },
+    {
+     "item_id": "p0008a3-09",
+     "field": "patterns[0].title",
+     "text": "No long note practice"
+    },
+    {
+     "item_id": "p0008a3-10",
+     "field": "patterns[0].evidence",
+     "text": "Long notes count: 0 (this week), 0 (last week)."
+    },
+    {
+     "item_id": "p0008a3-11",
+     "field": "patterns[0].evidence",
+     "text": "No long note data available."
+    },
+    {
+     "item_id": "p0008a3-12",
+     "field": "patterns[0].why",
+     "text": "No long notes practiced recently."
+    },
+    {
+     "item_id": "p0008a3-13",
+     "field": "patterns[0].why",
+     "text": "This limits progress on pitch stability and breath control."
+    },
+    {
+     "item_id": "p0008a3-14",
+     "field": "patterns[1].title",
+     "text": "Singing with tuning variation"
+    },
+    {
+     "item_id": "p0008a3-15",
+     "field": "patterns[1].evidence",
+     "text": "Tuning in songs: 27 to 34 cents (recently)."
+    },
+    {
+     "item_id": "p0008a3-16",
+     "field": "patterns[1].why",
+     "text": "Tuning varies from 27 to 34 cents, showing inconsistency in staying in tune."
+    },
+    {
+     "item_id": "p0008a3-17",
+     "field": "experiment.why",
+     "text": "No data to compare or test."
+    },
+    {
+     "item_id": "p0008a3-18",
+     "field": "experiment.why",
+     "text": "Start with foundational exercises."
+    }
+   ]
+  },
+  {
+   "plan_id": "p7da633",
+   "items": [
+    {
+     "item_id": "p7da633-01",
+     "field": "summary",
+     "text": "You\u2019ve recently sung two songs and done some breathing exercises."
+    },
+    {
+     "item_id": "p7da633-02",
+     "field": "summary",
+     "text": "Your tuning is improving, but you need to work on holding notes longer and reducing wobble."
+    },
+    {
+     "item_id": "p7da633-03",
+     "field": "summary",
+     "text": "Let\u2019s focus on building that stability and breath control."
+    },
+    {
+     "item_id": "p7da633-04",
+     "field": "focus.reason",
+     "text": "You have some wobble in your tuning."
+    },
+    {
+     "item_id": "p7da633-05",
+     "field": "focus.reason",
+     "text": "Let's work on keeping your voice steady."
+    },
+    {
+     "item_id": "p7da633-06",
+     "field": "experiment.why",
+     "text": "No data to suggest an experiment is needed."
+    }
+   ]
+  },
+  {
+   "plan_id": "pa5eb6f",
+   "items": [
+    {
+     "item_id": "pa5eb6f-01",
+     "field": "summary",
+     "text": "Recently, no long notes have been practiced."
+    },
+    {
+     "item_id": "pa5eb6f-02",
+     "field": "summary",
+     "text": "The voice profile shows missing skills in 'hear' and 'match' (needs check-up), and missing 'hold' practice (3 more Long Flights needed)."
+    },
+    {
+     "item_id": "pa5eb6f-03",
+     "field": "summary",
+     "text": "Breathing is rated 'very good' (value 0)."
+    },
+    {
+     "item_id": "pa5eb6f-04",
+     "field": "summary",
+     "text": "No recent long notes, songs, or breathing tests."
+    },
+    {
+     "item_id": "pa5eb6f-05",
+     "field": "summary",
+     "text": "No last plan review."
+    },
+    {
+     "item_id": "pa5eb6f-06",
+     "field": "focus.reason",
+     "text": "Voice profile shows 'notesNeeded': 8."
+    },
+    {
+     "item_id": "pa5eb6f-07",
+     "field": "focus.reason",
+     "text": "No long notes practiced recently."
+    },
+    {
+     "item_id": "pa5eb6f-08",
+     "field": "focus.reason",
+     "text": "This is a key gap."
+    },
+    {
+     "item_id": "pa5eb6f-09",
+     "field": "patterns[0].title",
+     "text": "No long note practice"
+    },
+    {
+     "item_id": "pa5eb6f-10",
+     "field": "patterns[0].evidence",
+     "text": "Long notes count: 0 this week, 0 last week."
+    },
+    {
+     "item_id": "pa5eb6f-11",
+     "field": "patterns[0].evidence",
+     "text": "No recent long note data (count: 0)."
+    },
+    {
+     "item_id": "pa5eb6f-12",
+     "field": "patterns[0].why",
+     "text": "The voice profile says 'notesNeeded': 8, meaning more long note practice is needed."
+    },
+    {
+     "item_id": "pa5eb6f-13",
+     "field": "patterns[1].title",
+     "text": "Missing check-up skills"
+    },
+    {
+     "item_id": "pa5eb6f-14",
+     "field": "patterns[1].evidence",
+     "text": "Voice profile shows 'hear' and 'match' missing the check-up."
+    },
+    {
+     "item_id": "pa5eb6f-15",
+     "field": "patterns[1].evidence",
+     "text": "No checkup data in practice logs."
+    },
+    {
+     "item_id": "pa5eb6f-16",
+     "field": "patterns[1].why",
+     "text": "The check-up is required to build skills in hearing and matching notes."
+    },
+    {
+     "item_id": "pa5eb6f-17",
+     "field": "experiment.why",
+     "text": "No data to test a body link or breathing pattern."
+    },
+    {
+     "item_id": "pa5eb6f-18",
+     "field": "experiment.why",
+     "text": "Missing check-up and long note data."
+    },
+    {
+     "item_id": "pa5eb6f-19",
+     "field": "experiment.why",
+     "text": "Cannot run A/B experiment."
+    }
+   ]
+  },
+  {
+   "plan_id": "p015f0f",
+   "items": [
+    {
+     "item_id": "p015f0f-01",
+     "field": "summary",
+     "text": "No long notes practiced recently."
+    },
+    {
+     "item_id": "p015f0f-02",
+     "field": "summary",
+     "text": "Songs practiced twice recently, with tuning errors up to 34 cents."
+    },
+    {
+     "item_id": "p015f0f-03",
+     "field": "summary",
+     "text": "No breath or calm-down tests done."
+    },
+    {
+     "item_id": "p015f0f-04",
+     "field": "summary",
+     "text": "No check-up or long note hold practice."
+    },
+    {
+     "item_id": "p015f0f-05",
+     "field": "focus.reason",
+     "text": "Tuning error is high, so focus on matching pitch accurately"
+    },
+    {
+     "item_id": "p015f0f-06",
+     "field": "patterns[0].title",
+     "text": "No long note practice"
+    },
+    {
+     "item_id": "p015f0f-07",
+     "field": "patterns[0].evidence",
+     "text": "0 long notes in last 14 days, 0 long notes this week"
+    },
+    {
+     "item_id": "p015f0f-08",
+     "field": "patterns[0].why",
+     "text": "Missing long note practice, which is needed to build pitch stability and breath control"
+    },
+    {
+     "item_id": "p015f0f-09",
+     "field": "patterns[1].title",
+     "text": "Tuning inconsistency"
+    },
+    {
+     "item_id": "p015f0f-10",
+     "field": "patterns[1].evidence",
+     "text": "Tuning error of 34 cents on a recent song"
+    },
+    {
+     "item_id": "p015f0f-11",
+     "field": "patterns[1].why",
+     "text": "High tuning error suggests pitch accuracy needs work"
+    },
+    {
+     "item_id": "p015f0f-12",
+     "field": "experiment.why",
+     "text": "No data to test body links or breathing patterns"
+    }
+   ]
+  },
+  {
+   "plan_id": "pec5a2f",
+   "items": [
+    {
+     "item_id": "pec5a2f-01",
+     "field": "summary",
+     "text": "No long notes practiced recently."
+    },
+    {
+     "item_id": "pec5a2f-02",
+     "field": "summary",
+     "text": "Two songs this week, both with no phrases out of air."
+    },
+    {
+     "item_id": "pec5a2f-03",
+     "field": "summary",
+     "text": "Pitch tuning was 27 and 34 cents off."
+    },
+    {
+     "item_id": "pec5a2f-04",
+     "field": "summary",
+     "text": "No breathing tests or calm-downs done."
+    },
+    {
+     "item_id": "pec5a2f-05",
+     "field": "summary",
+     "text": "No checkups or long notes in the past 14 days."
+    },
+    {
+     "item_id": "pec5a2f-06",
+     "field": "summary",
+     "text": "No data on wobble, time in tune, or match accuracy."
+    },
+    {
+     "item_id": "pec5a2f-07",
+     "field": "summary",
+     "text": "Voice profile shows missing 'check-up' and '3 more Long Flights' needed."
+    },
+    {
+     "item_id": "pec5a2f-08",
+     "field": "focus.reason",
+     "text": "Recent songs show tuning errors (27 and 34 cents off), indicating need for better pitch control."
+    },
+    {
+     "item_id": "pec5a2f-09",
+     "field": "patterns[0].title",
+     "text": "No long note practice"
+    },
+    {
+     "item_id": "pec5a2f-10",
+     "field": "patterns[0].evidence",
+     "text": "Long notes count: 0 this week, 0 last week."
+    },
+    {
+     "item_id": "pec5a2f-11",
+     "field": "patterns[0].evidence",
+     "text": "No long note data in recent history."
+    },
+    {
+     "item_id": "pec5a2f-12",
+     "field": "patterns[0].why",
+     "text": "Missing long note practice, which is needed to build pitch stability and breath control."
+    },
+    {
+     "item_id": "pec5a2f-13",
+     "field": "patterns[1].title",
+     "text": "Pitch inconsistency in songs"
+    },
+    {
+     "item_id": "pec5a2f-14",
+     "field": "patterns[1].evidence",
+     "text": "Tuning was 27 and 34 cents off in recent songs."
+    },
+    {
+     "item_id": "pec5a2f-15",
+     "field": "patterns[1].why",
+     "text": "Pitch drift suggests need for more consistent tuning practice."
+    },
+    {
+     "item_id": "pec5a2f-16",
+     "field": "experiment.why",
+     "text": "No data to compare, so no experiment needed."
+    }
+   ]
+  },
+  {
+   "plan_id": "pce4fc3",
+   "items": [
+    {
+     "item_id": "pce4fc3-01",
+     "field": "summary",
+     "text": "Welcome!"
+    },
+    {
+     "item_id": "pce4fc3-02",
+     "field": "summary",
+     "text": "Let\u2019s find out how your voice works today."
+    },
+    {
+     "item_id": "pce4fc3-03",
+     "field": "focus.reason",
+     "text": "First Jazzper needs a few notes from you: the check-up and three Long Flights fill in your passport."
+    },
+    {
+     "item_id": "pce4fc3-04",
+     "field": "experiment.why",
+     "text": "The camera sees belly and chest breathing;"
+    },
+    {
+     "item_id": "pce4fc3-05",
+     "field": "experiment.why",
+     "text": "an A/B test shows which one goes with your longer notes."
+    }
+   ]
+  },
+  {
+   "plan_id": "p03c91f",
+   "items": [
+    {
+     "item_id": "p03c91f-01",
+     "field": "summary",
+     "text": "Welcome!"
+    },
+    {
+     "item_id": "p03c91f-02",
+     "field": "summary",
+     "text": "Let\u2019s find out how your voice works today."
+    },
+    {
+     "item_id": "p03c91f-03",
+     "field": "focus.reason",
+     "text": "First Jazzper needs a few notes from you: the check-up and three Long Flights fill in your passport."
+    },
+    {
+     "item_id": "p03c91f-04",
+     "field": "experiment.why",
+     "text": "The camera sees belly and chest breathing;"
+    },
+    {
+     "item_id": "p03c91f-05",
+     "field": "experiment.why",
+     "text": "an A/B test shows which one goes with your longer notes."
+    }
+   ]
+  }
+ ]
+}

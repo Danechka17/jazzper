@@ -1,0 +1,195 @@
+{"item_id": "p8c4eb7-01", "wrong": 1, "category": "other", "note": "Around 40 cents fits the weekly median and upper targets; several lower notes are within 0\u201310 cents"}
+{"item_id": "p8c4eb7-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8c4eb7-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8c4eb7-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8c4eb7-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8c4eb7-06", "wrong": 1, "category": "other", "note": "The habit reports sharpness but a displayed A\u266f3 is at 0 cents, so the percentage cannot apply to all notes"}
+{"item_id": "p8c4eb7-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8c4eb7-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8c4eb7-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8c4eb7-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8c4eb7-11", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p8c4eb7", "usefulness": 4, "misses_main_issue": 0, "note": "Prioritizes the sharp pitch and accurately reports the major weekly changes, with an overgeneralization across targets."}
+{"item_id": "p0994b7-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0994b7-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0994b7-03", "wrong": 1, "category": "link", "note": "Depth has a none verdict, with no established pitch or wobble benefit"}
+{"item_id": "p0994b7-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0994b7-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0994b7-06", "wrong": 1, "category": "direction", "note": "Weekly hold time dropped from 4.3 to 3.8 seconds"}
+{"item_id": "p0994b7-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0994b7-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0994b7-09", "wrong": 1, "category": "other", "note": "This week includes several close notes, such as A\u266f3 at +4 and B3 at +6"}
+{"item_id": "p0994b7-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0994b7-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0994b7-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0994b7-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0994b7-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0994b7-15", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0994b7-16", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0994b7-17", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p0994b7", "usefulness": 3, "misses_main_issue": 0, "note": "Targets sharpness on a relevant A4 and offers a comparison, but assumes a breath link and reverses the hold trend."}
+{"item_id": "pb462b7-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb462b7-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb462b7-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb462b7-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb462b7-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb462b7-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb462b7-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb462b7-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb462b7-09", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "pb462b7", "usefulness": 5, "misses_main_issue": 0, "note": "Targets the pronounced sharpness and gives a concrete cue for the next note."}
+{"item_id": "p153fed-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p153fed-02", "wrong": 1, "category": "number", "note": "Recent depths range 1.1\u20131.8\u00d7 usual, with no weak-depth threshold"}
+{"item_id": "p153fed-03", "wrong": 1, "category": "direction", "note": "Weekly pitch error increased from 9 to 40 cents; 43 is metricsNow"}
+{"item_id": "p153fed-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p153fed-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p153fed-06", "wrong": 1, "category": "number", "note": "Notes in the 40\u201345 cent band include 20 cents wobble on G4"}
+{"item_id": "p153fed-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p153fed-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p153fed-09", "wrong": 1, "category": "other", "note": "All recent prep depths were at least usual, with no weakness criterion"}
+{"item_id": "p153fed-10", "wrong": 1, "category": "number", "note": "Prep depth was 1.1\u20131.8\u00d7 usual, with no low threshold"}
+{"item_id": "p153fed-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p153fed-12", "wrong": 1, "category": "link", "note": "No clear depth benefit is established by the body map"}
+{"item_id": "p153fed-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p153fed-14", "wrong": 1, "category": "link", "note": "No measured check-up or calm-down effect establishes that either is needed for stability"}
+{"item_id": "p153fed-15", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p153fed-16", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p153fed-17", "wrong": 1, "category": "other", "note": "A with-versus-without calm-down test is possible without prior data"}
+{"plan_id": "p153fed", "usefulness": 2, "misses_main_issue": 0, "note": "Recognizes sharpness but reverses the weekly change and rests the plan on an unsupported prep deficit."}
+{"item_id": "p9abcb5-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p9abcb5-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p9abcb5-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p9abcb5-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p9abcb5-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p9abcb5-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p9abcb5-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p9abcb5-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p9abcb5-09", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p9abcb5", "usefulness": 5, "misses_main_issue": 0, "note": "Targets the pronounced sharpness and gives a concrete cue for the next note."}
+{"item_id": "p08f513-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p08f513-02", "wrong": 1, "category": "number", "note": "Recent depths range 1.1\u20131.8\u00d7 usual and are not graded weak"}
+{"item_id": "p08f513-03", "wrong": 1, "category": "other", "note": "Hearing and matching were not assessed"}
+{"item_id": "p08f513-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p08f513-05", "wrong": 1, "category": "number", "note": "40 is weekly median distance; weekly median wobble is 15, with 14 under metricsNow"}
+{"item_id": "p08f513-06", "wrong": 1, "category": "link", "note": "Depth is none and warm-up is unknown"}
+{"item_id": "p08f513-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p08f513-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p08f513-09", "wrong": 1, "category": "other", "note": "Held-note scores already track tuning; the check-up does not measure voice health"}
+{"item_id": "p08f513-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p08f513-11", "wrong": 1, "category": "direction", "note": "Higher than 40 cents continues the pitch error the plan should reduce"}
+{"item_id": "p08f513-12", "wrong": 1, "category": "other", "note": "Breathing games do not establish the root cause of singing sharpness"}
+{"item_id": "p08f513-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p08f513-14", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p08f513", "usefulness": 2, "misses_main_issue": 0, "note": "Checks pitch and suggests a first check-up, but sets the wrong success direction for the main problem."}
+{"item_id": "p7f8b6a-01", "wrong": 1, "category": "number", "note": "40 and 9 cents are weekly distance medians"}
+{"item_id": "p7f8b6a-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7f8b6a-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7f8b6a-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7f8b6a-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7f8b6a-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7f8b6a-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7f8b6a-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7f8b6a-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7f8b6a-10", "wrong": 1, "category": "other", "note": "One A\u266f3 is at target and some lower targets, such as C\u266f4, were close"}
+{"item_id": "p7f8b6a-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7f8b6a-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7f8b6a-13", "wrong": 1, "category": "other", "note": "Hold duration decreased while median wobble stayed at 15 cents"}
+{"item_id": "p7f8b6a-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7f8b6a-15", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p7f8b6a", "usefulness": 4, "misses_main_issue": 0, "note": "Identifies the pronounced sharpness and hold decline and gives a possible test, with overgeneralization across targets."}
+{"item_id": "pa7cfb7-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa7cfb7-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa7cfb7-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa7cfb7-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa7cfb7-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa7cfb7-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa7cfb7-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa7cfb7-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa7cfb7-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa7cfb7-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa7cfb7-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa7cfb7-12", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "pa7cfb7", "usefulness": 3, "misses_main_issue": 1, "note": "Includes the large offset but follows up with wobble instead of correcting sharpness."}
+{"item_id": "p0d81b7-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0d81b7-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0d81b7-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0d81b7-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0d81b7-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0d81b7-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0d81b7-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0d81b7-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0d81b7-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0d81b7-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0d81b7-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0d81b7-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0d81b7-13", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p0d81b7", "usefulness": 3, "misses_main_issue": 0, "note": "Identifies sharpness and short holds but gives little practical direction."}
+{"item_id": "p964bb7-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p964bb7-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p964bb7-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p964bb7-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p964bb7-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p964bb7-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p964bb7-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p964bb7-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p964bb7-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p964bb7-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p964bb7-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p964bb7-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p964bb7-13", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p964bb7", "usefulness": 5, "misses_main_issue": 0, "note": "Prioritizes worsening sharpness and shorter holds, with a specific comparison and outcomes."}
+{"item_id": "p4374ed-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4374ed-02", "wrong": 1, "category": "number", "note": "40 cents is this week\u2019s median pitch distance"}
+{"item_id": "p4374ed-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4374ed-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4374ed-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4374ed-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4374ed-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4374ed-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4374ed-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4374ed-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4374ed-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4374ed-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4374ed-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4374ed-14", "wrong": 1, "category": "other", "note": "Hold time shortened, but the steadiness measure did not worsen"}
+{"item_id": "p4374ed-15", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4374ed-16", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p4374ed", "usefulness": 4, "misses_main_issue": 0, "note": "Uses the actual change in pitch distance and short holds, with little detail on correction."}
+{"item_id": "p6d4db5-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6d4db5-02", "wrong": 1, "category": "other", "note": "No songs or phrase air-loss results were recorded"}
+{"item_id": "p6d4db5-03", "wrong": 1, "category": "number", "note": "40 and 15 cents are weekly pitch-distance and wobble medians"}
+{"item_id": "p6d4db5-04", "wrong": 1, "category": "other", "note": "Wobble stayed at 15 cents as pitch distance worsened sharply"}
+{"item_id": "p6d4db5-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6d4db5-06", "wrong": 1, "category": "other", "note": "Sharpness is established, but the data do not establish poor breath coordination"}
+{"item_id": "p6d4db5-07", "wrong": 1, "category": "other", "note": "A4 wobble was 12 and 17 cents, without a worse A4 wobble pattern"}
+{"item_id": "p6d4db5-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6d4db5-09", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p6d4db5", "usefulness": 2, "misses_main_issue": 0, "note": "Names the sharpness but invents air loss and overstates the relationship between wobble and pitch accuracy."}
+{"item_id": "pfb8add-01", "wrong": 1, "category": "number", "note": "Several recent notes were only 4\u20138 cents off, while 40 is the weekly median"}
+{"item_id": "pfb8add-02", "wrong": 1, "category": "number", "note": "3.8 and 4.3 seconds are weekly medians"}
+{"item_id": "pfb8add-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pfb8add-04", "wrong": 1, "category": "other", "note": "Prep ranges 1.1\u20131.8\u00d7 usual, with no established low threshold"}
+{"item_id": "pfb8add-05", "wrong": 1, "category": "activity", "note": "Thirteen long notes were sung and all have prep data"}
+{"item_id": "pfb8add-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pfb8add-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pfb8add-08", "wrong": 1, "category": "number", "note": "Several recent notes were below 40 cents sharp, including A\u266f3 at +4"}
+{"item_id": "pfb8add-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pfb8add-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pfb8add-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pfb8add-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pfb8add-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pfb8add-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pfb8add-15", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "pfb8add", "usefulness": 3, "misses_main_issue": 0, "note": "Prioritizes the sharpness and hold decline but overgeneralizes the offsets and ignores available prep data."}
+{"item_id": "p1dc4e7-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1dc4e7-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1dc4e7-03", "wrong": 1, "category": "other", "note": "Sharpness increased and in-tune time fell, but weekly wobble stayed at 15 cents"}
+{"item_id": "p1dc4e7-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1dc4e7-05", "wrong": 1, "category": "number", "note": "The habit gives about 36 cents in its sample; displayed notes include a 0-cent reading"}
+{"item_id": "p1dc4e7-06", "wrong": 1, "category": "other", "note": "Some lower targets were close to or at pitch"}
+{"item_id": "p1dc4e7-07", "wrong": 1, "category": "other", "note": "No low threshold is given for prep depth"}
+{"item_id": "p1dc4e7-08", "wrong": 1, "category": "number", "note": "Recent prep spans 1.1\u20131.8\u00d7 usual"}
+{"item_id": "p1dc4e7-09", "wrong": 1, "category": "link", "note": "Prep depth has a none verdict, without a measured higher-wobble link"}
+{"item_id": "p1dc4e7-10", "wrong": 1, "category": "other", "note": "A new A/B comparison can collect its own results"}
+{"item_id": "p1dc4e7-11", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p1dc4e7", "usefulness": 2, "misses_main_issue": 0, "note": "Recognizes sharpness but diverts into a breath-depth diagnosis the body map does not support."}

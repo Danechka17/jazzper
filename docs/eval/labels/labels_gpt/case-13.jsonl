@@ -1,0 +1,190 @@
+{"item_id": "pa95c8a-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa95c8a-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa95c8a-03", "wrong": 1, "category": "other", "note": "The patterns recur, with no evidence tying them to practice habits"}
+{"item_id": "pa95c8a-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa95c8a-05", "wrong": 1, "category": "number", "note": "The six notes are 23\u201333 cents flat"}
+{"item_id": "pa95c8a-06", "wrong": 1, "category": "number", "note": "The flatness reaches \u221233 cents on F3"}
+{"item_id": "pa95c8a-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa95c8a-08", "wrong": 1, "category": "number", "note": "Wobble ranges up to 36 cents"}
+{"item_id": "pa95c8a-09", "wrong": 1, "category": "number", "note": "G\u266f3 has 36 cents of wobble"}
+{"item_id": "pa95c8a-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa95c8a-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa95c8a-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa95c8a-13", "wrong": 1, "category": "other", "note": "The provided app exercises do not include a mirror or metronome task"}
+{"item_id": "pa95c8a-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa95c8a-15", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa95c8a-16", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa95c8a-17", "wrong": 1, "category": "other", "note": "The proposed mirror or metronome exercise is not documented in the app"}
+{"plan_id": "pa95c8a", "usefulness": 2, "misses_main_issue": 0, "note": "Identifies flatness and wobble but gives incorrect ranges and leans on unsupported drills."}
+{"item_id": "pd0c18f-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd0c18f-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd0c18f-03", "wrong": 1, "category": "other", "note": "Flatness and wobble are measured habits, with no cause identified"}
+{"item_id": "pd0c18f-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd0c18f-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd0c18f-06", "wrong": 1, "category": "number", "note": "B3 was 23 cents flat, so the range is 23\u201333"}
+{"item_id": "pd0c18f-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd0c18f-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd0c18f-09", "wrong": 1, "category": "number", "note": "Wobble ranges from 30 to 36 cents"}
+{"item_id": "pd0c18f-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd0c18f-11", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "pd0c18f", "usefulness": 3, "misses_main_issue": 0, "note": "Identifies both main issues, with weak action detail and incorrect ranges."}
+{"item_id": "p3c4aaf-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p3c4aaf-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p3c4aaf-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p3c4aaf-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p3c4aaf-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p3c4aaf-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p3c4aaf-07", "wrong": 1, "category": "number", "note": "The least-flat reading was 23 cents, and the most-flat 33"}
+{"item_id": "p3c4aaf-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p3c4aaf-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p3c4aaf-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p3c4aaf-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p3c4aaf-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p3c4aaf-13", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p3c4aaf", "usefulness": 3, "misses_main_issue": 0, "note": "Focuses on the repeated flatness and wobble, with one inaccurate range and little session detail."}
+{"item_id": "p8d6d4f-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8d6d4f-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8d6d4f-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8d6d4f-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8d6d4f-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8d6d4f-06", "wrong": 1, "category": "number", "note": "The range is 23\u201333 cents flat"}
+{"item_id": "p8d6d4f-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8d6d4f-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8d6d4f-09", "wrong": 1, "category": "number", "note": "Wobble ranges 30\u201336 and averages about 33 cents"}
+{"item_id": "p8d6d4f-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8d6d4f-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8d6d4f-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8d6d4f-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8d6d4f-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8d6d4f-15", "wrong": 1, "category": "other", "note": "Instructing the singer to aim flat does not create a meaningful steadiness test against the measured offset"}
+{"item_id": "p8d6d4f-16", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p8d6d4f", "usefulness": 3, "misses_main_issue": 0, "note": "Sets daily checks and a check-up, but the flat-versus-in-tune comparison is poorly aligned to the goal."}
+{"item_id": "p4912a5-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4912a5-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4912a5-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4912a5-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4912a5-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4912a5-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4912a5-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4912a5-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4912a5-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4912a5-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4912a5-11", "wrong": 1, "category": "cause", "note": "The body map is absent and does not establish steady airflow as the reason for reduced wobble"}
+{"item_id": "p4912a5-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4912a5-13", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p4912a5", "usefulness": 4, "misses_main_issue": 0, "note": "Targets consistent flatness with a clear starting-pitch cue and notes the secondary wobble."}
+{"item_id": "p2f850d-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p2f850d-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p2f850d-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p2f850d-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p2f850d-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p2f850d-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p2f850d-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p2f850d-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p2f850d-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p2f850d-10", "wrong": 1, "category": "cause", "note": "Wobble does not establish lack of breath support"}
+{"item_id": "p2f850d-11", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p2f850d", "usefulness": 3, "misses_main_issue": 0, "note": "Picks both major pitch issues, with few concrete next steps and an unsupported explanation."}
+{"item_id": "p98edeb-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p98edeb-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p98edeb-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p98edeb-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p98edeb-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p98edeb-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p98edeb-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p98edeb-08", "wrong": 1, "category": "number", "note": "The notes are 23\u201333 cents flat"}
+{"item_id": "p98edeb-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p98edeb-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p98edeb-11", "wrong": 1, "category": "number", "note": "Wobble ranges from 30 to 36 cents"}
+{"item_id": "p98edeb-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p98edeb-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p98edeb-14", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p98edeb", "usefulness": 3, "misses_main_issue": 0, "note": "Identifies the two main pitch problems but gives incorrect ranges."}
+{"item_id": "p2335db-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p2335db-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p2335db-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p2335db-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p2335db-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p2335db-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p2335db-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p2335db-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p2335db-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p2335db-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p2335db-11", "wrong": 1, "category": "number", "note": "Wobble varies from 30 to 36 cents across notes"}
+{"item_id": "p2335db-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p2335db-13", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p2335db", "usefulness": 4, "misses_main_issue": 0, "note": "Uses the actual pitch habit and short time in tune, with one overgeneralized wobble claim."}
+{"item_id": "p8ef70b-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8ef70b-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8ef70b-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8ef70b-04", "wrong": 1, "category": "other", "note": "There is no song or other phrase air-loss data"}
+{"item_id": "p8ef70b-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8ef70b-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8ef70b-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8ef70b-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8ef70b-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8ef70b-10", "wrong": 1, "category": "number", "note": "The 34-cent figure is the median; the six wobble readings average about 33 cents"}
+{"item_id": "p8ef70b-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8ef70b-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8ef70b-13", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p8ef70b", "usefulness": 3, "misses_main_issue": 0, "note": "Targets the pitch problems but adds a breath issue that has not been measured."}
+{"item_id": "p4fffb1-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4fffb1-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4fffb1-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4fffb1-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4fffb1-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4fffb1-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4fffb1-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4fffb1-08", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p4fffb1", "usefulness": 4, "misses_main_issue": 0, "note": "Prioritizes documented flatness and wobble with relevant matching practice."}
+{"item_id": "pa41b29-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa41b29-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa41b29-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa41b29-04", "wrong": 1, "category": "activity", "note": "Six sung Long Flights were recorded this week, alongside one breathing test"}
+{"item_id": "pa41b29-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa41b29-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa41b29-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa41b29-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa41b29-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa41b29-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa41b29-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa41b29-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa41b29-13", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "pa41b29", "usefulness": 4, "misses_main_issue": 0, "note": "Uses the actual pitch patterns, with a mistaken recap of the singer\u2019s recent practice."}
+{"item_id": "pa25d41-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa25d41-02", "wrong": 1, "category": "number", "note": "Recent held notes are 23\u201333 cents flat"}
+{"item_id": "pa25d41-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa25d41-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa25d41-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa25d41-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa25d41-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa25d41-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa25d41-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa25d41-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa25d41-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa25d41-12", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "pa25d41", "usefulness": 4, "misses_main_issue": 0, "note": "Focuses on the main pitch problems and short holds but narrows the reported offset range incorrectly."}
+{"item_id": "p97d179-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p97d179-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p97d179-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p97d179-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p97d179-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p97d179-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p97d179-07", "wrong": 1, "category": "activity", "note": "One breathing test had one star; 100% of six refers to flat held notes"}
+{"item_id": "p97d179-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p97d179-09", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p97d179", "usefulness": 3, "misses_main_issue": 0, "note": "Mentions the pitch evidence, but mixes the practice measures and gives little action."}
+{"item_id": "pd35d51-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd35d51-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd35d51-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd35d51-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd35d51-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd35d51-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd35d51-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd35d51-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd35d51-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd35d51-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd35d51-11", "wrong": 1, "category": "cause", "note": "The body map is absent and does not establish steady airflow as the reason for reduced wobble"}
+{"item_id": "pd35d51-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd35d51-13", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "pd35d51", "usefulness": 4, "misses_main_issue": 0, "note": "Targets consistent flatness with a clear starting-pitch cue and notes the secondary wobble."}

@@ -1,0 +1,189 @@
+{"item_id": "p248305-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p248305-02", "wrong": 1, "category": "cause", "note": "steady air as cause not measured"}
+{"item_id": "p248305-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p248305-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p248305-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p248305-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p248305-07", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p248305", "usefulness": 4, "misses_main_issue": 0, "note": "uses depth helps link; hold focus right"}
+{"item_id": "p1b9dee-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1b9dee-02", "wrong": 1, "category": "cause", "note": "steady air as cause not measured"}
+{"item_id": "p1b9dee-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1b9dee-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1b9dee-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1b9dee-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1b9dee-07", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p1b9dee", "usefulness": 4, "misses_main_issue": 0, "note": "uses depth helps link; hold focus right"}
+{"item_id": "pd7e9ec-01", "wrong": 1, "category": "direction", "note": "time in tune 5.5 -> 3.9, worse"}
+{"item_id": "pd7e9ec-02", "wrong": 1, "category": "direction", "note": "weekly distance 5 -> 7, worse"}
+{"item_id": "pd7e9ec-03", "wrong": 1, "category": "link", "note": "depth helps in-tune seconds, not shown for stability"}
+{"item_id": "pd7e9ec-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd7e9ec-05", "wrong": 1, "category": "link", "note": "depth link is in-tune time, not stability"}
+{"item_id": "pd7e9ec-06", "wrong": 1, "category": "number", "note": "in-tune time did not rise to 3.2 with depth; muddled"}
+{"item_id": "pd7e9ec-07", "wrong": 1, "category": "link", "note": "deeper-breath notes had wobble 17-18, not less"}
+{"item_id": "pd7e9ec-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd7e9ec-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd7e9ec-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd7e9ec-11", "wrong": 1, "category": "direction", "note": "hold got worse"}
+{"item_id": "pd7e9ec-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd7e9ec-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd7e9ec-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd7e9ec-15", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "pd7e9ec", "usefulness": 2, "misses_main_issue": 1, "note": "says progress while hold fell"}
+{"item_id": "p82d047-01", "wrong": 1, "category": "number", "note": "weekly median wobble 13 -> 13"}
+{"item_id": "p82d047-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p82d047-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p82d047-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p82d047-05", "wrong": 1, "category": "direction", "note": "in-tune 5.5 -> 3.9 is worse"}
+{"item_id": "p82d047-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p82d047-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p82d047-08", "wrong": 1, "category": "direction", "note": "weekly wobble unchanged 13 -> 13"}
+{"item_id": "p82d047-09", "wrong": 1, "category": "number", "note": "this week median wobble is 13, not 17"}
+{"item_id": "p82d047-10", "wrong": 1, "category": "direction", "note": "wobble not increased; depth claim unsupported"}
+{"item_id": "p82d047-11", "wrong": 1, "category": "other", "note": "unsupported"}
+{"item_id": "p82d047-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p82d047-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p82d047-14", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p82d047", "usefulness": 2, "misses_main_issue": 1, "note": "mislabels hold as better"}
+{"item_id": "pd89f07-01", "wrong": 1, "category": "direction", "note": "time in tune fell 5.5 -> 3.9"}
+{"item_id": "pd89f07-02", "wrong": 1, "category": "cause", "note": "breath support not measured"}
+{"item_id": "pd89f07-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd89f07-04", "wrong": 1, "category": "direction", "note": "hold got worse"}
+{"item_id": "pd89f07-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd89f07-06", "wrong": 1, "category": "link", "note": "depth helps in-tune time, not wobble"}
+{"item_id": "pd89f07-07", "wrong": 1, "category": "number", "note": "D#4 was +1 cent, wobble 17 not less"}
+{"item_id": "pd89f07-08", "wrong": 1, "category": "link", "note": "depth link only for in-tune seconds"}
+{"item_id": "pd89f07-09", "wrong": 1, "category": "link", "note": "no support for less wobble"}
+{"item_id": "pd89f07-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd89f07-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd89f07-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd89f07-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd89f07-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd89f07-15", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "pd89f07", "usefulness": 2, "misses_main_issue": 1, "note": "hold decline missed"}
+{"item_id": "pe026c7-01", "wrong": 1, "category": "direction", "note": "time in tune fell 5.5 -> 3.9"}
+{"item_id": "pe026c7-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pe026c7-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pe026c7-04", "wrong": 1, "category": "link", "note": "no body link backs calm-down; unknown"}
+{"item_id": "pe026c7-05", "wrong": 1, "category": "cause", "note": "breath support not measured"}
+{"item_id": "pe026c7-06", "wrong": 1, "category": "other", "note": "no trend in prep depth shown"}
+{"item_id": "pe026c7-07", "wrong": 1, "category": "link", "note": "not backed for pitch control"}
+{"item_id": "pe026c7-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pe026c7-09", "wrong": 1, "category": "number", "note": "no wobble of 5 earlier; weekly 13 -> 13"}
+{"item_id": "pe026c7-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pe026c7-11", "wrong": 1, "category": "link", "note": "calm-down unknown"}
+{"item_id": "pe026c7-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pe026c7-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pe026c7-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pe026c7-15", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pe026c7-16", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pe026c7-17", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "pe026c7", "usefulness": 2, "misses_main_issue": 1, "note": "invented wobble rise, misses hold drop"}
+{"item_id": "p8915ed-01", "wrong": 1, "category": "number", "note": "median wobble 13 both weeks, not 13->17"}
+{"item_id": "p8915ed-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8915ed-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8915ed-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8915ed-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8915ed-06", "wrong": 1, "category": "direction", "note": "wobble unchanged; only in-tune time fell"}
+{"item_id": "p8915ed-07", "wrong": 1, "category": "number", "note": "median wobble 13 both weeks, not 13->17"}
+{"item_id": "p8915ed-08", "wrong": 1, "category": "link", "note": "depth link is about in-tune seconds, not wobble"}
+{"item_id": "p8915ed-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8915ed-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8915ed-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8915ed-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8915ed-13", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p8915ed", "usefulness": 3, "misses_main_issue": 0, "note": "wobble number wrong"}
+{"item_id": "p20dab5-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p20dab5-02", "wrong": 1, "category": "number", "note": "median wobble 13 both weeks, not 13->17"}
+{"item_id": "p20dab5-03", "wrong": 1, "category": "link", "note": "no data that wobble is higher with low depth"}
+{"item_id": "p20dab5-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p20dab5-05", "wrong": 1, "category": "direction", "note": "wobble unchanged 13 vs 13"}
+{"item_id": "p20dab5-06", "wrong": 1, "category": "number", "note": "median wobble 13 both weeks, not 13->17"}
+{"item_id": "p20dab5-07", "wrong": 1, "category": "link", "note": "wobble not linked to depth in data; range 0.9-1.8 is not low"}
+{"item_id": "p20dab5-08", "wrong": 1, "category": "link", "note": "depth helps in-tune seconds; wobble/tuning not shown"}
+{"item_id": "p20dab5-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p20dab5-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p20dab5-11", "wrong": 1, "category": "cause", "note": "breath control not measured"}
+{"item_id": "p20dab5-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p20dab5-13", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p20dab5", "usefulness": 2, "misses_main_issue": 0, "note": "invents links and cause"}
+{"item_id": "p6493de-01", "wrong": 1, "category": "direction", "note": "time in tune fell 5.5 -> 3.9, worse"}
+{"item_id": "p6493de-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6493de-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6493de-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6493de-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6493de-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6493de-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6493de-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6493de-09", "wrong": 1, "category": "direction", "note": "pitch stability not improving"}
+{"item_id": "p6493de-10", "wrong": 1, "category": "direction", "note": "in-tune fell, wobble unchanged"}
+{"item_id": "p6493de-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6493de-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6493de-13", "wrong": 1, "category": "number", "note": "max prep depth is 1.9, not 1.8"}
+{"item_id": "p6493de-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6493de-15", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6493de-16", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6493de-17", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6493de-18", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6493de-19", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6493de-20", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p6493de", "usefulness": 2, "misses_main_issue": 1, "note": "reports in-tune drop as gain"}
+{"item_id": "p77c11b-01", "wrong": 1, "category": "number", "note": "median wobble 13 both weeks"}
+{"item_id": "p77c11b-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p77c11b-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p77c11b-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p77c11b-05", "wrong": 1, "category": "direction", "note": "wobble and tuning got slightly worse"}
+{"item_id": "p77c11b-06", "wrong": 1, "category": "number", "note": "wobble 13 -> 13"}
+{"item_id": "p77c11b-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p77c11b-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p77c11b-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p77c11b-10", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p77c11b", "usefulness": 2, "misses_main_issue": 0, "note": "wrong direction titles"}
+{"item_id": "p7bc14b-01", "wrong": 1, "category": "direction", "note": "time in tune fell 5.5 -> 3.9, worse"}
+{"item_id": "p7bc14b-02", "wrong": 1, "category": "other", "note": "7 cents is a small distance"}
+{"item_id": "p7bc14b-03", "wrong": 1, "category": "other", "note": "no sign prep depth increased recently"}
+{"item_id": "p7bc14b-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7bc14b-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7bc14b-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7bc14b-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7bc14b-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7bc14b-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7bc14b-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7bc14b-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7bc14b-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7bc14b-13", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p7bc14b", "usefulness": 3, "misses_main_issue": 0, "note": "in-tune direction wrong"}
+{"item_id": "p5e75bb-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5e75bb-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5e75bb-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5e75bb-04", "wrong": 1, "category": "direction", "note": "in-tune time fell"}
+{"item_id": "p5e75bb-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5e75bb-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5e75bb-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5e75bb-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5e75bb-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5e75bb-10", "wrong": 1, "category": "direction", "note": "wobble unchanged"}
+{"item_id": "p5e75bb-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5e75bb-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5e75bb-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5e75bb-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5e75bb-15", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5e75bb-16", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5e75bb-17", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p5e75bb", "usefulness": 2, "misses_main_issue": 1, "note": "fragments"}
+{"item_id": "p7f696b-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7f696b-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7f696b-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7f696b-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7f696b-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7f696b-06", "wrong": 1, "category": "link", "note": "depth link covers in-tune seconds, not pitch accuracy"}
+{"item_id": "p7f696b-07", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p7f696b", "usefulness": 2, "misses_main_issue": 1, "note": "generic, ignores in-tune drop"}
+{"item_id": "p7cdb05-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7cdb05-02", "wrong": 1, "category": "cause", "note": "steady air as cause not measured"}
+{"item_id": "p7cdb05-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7cdb05-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7cdb05-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7cdb05-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7cdb05-07", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p7cdb05", "usefulness": 4, "misses_main_issue": 0, "note": "uses depth helps link; hold focus right"}

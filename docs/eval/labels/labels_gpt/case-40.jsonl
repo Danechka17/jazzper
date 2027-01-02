@@ -1,0 +1,210 @@
+{"item_id": "pc2265f-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pc2265f-02", "wrong": 1, "category": "cause", "note": "Steady airflow is not measured as a cause of longer holds"}
+{"item_id": "pc2265f-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pc2265f-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pc2265f-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pc2265f-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pc2265f-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pc2265f-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pc2265f-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pc2265f-10", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "pc2265f", "usefulness": 4, "misses_main_issue": 0, "note": "Uses the measured depth and pulse associations to personalize practice for declining hold duration."}
+{"item_id": "p9b973f-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p9b973f-02", "wrong": 1, "category": "other", "note": "The comparison is between deeper and shallower groups, with no separate result for the deepest breath"}
+{"item_id": "p9b973f-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p9b973f-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p9b973f-05", "wrong": 1, "category": "number", "note": "Hold is 6.5 seconds at level 2, not a score out of 10"}
+{"item_id": "p9b973f-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p9b973f-07", "wrong": 1, "category": "number", "note": "The 0.6 seconds is a reduction in in-tune duration, not a note-quality score"}
+{"item_id": "p9b973f-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p9b973f-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p9b973f-10", "wrong": 1, "category": "number", "note": "Warming up is associated with 1.7 more seconds in tune, without a measured stability effect"}
+{"item_id": "p9b973f-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p9b973f-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p9b973f-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p9b973f-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p9b973f-15", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p9b973f", "usefulness": 4, "misses_main_issue": 0, "note": "Recommends the supported warm-up and avoids extra depth, but mislabels what the body-map durations measure."}
+{"item_id": "pd4e69f-01", "wrong": 1, "category": "number", "note": "6.5 is the in-tune hold metric in seconds, not a breath-hold score out of 10"}
+{"item_id": "pd4e69f-02", "wrong": 1, "category": "link", "note": "Depth is linked to shorter in-tune duration, without an established pitch accuracy effect"}
+{"item_id": "pd4e69f-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd4e69f-04", "wrong": 1, "category": "link", "note": "Depth has a negative in-tune-duration association, not a measured pitch or wobble effect"}
+{"item_id": "pd4e69f-05", "wrong": 1, "category": "link", "note": "The body-map outcome is time in tune, not pitch accuracy"}
+{"item_id": "pd4e69f-06", "wrong": 1, "category": "number", "note": "The \u22120.6 is seconds in tune, not a pitch-quality score"}
+{"item_id": "pd4e69f-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd4e69f-08", "wrong": 1, "category": "link", "note": "Warm-up is associated with longer in-tune duration, without a measured stability effect"}
+{"item_id": "pd4e69f-09", "wrong": 1, "category": "other", "note": "The grouped comparison does not establish consistency across days"}
+{"item_id": "pd4e69f-10", "wrong": 1, "category": "link", "note": "The finding relates a defined warm-up to duration, not overall practice volume to pitch control"}
+{"item_id": "pd4e69f-11", "wrong": 1, "category": "link", "note": "Greater depth is associated with shorter time in tune, not a measured accuracy loss"}
+{"item_id": "pd4e69f-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd4e69f-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd4e69f-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd4e69f-15", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd4e69f-16", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "pd4e69f", "usefulness": 3, "misses_main_issue": 0, "note": "Suggests warm-up and a calm-down test, but repeatedly misstates the outcomes of the strongest body-map findings."}
+{"item_id": "paaf27f-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "paaf27f-02", "wrong": 1, "category": "cause", "note": "Steady airflow is not measured as a cause of longer holds"}
+{"item_id": "paaf27f-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "paaf27f-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "paaf27f-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "paaf27f-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "paaf27f-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "paaf27f-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "paaf27f-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "paaf27f-10", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "paaf27f", "usefulness": 4, "misses_main_issue": 0, "note": "Uses the measured depth and pulse associations to personalize practice for declining hold duration."}
+{"item_id": "pac40df-01", "wrong": 1, "category": "number", "note": "5.6 is the median and median distance is 3 cents, with 4 under metricsNow"}
+{"item_id": "pac40df-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pac40df-03", "wrong": 1, "category": "number", "note": "Recent depths range 1.0\u20131.7\u00d7 usual"}
+{"item_id": "pac40df-04", "wrong": 1, "category": "link", "note": "Lower pulse has a helps verdict while HRV is only maybe"}
+{"item_id": "pac40df-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pac40df-06", "wrong": 1, "category": "link", "note": "HRV is maybe, not helps"}
+{"item_id": "pac40df-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pac40df-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pac40df-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pac40df-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pac40df-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pac40df-12", "wrong": 1, "category": "number", "note": "Weekly distance improved from 4 to 3 cents"}
+{"item_id": "pac40df-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pac40df-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pac40df-15", "wrong": 1, "category": "other", "note": "Chest-up has a maybe-not finding based on two groups of 18 notes"}
+{"item_id": "pac40df-16", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "pac40df", "usefulness": 3, "misses_main_issue": 0, "note": "Recognizes the small pitch improvements and a useful pulse association, but upgrades the tentative HRV result to a firm claim."}
+{"item_id": "p5bdfbf-01", "wrong": 1, "category": "other", "note": "The profile says hold is level 2 with 6.5 seconds; it gives no second-best rank or high-wobble threshold"}
+{"item_id": "p5bdfbf-02", "wrong": 1, "category": "link", "note": "Deeper breath has a hurts verdict; warm-up is three or more notes"}
+{"item_id": "p5bdfbf-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5bdfbf-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5bdfbf-05", "wrong": 1, "category": "other", "note": "No reference establishes high current wobble"}
+{"item_id": "p5bdfbf-06", "wrong": 1, "category": "other", "note": "No reference establishes high current wobble"}
+{"item_id": "p5bdfbf-07", "wrong": 1, "category": "direction", "note": "Wobble fell from 15 to 14 cents, and not every note had high wobble"}
+{"item_id": "p5bdfbf-08", "wrong": 1, "category": "cause", "note": "Wobble does not establish lack of breath support"}
+{"item_id": "p5bdfbf-09", "wrong": 1, "category": "link", "note": "Prep depth has a hurts verdict for time in tune"}
+{"item_id": "p5bdfbf-10", "wrong": 1, "category": "link", "note": "The difference is \u22120.6 seconds in tune rather than +0.6"}
+{"item_id": "p5bdfbf-11", "wrong": 1, "category": "link", "note": "No steadiness improvement from deeper prep was established"}
+{"item_id": "p5bdfbf-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5bdfbf-13", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p5bdfbf", "usefulness": 1, "misses_main_issue": 1, "note": "Recommends the opposite of the documented prep-depth finding and treats improved wobble as the main problem."}
+{"item_id": "pb8d17d-01", "wrong": 1, "category": "number", "note": "5.6 seconds is the weekly median"}
+{"item_id": "pb8d17d-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb8d17d-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb8d17d-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb8d17d-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb8d17d-06", "wrong": 1, "category": "link", "note": "Lower pulse has a helps verdict; HRV is only maybe"}
+{"item_id": "pb8d17d-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb8d17d-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb8d17d-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb8d17d-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb8d17d-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb8d17d-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb8d17d-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb8d17d-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb8d17d-15", "wrong": 1, "category": "other", "note": "The weekly accuracy improvement does not establish a larger gain on longer notes"}
+{"item_id": "pb8d17d-16", "wrong": 1, "category": "other", "note": "Warm-up and pulse have clear associations, and HRV a tentative one"}
+{"item_id": "pb8d17d-17", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "pb8d17d", "usefulness": 4, "misses_main_issue": 0, "note": "Uses the real pitch improvements and supported warm-up and pulse cues, but overstates HRV."}
+{"item_id": "pf99705-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pf99705-02", "wrong": 1, "category": "link", "note": "HRV is rated maybe, while lower pulse and warm-up are rated helps"}
+{"item_id": "pf99705-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pf99705-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pf99705-05", "wrong": 1, "category": "link", "note": "HRV has only a maybe verdict"}
+{"item_id": "pf99705-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pf99705-07", "wrong": 1, "category": "other", "note": "No reference establishes high current wobble"}
+{"item_id": "pf99705-08", "wrong": 1, "category": "other", "note": "No reference establishes 14 cents as high"}
+{"item_id": "pf99705-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pf99705-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pf99705-11", "wrong": 1, "category": "direction", "note": "Weekly wobble improved from 15 to 14 cents"}
+{"item_id": "pf99705-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pf99705-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pf99705-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pf99705-15", "wrong": 1, "category": "other", "note": "Wobble improved despite slightly shorter time in tune; the measures are distinct"}
+{"item_id": "pf99705-16", "wrong": 1, "category": "other", "note": "Warm-up and pulse have positive findings worth testing"}
+{"item_id": "pf99705-17", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "pf99705", "usefulness": 4, "misses_main_issue": 0, "note": "Targets the hold decline and suggests a calm-down comparison, but upgrades the HRV result and mislabels wobble."}
+{"item_id": "ped21ef-01", "wrong": 1, "category": "direction", "note": "Wobble fell from 15 to 14 and duration fell from 5.8 to 5.6 seconds"}
+{"item_id": "ped21ef-02", "wrong": 1, "category": "number", "note": "Weekly distance improved from 4 to 3 cents"}
+{"item_id": "ped21ef-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "ped21ef-04", "wrong": 1, "category": "link", "note": "Lower pulse helps, while HRV is only maybe"}
+{"item_id": "ped21ef-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "ped21ef-06", "wrong": 1, "category": "link", "note": "HRV has a maybe verdict rather than helps"}
+{"item_id": "ped21ef-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "ped21ef-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "ped21ef-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "ped21ef-10", "wrong": 1, "category": "direction", "note": "Weekly in-tune duration decreased"}
+{"item_id": "ped21ef-11", "wrong": 1, "category": "direction", "note": "5.8 to 5.6 seconds is a decrease"}
+{"item_id": "ped21ef-12", "wrong": 1, "category": "other", "note": "The weekly hold decline does not establish more consistent singing"}
+{"item_id": "ped21ef-13", "wrong": 1, "category": "other", "note": "Prep depth was measured and has a clear negative in-tune-time finding"}
+{"item_id": "ped21ef-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "ped21ef-15", "wrong": 1, "category": "link", "note": "Lower pulse helps and HRV has only a maybe verdict"}
+{"plan_id": "ped21ef", "usefulness": 3, "misses_main_issue": 0, "note": "Uses the supported warm-up and depth leads, but reverses the hold decline and repeatedly upgrades the tentative HRV result."}
+{"item_id": "peab4af-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "peab4af-02", "wrong": 1, "category": "direction", "note": "Weekly wobble fell from 15 to 14 cents"}
+{"item_id": "peab4af-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "peab4af-04", "wrong": 1, "category": "other", "note": "No reference establishes 14 cents as high, and wobble improved"}
+{"item_id": "peab4af-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "peab4af-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "peab4af-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "peab4af-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "peab4af-09", "wrong": 1, "category": "other", "note": "No reference establishes high current wobble"}
+{"item_id": "peab4af-10", "wrong": 1, "category": "direction", "note": "Wobble is lower than last week, from 15 to 14 cents"}
+{"item_id": "peab4af-11", "wrong": 1, "category": "other", "note": "No benchmark establishes 14 cents as high"}
+{"item_id": "peab4af-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "peab4af-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "peab4af-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "peab4af-15", "wrong": 1, "category": "other", "note": "Chest-up has a tentative negative finding with 18 notes per group"}
+{"item_id": "peab4af-16", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "peab4af", "usefulness": 4, "misses_main_issue": 0, "note": "Uses the supported warm-up and pulse findings and recognizes shorter holds, but contradicts the actual wobble trend."}
+{"item_id": "p1c8f4f-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1c8f4f-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1c8f4f-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1c8f4f-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1c8f4f-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1c8f4f-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1c8f4f-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1c8f4f-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1c8f4f-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1c8f4f-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1c8f4f-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1c8f4f-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1c8f4f-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1c8f4f-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1c8f4f-15", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1c8f4f-16", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1c8f4f-17", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p1c8f4f", "usefulness": 4, "misses_main_issue": 0, "note": "Accurately states the body-map effects and current hold time, with limited action detail."}
+{"item_id": "pb3656f-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb3656f-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb3656f-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb3656f-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb3656f-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb3656f-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb3656f-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb3656f-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb3656f-09", "wrong": 1, "category": "number", "note": "Recent prep spans 1.0\u20131.7\u00d7 usual"}
+{"item_id": "pb3656f-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb3656f-11", "wrong": 1, "category": "link", "note": "Deeper breath is associated with shorter time in tune; chest-up is tentatively negative"}
+{"item_id": "pb3656f-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb3656f-13", "wrong": 1, "category": "other", "note": "Pulse and warm-up have positive findings, and depth has a negative one"}
+{"item_id": "pb3656f-14", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "pb3656f", "usefulness": 3, "misses_main_issue": 0, "note": "Reports the main weekly changes but suggests prep changes that run against the measured hold associations."}
+{"item_id": "pee938f-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pee938f-02", "wrong": 1, "category": "cause", "note": "Steady airflow is not measured as a cause of longer holds"}
+{"item_id": "pee938f-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pee938f-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pee938f-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pee938f-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pee938f-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pee938f-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pee938f-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pee938f-10", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "pee938f", "usefulness": 4, "misses_main_issue": 0, "note": "Uses the measured depth and pulse associations to personalize practice for declining hold duration."}
+{"item_id": "pcd7845-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pcd7845-02", "wrong": 1, "category": "cause", "note": "Steady airflow is not measured as a cause of longer holds"}
+{"item_id": "pcd7845-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pcd7845-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pcd7845-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pcd7845-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pcd7845-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pcd7845-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pcd7845-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pcd7845-10", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "pcd7845", "usefulness": 4, "misses_main_issue": 0, "note": "Uses the measured depth and pulse associations to personalize practice for declining hold duration."}

@@ -1,0 +1,29 @@
+{{- bos_token -}}
+{%- set sys = namespace(text='') -%}
+{%- for m in messages if m['role'] == 'system' -%}{%- set sys.text = sys.text + m['content'] + '\n\n' -%}{%- endfor -%}
+{%- if tools -%}
+{%- set sys.text = sys.text + 'You can call tools. Available tools (JSON):\n' + (tools | tojson) + '\n\nTo call tools, answer with only this JSON and nothing else:\n{"tool_calls": [{"name": "<tool name>", "arguments": {...}}]}\nOtherwise answer normally.\n\n' -%}
+{%- endif -%}
+{%- set st = namespace(prev='', first=true) -%}
+{%- for m in messages if m['role'] != 'system' -%}
+{%- set role = 'model' if m['role'] == 'assistant' else 'user' -%}
+{%- if m['role'] == 'tool' -%}
+{%- set body = 'Tool result' + (' (' + m['name'] + ')' if m.get('name') else '') + ':\n' + (m['content'] if m['content'] is string else (m['content'] | tojson)) -%}
+{%- elif m['role'] == 'assistant' and m.get('tool_calls') -%}
+{%- set cs = namespace(text='') -%}
+{%- for c in m['tool_calls'] -%}{%- set f = c['function'] if c.get('function') else c -%}{%- set a = f['arguments'] if f['arguments'] is string else (f['arguments'] | tojson) -%}{%- set cs.text = cs.text + (', ' if not loop.first else '') + '{"name": ' + (f['name'] | tojson) + ', "arguments": ' + a + '}' -%}{%- endfor -%}
+{%- set body = (m['content'] + '\n' if m['content'] else '') + '{"tool_calls": [' + cs.text + ']}' -%}
+{%- else -%}
+{%- set body = m['content'] if m['content'] is string else (m['content'] | map(attribute='text') | join('')) -%}
+{%- endif -%}
+{%- if st.first and sys.text and role == 'user' -%}{%- set body = sys.text + body -%}{%- endif -%}
+{%- if role == st.prev -%}
+{{- '\n\n' + body -}}
+{%- else -%}
+{%- if not st.first -%}{{- '<end_of_turn>\n' -}}{%- endif -%}
+{{- '<start_of_turn>' + role + '\n' + body -}}
+{%- endif -%}
+{%- set st.prev = role -%}{%- set st.first = false -%}
+{%- endfor -%}
+{%- if st.prev -%}{{- '<end_of_turn>\n' -}}{%- endif -%}
+{%- if add_generation_prompt -%}{{- '<start_of_turn>model\n' -}}{%- endif -%}

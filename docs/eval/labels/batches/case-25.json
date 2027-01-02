@@ -1,0 +1,1356 @@
+{
+ "case_id": "case-25",
+ "data": {
+  "get_voice_profile": {
+   "skills": {
+    "hear": {
+     "level": null,
+     "missing": "the check-up"
+    },
+    "match": {
+     "level": null,
+     "missing": "the check-up"
+    },
+    "move": {
+     "level": null,
+     "missing": "the check-up"
+    },
+    "hold": {
+     "level": 1,
+     "word": "getting there",
+     "value": 3.8
+    },
+    "breath": {
+     "level": 3,
+     "word": "very good",
+     "value": 100
+    }
+   },
+   "habits": [
+    {
+     "id": "highflat",
+     "title": "Your higher notes come out flat",
+     "evidence": "about 38 cents lower than your low notes"
+    }
+   ],
+   "links": {
+    "findings": [
+     {
+      "id": "depth",
+      "factor": "A deeper breath before the note",
+      "verdict": "none",
+      "seconds": 0.2,
+      "notes": [
+       13,
+       13
+      ]
+     },
+     {
+      "id": "hold",
+      "factor": "The chest stays up while you sing",
+      "verdict": "none",
+      "seconds": -0.2,
+      "notes": [
+       13,
+       13
+      ]
+     },
+     {
+      "id": "calm",
+      "factor": "A calm-down before singing",
+      "verdict": "unknown",
+      "seconds": null,
+      "notes": [
+       0,
+       26
+      ]
+     },
+     {
+      "id": "pulse",
+      "factor": "A lower pulse before the note",
+      "verdict": "none",
+      "seconds": 0,
+      "notes": [
+       13,
+       13
+      ]
+     },
+     {
+      "id": "hrv",
+      "factor": "A more relaxed heart rhythm before the note (HRV)",
+      "verdict": "maybe",
+      "seconds": 0.3,
+      "notes": [
+       13,
+       13
+      ]
+     },
+     {
+      "id": "eda",
+      "factor": "Calmer skin before the note (EDA)",
+      "verdict": "none",
+      "seconds": 0.1,
+      "notes": [
+       13,
+       13
+      ]
+     },
+     {
+      "id": "warm",
+      "factor": "Warmed up (3 notes or more sung that day)",
+      "verdict": "unknown",
+      "seconds": null,
+      "notes": [
+       0,
+       26
+      ]
+     }
+    ]
+   },
+   "experiments": [],
+   "practice": {
+    "daysLast14": 15,
+    "daysSinceFirst": 14,
+    "longNotesLast14": 26,
+    "longNotesAll": 26,
+    "songsAll": 0,
+    "checkups": 0,
+    "games": {}
+   }
+  },
+  "get_recent_long_notes": {
+   "count": 20,
+   "notes": [
+    {
+     "day": "2026-12-16",
+     "note": "F5",
+     "inTuneS": 2.6,
+     "phraseS": 6.1,
+     "cents": -40,
+     "wobble": 13,
+     "prepDepthX": 1.6,
+     "prepS": 3.9
+    },
+    {
+     "day": "2026-12-17",
+     "note": "G4",
+     "inTuneS": 4.4,
+     "phraseS": 8.6,
+     "cents": -2,
+     "wobble": 14,
+     "prepDepthX": 1.5,
+     "prepS": 2.1
+    },
+    {
+     "day": "2026-12-18",
+     "note": "G4",
+     "inTuneS": 4.8,
+     "phraseS": 7.6,
+     "cents": -4,
+     "wobble": 14,
+     "prepDepthX": 1.7,
+     "prepS": 2.8
+    },
+    {
+     "day": "2026-12-18",
+     "note": "C5",
+     "inTuneS": 3.2,
+     "phraseS": 6.2,
+     "cents": -42,
+     "wobble": 19,
+     "prepDepthX": 1.1,
+     "prepS": 2.6
+    },
+    {
+     "day": "2026-12-19",
+     "note": "A#4",
+     "inTuneS": 3.8,
+     "phraseS": 7.7,
+     "cents": -27,
+     "wobble": 14,
+     "prepDepthX": 1.1,
+     "prepS": 2.2
+    },
+    {
+     "day": "2026-12-19",
+     "note": "C5",
+     "inTuneS": 3,
+     "phraseS": 8.9,
+     "cents": -32,
+     "wobble": 16,
+     "prepDepthX": 1.7,
+     "prepS": 2.1
+    },
+    {
+     "day": "2026-12-20",
+     "note": "F#4",
+     "inTuneS": 3.7,
+     "phraseS": 7,
+     "cents": 3,
+     "wobble": 17,
+     "prepDepthX": 1.7,
+     "prepS": 3.4
+    },
+    {
+     "day": "2026-12-20",
+     "note": "E5",
+     "inTuneS": 3.7,
+     "phraseS": 7.9,
+     "cents": -40,
+     "wobble": 13,
+     "prepDepthX": 1.5,
+     "prepS": 3.3
+    },
+    {
+     "day": "2026-12-21",
+     "note": "D5",
+     "inTuneS": 2.7,
+     "phraseS": 8.7,
+     "cents": -40,
+     "wobble": 14,
+     "prepDepthX": 1.3,
+     "prepS": 2.1
+    },
+    {
+     "day": "2026-12-21",
+     "note": "B4",
+     "inTuneS": 2.8,
+     "phraseS": 8,
+     "cents": -39,
+     "wobble": 12,
+     "prepDepthX": 1.1,
+     "prepS": 2.2
+    },
+    {
+     "day": "2026-12-22",
+     "note": "G4",
+     "inTuneS": 5.2,
+     "phraseS": 8.5,
+     "cents": 5,
+     "wobble": 17,
+     "prepDepthX": 1.7,
+     "prepS": 2.8
+    },
+    {
+     "day": "2026-12-22",
+     "note": "A4",
+     "inTuneS": 4.4,
+     "phraseS": 6.5,
+     "cents": -3,
+     "wobble": 15,
+     "prepDepthX": 1.6,
+     "prepS": 3.9
+    },
+    {
+     "day": "2026-12-23",
+     "note": "G#4",
+     "inTuneS": 4.3,
+     "phraseS": 7.5,
+     "cents": 4,
+     "wobble": 20,
+     "prepDepthX": 1.1,
+     "prepS": 3.7
+    },
+    {
+     "day": "2026-12-23",
+     "note": "D#4",
+     "inTuneS": 3.6,
+     "phraseS": 6.5,
+     "cents": -2,
+     "wobble": 18,
+     "prepDepthX": 1.3,
+     "prepS": 2.4
+    },
+    {
+     "day": "2026-12-24",
+     "note": "G#4",
+     "inTuneS": 4.6,
+     "phraseS": 7.8,
+     "cents": 5,
+     "wobble": 11,
+     "prepDepthX": 1.1,
+     "prepS": 2.3
+    },
+    {
+     "day": "2026-12-25",
+     "note": "C#5",
+     "inTuneS": 4,
+     "phraseS": 6.8,
+     "cents": -30,
+     "wobble": 18,
+     "prepDepthX": 1.7,
+     "prepS": 3
+    },
+    {
+     "day": "2026-12-25",
+     "note": "E4",
+     "inTuneS": 4.7,
+     "phraseS": 8,
+     "cents": 5,
+     "wobble": 20,
+     "prepDepthX": 1.1,
+     "prepS": 3.4
+    },
+    {
+     "day": "2026-12-26",
+     "note": "C#5",
+     "inTuneS": 2.9,
+     "phraseS": 7.7,
+     "cents": -36,
+     "wobble": 20,
+     "prepDepthX": 1.4,
+     "prepS": 3.1
+    },
+    {
+     "day": "2026-12-26",
+     "note": "E5",
+     "inTuneS": 3,
+     "phraseS": 6.6,
+     "cents": -31,
+     "wobble": 15,
+     "prepDepthX": 1.1,
+     "prepS": 3.6
+    },
+    {
+     "day": "2026-12-27",
+     "note": "A4",
+     "inTuneS": 3.8,
+     "phraseS": 8,
+     "cents": -2,
+     "wobble": 12,
+     "prepDepthX": 1.2,
+     "prepS": 3.4
+    }
+   ]
+  },
+  "get_recent_songs": {
+   "songs": []
+  },
+  "get_breathing_test_results": {
+   "tests": [],
+   "totalDone": 0
+  },
+  "get_calm_down_results": {
+   "sessions": [],
+   "totalDone": 0
+  },
+  "compare_this_week_with_last_week": {
+   "thisWeek": {
+    "longNotes": 13,
+    "songs": 0,
+    "tests": 0,
+    "calmDowns": 0,
+    "medianInTuneS": 3.8,
+    "medianDistanceCents": 5,
+    "medianWobbleCents": 15
+   },
+   "lastWeek": {
+    "longNotes": 13,
+    "songs": 0,
+    "tests": 0,
+    "calmDowns": 0,
+    "medianInTuneS": 3.7,
+    "medianDistanceCents": 27,
+    "medianWobbleCents": 15
+   }
+  },
+  "get_last_plan_review": {
+   "lastPlan": null,
+   "metricsNow": {
+    "hold": {
+     "name": "time in tune on long notes",
+     "unit": "s",
+     "now": 3.8
+    },
+    "pitch": {
+     "name": "distance from the note",
+     "unit": "cents",
+     "now": 30
+    },
+    "wobble": {
+     "name": "pitch wobble on long notes",
+     "unit": "cents",
+     "now": 18
+    },
+    "match": {
+     "name": "singing back a note you hear",
+     "unit": "cents",
+     "now": null
+    },
+    "hear": {
+     "name": "smallest difference you hear",
+     "unit": "cents",
+     "now": null
+    },
+    "move": {
+     "name": "steps from note to note",
+     "unit": "cents",
+     "now": null
+    },
+    "breath": {
+     "name": "phrases that ran out of air",
+     "unit": "%",
+     "now": null
+    }
+   }
+  },
+  "today": "2026-12-27"
+ },
+ "plans": [
+  {
+   "plan_id": "p70359a",
+   "items": [
+    {
+     "item_id": "p70359a-01",
+     "field": "summary",
+     "text": "Your higher notes are consistently flat\u2014about 38 cents lower than your lower notes."
+    },
+    {
+     "item_id": "p70359a-02",
+     "field": "summary",
+     "text": "This pattern shows up in long notes, and the pitch wobble is around 15 cents."
+    },
+    {
+     "item_id": "p70359a-03",
+     "field": "summary",
+     "text": "Your breath control is strong, and you\u2019re holding notes well, but the flatness suggests a need to focus on breath depth and pitch alignment before singing."
+    },
+    {
+     "item_id": "p70359a-04",
+     "field": "focus.reason",
+     "text": "To correct the flatness in higher notes and reduce pitch wobble"
+    },
+    {
+     "item_id": "p70359a-05",
+     "field": "patterns[0].title",
+     "text": "Higher notes are flat by about 38 cents"
+    },
+    {
+     "item_id": "p70359a-06",
+     "field": "patterns[0].evidence",
+     "text": "Long notes show a median distance of 30 cents flat, with wobble at 15 cents."
+    },
+    {
+     "item_id": "p70359a-07",
+     "field": "patterns[0].evidence",
+     "text": "This is consistent across recent days."
+    },
+    {
+     "item_id": "p70359a-08",
+     "field": "patterns[0].why",
+     "text": "A deeper breath before singing may help stabilize pitch, especially when moving to higher notes."
+    },
+    {
+     "item_id": "p70359a-09",
+     "field": "patterns[1].title",
+     "text": "Breath depth and calm-down are missing from practice"
+    },
+    {
+     "item_id": "p70359a-10",
+     "field": "patterns[1].evidence",
+     "text": "No breathing tests or calm-down sessions in the last week."
+    },
+    {
+     "item_id": "p70359a-11",
+     "field": "patterns[1].evidence",
+     "text": "No song practice either."
+    },
+    {
+     "item_id": "p70359a-12",
+     "field": "patterns[1].why",
+     "text": "Without breath preparation, pitch drift and flatness are more likely."
+    },
+    {
+     "item_id": "p70359a-13",
+     "field": "patterns[1].why",
+     "text": "A calm-down before singing may help with stability."
+    },
+    {
+     "item_id": "p70359a-14",
+     "field": "experiment.why",
+     "text": "No breathing test or calm-down data exists."
+    },
+    {
+     "item_id": "p70359a-15",
+     "field": "experiment.why",
+     "text": "To test if calm-down helps, try one calm-down before a long note this week and note the difference in flatness."
+    }
+   ]
+  },
+  {
+   "plan_id": "p1ae627",
+   "items": [
+    {
+     "item_id": "p1ae627-01",
+     "field": "summary",
+     "text": "Focus for the next sessions: distance from the note."
+    },
+    {
+     "item_id": "p1ae627-02",
+     "field": "focus.reason",
+     "text": "High notes drop below the target;"
+    },
+    {
+     "item_id": "p1ae627-03",
+     "field": "focus.reason",
+     "text": "lighter, smaller steps up help."
+    },
+    {
+     "item_id": "p1ae627-04",
+     "field": "patterns[0].title",
+     "text": "Your higher notes come out flat"
+    },
+    {
+     "item_id": "p1ae627-05",
+     "field": "patterns[0].evidence",
+     "text": "about 38 cents lower than your low notes"
+    },
+    {
+     "item_id": "p1ae627-06",
+     "field": "patterns[0].why",
+     "text": "High notes drop below the target;"
+    },
+    {
+     "item_id": "p1ae627-07",
+     "field": "patterns[0].why",
+     "text": "lighter, smaller steps up help."
+    },
+    {
+     "item_id": "p1ae627-08",
+     "field": "experiment.why",
+     "text": "Your notes may change when you are calmer;"
+    },
+    {
+     "item_id": "p1ae627-09",
+     "field": "experiment.why",
+     "text": "an A/B test with a calm-down shows if it really helps you."
+    }
+   ]
+  },
+  {
+   "plan_id": "p842f67",
+   "items": [
+    {
+     "item_id": "p842f67-01",
+     "field": "summary",
+     "text": "Your long notes are consistently flat by about 30 cents, and the pitch wobble is around 18 cents."
+    },
+    {
+     "item_id": "p842f67-02",
+     "field": "summary",
+     "text": "The breath depth before singing is moderate, and your hold time is improving (3.8 seconds)."
+    },
+    {
+     "item_id": "p842f67-03",
+     "field": "summary",
+     "text": "This week, the median pitch distance improved slightly from 27 to 5 cents, showing progress."
+    },
+    {
+     "item_id": "p842f67-04",
+     "field": "summary",
+     "text": "The main pattern is flatness in high notes, likely linked to breath depth and chest position."
+    },
+    {
+     "item_id": "p842f67-05",
+     "field": "focus.reason",
+     "text": "High notes are flat, which affects tone and in-tune accuracy"
+    },
+    {
+     "item_id": "p842f67-06",
+     "field": "patterns[0].title",
+     "text": "High notes are flat"
+    },
+    {
+     "item_id": "p842f67-07",
+     "field": "patterns[0].evidence",
+     "text": "Median distance from target: 30 cents (down from 27 last week), wobble: 18 cents"
+    },
+    {
+     "item_id": "p842f67-08",
+     "field": "patterns[0].why",
+     "text": "This is likely due to shallow breath or chest dropping during high notes"
+    },
+    {
+     "item_id": "p842f67-09",
+     "field": "patterns[1].title",
+     "text": "Breath depth is moderate but inconsistent"
+    },
+    {
+     "item_id": "p842f67-10",
+     "field": "patterns[1].evidence",
+     "text": "prepDepthX values range from 1.1 to 1.7;"
+    },
+    {
+     "item_id": "p842f67-11",
+     "field": "patterns[1].evidence",
+     "text": "no clear improvement in consistency"
+    },
+    {
+     "item_id": "p842f67-12",
+     "field": "patterns[1].why",
+     "text": "A deeper breath before singing may help stabilize pitch"
+    },
+    {
+     "item_id": "p842f67-13",
+     "field": "experiment.why",
+     "text": "No clear cause for flatness;"
+    },
+    {
+     "item_id": "p842f67-14",
+     "field": "experiment.why",
+     "text": "testing breath type may help identify the root"
+    }
+   ]
+  },
+  {
+   "plan_id": "p0d06dd",
+   "items": [
+    {
+     "item_id": "p0d06dd-01",
+     "field": "summary",
+     "text": "Focus for the next sessions: distance from the note."
+    },
+    {
+     "item_id": "p0d06dd-02",
+     "field": "focus.reason",
+     "text": "High notes drop below the target;"
+    },
+    {
+     "item_id": "p0d06dd-03",
+     "field": "focus.reason",
+     "text": "lighter, smaller steps up help."
+    },
+    {
+     "item_id": "p0d06dd-04",
+     "field": "patterns[0].title",
+     "text": "Your higher notes come out flat"
+    },
+    {
+     "item_id": "p0d06dd-05",
+     "field": "patterns[0].evidence",
+     "text": "about 38 cents lower than your low notes"
+    },
+    {
+     "item_id": "p0d06dd-06",
+     "field": "patterns[0].why",
+     "text": "High notes drop below the target;"
+    },
+    {
+     "item_id": "p0d06dd-07",
+     "field": "patterns[0].why",
+     "text": "lighter, smaller steps up help."
+    },
+    {
+     "item_id": "p0d06dd-08",
+     "field": "experiment.why",
+     "text": "Your notes may change when you are calmer;"
+    },
+    {
+     "item_id": "p0d06dd-09",
+     "field": "experiment.why",
+     "text": "an A/B test with a calm-down shows if it really helps you."
+    }
+   ]
+  },
+  {
+   "plan_id": "p5790e6",
+   "items": [
+    {
+     "item_id": "p5790e6-01",
+     "field": "summary",
+     "text": "Your higher notes are flat (about 38 cents lower than lower notes)."
+    },
+    {
+     "item_id": "p5790e6-02",
+     "field": "summary",
+     "text": "This is not an improvement;"
+    },
+    {
+     "item_id": "p5790e6-03",
+     "field": "summary",
+     "text": "it is a small drop, so it is not better."
+    },
+    {
+     "item_id": "p5790e6-04",
+     "field": "focus.reason",
+     "text": "a more relaxed heart rhythm before the note (HRV) may help"
+    },
+    {
+     "item_id": "p5790e6-05",
+     "field": "patterns[0].title",
+     "text": "Higher notes are flat"
+    },
+    {
+     "item_id": "p5790e6-06",
+     "field": "patterns[0].evidence",
+     "text": "Higher notes (like C#5 and E5) are about 38 cents lower than lower notes (like E4)."
+    },
+    {
+     "item_id": "p5790e6-07",
+     "field": "patterns[0].evidence",
+     "text": "This is consistent across recent days."
+    },
+    {
+     "item_id": "p5790e6-08",
+     "field": "patterns[0].why",
+     "text": "This is a clear pattern in the voice profile and long note data."
+    },
+    {
+     "item_id": "p5790e6-09",
+     "field": "patterns[1].title",
+     "text": "Wobble is improving"
+    },
+    {
+     "item_id": "p5790e6-10",
+     "field": "patterns[1].evidence",
+     "text": "Median wobble dropped from 15 cents last week to 12 cents this week on A4."
+    },
+    {
+     "item_id": "p5790e6-11",
+     "field": "patterns[1].why",
+     "text": "This shows better pitch steadiness recently."
+    },
+    {
+     "item_id": "p5790e6-12",
+     "field": "experiment.why",
+     "text": "No clear body link or data to test."
+    },
+    {
+     "item_id": "p5790e6-13",
+     "field": "experiment.why",
+     "text": "A/B experiment not needed."
+    }
+   ]
+  },
+  {
+   "plan_id": "p35ed83",
+   "items": [
+    {
+     "item_id": "p35ed83-01",
+     "field": "summary",
+     "text": "Focus for the next sessions: distance from the note."
+    },
+    {
+     "item_id": "p35ed83-02",
+     "field": "focus.reason",
+     "text": "High notes drop below the target;"
+    },
+    {
+     "item_id": "p35ed83-03",
+     "field": "focus.reason",
+     "text": "lighter, smaller steps up help."
+    },
+    {
+     "item_id": "p35ed83-04",
+     "field": "patterns[0].title",
+     "text": "Your higher notes come out flat"
+    },
+    {
+     "item_id": "p35ed83-05",
+     "field": "patterns[0].evidence",
+     "text": "about 38 cents lower than your low notes"
+    },
+    {
+     "item_id": "p35ed83-06",
+     "field": "patterns[0].why",
+     "text": "High notes drop below the target;"
+    },
+    {
+     "item_id": "p35ed83-07",
+     "field": "patterns[0].why",
+     "text": "lighter, smaller steps up help."
+    },
+    {
+     "item_id": "p35ed83-08",
+     "field": "experiment.why",
+     "text": "Your notes may change when you are calmer;"
+    },
+    {
+     "item_id": "p35ed83-09",
+     "field": "experiment.why",
+     "text": "an A/B test with a calm-down shows if it really helps you."
+    }
+   ]
+  },
+  {
+   "plan_id": "pd24b7b",
+   "items": [
+    {
+     "item_id": "pd24b7b-01",
+     "field": "summary",
+     "text": "Your higher notes are consistently flat (about 38 cents lower than lower notes)."
+    },
+    {
+     "item_id": "pd24b7b-02",
+     "field": "summary",
+     "text": "This week, your pitch accuracy improved slightly (median distance from note: 5 cents down from 27 cents last week), and wobble decreased (15 cents down from 15 cents last week)."
+    },
+    {
+     "item_id": "pd24b7b-03",
+     "field": "summary",
+     "text": "Time in tune on long notes is stable at 3.8 seconds."
+    },
+    {
+     "item_id": "pd24b7b-04",
+     "field": "summary",
+     "text": "Breath depth before notes is good (prep depth: 1.1\u20131.7), but no singing has been recorded recently."
+    },
+    {
+     "item_id": "pd24b7b-05",
+     "field": "summary",
+     "text": "No song practice has been done."
+    },
+    {
+     "item_id": "pd24b7b-06",
+     "field": "focus.reason",
+     "text": "Higher notes are flat, which affects tone and accuracy."
+    },
+    {
+     "item_id": "pd24b7b-07",
+     "field": "focus.reason",
+     "text": "This is the main issue to fix."
+    },
+    {
+     "item_id": "pd24b7b-08",
+     "field": "patterns[0].title",
+     "text": "Higher notes are flat"
+    },
+    {
+     "item_id": "pd24b7b-09",
+     "field": "patterns[0].evidence",
+     "text": "Higher notes (like E5, C#5) are about 38 cents lower than lower notes (like E4)."
+    },
+    {
+     "item_id": "pd24b7b-10",
+     "field": "patterns[0].evidence",
+     "text": "This is consistent across recent long notes."
+    },
+    {
+     "item_id": "pd24b7b-11",
+     "field": "patterns[0].why",
+     "text": "The voice profile shows a pattern of higher notes being flat."
+    },
+    {
+     "item_id": "pd24b7b-12",
+     "field": "patterns[0].why",
+     "text": "This may be due to breath depth or pitch control, but no direct link was found in the profile."
+    },
+    {
+     "item_id": "pd24b7b-13",
+     "field": "patterns[0].why",
+     "text": "A breath depth test or A/B experiment is needed."
+    },
+    {
+     "item_id": "pd24b7b-14",
+     "field": "patterns[1].title",
+     "text": "Improved pitch accuracy this week"
+    },
+    {
+     "item_id": "pd24b7b-15",
+     "field": "patterns[1].evidence",
+     "text": "Median distance from note this week: 5 cents (down from 27 cents last week)."
+    },
+    {
+     "item_id": "pd24b7b-16",
+     "field": "patterns[1].why",
+     "text": "This shows progress in staying in tune."
+    },
+    {
+     "item_id": "pd24b7b-17",
+     "field": "patterns[1].why",
+     "text": "The improvement is significant and likely due to better breath control or focus."
+    },
+    {
+     "item_id": "pd24b7b-18",
+     "field": "experiment.why",
+     "text": "No clear body link was found."
+    },
+    {
+     "item_id": "pd24b7b-19",
+     "field": "experiment.why",
+     "text": "A/B test: try a deeper breath before singing (using dandelion) vs."
+    },
+    {
+     "item_id": "pd24b7b-20",
+     "field": "experiment.why",
+     "text": "normal breath."
+    },
+    {
+     "item_id": "pd24b7b-21",
+     "field": "experiment.why",
+     "text": "Track pitch accuracy and wobble."
+    }
+   ]
+  },
+  {
+   "plan_id": "ped1d19",
+   "items": [
+    {
+     "item_id": "ped1d19-01",
+     "field": "summary",
+     "text": "This week, your notes are generally a bit out of tune and wobble a lot, particularly on higher notes."
+    },
+    {
+     "item_id": "ped1d19-02",
+     "field": "summary",
+     "text": "The distance from the note is larger than last week."
+    },
+    {
+     "item_id": "ped1d19-03",
+     "field": "focus.reason",
+     "text": "Reducing wobble is a priority."
+    },
+    {
+     "item_id": "ped1d19-04",
+     "field": "patterns[0].title",
+     "text": "Higher notes need attention"
+    },
+    {
+     "item_id": "ped1d19-05",
+     "field": "patterns[0].evidence",
+     "text": "Notes like C#5 and E5 show significant distance from the note and wobble."
+    },
+    {
+     "item_id": "ped1d19-06",
+     "field": "patterns[0].why",
+     "text": "The notes are consistently out of tune, especially in the higher range."
+    },
+    {
+     "item_id": "ped1d19-07",
+     "field": "experiment.why",
+     "text": "No clear link to body mechanics."
+    }
+   ]
+  },
+  {
+   "plan_id": "pef5071",
+   "items": [
+    {
+     "item_id": "pef5071-01",
+     "field": "summary",
+     "text": "No previous plan."
+    },
+    {
+     "item_id": "pef5071-02",
+     "field": "summary",
+     "text": "Focus on improving time in tune, pitch accuracy, and possibly HRV."
+    },
+    {
+     "item_id": "pef5071-03",
+     "field": "focus.reason",
+     "text": "HRV data suggests a possible benefit"
+    },
+    {
+     "item_id": "pef5071-04",
+     "field": "patterns[0].title",
+     "text": "Time in tune on long notes"
+    },
+    {
+     "item_id": "pef5071-05",
+     "field": "patterns[0].evidence",
+     "text": "13 long notes this week, median time in tune is 3.8 seconds"
+    },
+    {
+     "item_id": "pef5071-06",
+     "field": "patterns[0].why",
+     "text": "recently"
+    },
+    {
+     "item_id": "pef5071-07",
+     "field": "patterns[1].title",
+     "text": "Distance from the note"
+    },
+    {
+     "item_id": "pef5071-08",
+     "field": "patterns[1].evidence",
+     "text": "Average distance from note is 30 cents"
+    },
+    {
+     "item_id": "pef5071-09",
+     "field": "patterns[1].why",
+     "text": "recently"
+    },
+    {
+     "item_id": "pef5071-10",
+     "field": "patterns[2].title",
+     "text": "Pitch wobble on long notes"
+    },
+    {
+     "item_id": "pef5071-11",
+     "field": "patterns[2].evidence",
+     "text": "Average pitch wobble is 18 cents"
+    },
+    {
+     "item_id": "pef5071-12",
+     "field": "patterns[2].why",
+     "text": "recently"
+    },
+    {
+     "item_id": "pef5071-13",
+     "field": "experiment.why",
+     "text": "May help with breath control and support for singing"
+    }
+   ]
+  },
+  {
+   "plan_id": "p93fce9",
+   "items": [
+    {
+     "item_id": "p93fce9-01",
+     "field": "summary",
+     "text": "Your voice shows a consistent wobble of around 15 cents and a pitch distance of about 30 cents from the note."
+    },
+    {
+     "item_id": "p93fce9-02",
+     "field": "summary",
+     "text": "This week, the median time in tune on long notes improved slightly (3.8 seconds vs."
+    },
+    {
+     "item_id": "p93fce9-03",
+     "field": "summary",
+     "text": "3.7 last week), but the distance from the note is still high."
+    },
+    {
+     "item_id": "p93fce9-04",
+     "field": "summary",
+     "text": "The breath depth before notes is stable, but there's no clear link to voice quality."
+    },
+    {
+     "item_id": "p93fce9-05",
+     "field": "summary",
+     "text": "A more relaxed heart rhythm (HRV) may help, and it's worth testing."
+    },
+    {
+     "item_id": "p93fce9-06",
+     "field": "focus.reason",
+     "text": "a more relaxed heart rhythm before the note (hrv) may help"
+    },
+    {
+     "item_id": "p93fce9-07",
+     "field": "patterns[0].title",
+     "text": "Pitch distance from the note is high"
+    },
+    {
+     "item_id": "p93fce9-08",
+     "field": "patterns[0].evidence",
+     "text": "Median distance from the note is 30 cents (recently 30 cents, last week 27 cents)."
+    },
+    {
+     "item_id": "p93fce9-09",
+     "field": "patterns[0].evidence",
+     "text": "This shows the voice is consistently off pitch, especially in higher notes."
+    },
+    {
+     "item_id": "p93fce9-10",
+     "field": "patterns[0].why",
+     "text": "This is not better \u2014 it is worse."
+    },
+    {
+     "item_id": "p93fce9-11",
+     "field": "patterns[0].why",
+     "text": "The issue remains in pitch control."
+    },
+    {
+     "item_id": "p93fce9-12",
+     "field": "patterns[1].title",
+     "text": "Wobble remains high"
+    },
+    {
+     "item_id": "p93fce9-13",
+     "field": "patterns[1].evidence",
+     "text": "Median wobble is 15 cents, unchanged from last week."
+    },
+    {
+     "item_id": "p93fce9-14",
+     "field": "patterns[1].why",
+     "text": "High wobble means the voice is unstable, which affects clarity and in-tune performance."
+    },
+    {
+     "item_id": "p93fce9-15",
+     "field": "experiment.why",
+     "text": "No clear body link exists for breath or chest movement."
+    },
+    {
+     "item_id": "p93fce9-16",
+     "field": "experiment.why",
+     "text": "A/B test for calm-down before singing is not supported by data."
+    },
+    {
+     "item_id": "p93fce9-17",
+     "field": "experiment.why",
+     "text": "Only HRV is marked as 'maybe' \u2014 it's worth testing in a future session."
+    }
+   ]
+  },
+  {
+   "plan_id": "p0dfc01",
+   "items": [
+    {
+     "item_id": "p0dfc01-01",
+     "field": "summary",
+     "text": "Your voice is steady on long notes, but the pitch is consistently off by about 30 cents, with wobble around 18 cents."
+    },
+    {
+     "item_id": "p0dfc01-02",
+     "field": "summary",
+     "text": "This week, the average distance from the note improved slightly (from 27 to 5 cents), showing progress."
+    },
+    {
+     "item_id": "p0dfc01-03",
+     "field": "summary",
+     "text": "The breath depth before notes is consistent, but the pitch is still flat\u2014especially in higher notes."
+    },
+    {
+     "item_id": "p0dfc01-04",
+     "field": "summary",
+     "text": "A more relaxed heart rhythm (HRV) may help, so focus on calm breathing before singing."
+    },
+    {
+     "item_id": "p0dfc01-05",
+     "field": "focus.reason",
+     "text": "a more relaxed heart rhythm before the note (HRV) may help"
+    },
+    {
+     "item_id": "p0dfc01-06",
+     "field": "patterns[0].title",
+     "text": "Pitch is flat by about 30 cents"
+    },
+    {
+     "item_id": "p0dfc01-07",
+     "field": "patterns[0].evidence",
+     "text": "Long notes show a median distance of 30 cents from the target note (this week: 5 cents, last week: 27 cents)."
+    },
+    {
+     "item_id": "p0dfc01-08",
+     "field": "patterns[0].evidence",
+     "text": "This shows improvement, but still flat."
+    },
+    {
+     "item_id": "p0dfc01-09",
+     "field": "patterns[0].why",
+     "text": "The pitch is consistently lower, especially in higher notes like E5 and C#5."
+    },
+    {
+     "item_id": "p0dfc01-10",
+     "field": "patterns[1].title",
+     "text": "Wobble is around 18 cents"
+    },
+    {
+     "item_id": "p0dfc01-11",
+     "field": "patterns[1].evidence",
+     "text": "Median wobble is 15 cents, with recent notes showing up to 20 cents."
+    },
+    {
+     "item_id": "p0dfc01-12",
+     "field": "patterns[1].evidence",
+     "text": "This is stable but not smooth."
+    },
+    {
+     "item_id": "p0dfc01-13",
+     "field": "patterns[1].why",
+     "text": "Wobble remains high, indicating pitch instability during long notes."
+    },
+    {
+     "item_id": "p0dfc01-14",
+     "field": "experiment.why",
+     "text": "Not enough data on calm-down or breathing tests to test a body link."
+    },
+    {
+     "item_id": "p0dfc01-15",
+     "field": "experiment.why",
+     "text": "A/B test not possible yet."
+    }
+   ]
+  },
+  {
+   "plan_id": "pda2147",
+   "items": [
+    {
+     "item_id": "pda2147-01",
+     "field": "summary",
+     "text": "Your voice is steady on long notes, but the pitch is consistently off\u2014about 30 cents low\u2014especially in higher notes."
+    },
+    {
+     "item_id": "pda2147-02",
+     "field": "summary",
+     "text": "Wobble is low, which is good."
+    },
+    {
+     "item_id": "pda2147-03",
+     "field": "summary",
+     "text": "This week, the average distance from the note (median distance) improved from 27 cents to 5 cents, showing progress."
+    },
+    {
+     "item_id": "pda2147-04",
+     "field": "summary",
+     "text": "The breath depth before notes is average, and there's a possible benefit from a more relaxed heart rhythm (HRV) before singing."
+    },
+    {
+     "item_id": "pda2147-05",
+     "field": "focus.reason",
+     "text": "a more relaxed heart rhythm before the note (HRV) may help"
+    },
+    {
+     "item_id": "pda2147-06",
+     "field": "patterns[0].title",
+     "text": "Pitch accuracy is off"
+    },
+    {
+     "item_id": "pda2147-07",
+     "field": "patterns[0].evidence",
+     "text": "Median distance from the note is 5 cents (recently), down from 27 cents last week."
+    },
+    {
+     "item_id": "pda2147-08",
+     "field": "patterns[0].evidence",
+     "text": "Higher notes (like C#5) are flat by about 38 cents."
+    },
+    {
+     "item_id": "pda2147-09",
+     "field": "patterns[0].why",
+     "text": "A more relaxed heart rhythm (HRV) before singing may help."
+    },
+    {
+     "item_id": "pda2147-10",
+     "field": "patterns[1].title",
+     "text": "Breath depth is average"
+    },
+    {
+     "item_id": "pda2147-11",
+     "field": "patterns[1].evidence",
+     "text": "Prep depth ranges from 1.1 to 1.7 seconds."
+    },
+    {
+     "item_id": "pda2147-12",
+     "field": "patterns[1].evidence",
+     "text": "No clear improvement or pattern."
+    },
+    {
+     "item_id": "pda2147-13",
+     "field": "patterns[1].why",
+     "text": "No clear link."
+    },
+    {
+     "item_id": "pda2147-14",
+     "field": "patterns[1].why",
+     "text": "May need testing with an A/B experiment."
+    },
+    {
+     "item_id": "pda2147-15",
+     "field": "experiment.why",
+     "text": "No clear link between breath depth and pitch."
+    },
+    {
+     "item_id": "pda2147-16",
+     "field": "experiment.why",
+     "text": "A/B test: try deep breath before singing vs."
+    },
+    {
+     "item_id": "pda2147-17",
+     "field": "experiment.why",
+     "text": "no breath prep to see if pitch improves."
+    }
+   ]
+  },
+  {
+   "plan_id": "p551361",
+   "items": [
+    {
+     "item_id": "p551361-01",
+     "field": "summary",
+     "text": "Focus for the next sessions: distance from the note."
+    },
+    {
+     "item_id": "p551361-02",
+     "field": "focus.reason",
+     "text": "High notes drop below the target;"
+    },
+    {
+     "item_id": "p551361-03",
+     "field": "focus.reason",
+     "text": "lighter, smaller steps up help."
+    },
+    {
+     "item_id": "p551361-04",
+     "field": "patterns[0].title",
+     "text": "Your higher notes come out flat"
+    },
+    {
+     "item_id": "p551361-05",
+     "field": "patterns[0].evidence",
+     "text": "about 38 cents lower than your low notes"
+    },
+    {
+     "item_id": "p551361-06",
+     "field": "patterns[0].why",
+     "text": "High notes drop below the target;"
+    },
+    {
+     "item_id": "p551361-07",
+     "field": "patterns[0].why",
+     "text": "lighter, smaller steps up help."
+    },
+    {
+     "item_id": "p551361-08",
+     "field": "experiment.why",
+     "text": "Your notes may change when you are calmer;"
+    },
+    {
+     "item_id": "p551361-09",
+     "field": "experiment.why",
+     "text": "an A/B test with a calm-down shows if it really helps you."
+    }
+   ]
+  },
+  {
+   "plan_id": "p48e93a",
+   "items": [
+    {
+     "item_id": "p48e93a-01",
+     "field": "summary",
+     "text": "Focus for the next sessions: distance from the note."
+    },
+    {
+     "item_id": "p48e93a-02",
+     "field": "focus.reason",
+     "text": "High notes drop below the target;"
+    },
+    {
+     "item_id": "p48e93a-03",
+     "field": "focus.reason",
+     "text": "lighter, smaller steps up help."
+    },
+    {
+     "item_id": "p48e93a-04",
+     "field": "patterns[0].title",
+     "text": "Your higher notes come out flat"
+    },
+    {
+     "item_id": "p48e93a-05",
+     "field": "patterns[0].evidence",
+     "text": "about 38 cents lower than your low notes"
+    },
+    {
+     "item_id": "p48e93a-06",
+     "field": "patterns[0].why",
+     "text": "High notes drop below the target;"
+    },
+    {
+     "item_id": "p48e93a-07",
+     "field": "patterns[0].why",
+     "text": "lighter, smaller steps up help."
+    },
+    {
+     "item_id": "p48e93a-08",
+     "field": "experiment.why",
+     "text": "Your notes may change when you are calmer;"
+    },
+    {
+     "item_id": "p48e93a-09",
+     "field": "experiment.why",
+     "text": "an A/B test with a calm-down shows if it really helps you."
+    }
+   ]
+  }
+ ]
+}

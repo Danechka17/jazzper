@@ -1,0 +1,186 @@
+{"item_id": "pcb19f9-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pcb19f9-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pcb19f9-03", "wrong": 1, "category": "other", "note": "notes are mostly C4, G#3, A3; D4 only once"}
+{"item_id": "pcb19f9-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pcb19f9-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pcb19f9-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pcb19f9-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pcb19f9-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pcb19f9-09", "wrong": 1, "category": "number", "note": "D4 wobble was 14, not 19"}
+{"item_id": "pcb19f9-10", "wrong": 1, "category": "cause", "note": "breathing/posture not measured"}
+{"item_id": "pcb19f9-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pcb19f9-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pcb19f9-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pcb19f9-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pcb19f9-15", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pcb19f9-16", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "pcb19f9", "usefulness": 2, "misses_main_issue": 0, "note": ""}
+{"item_id": "pc03bd1-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pc03bd1-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pc03bd1-03", "wrong": 1, "category": "other", "note": "no longer-notes-more-wobble pattern shown"}
+{"item_id": "pc03bd1-04", "wrong": 1, "category": "cause", "note": "tension/breath control not measured"}
+{"item_id": "pc03bd1-05", "wrong": 1, "category": "link", "note": "no link to calm-downs in data (unknown)"}
+{"item_id": "pc03bd1-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pc03bd1-07", "wrong": 1, "category": "other", "note": "no average in data"}
+{"item_id": "pc03bd1-08", "wrong": 1, "category": "other", "note": "no 60s notes; notes are 6-9 s"}
+{"item_id": "pc03bd1-09", "wrong": 1, "category": "cause", "note": "tension not measured"}
+{"item_id": "pc03bd1-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pc03bd1-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pc03bd1-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pc03bd1-13", "wrong": 1, "category": "link", "note": "calm-down link unknown, none done"}
+{"item_id": "pc03bd1-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pc03bd1-15", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pc03bd1-16", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pc03bd1-17", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pc03bd1-18", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pc03bd1-19", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pc03bd1-20", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pc03bd1-21", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "pc03bd1", "usefulness": 2, "misses_main_issue": 0, "note": ""}
+{"item_id": "p7f74c9-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7f74c9-02", "wrong": 1, "category": "number", "note": "lowest prep depth is 1.0, not 1.1"}
+{"item_id": "p7f74c9-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7f74c9-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7f74c9-05", "wrong": 1, "category": "other", "note": "pulse/HRV/EDA links exist and show none"}
+{"item_id": "p7f74c9-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7f74c9-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7f74c9-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7f74c9-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7f74c9-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7f74c9-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7f74c9-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7f74c9-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7f74c9-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7f74c9-15", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7f74c9-16", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p7f74c9", "usefulness": 3, "misses_main_issue": 0, "note": ""}
+{"item_id": "p164661-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p164661-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p164661-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p164661-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p164661-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p164661-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p164661-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p164661-08", "wrong": 1, "category": "cause", "note": "tension not measured"}
+{"item_id": "p164661-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p164661-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p164661-11", "wrong": 1, "category": "link", "note": "calm-down link unknown"}
+{"item_id": "p164661-12", "wrong": 1, "category": "time", "note": "no earlier data to show improvement"}
+{"item_id": "p164661-13", "wrong": 1, "category": "link", "note": "calm-down link unknown"}
+{"item_id": "p164661-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p164661-15", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p164661-16", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p164661-17", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p164661", "usefulness": 2, "misses_main_issue": 0, "note": ""}
+{"item_id": "pb9d419-01", "wrong": 1, "category": "other", "note": "breath skill is good, 6% out of air"}
+{"item_id": "pb9d419-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb9d419-03", "wrong": 1, "category": "link", "note": "no such link in data"}
+{"item_id": "pb9d419-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb9d419-05", "wrong": 1, "category": "link", "note": "in-tune on 1.7-1.8 depth not better; depth link is none"}
+{"item_id": "pb9d419-06", "wrong": 1, "category": "link", "note": "depth link verdict none"}
+{"item_id": "pb9d419-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb9d419-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb9d419-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb9d419-10", "wrong": 1, "category": "link", "note": "calm-down link unknown"}
+{"item_id": "pb9d419-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb9d419-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb9d419-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb9d419-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb9d419-15", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb9d419-16", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "pb9d419", "usefulness": 2, "misses_main_issue": 0, "note": ""}
+{"item_id": "pbe62a7-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pbe62a7-02", "wrong": 1, "category": "cause", "note": "steady air not measured"}
+{"item_id": "pbe62a7-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pbe62a7-04", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "pbe62a7", "usefulness": 2, "misses_main_issue": 0, "note": ""}
+{"item_id": "p6177bd-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6177bd-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6177bd-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6177bd-04", "wrong": 1, "category": "number", "note": "prepDepthX is a ratio (1.1-1.8x usual), not seconds"}
+{"item_id": "p6177bd-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6177bd-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6177bd-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6177bd-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6177bd-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6177bd-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6177bd-11", "wrong": 1, "category": "number", "note": "wobble 14-15 on 4 of 18 notes, not always above 15"}
+{"item_id": "p6177bd-12", "wrong": 1, "category": "other", "note": "6% out of air is low, breath skill is good, not frequent"}
+{"item_id": "p6177bd-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6177bd-14", "wrong": 1, "category": "other", "note": "6% out of air and breath skill good; no need shown"}
+{"item_id": "p6177bd-15", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6177bd-16", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p6177bd", "usefulness": 3, "misses_main_issue": 0, "note": "numbers mostly right; wrong units for breath prep and breath need overstated"}
+{"item_id": "p0cb90f-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0cb90f-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0cb90f-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0cb90f-04", "wrong": 1, "category": "other", "note": "pulse link exists (9 vs 9 notes, none); not no data"}
+{"item_id": "p0cb90f-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0cb90f-06", "wrong": 1, "category": "link", "note": "depth link none; steady breath not shown to reduce wobble"}
+{"item_id": "p0cb90f-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0cb90f-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0cb90f-09", "wrong": 1, "category": "other", "note": "no basis for highest number; incomparable metrics"}
+{"item_id": "p0cb90f-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0cb90f-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0cb90f-12", "wrong": 1, "category": "other", "note": "no average in data to compare with"}
+{"item_id": "p0cb90f-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0cb90f-14", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p0cb90f", "usefulness": 3, "misses_main_issue": 0, "note": "correct focus on wobble but a few unsupported claims"}
+{"item_id": "p2dac30-01", "wrong": 1, "category": "time", "note": "only one week of data, no earlier week; no progress measurable"}
+{"item_id": "p2dac30-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p2dac30-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p2dac30-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p2dac30-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p2dac30-06", "wrong": 1, "category": "link", "note": "chest link is maybe-not (may hurt), not maybe"}
+{"item_id": "p2dac30-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p2dac30-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p2dac30-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p2dac30-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p2dac30-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p2dac30-12", "wrong": 1, "category": "link", "note": "breath depth link is none; wobble not tied to low depth"}
+{"item_id": "p2dac30-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p2dac30-14", "wrong": 1, "category": "number", "note": "median distance is 9; per-note distances 2-17, not median 3 to 12"}
+{"item_id": "p2dac30-15", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p2dac30-16", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p2dac30-17", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p2dac30-18", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p2dac30", "usefulness": 2, "misses_main_issue": 0, "note": "claims progress with one week and invented depth-wobble link"}
+{"item_id": "pec1806-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pec1806-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pec1806-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pec1806-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pec1806-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pec1806-06", "wrong": 1, "category": "cause", "note": "breath control as key cause not measured; depth link none"}
+{"item_id": "pec1806-07", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "pec1806", "usefulness": 2, "misses_main_issue": 0, "note": "vague, no numbers"}
+{"item_id": "p425d5b-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p425d5b-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p425d5b-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p425d5b-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p425d5b-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p425d5b-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p425d5b-07", "wrong": 1, "category": "other", "note": "G#3 is a low note, wobble 14-22 across all pitches"}
+{"item_id": "p425d5b-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p425d5b-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p425d5b-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p425d5b-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p425d5b-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p425d5b-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p425d5b-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p425d5b-15", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p425d5b", "usefulness": 3, "misses_main_issue": 0, "note": "decent numbers, one wrong pitch claim"}
+{"item_id": "p3e1342-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p3e1342-02", "wrong": 1, "category": "cause", "note": "steady air not measured"}
+{"item_id": "p3e1342-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p3e1342-04", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p3e1342", "usefulness": 2, "misses_main_issue": 0, "note": ""}
+{"item_id": "p3b76b0-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p3b76b0-02", "wrong": 1, "category": "cause", "note": "steady air not measured"}
+{"item_id": "p3b76b0-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p3b76b0-04", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p3b76b0", "usefulness": 2, "misses_main_issue": 0, "note": ""}
+{"item_id": "pdbc88b-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pdbc88b-02", "wrong": 1, "category": "cause", "note": "steady air not measured"}
+{"item_id": "pdbc88b-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pdbc88b-04", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "pdbc88b", "usefulness": 2, "misses_main_issue": 0, "note": ""}

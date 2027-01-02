@@ -1,0 +1,1340 @@
+{
+ "case_id": "case-35",
+ "data": {
+  "get_voice_profile": {
+   "skills": {
+    "hear": {
+     "level": null,
+     "missing": "the check-up"
+    },
+    "match": {
+     "level": null,
+     "missing": "the check-up"
+    },
+    "move": {
+     "level": null,
+     "missing": "the check-up"
+    },
+    "hold": {
+     "level": 1,
+     "word": "getting there",
+     "value": 3.9
+    },
+    "breath": {
+     "level": 3,
+     "word": "very good",
+     "value": 100
+    }
+   },
+   "habits": [],
+   "links": {
+    "findings": [
+     {
+      "id": "depth",
+      "factor": "A deeper breath before the note",
+      "verdict": "helps",
+      "seconds": 2.8,
+      "notes": [
+       18,
+       18
+      ]
+     },
+     {
+      "id": "hold",
+      "factor": "The chest stays up while you sing",
+      "verdict": "none",
+      "seconds": -0.4,
+      "notes": [
+       18,
+       18
+      ]
+     },
+     {
+      "id": "calm",
+      "factor": "A calm-down before singing",
+      "verdict": "unknown",
+      "seconds": null,
+      "notes": [
+       0,
+       36
+      ]
+     },
+     {
+      "id": "pulse",
+      "factor": "A lower pulse before the note",
+      "verdict": "none",
+      "seconds": 0,
+      "notes": [
+       18,
+       18
+      ]
+     },
+     {
+      "id": "hrv",
+      "factor": "A more relaxed heart rhythm before the note (HRV)",
+      "verdict": "none",
+      "seconds": 0.3,
+      "notes": [
+       18,
+       18
+      ]
+     },
+     {
+      "id": "eda",
+      "factor": "Calmer skin before the note (EDA)",
+      "verdict": "none",
+      "seconds": -0.2,
+      "notes": [
+       18,
+       18
+      ]
+     },
+     {
+      "id": "warm",
+      "factor": "Warmed up (3 notes or more sung that day)",
+      "verdict": "unknown",
+      "seconds": null,
+      "notes": [
+       0,
+       36
+      ]
+     }
+    ]
+   },
+   "experiments": [],
+   "practice": {
+    "daysLast14": 12,
+    "daysSinceFirst": 13,
+    "longNotesLast14": 36,
+    "longNotesAll": 36,
+    "songsAll": 0,
+    "checkups": 0,
+    "games": {}
+   }
+  },
+  "get_recent_long_notes": {
+   "count": 20,
+   "notes": [
+    {
+     "day": "2026-12-19",
+     "note": "G3",
+     "inTuneS": 3,
+     "phraseS": 9,
+     "cents": 2,
+     "wobble": 14,
+     "prepDepthX": 0.9,
+     "prepS": 2.3
+    },
+    {
+     "day": "2026-12-19",
+     "note": "E4",
+     "inTuneS": 4.1,
+     "phraseS": 8.3,
+     "cents": 1,
+     "wobble": 13,
+     "prepDepthX": 1.2,
+     "prepS": 2.7
+    },
+    {
+     "day": "2026-12-20",
+     "note": "A#3",
+     "inTuneS": 5.3,
+     "phraseS": 8.1,
+     "cents": -8,
+     "wobble": 18,
+     "prepDepthX": 1.6,
+     "prepS": 2.1
+    },
+    {
+     "day": "2026-12-20",
+     "note": "C4",
+     "inTuneS": 3.6,
+     "phraseS": 7.3,
+     "cents": -11,
+     "wobble": 11,
+     "prepDepthX": 1.1,
+     "prepS": 3.6
+    },
+    {
+     "day": "2026-12-20",
+     "note": "E4",
+     "inTuneS": 6.2,
+     "phraseS": 7.5,
+     "cents": -7,
+     "wobble": 17,
+     "prepDepthX": 1.9,
+     "prepS": 3.3
+    },
+    {
+     "day": "2026-12-22",
+     "note": "F#3",
+     "inTuneS": 3.5,
+     "phraseS": 7.5,
+     "cents": 4,
+     "wobble": 13,
+     "prepDepthX": 0.9,
+     "prepS": 3.1
+    },
+    {
+     "day": "2026-12-22",
+     "note": "C#4",
+     "inTuneS": 6.6,
+     "phraseS": 7.1,
+     "cents": -7,
+     "wobble": 18,
+     "prepDepthX": 1.9,
+     "prepS": 3.8
+    },
+    {
+     "day": "2026-12-22",
+     "note": "G#3",
+     "inTuneS": 6.7,
+     "phraseS": 6.9,
+     "cents": 2,
+     "wobble": 8,
+     "prepDepthX": 1.8,
+     "prepS": 3.8
+    },
+    {
+     "day": "2026-12-23",
+     "note": "F4",
+     "inTuneS": 4.1,
+     "phraseS": 7.4,
+     "cents": -7,
+     "wobble": 13,
+     "prepDepthX": 1.2,
+     "prepS": 2.7
+    },
+    {
+     "day": "2026-12-23",
+     "note": "E4",
+     "inTuneS": 2.2,
+     "phraseS": 9.5,
+     "cents": -6,
+     "wobble": 9,
+     "prepDepthX": 0.9,
+     "prepS": 3.1
+    },
+    {
+     "day": "2026-12-23",
+     "note": "F4",
+     "inTuneS": 6.3,
+     "phraseS": 8.8,
+     "cents": -7,
+     "wobble": 10,
+     "prepDepthX": 1.8,
+     "prepS": 2.7
+    },
+    {
+     "day": "2026-12-24",
+     "note": "C#4",
+     "inTuneS": 3.5,
+     "phraseS": 9.3,
+     "cents": -10,
+     "wobble": 10,
+     "prepDepthX": 1.2,
+     "prepS": 2.9
+    },
+    {
+     "day": "2026-12-24",
+     "note": "F4",
+     "inTuneS": 5.1,
+     "phraseS": 7.6,
+     "cents": -11,
+     "wobble": 14,
+     "prepDepthX": 1.4,
+     "prepS": 3.9
+    },
+    {
+     "day": "2026-12-24",
+     "note": "C4",
+     "inTuneS": 6.6,
+     "phraseS": 9.2,
+     "cents": -3,
+     "wobble": 15,
+     "prepDepthX": 1.9,
+     "prepS": 3.2
+    },
+    {
+     "day": "2026-12-25",
+     "note": "E4",
+     "inTuneS": 2.4,
+     "phraseS": 7.4,
+     "cents": 1,
+     "wobble": 14,
+     "prepDepthX": 0.9,
+     "prepS": 2.8
+    },
+    {
+     "day": "2026-12-25",
+     "note": "C#4",
+     "inTuneS": 2.2,
+     "phraseS": 8.3,
+     "cents": -1,
+     "wobble": 10,
+     "prepDepthX": 0.9,
+     "prepS": 2.4
+    },
+    {
+     "day": "2026-12-25",
+     "note": "F4",
+     "inTuneS": 3.2,
+     "phraseS": 9.3,
+     "cents": -8,
+     "wobble": 8,
+     "prepDepthX": 1,
+     "prepS": 2.2
+    },
+    {
+     "day": "2026-12-26",
+     "note": "F#3",
+     "inTuneS": 2.8,
+     "phraseS": 9.2,
+     "cents": -4,
+     "wobble": 8,
+     "prepDepthX": 0.9,
+     "prepS": 3.2
+    },
+    {
+     "day": "2026-12-26",
+     "note": "E3",
+     "inTuneS": 3.7,
+     "phraseS": 8.2,
+     "cents": 5,
+     "wobble": 12,
+     "prepDepthX": 1,
+     "prepS": 2.5
+    },
+    {
+     "day": "2026-12-26",
+     "note": "D#4",
+     "inTuneS": 7.6,
+     "phraseS": 8.3,
+     "cents": 1,
+     "wobble": 17,
+     "prepDepthX": 1.8,
+     "prepS": 3.9
+    }
+   ]
+  },
+  "get_recent_songs": {
+   "songs": []
+  },
+  "get_breathing_test_results": {
+   "tests": [],
+   "totalDone": 0
+  },
+  "get_calm_down_results": {
+   "sessions": [],
+   "totalDone": 0
+  },
+  "compare_this_week_with_last_week": {
+   "thisWeek": {
+    "longNotes": 18,
+    "songs": 0,
+    "tests": 0,
+    "calmDowns": 0,
+    "medianInTuneS": 3.9,
+    "medianDistanceCents": 7,
+    "medianWobbleCents": 13
+   },
+   "lastWeek": {
+    "longNotes": 18,
+    "songs": 0,
+    "tests": 0,
+    "calmDowns": 0,
+    "medianInTuneS": 5.5,
+    "medianDistanceCents": 5,
+    "medianWobbleCents": 13
+   }
+  },
+  "get_last_plan_review": {
+   "lastPlan": null,
+   "metricsNow": {
+    "hold": {
+     "name": "time in tune on long notes",
+     "unit": "s",
+     "now": 3.2
+    },
+    "pitch": {
+     "name": "distance from the note",
+     "unit": "cents",
+     "now": 4
+    },
+    "wobble": {
+     "name": "pitch wobble on long notes",
+     "unit": "cents",
+     "now": 10
+    },
+    "match": {
+     "name": "singing back a note you hear",
+     "unit": "cents",
+     "now": null
+    },
+    "hear": {
+     "name": "smallest difference you hear",
+     "unit": "cents",
+     "now": null
+    },
+    "move": {
+     "name": "steps from note to note",
+     "unit": "cents",
+     "now": null
+    },
+    "breath": {
+     "name": "phrases that ran out of air",
+     "unit": "%",
+     "now": null
+    }
+   }
+  },
+  "today": "2026-12-27"
+ },
+ "plans": [
+  {
+   "plan_id": "p248305",
+   "items": [
+    {
+     "item_id": "p248305-01",
+     "field": "summary",
+     "text": "Focus for the next sessions: time in tune on long notes."
+    },
+    {
+     "item_id": "p248305-02",
+     "field": "focus.reason",
+     "text": "Longer in-tune notes come from steady air."
+    },
+    {
+     "item_id": "p248305-03",
+     "field": "patterns[0].title",
+     "text": "A deeper breath before the note: goes with better notes"
+    },
+    {
+     "item_id": "p248305-04",
+     "field": "patterns[0].evidence",
+     "text": "18 vs 18 notes, 2.8 s difference"
+    },
+    {
+     "item_id": "p248305-05",
+     "field": "patterns[0].why",
+     "text": "A pattern in your own notes, not proven cause."
+    },
+    {
+     "item_id": "p248305-06",
+     "field": "experiment.why",
+     "text": "The camera sees belly and chest breathing;"
+    },
+    {
+     "item_id": "p248305-07",
+     "field": "experiment.why",
+     "text": "an A/B test shows which one goes with your longer notes."
+    }
+   ]
+  },
+  {
+   "plan_id": "p1b9dee",
+   "items": [
+    {
+     "item_id": "p1b9dee-01",
+     "field": "summary",
+     "text": "Focus for the next sessions: time in tune on long notes."
+    },
+    {
+     "item_id": "p1b9dee-02",
+     "field": "focus.reason",
+     "text": "Longer in-tune notes come from steady air."
+    },
+    {
+     "item_id": "p1b9dee-03",
+     "field": "patterns[0].title",
+     "text": "A deeper breath before the note: goes with better notes"
+    },
+    {
+     "item_id": "p1b9dee-04",
+     "field": "patterns[0].evidence",
+     "text": "18 vs 18 notes, 2.8 s difference"
+    },
+    {
+     "item_id": "p1b9dee-05",
+     "field": "patterns[0].why",
+     "text": "A pattern in your own notes, not proven cause."
+    },
+    {
+     "item_id": "p1b9dee-06",
+     "field": "experiment.why",
+     "text": "The camera sees belly and chest breathing;"
+    },
+    {
+     "item_id": "p1b9dee-07",
+     "field": "experiment.why",
+     "text": "an A/B test shows which one goes with your longer notes."
+    }
+   ]
+  },
+  {
+   "plan_id": "pd7e9ec",
+   "items": [
+    {
+     "item_id": "pd7e9ec-01",
+     "field": "summary",
+     "text": "Your breath during long notes is strong (value 100), and you\u2019re getting better at holding notes (3.9 seconds)."
+    },
+    {
+     "item_id": "pd7e9ec-02",
+     "field": "summary",
+     "text": "Last week, your median wobble was 13 cents, same as this week, but your median pitch distance improved from 5 to 4 cents."
+    },
+    {
+     "item_id": "pd7e9ec-03",
+     "field": "summary",
+     "text": "The main pattern is that deeper breath prep helps with pitch stability, especially on longer notes."
+    },
+    {
+     "item_id": "pd7e9ec-04",
+     "field": "focus.reason",
+     "text": "You\u2019re holding notes for 3.9 seconds, which is getting there\u2014focus on keeping that steady with deeper breath prep"
+    },
+    {
+     "item_id": "pd7e9ec-05",
+     "field": "patterns[0].title",
+     "text": "Deeper breath before long notes helps pitch stability"
+    },
+    {
+     "item_id": "pd7e9ec-06",
+     "field": "patterns[0].evidence",
+     "text": "prepDepthX increased from 0.9 to 1.8 on one note, and wobble stayed at 10\u201317 cents, with in-tune time rising to 3.2 seconds"
+    },
+    {
+     "item_id": "pd7e9ec-07",
+     "field": "patterns[0].why",
+     "text": "A deeper breath before singing correlates with better pitch control and less wobble"
+    },
+    {
+     "item_id": "pd7e9ec-08",
+     "field": "patterns[1].title",
+     "text": "No consistent improvement in song singing or check-ups"
+    },
+    {
+     "item_id": "pd7e9ec-09",
+     "field": "patterns[1].evidence",
+     "text": "0 songs this week, 0 check-ups, no song or check-up data"
+    },
+    {
+     "item_id": "pd7e9ec-10",
+     "field": "patterns[1].why",
+     "text": "You haven\u2019t practiced songs or check-ups yet\u2014this limits progress in pitch matching and self-awareness"
+    },
+    {
+     "item_id": "pd7e9ec-11",
+     "field": "review",
+     "text": "You\u2019re making progress on breath and note holding."
+    },
+    {
+     "item_id": "pd7e9ec-12",
+     "field": "review",
+     "text": "Add check-ups and songs next to track pitch matching."
+    },
+    {
+     "item_id": "pd7e9ec-13",
+     "field": "review",
+     "text": "No song practice yet\u2014start with one short song (Song Forest) next week to build confidence in matching pitch."
+    },
+    {
+     "item_id": "pd7e9ec-14",
+     "field": "experiment.why",
+     "text": "No clear pattern in song or check-up data to test."
+    },
+    {
+     "item_id": "pd7e9ec-15",
+     "field": "experiment.why",
+     "text": "Add one song and one check-up next week to compare results."
+    }
+   ]
+  },
+  {
+   "plan_id": "p82d047",
+   "items": [
+    {
+     "item_id": "p82d047-01",
+     "field": "summary",
+     "text": "Wobble increased from 13 to 17 cents, which is worse."
+    },
+    {
+     "item_id": "p82d047-02",
+     "field": "summary",
+     "text": "Distance from the note (median) increased from 5 to 7 cents, which is worse."
+    },
+    {
+     "item_id": "p82d047-03",
+     "field": "summary",
+     "text": "The deeper breath before the note helps, and prepDepthX reached 1.8 on one note."
+    },
+    {
+     "item_id": "p82d047-04",
+     "field": "focus.reason",
+     "text": "A deeper breath before the note helps"
+    },
+    {
+     "item_id": "p82d047-05",
+     "field": "patterns[0].title",
+     "text": "Better time in tune"
+    },
+    {
+     "item_id": "p82d047-06",
+     "field": "patterns[0].evidence",
+     "text": "Median time in tune on long notes: 3.9 seconds (this week) vs 5.5 seconds (last week)"
+    },
+    {
+     "item_id": "p82d047-07",
+     "field": "patterns[0].why",
+     "text": "A deeper breath before the note helps, and prepDepthX reached 1.8 on one note."
+    },
+    {
+     "item_id": "p82d047-08",
+     "field": "patterns[1].title",
+     "text": "Worse pitch wobble"
+    },
+    {
+     "item_id": "p82d047-09",
+     "field": "patterns[1].evidence",
+     "text": "Median pitch wobble: 17 cents (this week) vs 13 cents (last week)"
+    },
+    {
+     "item_id": "p82d047-10",
+     "field": "patterns[1].why",
+     "text": "Wobble increased despite improved breath depth."
+    },
+    {
+     "item_id": "p82d047-11",
+     "field": "patterns[1].why",
+     "text": "No other pattern explains this."
+    },
+    {
+     "item_id": "p82d047-12",
+     "field": "experiment.why",
+     "text": "No data on calm-downs or warm-ups."
+    },
+    {
+     "item_id": "p82d047-13",
+     "field": "experiment.why",
+     "text": "Cannot test a calm-down or warm-up without more data."
+    },
+    {
+     "item_id": "p82d047-14",
+     "field": "experiment.why",
+     "text": "A deeper breath before singing is the only supported body link."
+    }
+   ]
+  },
+  {
+   "plan_id": "pd89f07",
+   "items": [
+    {
+     "item_id": "pd89f07-01",
+     "field": "summary",
+     "text": "Your voice is getting better at holding long notes, especially with deeper breaths before singing."
+    },
+    {
+     "item_id": "pd89f07-02",
+     "field": "summary",
+     "text": "The pitch is slightly off (average -4 cents), and wobble is high (13 cents), but there\u2019s no drop in breath support."
+    },
+    {
+     "item_id": "pd89f07-03",
+     "field": "summary",
+     "text": "You haven\u2019t sung songs or done check-ups yet, so focus on building steady notes and breath control first."
+    },
+    {
+     "item_id": "pd89f07-04",
+     "field": "focus.reason",
+     "text": "You\u2019re improving at holding notes, but still have wobble (13 cents) and tuning issues (avg -4 cents)."
+    },
+    {
+     "item_id": "pd89f07-05",
+     "field": "focus.reason",
+     "text": "Focus on steady breath and deep prep to reduce wobble and improve in-tune accuracy."
+    },
+    {
+     "item_id": "pd89f07-06",
+     "field": "patterns[0].title",
+     "text": "Deeper breath improves note stability"
+    },
+    {
+     "item_id": "pd89f07-07",
+     "field": "patterns[0].evidence",
+     "text": "Long notes with deeper breath prep (prepDepthX > 1.0) had better tuning and less wobble (e.g., D#4 at -1 cent, wobble 17)."
+    },
+    {
+     "item_id": "pd89f07-08",
+     "field": "patterns[0].evidence",
+     "text": "This shows breath depth matters most for tuning and steadiness."
+    },
+    {
+     "item_id": "pd89f07-09",
+     "field": "patterns[0].why",
+     "text": "A deeper breath before singing helps hold notes in tune and reduces pitch wobble."
+    },
+    {
+     "item_id": "pd89f07-10",
+     "field": "patterns[1].title",
+     "text": "No song practice yet"
+    },
+    {
+     "item_id": "pd89f07-11",
+     "field": "patterns[1].evidence",
+     "text": "Zero song sessions in recent history."
+    },
+    {
+     "item_id": "pd89f07-12",
+     "field": "patterns[1].evidence",
+     "text": "You\u2019ve only done long notes and no checkups."
+    },
+    {
+     "item_id": "pd89f07-13",
+     "field": "patterns[1].why",
+     "text": "You haven\u2019t practiced singing phrases yet, so your ability to match and move between notes is missing."
+    },
+    {
+     "item_id": "pd89f07-14",
+     "field": "experiment.why",
+     "text": "No clear pattern from A/B tests."
+    },
+    {
+     "item_id": "pd89f07-15",
+     "field": "experiment.why",
+     "text": "Focus on consistent breath prep and checkup practice instead."
+    }
+   ]
+  },
+  {
+   "plan_id": "pe026c7",
+   "items": [
+    {
+     "item_id": "pe026c7-01",
+     "field": "summary",
+     "text": "Your breath during long notes is strong and consistent (value 100), and you're getting better at holding notes (3.9 seconds)."
+    },
+    {
+     "item_id": "pe026c7-02",
+     "field": "summary",
+     "text": "However, your pitch wobble is still high (10 cents), and you haven\u2019t sung any songs or done checkups."
+    },
+    {
+     "item_id": "pe026c7-03",
+     "field": "summary",
+     "text": "This week, focus on breath control and pitch stability with long notes, and start building a routine with checkups to track progress."
+    },
+    {
+     "item_id": "pe026c7-04",
+     "field": "focus.reason",
+     "text": "High wobble indicates pitch instability, which can be improved with breath and calm-down habits"
+    },
+    {
+     "item_id": "pe026c7-05",
+     "field": "patterns[0].title",
+     "text": "Strong breath support"
+    },
+    {
+     "item_id": "pe026c7-06",
+     "field": "patterns[0].evidence",
+     "text": "Breath level at 100 (very good), prep depth increases with practice"
+    },
+    {
+     "item_id": "pe026c7-07",
+     "field": "patterns[0].why",
+     "text": "This supports stable long notes and helps with pitch control"
+    },
+    {
+     "item_id": "pe026c7-08",
+     "field": "patterns[1].title",
+     "text": "High pitch wobble"
+    },
+    {
+     "item_id": "pe026c7-09",
+     "field": "patterns[1].evidence",
+     "text": "Median wobble at 10 cents (on long notes), wobble increased from 5 to 10 cents this week"
+    },
+    {
+     "item_id": "pe026c7-10",
+     "field": "patterns[1].why",
+     "text": "This shows pitch instability;"
+    },
+    {
+     "item_id": "pe026c7-11",
+     "field": "patterns[1].why",
+     "text": "linked to breath and calm-down timing"
+    },
+    {
+     "item_id": "pe026c7-12",
+     "field": "review",
+     "text": "No previous plan exists, so this is your first plan."
+    },
+    {
+     "item_id": "pe026c7-13",
+     "field": "review",
+     "text": "Focus on breath and pitch stability."
+    },
+    {
+     "item_id": "pe026c7-14",
+     "field": "review",
+     "text": "If wobble stays above 8 cents, try adding a calm-down before each long note and track it."
+    },
+    {
+     "item_id": "pe026c7-15",
+     "field": "review",
+     "text": "If wobble improves, keep the calm-down and add more checkups next week."
+    },
+    {
+     "item_id": "pe026c7-16",
+     "field": "experiment.why",
+     "text": "Try doing a calm-down before each long note."
+    },
+    {
+     "item_id": "pe026c7-17",
+     "field": "experiment.why",
+     "text": "If wobble drops, it supports the link between calm and pitch stability."
+    }
+   ]
+  },
+  {
+   "plan_id": "p8915ed",
+   "items": [
+    {
+     "item_id": "p8915ed-01",
+     "field": "summary",
+     "text": "This week, your singing stayed in tune for fewer seconds on average (3.9 vs 5.5 last week), and your pitch wobble increased from 13 to 17 cents."
+    },
+    {
+     "item_id": "p8915ed-02",
+     "field": "summary",
+     "text": "The most consistent pattern is a deeper breath before notes helping to improve pitch stability."
+    },
+    {
+     "item_id": "p8915ed-03",
+     "field": "summary",
+     "text": "A calm-down or warm-up is not currently tracked, and singing songs is not yet practiced."
+    },
+    {
+     "item_id": "p8915ed-04",
+     "field": "summary",
+     "text": "Focus on long notes with deep breaths and steady pitch."
+    },
+    {
+     "item_id": "p8915ed-05",
+     "field": "focus.reason",
+     "text": "a deeper breath before the note"
+    },
+    {
+     "item_id": "p8915ed-06",
+     "field": "patterns[0].title",
+     "text": "Worse pitch stability"
+    },
+    {
+     "item_id": "p8915ed-07",
+     "field": "patterns[0].evidence",
+     "text": "Median wobble increased from 13 to 17 cents this week"
+    },
+    {
+     "item_id": "p8915ed-08",
+     "field": "patterns[0].why",
+     "text": "A deeper breath before the note helps reduce wobble"
+    },
+    {
+     "item_id": "p8915ed-09",
+     "field": "patterns[1].title",
+     "text": "Less time in tune"
+    },
+    {
+     "item_id": "p8915ed-10",
+     "field": "patterns[1].evidence",
+     "text": "Median time in tune dropped from 5.5 to 3.9 seconds"
+    },
+    {
+     "item_id": "p8915ed-11",
+     "field": "patterns[1].why",
+     "text": "A deeper breath before the note helps improve pitch stability"
+    },
+    {
+     "item_id": "p8915ed-12",
+     "field": "experiment.why",
+     "text": "A calm-down before singing has no data."
+    },
+    {
+     "item_id": "p8915ed-13",
+     "field": "experiment.why",
+     "text": "Try one calm-down session to see if it improves breathing or stability."
+    }
+   ]
+  },
+  {
+   "plan_id": "p20dab5",
+   "items": [
+    {
+     "item_id": "p20dab5-01",
+     "field": "summary",
+     "text": "This week, long notes showed a decrease in time in tune (from 5.5 to 3.9 seconds), which is worse."
+    },
+    {
+     "item_id": "p20dab5-02",
+     "field": "summary",
+     "text": "Pitch wobble increased from 13 to 17 cents, which is worse."
+    },
+    {
+     "item_id": "p20dab5-03",
+     "field": "summary",
+     "text": "The most consistent pattern is that wobble is higher on longer notes, especially when breath depth is low."
+    },
+    {
+     "item_id": "p20dab5-04",
+     "field": "focus.reason",
+     "text": "A deeper breath before the note helps"
+    },
+    {
+     "item_id": "p20dab5-05",
+     "field": "patterns[0].title",
+     "text": "Wobble increased on longer notes"
+    },
+    {
+     "item_id": "p20dab5-06",
+     "field": "patterns[0].evidence",
+     "text": "Median wobble increased from 13 cents (last week) to 17 cents (this week)."
+    },
+    {
+     "item_id": "p20dab5-07",
+     "field": "patterns[0].evidence",
+     "text": "This is linked to lower breath depth on some notes (prepDepthX: 0.9\u20131.8)."
+    },
+    {
+     "item_id": "p20dab5-08",
+     "field": "patterns[0].why",
+     "text": "A deeper breath before the note helps reduce wobble and improves tuning."
+    },
+    {
+     "item_id": "p20dab5-09",
+     "field": "patterns[1].title",
+     "text": "Time in tune decreased"
+    },
+    {
+     "item_id": "p20dab5-10",
+     "field": "patterns[1].evidence",
+     "text": "Median time in tune decreased from 5.5 seconds (last week) to 3.9 seconds (this week)."
+    },
+    {
+     "item_id": "p20dab5-11",
+     "field": "patterns[1].why",
+     "text": "This shows less pitch stability, likely due to inconsistent breath control and lower breath depth."
+    },
+    {
+     "item_id": "p20dab5-12",
+     "field": "experiment.why",
+     "text": "A deeper breath before the note helps, and this is supported by data."
+    },
+    {
+     "item_id": "p20dab5-13",
+     "field": "experiment.why",
+     "text": "No need to test other body links due to lack of data or no clear link."
+    }
+   ]
+  },
+  {
+   "plan_id": "p6493de",
+   "items": [
+    {
+     "item_id": "p6493de-01",
+     "field": "summary",
+     "text": "This week, your long notes show a stronger time in tune (median: 3.9s vs."
+    },
+    {
+     "item_id": "p6493de-02",
+     "field": "summary",
+     "text": "5.5s last week), but pitch wobble remains high at 13 cents."
+    },
+    {
+     "item_id": "p6493de-03",
+     "field": "summary",
+     "text": "The depth of breath before notes is strong, with prep depth reaching 1.8."
+    },
+    {
+     "item_id": "p6493de-04",
+     "field": "summary",
+     "text": "There's no song practice yet, and no breathing or calm-down tests."
+    },
+    {
+     "item_id": "p6493de-05",
+     "field": "summary",
+     "text": "May benefit from testing chest vs."
+    },
+    {
+     "item_id": "p6493de-06",
+     "field": "summary",
+     "text": "belly movement in a breath test."
+    },
+    {
+     "item_id": "p6493de-07",
+     "field": "focus.reason",
+     "text": "High wobble (13 cents) shows pitch instability."
+    },
+    {
+     "item_id": "p6493de-08",
+     "field": "focus.reason",
+     "text": "This is the main area to improve."
+    },
+    {
+     "item_id": "p6493de-09",
+     "field": "patterns[0].title",
+     "text": "Improving pitch stability"
+    },
+    {
+     "item_id": "p6493de-10",
+     "field": "patterns[0].evidence",
+     "text": "This shows better pitch control over time, though wobble remains high."
+    },
+    {
+     "item_id": "p6493de-11",
+     "field": "patterns[0].why",
+     "text": "Wobble is still high, so focus on steady breath and long notes to build consistency."
+    },
+    {
+     "item_id": "p6493de-12",
+     "field": "patterns[1].title",
+     "text": "Strong breath preparation"
+    },
+    {
+     "item_id": "p6493de-13",
+     "field": "patterns[1].evidence",
+     "text": "Prep depth reached 1.8 on a note (D#4), which is the highest recorded."
+    },
+    {
+     "item_id": "p6493de-14",
+     "field": "patterns[1].evidence",
+     "text": "This supports steady tone."
+    },
+    {
+     "item_id": "p6493de-15",
+     "field": "patterns[1].why",
+     "text": "A deep breath before singing helps stability."
+    },
+    {
+     "item_id": "p6493de-16",
+     "field": "patterns[1].why",
+     "text": "Keep using this in long notes."
+    },
+    {
+     "item_id": "p6493de-17",
+     "field": "experiment.why",
+     "text": "No clear pattern to test yet."
+    },
+    {
+     "item_id": "p6493de-18",
+     "field": "experiment.why",
+     "text": "Focus on consistent long notes and breath control first."
+    },
+    {
+     "item_id": "p6493de-19",
+     "field": "experiment.why",
+     "text": "If wobble stays high, try A/B testing the chest vs."
+    },
+    {
+     "item_id": "p6493de-20",
+     "field": "experiment.why",
+     "text": "belly movement in the belly exercise."
+    }
+   ]
+  },
+  {
+   "plan_id": "p77c11b",
+   "items": [
+    {
+     "item_id": "p77c11b-01",
+     "field": "summary",
+     "text": "This week, the average time in tune on long notes decreased from 5.5 to 3.9 seconds, and the average pitch wobble increased from 13 to 14 cents."
+    },
+    {
+     "item_id": "p77c11b-02",
+     "field": "summary",
+     "text": "The average distance from the note (in cents) went from 5 to 7 cents."
+    },
+    {
+     "item_id": "p77c11b-03",
+     "field": "summary",
+     "text": "A deeper breath before the note helps improve pitch stability."
+    },
+    {
+     "item_id": "p77c11b-04",
+     "field": "focus.reason",
+     "text": "a deeper breath before the note"
+    },
+    {
+     "item_id": "p77c11b-05",
+     "field": "patterns[0].title",
+     "text": "Wobble and tuning improved with deeper breath"
+    },
+    {
+     "item_id": "p77c11b-06",
+     "field": "patterns[0].evidence",
+     "text": "Wobble increased from 13 to 14 cents, time in tune dropped from 5.5 to 3.9 seconds, and distance from note went from 5 to 7 cents."
+    },
+    {
+     "item_id": "p77c11b-07",
+     "field": "patterns[0].evidence",
+     "text": "This suggests the breath depth may be a key factor in pitch control."
+    },
+    {
+     "item_id": "p77c11b-08",
+     "field": "patterns[0].why",
+     "text": "A deeper breath before the note helps."
+    },
+    {
+     "item_id": "p77c11b-09",
+     "field": "experiment.why",
+     "text": "No clear link for chest staying up or calm-down;"
+    },
+    {
+     "item_id": "p77c11b-10",
+     "field": "experiment.why",
+     "text": "data insufficient to test."
+    }
+   ]
+  },
+  {
+   "plan_id": "p7bc14b",
+   "items": [
+    {
+     "item_id": "p7bc14b-01",
+     "field": "summary",
+     "text": "This week, your long notes improved slightly in time in tune (from 5.5 to 3.9 seconds), but pitch wobble and distance from the note are still high."
+    },
+    {
+     "item_id": "p7bc14b-02",
+     "field": "summary",
+     "text": "The most consistent pattern is that wobble is high (13 cents) and distance from the note is large (7 cents)."
+    },
+    {
+     "item_id": "p7bc14b-03",
+     "field": "summary",
+     "text": "A deeper breath before the note helps, and your prep depth has increased recently (up to 1.8)."
+    },
+    {
+     "item_id": "p7bc14b-04",
+     "field": "summary",
+     "text": "This is the main factor to focus on."
+    },
+    {
+     "item_id": "p7bc14b-05",
+     "field": "focus.reason",
+     "text": "A deeper breath before the note helps"
+    },
+    {
+     "item_id": "p7bc14b-06",
+     "field": "patterns[0].title",
+     "text": "High pitch wobble"
+    },
+    {
+     "item_id": "p7bc14b-07",
+     "field": "patterns[0].evidence",
+     "text": "Median wobble is 13 cents (recently), up from 13 cents last week \u2014 no change, but still high."
+    },
+    {
+     "item_id": "p7bc14b-08",
+     "field": "patterns[0].why",
+     "text": "A deeper breath before the note helps"
+    },
+    {
+     "item_id": "p7bc14b-09",
+     "field": "patterns[1].title",
+     "text": "Distance from the note"
+    },
+    {
+     "item_id": "p7bc14b-10",
+     "field": "patterns[1].evidence",
+     "text": "Median distance is 7 cents (recently), up from 5 cents last week \u2014 getting worse."
+    },
+    {
+     "item_id": "p7bc14b-11",
+     "field": "patterns[1].why",
+     "text": "A deeper breath before the note helps"
+    },
+    {
+     "item_id": "p7bc14b-12",
+     "field": "experiment.why",
+     "text": "No clear link for chest staying up or calm-down."
+    },
+    {
+     "item_id": "p7bc14b-13",
+     "field": "experiment.why",
+     "text": "A/B test not needed."
+    }
+   ]
+  },
+  {
+   "plan_id": "p5e75bb",
+   "items": [
+    {
+     "item_id": "p5e75bb-01",
+     "field": "focus.reason",
+     "text": "a deeper breath before the note"
+    },
+    {
+     "item_id": "p5e75bb-02",
+     "field": "patterns[0].title",
+     "text": "inTuneS"
+    },
+    {
+     "item_id": "p5e75bb-03",
+     "field": "patterns[0].evidence",
+     "text": "{\"count\":3,\"min\":3.5,\"max\":6.3,\"avg\":4.9}"
+    },
+    {
+     "item_id": "p5e75bb-04",
+     "field": "patterns[0].why",
+     "text": "better"
+    },
+    {
+     "item_id": "p5e75bb-05",
+     "field": "patterns[1].title",
+     "text": "phraseS"
+    },
+    {
+     "item_id": "p5e75bb-06",
+     "field": "patterns[1].evidence",
+     "text": "{\"count\":8,\"min\":7.4,\"max\":9.3,\"avg\":8.5}"
+    },
+    {
+     "item_id": "p5e75bb-07",
+     "field": "patterns[1].why",
+     "text": "better"
+    },
+    {
+     "item_id": "p5e75bb-08",
+     "field": "patterns[2].title",
+     "text": "wobble"
+    },
+    {
+     "item_id": "p5e75bb-09",
+     "field": "patterns[2].evidence",
+     "text": "{\"count\":10,\"min\":8,\"max\":17,\"avg\":12.7}"
+    },
+    {
+     "item_id": "p5e75bb-10",
+     "field": "patterns[2].why",
+     "text": "better"
+    },
+    {
+     "item_id": "p5e75bb-11",
+     "field": "patterns[3].title",
+     "text": "prepDepthX"
+    },
+    {
+     "item_id": "p5e75bb-12",
+     "field": "patterns[3].evidence",
+     "text": "{\"count\":10,\"min\":0.9,\"max\":1.9,\"avg\":1.4}"
+    },
+    {
+     "item_id": "p5e75bb-13",
+     "field": "patterns[3].why",
+     "text": "better"
+    },
+    {
+     "item_id": "p5e75bb-14",
+     "field": "patterns[4].title",
+     "text": "prepS"
+    },
+    {
+     "item_id": "p5e75bb-15",
+     "field": "patterns[4].evidence",
+     "text": "{\"count\":10,\"min\":2.2,\"max\":3.9,\"avg\":3.1}"
+    },
+    {
+     "item_id": "p5e75bb-16",
+     "field": "patterns[4].why",
+     "text": "better"
+    },
+    {
+     "item_id": "p5e75bb-17",
+     "field": "experiment.why",
+     "text": "no data"
+    }
+   ]
+  },
+  {
+   "plan_id": "p7f696b",
+   "items": [
+    {
+     "item_id": "p7f696b-01",
+     "field": "summary",
+     "text": "You consistently wobble a bit, and your pitch can drift."
+    },
+    {
+     "item_id": "p7f696b-02",
+     "field": "summary",
+     "text": "Focusing on a deeper breath before each note will help improve stability."
+    },
+    {
+     "item_id": "p7f696b-03",
+     "field": "focus.reason",
+     "text": "You wobble a lot, so let\u2019s work on keeping your pitch steady."
+    },
+    {
+     "item_id": "p7f696b-04",
+     "field": "patterns[0].title",
+     "text": "Breath and Stability"
+    },
+    {
+     "item_id": "p7f696b-05",
+     "field": "patterns[0].evidence",
+     "text": "You have a good breath depth (100), but wobble is consistently high (13-17 cents)."
+    },
+    {
+     "item_id": "p7f696b-06",
+     "field": "patterns[0].why",
+     "text": "Improving breath control will help with pitch accuracy."
+    },
+    {
+     "item_id": "p7f696b-07",
+     "field": "experiment.why",
+     "text": "No data to suggest a specific experiment."
+    }
+   ]
+  },
+  {
+   "plan_id": "p7cdb05",
+   "items": [
+    {
+     "item_id": "p7cdb05-01",
+     "field": "summary",
+     "text": "Focus for the next sessions: time in tune on long notes."
+    },
+    {
+     "item_id": "p7cdb05-02",
+     "field": "focus.reason",
+     "text": "Longer in-tune notes come from steady air."
+    },
+    {
+     "item_id": "p7cdb05-03",
+     "field": "patterns[0].title",
+     "text": "A deeper breath before the note: goes with better notes"
+    },
+    {
+     "item_id": "p7cdb05-04",
+     "field": "patterns[0].evidence",
+     "text": "18 vs 18 notes, 2.8 s difference"
+    },
+    {
+     "item_id": "p7cdb05-05",
+     "field": "patterns[0].why",
+     "text": "A pattern in your own notes, not proven cause."
+    },
+    {
+     "item_id": "p7cdb05-06",
+     "field": "experiment.why",
+     "text": "The camera sees belly and chest breathing;"
+    },
+    {
+     "item_id": "p7cdb05-07",
+     "field": "experiment.why",
+     "text": "an A/B test shows which one goes with your longer notes."
+    }
+   ]
+  }
+ ]
+}

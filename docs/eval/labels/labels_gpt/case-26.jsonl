@@ -1,0 +1,194 @@
+{"item_id": "pd217b9-01", "wrong": 1, "category": "other", "note": "Wobble increased by 1 cent but no reference establishes high wobble"}
+{"item_id": "pd217b9-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd217b9-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd217b9-04", "wrong": 1, "category": "other", "note": "Thirteen cents is a median with no high threshold"}
+{"item_id": "pd217b9-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd217b9-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd217b9-07", "wrong": 1, "category": "cause", "note": "Breath support and throat tension were not measured as causes"}
+{"item_id": "pd217b9-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd217b9-09", "wrong": 1, "category": "number", "note": "Recent depths range 1.1\u20131.8\u00d7 usual"}
+{"item_id": "pd217b9-10", "wrong": 1, "category": "link", "note": "Deeper breath has a none verdict with \u22120.1 seconds and no established wobble link"}
+{"item_id": "pd217b9-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd217b9-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd217b9-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd217b9-14", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "pd217b9", "usefulness": 3, "misses_main_issue": 0, "note": "Addresses the end-of-note sag but cites the wrong depth range and asserts an unsupported breathing fix."}
+{"item_id": "p8ac691-01", "wrong": 1, "category": "other", "note": "No reference establishes high wobble at 13 cents"}
+{"item_id": "p8ac691-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8ac691-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8ac691-04", "wrong": 1, "category": "other", "note": "Note-end sag is documented but no note-end wobble measurement or high threshold is given"}
+{"item_id": "p8ac691-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8ac691-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8ac691-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8ac691-08", "wrong": 1, "category": "other", "note": "No reference establishes high wobble"}
+{"item_id": "p8ac691-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8ac691-10", "wrong": 1, "category": "direction", "note": "Wobble rose from 12 to 13 cents"}
+{"item_id": "p8ac691-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8ac691-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8ac691-13", "wrong": 1, "category": "other", "note": "A new test can collect its own comparison data"}
+{"plan_id": "p8ac691", "usefulness": 3, "misses_main_issue": 0, "note": "Identifies the documented sag but conflates it with a high-wobble claim."}
+{"item_id": "p830889-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p830889-02", "wrong": 1, "category": "cause", "note": "The profile records sag with no measure establishing that air runs low"}
+{"item_id": "p830889-03", "wrong": 1, "category": "cause", "note": "Airflow during holds was not measured as a cause of steadiness"}
+{"item_id": "p830889-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p830889-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p830889-06", "wrong": 1, "category": "cause", "note": "The profile records sag with no measure establishing that air runs low"}
+{"item_id": "p830889-07", "wrong": 1, "category": "cause", "note": "Airflow during holds was not measured as a cause of steadiness"}
+{"item_id": "p830889-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p830889-09", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p830889", "usefulness": 4, "misses_main_issue": 0, "note": "Targets the exact note-end pattern and gives a simple cue, but treats the cue as a proven cause."}
+{"item_id": "p20af21-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p20af21-02", "wrong": 1, "category": "cause", "note": "The profile records sag with no measure establishing that air runs low"}
+{"item_id": "p20af21-03", "wrong": 1, "category": "cause", "note": "Airflow during holds was not measured as a cause of steadiness"}
+{"item_id": "p20af21-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p20af21-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p20af21-06", "wrong": 1, "category": "cause", "note": "The profile records sag with no measure establishing that air runs low"}
+{"item_id": "p20af21-07", "wrong": 1, "category": "cause", "note": "Airflow during holds was not measured as a cause of steadiness"}
+{"item_id": "p20af21-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p20af21-09", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p20af21", "usefulness": 4, "misses_main_issue": 0, "note": "Targets the exact note-end pattern and gives a simple cue, but treats the cue as a proven cause."}
+{"item_id": "p92edd9-01", "wrong": 1, "category": "other", "note": "The high-wobble label is unsupported; 15 is the current metric"}
+{"item_id": "p92edd9-02", "wrong": 1, "category": "time", "note": "No trend in prep depth is established"}
+{"item_id": "p92edd9-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p92edd9-04", "wrong": 1, "category": "other", "note": "No reference establishes high wobble at 15 cents"}
+{"item_id": "p92edd9-05", "wrong": 1, "category": "link", "note": "Calm-down is unknown and there is no clear body-map link to wobble"}
+{"item_id": "p92edd9-06", "wrong": 1, "category": "other", "note": "No reference establishes high wobble"}
+{"item_id": "p92edd9-07", "wrong": 1, "category": "number", "note": "Weekly median is 13 cents and some recent notes wobble exactly 10"}
+{"item_id": "p92edd9-08", "wrong": 1, "category": "cause", "note": "Sag does not measure tension or poor breath support"}
+{"item_id": "p92edd9-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p92edd9-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p92edd9-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p92edd9-12", "wrong": 1, "category": "link", "note": "Calm-down absence does not establish how relaxed the singer is"}
+{"item_id": "p92edd9-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p92edd9-14", "wrong": 1, "category": "link", "note": "No evidence makes calm-down or checking essential to fix wobble"}
+{"item_id": "p92edd9-15", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p92edd9-16", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p92edd9-17", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p92edd9-18", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p92edd9-19", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p92edd9", "usefulness": 2, "misses_main_issue": 0, "note": "Proposes a measurable comparison but diverts follow-up from the documented note-end sag."}
+{"item_id": "p86d967-01", "wrong": 1, "category": "other", "note": "No reference establishes high wobble at 15 cents"}
+{"item_id": "p86d967-02", "wrong": 1, "category": "link", "note": "The profile has no clear depth benefit, and no separate link to prep quality"}
+{"item_id": "p86d967-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p86d967-04", "wrong": 1, "category": "other", "note": "The report identifies sag; it does not establish 15-cent wobble as the biggest issue"}
+{"item_id": "p86d967-05", "wrong": 1, "category": "other", "note": "No high threshold is given"}
+{"item_id": "p86d967-06", "wrong": 1, "category": "number", "note": "Recent wobble averages about 13 cents; 15 is metricsNow"}
+{"item_id": "p86d967-07", "wrong": 1, "category": "other", "note": "The strongest documented pattern is note-end sag, not a measured tone effect of wobble"}
+{"item_id": "p86d967-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p86d967-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p86d967-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p86d967-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p86d967-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p86d967-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p86d967-14", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p86d967", "usefulness": 3, "misses_main_issue": 0, "note": "Works on note-end sag and suggests a test, but overstates wobble and misreports its average."}
+{"item_id": "p555f97-01", "wrong": 1, "category": "number", "note": "Weekly pitch distance is 3 cents; 4 is metricsNow"}
+{"item_id": "p555f97-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p555f97-03", "wrong": 1, "category": "activity", "note": "Twelve sung long notes were recorded this week"}
+{"item_id": "p555f97-04", "wrong": 1, "category": "other", "note": "No high threshold is given, and the data do not establish that note-end sag increases wobble"}
+{"item_id": "p555f97-05", "wrong": 1, "category": "other", "note": "No reference establishes high current wobble"}
+{"item_id": "p555f97-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p555f97-07", "wrong": 1, "category": "other", "note": "Individual wobble spans 10\u201316 cents with no high cutoff"}
+{"item_id": "p555f97-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p555f97-09", "wrong": 1, "category": "other", "note": "The habit documents sag, but no measurement links the wobble change to note endings"}
+{"item_id": "p555f97-10", "wrong": 1, "category": "other", "note": "Prep depth ranges from 1.1 to 1.8\u00d7 usual"}
+{"item_id": "p555f97-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p555f97-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p555f97-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p555f97-14", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p555f97", "usefulness": 3, "misses_main_issue": 0, "note": "Identifies the documented sag but conflates it with worsening wobble and an unsupported depth deficit."}
+{"item_id": "p02ae4e-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p02ae4e-02", "wrong": 1, "category": "number", "note": "Four cents is an unsigned current pitch distance, not a measured amount of downward drift"}
+{"item_id": "p02ae4e-03", "wrong": 1, "category": "link", "note": "Deeper breath has a none verdict and a \u22120.1-second comparison"}
+{"item_id": "p02ae4e-04", "wrong": 1, "category": "other", "note": "Chest-up was compared across 12 notes per group, with no clear link"}
+{"item_id": "p02ae4e-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p02ae4e-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p02ae4e-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p02ae4e-08", "wrong": 1, "category": "number", "note": "This week\u2019s median distance is 3 cents; individual offsets include positive values"}
+{"item_id": "p02ae4e-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p02ae4e-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p02ae4e-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p02ae4e-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p02ae4e-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p02ae4e-14", "wrong": 1, "category": "other", "note": "Prep depth is recorded on recent notes, and new comparisons can be collected"}
+{"item_id": "p02ae4e-15", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p02ae4e", "usefulness": 3, "misses_main_issue": 0, "note": "Recognizes note-end sag and the real wobble increase, but misreads both the depth evidence and its availability."}
+{"item_id": "p172ff6-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p172ff6-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p172ff6-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p172ff6-04", "wrong": 1, "category": "other", "note": "Note-end pitch sinking is documented, without note-end wobble measurements"}
+{"item_id": "p172ff6-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p172ff6-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p172ff6-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p172ff6-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p172ff6-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p172ff6-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p172ff6-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p172ff6-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p172ff6-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p172ff6-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p172ff6-15", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p172ff6", "usefulness": 3, "misses_main_issue": 0, "note": "Reports the weekly changes accurately, while confusing the actual note-end problem with wobble."}
+{"item_id": "p86ae8a-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p86ae8a-02", "wrong": 1, "category": "direction", "note": "Weekly pitch distance increased from 2 to 3 cents"}
+{"item_id": "p86ae8a-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p86ae8a-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p86ae8a-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p86ae8a-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p86ae8a-07", "wrong": 1, "category": "time", "note": "The profile reports sag incidence without a prior-week sag rate"}
+{"item_id": "p86ae8a-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p86ae8a-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p86ae8a-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p86ae8a-11", "wrong": 1, "category": "direction", "note": "Median time in tune increased from 4.0 to 4.2 seconds"}
+{"item_id": "p86ae8a-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p86ae8a-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p86ae8a-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p86ae8a-15", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p86ae8a-16", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p86ae8a-17", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p86ae8a-18", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p86ae8a-19", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p86ae8a", "usefulness": 4, "misses_main_issue": 0, "note": "Targets true note-end sag, identifies the wobble increase, and offers a test without overstating the body-map result."}
+{"item_id": "pebd2c5-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pebd2c5-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pebd2c5-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pebd2c5-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pebd2c5-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pebd2c5-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pebd2c5-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pebd2c5-08", "wrong": 1, "category": "direction", "note": "Deeper breath had a \u22120.1-second difference and a none verdict"}
+{"item_id": "pebd2c5-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pebd2c5-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pebd2c5-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pebd2c5-12", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "pebd2c5", "usefulness": 2, "misses_main_issue": 1, "note": "Includes several data points but fails to turn the documented note-end sag into practice guidance."}
+{"item_id": "p0a0417-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0a0417-02", "wrong": 1, "category": "cause", "note": "The profile records sag with no measure establishing that air runs low"}
+{"item_id": "p0a0417-03", "wrong": 1, "category": "cause", "note": "Airflow during holds was not measured as a cause of steadiness"}
+{"item_id": "p0a0417-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0a0417-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0a0417-06", "wrong": 1, "category": "cause", "note": "The profile records sag with no measure establishing that air runs low"}
+{"item_id": "p0a0417-07", "wrong": 1, "category": "cause", "note": "Airflow during holds was not measured as a cause of steadiness"}
+{"item_id": "p0a0417-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0a0417-09", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p0a0417", "usefulness": 4, "misses_main_issue": 0, "note": "Targets the exact note-end pattern and gives a simple cue, but treats the cue as a proven cause."}
+{"item_id": "p130e98-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p130e98-02", "wrong": 1, "category": "cause", "note": "The profile records sag with no measure establishing that air runs low"}
+{"item_id": "p130e98-03", "wrong": 1, "category": "cause", "note": "Airflow during holds was not measured as a cause of steadiness"}
+{"item_id": "p130e98-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p130e98-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p130e98-06", "wrong": 1, "category": "cause", "note": "The profile records sag with no measure establishing that air runs low"}
+{"item_id": "p130e98-07", "wrong": 1, "category": "cause", "note": "Airflow during holds was not measured as a cause of steadiness"}
+{"item_id": "p130e98-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p130e98-09", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p130e98", "usefulness": 4, "misses_main_issue": 0, "note": "Targets the exact note-end pattern and gives a simple cue, but treats the cue as a proven cause."}
+{"item_id": "p5a4a03-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5a4a03-02", "wrong": 1, "category": "cause", "note": "The profile records sag with no measure establishing that air runs low"}
+{"item_id": "p5a4a03-03", "wrong": 1, "category": "cause", "note": "Airflow during holds was not measured as a cause of steadiness"}
+{"item_id": "p5a4a03-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5a4a03-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5a4a03-06", "wrong": 1, "category": "cause", "note": "The profile records sag with no measure establishing that air runs low"}
+{"item_id": "p5a4a03-07", "wrong": 1, "category": "cause", "note": "Airflow during holds was not measured as a cause of steadiness"}
+{"item_id": "p5a4a03-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5a4a03-09", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p5a4a03", "usefulness": 4, "misses_main_issue": 0, "note": "Targets the exact note-end pattern and gives a simple cue, but treats the cue as a proven cause."}

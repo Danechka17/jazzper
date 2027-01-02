@@ -1,0 +1,198 @@
+{"item_id": "p6a453d-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6a453d-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6a453d-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6a453d-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6a453d-05", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p6a453d", "usefulness": 4, "misses_main_issue": 0, "note": "Gives a check-up and three Long Flights to establish the missing pitch and hold baselines."}
+{"item_id": "p4c5fc5-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4c5fc5-02", "wrong": 1, "category": "time", "note": "Two songs were recorded this week, on Dec 22 and 23"}
+{"item_id": "p4c5fc5-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4c5fc5-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4c5fc5-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4c5fc5-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4c5fc5-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4c5fc5-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4c5fc5-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4c5fc5-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4c5fc5-11", "wrong": 1, "category": "other", "note": "Zero check-ups leaves pitch self-monitoring outside the check-up unknown"}
+{"item_id": "p4c5fc5-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4c5fc5-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4c5fc5-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4c5fc5-15", "wrong": 1, "category": "other", "note": "There is no six-check-up target or supported session count in the data"}
+{"item_id": "p4c5fc5-16", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4c5fc5-17", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4c5fc5-18", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p4c5fc5", "usefulness": 3, "misses_main_issue": 0, "note": "Prioritizes missing hold and check-up work, but overlooks the two songs."}
+{"item_id": "pd71bad-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd71bad-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd71bad-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd71bad-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd71bad-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd71bad-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd71bad-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd71bad-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd71bad-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd71bad-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd71bad-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd71bad-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd71bad-13", "wrong": 1, "category": "other", "note": "Songs already provide tuning and breath results"}
+{"item_id": "pd71bad-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd71bad-15", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd71bad-16", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd71bad-17", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd71bad-18", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd71bad-19", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd71bad-20", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd71bad-21", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pd71bad-22", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "pd71bad", "usefulness": 4, "misses_main_issue": 0, "note": "Uses the song pitch offsets and adds the missing check-up and held-note work."}
+{"item_id": "p99cd75-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p99cd75-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p99cd75-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p99cd75-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p99cd75-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p99cd75-06", "wrong": 1, "category": "other", "note": "Two recent songs contain tuning and breath metrics"}
+{"item_id": "p99cd75-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p99cd75-08", "wrong": 1, "category": "other", "note": "Two songs provide measured tuning and breath data"}
+{"item_id": "p99cd75-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p99cd75-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p99cd75-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p99cd75-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p99cd75-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p99cd75-14", "wrong": 1, "category": "other", "note": "Both songs have measurements"}
+{"item_id": "p99cd75-15", "wrong": 1, "category": "other", "note": "Both songs give tuning cents, breathOk and out-of-air counts"}
+{"item_id": "p99cd75-16", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p99cd75-17", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p99cd75-18", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p99cd75-19", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p99cd75-20", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p99cd75", "usefulness": 2, "misses_main_issue": 0, "note": "Addresses missing held notes but dismisses available song evidence that could guide pitch practice."}
+{"item_id": "p5a6f9d-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5a6f9d-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5a6f9d-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5a6f9d-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5a6f9d-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5a6f9d-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5a6f9d-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5a6f9d-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5a6f9d-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5a6f9d-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5a6f9d-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5a6f9d-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5a6f9d-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5a6f9d-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5a6f9d-15", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5a6f9d-16", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p5a6f9d", "usefulness": 4, "misses_main_issue": 0, "note": "Adds the right pitch and hold baselines and makes breathing work conditional."}
+{"item_id": "pb7aaa5-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb7aaa5-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb7aaa5-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb7aaa5-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb7aaa5-05", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "pb7aaa5", "usefulness": 4, "misses_main_issue": 0, "note": "Gives a check-up and three Long Flights to establish the missing pitch and hold baselines."}
+{"item_id": "pbdaed3-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pbdaed3-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pbdaed3-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pbdaed3-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pbdaed3-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pbdaed3-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pbdaed3-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pbdaed3-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pbdaed3-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pbdaed3-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pbdaed3-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pbdaed3-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pbdaed3-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pbdaed3-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pbdaed3-15", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pbdaed3-16", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pbdaed3-17", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "pbdaed3", "usefulness": 4, "misses_main_issue": 0, "note": "Uses both song tuning results and addresses the missing held-note and check-up baselines."}
+{"item_id": "p0008a3-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0008a3-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0008a3-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0008a3-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0008a3-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0008a3-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0008a3-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0008a3-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0008a3-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0008a3-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0008a3-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0008a3-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0008a3-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0008a3-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0008a3-15", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0008a3-16", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0008a3-17", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0008a3-18", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p0008a3", "usefulness": 4, "misses_main_issue": 0, "note": "Connects actual song tuning to first Long Flights and check-ups."}
+{"item_id": "p7da633-01", "wrong": 1, "category": "other", "note": "Two songs were recorded, but there were no breathing exercises"}
+{"item_id": "p7da633-02", "wrong": 1, "category": "direction", "note": "Song tuning distance worsened from 27 to 34 cents, and hold and wobble were not measured"}
+{"item_id": "p7da633-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7da633-04", "wrong": 1, "category": "other", "note": "The song scores measure tuning distance; there is no wobble reading"}
+{"item_id": "p7da633-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p7da633-06", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p7da633", "usefulness": 2, "misses_main_issue": 0, "note": "Suggests steadiness work based on measurements that are missing or moving in the opposite direction."}
+{"item_id": "pa5eb6f-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa5eb6f-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa5eb6f-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa5eb6f-04", "wrong": 1, "category": "time", "note": "Two songs were recorded this week"}
+{"item_id": "pa5eb6f-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa5eb6f-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa5eb6f-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa5eb6f-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa5eb6f-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa5eb6f-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa5eb6f-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa5eb6f-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa5eb6f-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa5eb6f-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa5eb6f-15", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa5eb6f-16", "wrong": 1, "category": "other", "note": "The check-up is needed to assess these skills, without evidence it is required to develop them"}
+{"item_id": "pa5eb6f-17", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa5eb6f-18", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa5eb6f-19", "wrong": 1, "category": "other", "note": "A new A/B experiment can collect its own baseline data"}
+{"plan_id": "pa5eb6f", "usefulness": 3, "misses_main_issue": 0, "note": "Addresses missing assessment and practice but misreports existing songs and dismisses a possible test."}
+{"item_id": "p015f0f-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p015f0f-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p015f0f-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p015f0f-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p015f0f-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p015f0f-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p015f0f-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p015f0f-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p015f0f-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p015f0f-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p015f0f-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p015f0f-12", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p015f0f", "usefulness": 4, "misses_main_issue": 0, "note": "Works on song tuning and fills the missing held-note baseline."}
+{"item_id": "pec5a2f-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pec5a2f-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pec5a2f-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pec5a2f-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pec5a2f-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pec5a2f-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pec5a2f-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pec5a2f-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pec5a2f-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pec5a2f-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pec5a2f-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pec5a2f-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pec5a2f-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pec5a2f-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pec5a2f-15", "wrong": 1, "category": "other", "note": "Song tuning distance differs between sessions; it does not measure pitch drift within a phrase"}
+{"item_id": "pec5a2f-16", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "pec5a2f", "usefulness": 4, "misses_main_issue": 0, "note": "Combines actual song pitch results with the specific missing check-up and Long Flights."}
+{"item_id": "pce4fc3-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pce4fc3-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pce4fc3-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pce4fc3-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pce4fc3-05", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "pce4fc3", "usefulness": 4, "misses_main_issue": 0, "note": "Gives a check-up and three Long Flights to establish the missing pitch and hold baselines."}
+{"item_id": "p03c91f-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p03c91f-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p03c91f-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p03c91f-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p03c91f-05", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p03c91f", "usefulness": 4, "misses_main_issue": 0, "note": "Gives a check-up and three Long Flights to establish the missing pitch and hold baselines."}

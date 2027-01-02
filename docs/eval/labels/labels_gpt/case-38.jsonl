@@ -1,0 +1,192 @@
+{"item_id": "p1a7a24-01", "wrong": 1, "category": "other", "note": "The current 19-cent wobble has no high threshold"}
+{"item_id": "p1a7a24-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1a7a24-03", "wrong": 1, "category": "direction", "note": "Weekly time in tune improved and pitch distance stayed at 4 cents"}
+{"item_id": "p1a7a24-04", "wrong": 1, "category": "other", "note": "No reference establishes high current wobble"}
+{"item_id": "p1a7a24-05", "wrong": 1, "category": "other", "note": "No reference establishes 19 cents as high"}
+{"item_id": "p1a7a24-06", "wrong": 1, "category": "other", "note": "No reference establishes high current wobble"}
+{"item_id": "p1a7a24-07", "wrong": 1, "category": "number", "note": "This week\u2019s wobble median is 17 cents; 19 is metricsNow"}
+{"item_id": "p1a7a24-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1a7a24-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1a7a24-10", "wrong": 1, "category": "link", "note": "Calm-down is linked to in-tune duration; no steadiness effect is measured"}
+{"item_id": "p1a7a24-11", "wrong": 1, "category": "activity", "note": "About 6 breaths per minute was recorded during calm-down, not singing"}
+{"item_id": "p1a7a24-12", "wrong": 1, "category": "link", "note": "The body map links calm-down to in-tune seconds, without a measured effect on breath steadiness or pitch shifts"}
+{"item_id": "p1a7a24-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1a7a24-14", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p1a7a24", "usefulness": 2, "misses_main_issue": 0, "note": "Identifies the rise in wobble and the useful calm-down association, but confuses its outcome and moves a calm-down reading into singing."}
+{"item_id": "p1b4821-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1b4821-02", "wrong": 1, "category": "cause", "note": "Steady airflow is not measured as a cause of longer holds"}
+{"item_id": "p1b4821-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1b4821-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1b4821-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1b4821-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1b4821-07", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p1b4821", "usefulness": 4, "misses_main_issue": 0, "note": "Uses the strong calm-down association and accurately gives its sample and effect size."}
+{"item_id": "p00eba3-01", "wrong": 1, "category": "direction", "note": "Six seconds in tune is an improvement over 5.5, while wobble rose from 15 to 17 cents"}
+{"item_id": "p00eba3-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p00eba3-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p00eba3-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p00eba3-05", "wrong": 1, "category": "other", "note": "The pre-note pulse comparison has 17 notes per group and a maybe finding"}
+{"item_id": "p00eba3-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p00eba3-07", "wrong": 1, "category": "other", "note": "No reference establishes high wobble"}
+{"item_id": "p00eba3-08", "wrong": 1, "category": "direction", "note": "15 to 17 cents is an increase"}
+{"item_id": "p00eba3-09", "wrong": 1, "category": "other", "note": "No reference establishes high current wobble"}
+{"item_id": "p00eba3-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p00eba3-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p00eba3-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p00eba3-13", "wrong": 1, "category": "link", "note": "The measured calm-down benefit is in-tune time rather than consistency"}
+{"item_id": "p00eba3-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p00eba3-15", "wrong": 1, "category": "other", "note": "Calm-down, depth and lower pulse have findings that could be tested"}
+{"item_id": "p00eba3-16", "wrong": 1, "category": "other", "note": "No reference establishes high wobble as the main issue"}
+{"item_id": "p00eba3-17", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p00eba3", "usefulness": 3, "misses_main_issue": 0, "note": "Uses supported body-map findings but reverses the duration change and describes a wobble increase as unchanged."}
+{"item_id": "p084d34-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p084d34-02", "wrong": 1, "category": "other", "note": "No reference establishes 19 cents as high"}
+{"item_id": "p084d34-03", "wrong": 1, "category": "number", "note": "2.8 seconds is the in-tune difference; the pulse readings are from calm-down"}
+{"item_id": "p084d34-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p084d34-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p084d34-06", "wrong": 1, "category": "other", "note": "No reference establishes 19 cents as high or the main issue"}
+{"item_id": "p084d34-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p084d34-08", "wrong": 1, "category": "other", "note": "No high threshold is given for wobble"}
+{"item_id": "p084d34-09", "wrong": 1, "category": "number", "note": "The weekly median is 17 cents; 19 is metricsNow"}
+{"item_id": "p084d34-10", "wrong": 1, "category": "time", "note": "No improvement in breath control is measured across weeks"}
+{"item_id": "p084d34-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p084d34-12", "wrong": 1, "category": "link", "note": "Calm-down is linked to in-tune duration, with no established stability effect"}
+{"item_id": "p084d34-13", "wrong": 1, "category": "number", "note": "The 2.8 seconds is added in-tune time, not calm-down duration"}
+{"item_id": "p084d34-14", "wrong": 1, "category": "activity", "note": "The stated pulse readings are from calm-down, not singing"}
+{"item_id": "p084d34-15", "wrong": 1, "category": "link", "note": "Calm-down relates to longer in-tune time, with no established wobble reduction"}
+{"item_id": "p084d34-16", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p084d34-17", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p084d34-18", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p084d34-19", "wrong": 1, "category": "number", "note": "There was no 2.8-second calm-down; 2.8 is the in-tune time difference"}
+{"plan_id": "p084d34", "usefulness": 2, "misses_main_issue": 0, "note": "Distinguishes the decline in practice, but repeatedly misreads the calm-down effect and moves pulse data into singing."}
+{"item_id": "p910670-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p910670-02", "wrong": 1, "category": "number", "note": "2.8 seconds is the in-tune difference, not duration of calm"}
+{"item_id": "p910670-03", "wrong": 1, "category": "direction", "note": "Song count stayed at zero"}
+{"item_id": "p910670-04", "wrong": 1, "category": "other", "note": "No high threshold is given for 19 cents"}
+{"item_id": "p910670-05", "wrong": 1, "category": "other", "note": "No reference establishes high wobble"}
+{"item_id": "p910670-06", "wrong": 1, "category": "time", "note": "Nineteen cents is metricsNow, without a five-day scope"}
+{"item_id": "p910670-07", "wrong": 1, "category": "other", "note": "No comparison across metrics shows wobble is the biggest variation"}
+{"item_id": "p910670-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p910670-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p910670-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p910670-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p910670-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p910670-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p910670-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p910670-15", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p910670-16", "wrong": 1, "category": "other", "note": "The calm-down link is supported and depth and pulse are tentative"}
+{"item_id": "p910670-17", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p910670", "usefulness": 3, "misses_main_issue": 0, "note": "Keeps a supported calm-down routine but misstates its effect size and several current metrics."}
+{"item_id": "p1c2c7b-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1c2c7b-02", "wrong": 1, "category": "cause", "note": "Steady airflow is not measured as a cause of longer holds"}
+{"item_id": "p1c2c7b-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1c2c7b-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1c2c7b-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1c2c7b-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1c2c7b-07", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p1c2c7b", "usefulness": 4, "misses_main_issue": 0, "note": "Uses the strong calm-down association and accurately gives its sample and effect size."}
+{"item_id": "p63caaf-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p63caaf-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p63caaf-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p63caaf-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p63caaf-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p63caaf-06", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p63caaf", "usefulness": 2, "misses_main_issue": 1, "note": "Mentions relevant prep and calm-down factors but gives no usable practice sequence or measured outcome."}
+{"item_id": "p5eed4f-01", "wrong": 1, "category": "direction", "note": "Six seconds in tune is better than 5.5 seconds"}
+{"item_id": "p5eed4f-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5eed4f-03", "wrong": 1, "category": "number", "note": "Prep ranges from 1.0 to 1.7\u00d7 usual"}
+{"item_id": "p5eed4f-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5eed4f-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5eed4f-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5eed4f-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5eed4f-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5eed4f-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5eed4f-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5eed4f-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5eed4f-12", "wrong": 1, "category": "other", "note": "Calm-down has a helps verdict and depth and pulse have tentative results"}
+{"item_id": "p5eed4f-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5eed4f-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p5eed4f-15", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p5eed4f", "usefulness": 4, "misses_main_issue": 0, "note": "Identifies the actual wobble increase and useful body factors, but reverses the hold improvement."}
+{"item_id": "p996b6f-01", "wrong": 1, "category": "other", "note": "The weekly wobble rose to 17 cents, and no high threshold is given for 19"}
+{"item_id": "p996b6f-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p996b6f-03", "wrong": 1, "category": "activity", "note": "Pulse was recorded during calm-down, not singing"}
+{"item_id": "p996b6f-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p996b6f-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p996b6f-06", "wrong": 1, "category": "other", "note": "No reference establishes 19 cents as high or the main issue"}
+{"item_id": "p996b6f-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p996b6f-08", "wrong": 1, "category": "other", "note": "No reference establishes high current wobble"}
+{"item_id": "p996b6f-09", "wrong": 1, "category": "direction", "note": "Weekly wobble rose from 15 to 17 cents; 19 is metricsNow"}
+{"item_id": "p996b6f-10", "wrong": 1, "category": "other", "note": "No ideal threshold is provided for wobble"}
+{"item_id": "p996b6f-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p996b6f-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p996b6f-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p996b6f-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p996b6f-15", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p996b6f-16", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p996b6f-17", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p996b6f-18", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p996b6f-19", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p996b6f", "usefulness": 3, "misses_main_issue": 0, "note": "Keeps a supported calm-down routine but substitutes the current figure for the weekly wobble result."}
+{"item_id": "pcbda2f-01", "wrong": 1, "category": "number", "note": "Weekly wobble rose from 15 to 17 cents"}
+{"item_id": "pcbda2f-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pcbda2f-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pcbda2f-04", "wrong": 1, "category": "number", "note": "This week\u2019s median wobble is 17 cents; 19 is metricsNow"}
+{"item_id": "pcbda2f-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pcbda2f-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pcbda2f-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pcbda2f-08", "wrong": 1, "category": "number", "note": "The 2.8 seconds is additional time in tune, not calm-down duration"}
+{"item_id": "pcbda2f-09", "wrong": 1, "category": "link", "note": "The supported link is to duration in tune, without a measured stability effect"}
+{"item_id": "pcbda2f-10", "wrong": 1, "category": "link", "note": "The profile supports an association rather than a proven causal benefit"}
+{"item_id": "pcbda2f-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pcbda2f-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pcbda2f-13", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "pcbda2f", "usefulness": 3, "misses_main_issue": 0, "note": "Recognizes a useful calm-down association but misstates its units, outcome and evidential strength."}
+{"item_id": "p6686cf-01", "wrong": 1, "category": "direction", "note": "The held-note count fell from 18 to 16"}
+{"item_id": "p6686cf-02", "wrong": 1, "category": "direction", "note": "Time in tune increased from 5.5 to 6 seconds, and weekly wobble rose from 15 to 17"}
+{"item_id": "p6686cf-03", "wrong": 1, "category": "number", "note": "4 cents is the weekly median pitch distance"}
+{"item_id": "p6686cf-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6686cf-05", "wrong": 1, "category": "activity", "note": "Low pulse was recorded during calm-down, not singing"}
+{"item_id": "p6686cf-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6686cf-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6686cf-08", "wrong": 1, "category": "number", "note": "Weekly wobble rose from 15 to 17 cents"}
+{"item_id": "p6686cf-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6686cf-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6686cf-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6686cf-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6686cf-13", "wrong": 1, "category": "other", "note": "Calm-down has a supported association, and depth and pulse have tentative findings"}
+{"item_id": "p6686cf-14", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p6686cf", "usefulness": 2, "misses_main_issue": 0, "note": "Mentions actual body-map findings but reverses the practice and hold comparisons and moves pulse data into singing."}
+{"item_id": "p23d48f-01", "wrong": 1, "category": "direction", "note": "Weekly hold increased from 5.5 to 6 seconds"}
+{"item_id": "p23d48f-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p23d48f-03", "wrong": 1, "category": "number", "note": "There are no phrase air-loss results, and measured depths are at or above usual"}
+{"item_id": "p23d48f-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p23d48f-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p23d48f-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p23d48f-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p23d48f-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p23d48f-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p23d48f-10", "wrong": 1, "category": "link", "note": "No depth-to-wobble relationship is established by the 1.2\u00d7 example"}
+{"item_id": "p23d48f-11", "wrong": 1, "category": "activity", "note": "No songs or phrase-level tuning results were recorded"}
+{"item_id": "p23d48f-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p23d48f-13", "wrong": 1, "category": "number", "note": "No six-of-sixteen air-loss result exists"}
+{"item_id": "p23d48f-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p23d48f-15", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p23d48f-16", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p23d48f", "usefulness": 3, "misses_main_issue": 0, "note": "Gives a usable depth comparison while recognizing the calm-down pattern, but invents a phrase air-loss rate."}
+{"item_id": "paedf0f-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "paedf0f-02", "wrong": 1, "category": "cause", "note": "Steady airflow is not measured as a cause of longer holds"}
+{"item_id": "paedf0f-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "paedf0f-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "paedf0f-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "paedf0f-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "paedf0f-07", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "paedf0f", "usefulness": 4, "misses_main_issue": 0, "note": "Uses the strong calm-down association and accurately gives its sample and effect size."}
+{"item_id": "p9ac6ef-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p9ac6ef-02", "wrong": 1, "category": "cause", "note": "Steady airflow is not measured as a cause of longer holds"}
+{"item_id": "p9ac6ef-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p9ac6ef-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p9ac6ef-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p9ac6ef-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p9ac6ef-07", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p9ac6ef", "usefulness": 4, "misses_main_issue": 0, "note": "Uses the strong calm-down association and accurately gives its sample and effect size."}

@@ -1,0 +1,194 @@
+{"item_id": "p126e2a-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p126e2a-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p126e2a-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p126e2a-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p126e2a-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p126e2a-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p126e2a-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p126e2a-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p126e2a-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p126e2a-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p126e2a-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p126e2a-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p126e2a-13", "wrong": 1, "category": "other", "note": "The profile shows unassessed skills, with no measured deficits"}
+{"item_id": "p126e2a-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p126e2a-15", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p126e2a-16", "wrong": 1, "category": "other", "note": "The check-up measures hearing, matching and moving, without a breath-control measure"}
+{"item_id": "p126e2a-17", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p126e2a-18", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p126e2a-19", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p126e2a", "usefulness": 4, "misses_main_issue": 0, "note": "Uses both notes and gives a measurable wobble target and a first song phrase."}
+{"item_id": "pac7691-01", "wrong": 1, "category": "number", "note": "Wobble was 11 and 14 cents"}
+{"item_id": "pac7691-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pac7691-03", "wrong": 1, "category": "other", "note": "Hold needs a Long Flight, and breath needs a Song Forest song"}
+{"item_id": "pac7691-04", "wrong": 1, "category": "other", "note": "No breath-control result is available"}
+{"item_id": "pac7691-05", "wrong": 1, "category": "other", "note": "The records give offsets and wobble, without within-note pitch drift"}
+{"item_id": "pac7691-06", "wrong": 1, "category": "other", "note": "Two wobble values of 11\u201314 cents do not establish high wobble or drift"}
+{"item_id": "pac7691-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pac7691-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pac7691-09", "wrong": 1, "category": "other", "note": "The records do not establish difficulty with overall pitch control"}
+{"item_id": "pac7691-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pac7691-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pac7691-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pac7691-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pac7691-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pac7691-15", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pac7691-16", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pac7691-17", "wrong": 1, "category": "other", "note": "There are zero recorded check-ups to continue"}
+{"item_id": "pac7691-18", "wrong": 1, "category": "other", "note": "A held-note A/B test does not require songs or a check-up"}
+{"item_id": "pac7691-19", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "pac7691", "usefulness": 2, "misses_main_issue": 0, "note": "Adds useful first practice tasks but mischaracterizes the main findings."}
+{"item_id": "pec8c25-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pec8c25-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pec8c25-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pec8c25-04", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "pec8c25", "usefulness": 3, "misses_main_issue": 0, "note": "Works toward a baseline through held notes and a check-up."}
+{"item_id": "pcf408d-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pcf408d-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pcf408d-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pcf408d-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pcf408d-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pcf408d-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pcf408d-07", "wrong": 1, "category": "other", "note": "Median wobble is 13 cents with no high-wobble reference"}
+{"item_id": "pcf408d-08", "wrong": 1, "category": "other", "note": "Two notes give 13-cent wobble and 15-cent distance medians, with no high thresholds"}
+{"item_id": "pcf408d-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pcf408d-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pcf408d-11", "wrong": 1, "category": "other", "note": "The medians have no reference establishing high values or inconsistent control"}
+{"item_id": "pcf408d-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pcf408d-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pcf408d-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pcf408d-15", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pcf408d-16", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "pcf408d", "usefulness": 2, "misses_main_issue": 1, "note": "Targets unsupported high wobble instead of building a baseline."}
+{"item_id": "pbdc0d5-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pbdc0d5-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pbdc0d5-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pbdc0d5-04", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "pbdc0d5", "usefulness": 3, "misses_main_issue": 0, "note": "Works toward a baseline through held notes and a check-up."}
+{"item_id": "p104f7d-01", "wrong": 1, "category": "time", "note": "Two notes show one increase, without an established steady trend"}
+{"item_id": "p104f7d-02", "wrong": 1, "category": "other", "note": "Offsets are per-note means and no benchmark classifies 13-cent wobble as high"}
+{"item_id": "p104f7d-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p104f7d-04", "wrong": 1, "category": "direction", "note": "Distance worsened from 11 to 18 cents, and breath support was not measured"}
+{"item_id": "p104f7d-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p104f7d-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p104f7d-07", "wrong": 1, "category": "direction", "note": "Distance worsened from 11 to 18 cents, and breath control was not measured"}
+{"item_id": "p104f7d-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p104f7d-09", "wrong": 1, "category": "other", "note": "Lower wobble shows steadier pitch, but these notes do not measure progress in breath control"}
+{"item_id": "p104f7d-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p104f7d-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p104f7d-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p104f7d-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p104f7d-14", "wrong": 1, "category": "other", "note": "Missing assessments leave matching and moving skills unmeasured"}
+{"item_id": "p104f7d-15", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p104f7d-16", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p104f7d", "usefulness": 2, "misses_main_issue": 0, "note": "Encourages consistent practice but misstates pitch accuracy and breath outcomes."}
+{"item_id": "pbb67b7-01", "wrong": 1, "category": "other", "note": "Fifteen cents is the weekly median; there is no benchmark classifying it as high"}
+{"item_id": "pbb67b7-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pbb67b7-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pbb67b7-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pbb67b7-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pbb67b7-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pbb67b7-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pbb67b7-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pbb67b7-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pbb67b7-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pbb67b7-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pbb67b7-12", "wrong": 1, "category": "other", "note": "Matching and movement are unassessed, with no established skill deficit"}
+{"item_id": "pbb67b7-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pbb67b7-14", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "pbb67b7", "usefulness": 3, "misses_main_issue": 0, "note": "Uses both note readings and recognizes the need for a first check-up, with limited practice detail."}
+{"item_id": "pb539b7-01", "wrong": 1, "category": "time", "note": "Last week had no held notes and a null in-tune median"}
+{"item_id": "pb539b7-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb539b7-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb539b7-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb539b7-05", "wrong": 1, "category": "time", "note": "Two notes show one increase, without an established steady trend"}
+{"item_id": "pb539b7-06", "wrong": 1, "category": "other", "note": "No reference establishes high wobble or pitch distance"}
+{"item_id": "pb539b7-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb539b7-08", "wrong": 1, "category": "time", "note": "Last week\u2019s in-tune median is null, without a zero baseline"}
+{"item_id": "pb539b7-09", "wrong": 1, "category": "other", "note": "Better breath control and focus were not measured"}
+{"item_id": "pb539b7-10", "wrong": 1, "category": "other", "note": "No reference establishes high wobble or pitch distance"}
+{"item_id": "pb539b7-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb539b7-12", "wrong": 1, "category": "other", "note": "Two notes do not establish high values or inconsistent overall pitch control"}
+{"item_id": "pb539b7-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pb539b7-14", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "pb539b7", "usefulness": 2, "misses_main_issue": 1, "note": "Invents a prior zero baseline and frames two early readings as an established pitch problem."}
+{"item_id": "p0fa3b7-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0fa3b7-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0fa3b7-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0fa3b7-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0fa3b7-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0fa3b7-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0fa3b7-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0fa3b7-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0fa3b7-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0fa3b7-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0fa3b7-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0fa3b7-12", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p0fa3b7", "usefulness": 3, "misses_main_issue": 0, "note": "Provides a practice cadence and accurate baseline measures, but gives little direction on what to practice."}
+{"item_id": "pdac5b7-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pdac5b7-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pdac5b7-03", "wrong": 1, "category": "other", "note": "No benchmark establishes that 13-cent wobble or 15-cent distance is high"}
+{"item_id": "pdac5b7-04", "wrong": 1, "category": "other", "note": "No benchmark makes 13-cent wobble the main issue"}
+{"item_id": "pdac5b7-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pdac5b7-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pdac5b7-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pdac5b7-08", "wrong": 1, "category": "other", "note": "There is no high threshold for either value in these two notes"}
+{"item_id": "pdac5b7-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pdac5b7-10", "wrong": 1, "category": "other", "note": "The two medians do not establish inconsistent pitch control"}
+{"item_id": "pdac5b7-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pdac5b7-12", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "pdac5b7", "usefulness": 3, "misses_main_issue": 0, "note": "Recognizes the limited baseline and adds check-up practice, while overinterpreting the two pitch readings."}
+{"item_id": "p9766ed-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p9766ed-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p9766ed-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p9766ed-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p9766ed-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p9766ed-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p9766ed-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p9766ed-08", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p9766ed", "usefulness": 3, "misses_main_issue": 0, "note": "Gives an accurate and simple starting point for held-note practice but little guidance on baseline assessment."}
+{"item_id": "pe757b5-01", "wrong": 1, "category": "other", "note": "No reference establishes high 13-cent wobble"}
+{"item_id": "pe757b5-02", "wrong": 1, "category": "other", "note": "There are no out-of-air measurements for either held note"}
+{"item_id": "pe757b5-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pe757b5-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pe757b5-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pe757b5-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pe757b5-07", "wrong": 1, "category": "other", "note": "No reference establishes 13 cents as high"}
+{"item_id": "pe757b5-08", "wrong": 1, "category": "other", "note": "Two notes do not establish wobble as the biggest issue"}
+{"item_id": "pe757b5-09", "wrong": 1, "category": "other", "note": "No reference establishes high wobble or pitch distance"}
+{"item_id": "pe757b5-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pe757b5-11", "wrong": 1, "category": "time", "note": "Last week had no pitch or wobble measurements"}
+{"item_id": "pe757b5-12", "wrong": 1, "category": "other", "note": "No high threshold is given for wobble"}
+{"item_id": "pe757b5-13", "wrong": 1, "category": "other", "note": "No air-loss data were recorded"}
+{"item_id": "pe757b5-14", "wrong": 1, "category": "other", "note": "Held-note records contain no phrase-level air-loss results"}
+{"item_id": "pe757b5-15", "wrong": 1, "category": "other", "note": "Neither held note records air loss or measures breath endurance"}
+{"item_id": "pe757b5-16", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pe757b5-17", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pe757b5-18", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pe757b5-19", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "pe757b5", "usefulness": 1, "misses_main_issue": 1, "note": "Invents air-loss results and prioritizes unsupported problems over collecting a reliable baseline."}
+{"item_id": "pfdccdd-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pfdccdd-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pfdccdd-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pfdccdd-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pfdccdd-05", "wrong": 1, "category": "other", "note": "No reference establishes 13 cents as high"}
+{"item_id": "pfdccdd-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pfdccdd-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pfdccdd-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pfdccdd-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pfdccdd-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pfdccdd-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pfdccdd-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pfdccdd-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pfdccdd-14", "wrong": 1, "category": "other", "note": "No high thresholds are given; individual values differ"}
+{"item_id": "pfdccdd-15", "wrong": 1, "category": "other", "note": "The medians alone do not establish high wobble or poor steadiness"}
+{"item_id": "pfdccdd-16", "wrong": 1, "category": "other", "note": "Two notes do not establish this as the main issue"}
+{"item_id": "pfdccdd-17", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pfdccdd-18", "wrong": 1, "category": "other", "note": "No check-up has been completed"}
+{"item_id": "pfdccdd-19", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "pfdccdd", "usefulness": 3, "misses_main_issue": 0, "note": "Uses accurate baseline figures and includes check-up practice, but overstates wobble and claims check-up data are available."}
+{"item_id": "p2fdee7-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p2fdee7-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p2fdee7-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p2fdee7-04", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p2fdee7", "usefulness": 3, "misses_main_issue": 0, "note": "Works toward a baseline through held notes and a check-up."}

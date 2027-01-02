@@ -1,0 +1,187 @@
+{"item_id": "pa32441-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa32441-02", "wrong": 1, "category": "number", "note": "5.1 and 100 are skill values; hold level is 1 and breath level is 3"}
+{"item_id": "pa32441-03", "wrong": 1, "category": "time", "note": "Held-note count dropped from 15 to 1"}
+{"item_id": "pa32441-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa32441-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa32441-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa32441-07", "wrong": 1, "category": "cause", "note": "No data establish why wobble fell, and practice count fell sharply"}
+{"item_id": "pa32441-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa32441-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa32441-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa32441-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa32441-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa32441-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa32441-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa32441-15", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa32441-16", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa32441-17", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa32441-18", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa32441-19", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "pa32441", "usefulness": 3, "misses_main_issue": 0, "note": "Encourages more consistent practice and adds check-ups and songs, but misstates skill units and practice history."}
+{"item_id": "p8e8c79-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8e8c79-02", "wrong": 1, "category": "number", "note": "Hold is level 1 with a 5.1-second value"}
+{"item_id": "p8e8c79-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8e8c79-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8e8c79-05", "wrong": 1, "category": "time", "note": "One note this week gives 5.2 seconds, versus 4.9 last week"}
+{"item_id": "p8e8c79-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8e8c79-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8e8c79-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8e8c79-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8e8c79-10", "wrong": 1, "category": "other", "note": "Held-note scores already measure pitch accuracy, though hearing awaits a check-up"}
+{"item_id": "p8e8c79-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8e8c79-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8e8c79-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8e8c79-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8e8c79-15", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8e8c79-16", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p8e8c79", "usefulness": 3, "misses_main_issue": 1, "note": "Adds missing activities and tracking, but states progress without addressing the drop from 15 held notes to 1."}
+{"item_id": "pdafc51-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pdafc51-02", "wrong": 1, "category": "cause", "note": "Steady airflow is not measured as a cause of longer holds"}
+{"item_id": "pdafc51-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pdafc51-04", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "pdafc51", "usefulness": 2, "misses_main_issue": 1, "note": "Offers a hold comparison but overlooks the sharp drop in practice."}
+{"item_id": "p8a6b49-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8a6b49-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8a6b49-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8a6b49-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8a6b49-05", "wrong": 1, "category": "other", "note": "Wobble fell, and 14 cents has no high threshold or established breath cause"}
+{"item_id": "p8a6b49-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8a6b49-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8a6b49-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8a6b49-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8a6b49-10", "wrong": 1, "category": "other", "note": "No reference establishes high current wobble"}
+{"item_id": "p8a6b49-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8a6b49-12", "wrong": 1, "category": "cause", "note": "Wobble does not identify tension or inconsistent breath support"}
+{"item_id": "p8a6b49-13", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p8a6b49", "usefulness": 3, "misses_main_issue": 0, "note": "Correctly identifies the drop in practice but directs the intervention toward an unsupported breath diagnosis."}
+{"item_id": "pdc3ae1-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pdc3ae1-02", "wrong": 1, "category": "cause", "note": "Steady airflow is not measured as a cause of longer holds"}
+{"item_id": "pdc3ae1-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pdc3ae1-04", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "pdc3ae1", "usefulness": 2, "misses_main_issue": 1, "note": "Offers a hold comparison but overlooks the sharp drop in practice."}
+{"item_id": "p81ee99-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p81ee99-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p81ee99-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p81ee99-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p81ee99-05", "wrong": 1, "category": "activity", "note": "The 100 is a breath skill value; prep depth is measured separately as a ratio"}
+{"item_id": "p81ee99-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p81ee99-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p81ee99-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p81ee99-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p81ee99-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p81ee99-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p81ee99-12", "wrong": 1, "category": "other", "note": "Duration in tune and pitch distance are distinct metrics"}
+{"item_id": "p81ee99-13", "wrong": 1, "category": "other", "note": "HRV has a tentative negative link in the body map"}
+{"item_id": "p81ee99-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p81ee99-15", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p81ee99", "usefulness": 3, "misses_main_issue": 1, "note": "Reports the weekly pitch measures correctly but overlooks that the current week contains only one held note."}
+{"item_id": "pebbf0b-01", "wrong": 1, "category": "number", "note": "Fourteen and twelve are weekly medians"}
+{"item_id": "pebbf0b-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pebbf0b-03", "wrong": 1, "category": "number", "note": "Seven and three are weekly distance medians"}
+{"item_id": "pebbf0b-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pebbf0b-05", "wrong": 1, "category": "activity", "note": "Level 3 describes the profile\u2019s breath skill, not breath prep depth"}
+{"item_id": "pebbf0b-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pebbf0b-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pebbf0b-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pebbf0b-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pebbf0b-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pebbf0b-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pebbf0b-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pebbf0b-13", "wrong": 1, "category": "other", "note": "One note this week cannot establish improved consistency"}
+{"item_id": "pebbf0b-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pebbf0b-15", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "pebbf0b", "usefulness": 3, "misses_main_issue": 1, "note": "Recognizes the improved measures but overlooks the drop from 15 notes to one."}
+{"item_id": "pde007b-01", "wrong": 1, "category": "number", "note": "These weekly wobble figures are medians, not averages"}
+{"item_id": "pde007b-02", "wrong": 1, "category": "number", "note": "These weekly distance figures are medians, not averages"}
+{"item_id": "pde007b-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pde007b-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pde007b-05", "wrong": 1, "category": "activity", "note": "Level 3 rates the breath skill rather than prep depth"}
+{"item_id": "pde007b-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pde007b-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pde007b-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pde007b-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pde007b-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pde007b-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pde007b-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pde007b-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pde007b-14", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "pde007b", "usefulness": 3, "misses_main_issue": 1, "note": "Reports the principal pitch changes but does not address the drop in practice."}
+{"item_id": "p93fd2b-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p93fd2b-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p93fd2b-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p93fd2b-04", "wrong": 1, "category": "activity", "note": "Level 3 describes the breath skill, not depth"}
+{"item_id": "p93fd2b-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p93fd2b-06", "wrong": 1, "category": "link", "note": "No depth-to-wobble link is established, and the breath skill does not rate prep depth"}
+{"item_id": "p93fd2b-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p93fd2b-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p93fd2b-09", "wrong": 1, "category": "other", "note": "One note this week does not establish improved consistency"}
+{"item_id": "p93fd2b-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p93fd2b-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p93fd2b-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p93fd2b-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p93fd2b-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p93fd2b-15", "wrong": 1, "category": "other", "note": "Hearing and matching were not assessed; ability is not known"}
+{"item_id": "p93fd2b-16", "wrong": 1, "category": "other", "note": "There is no evidence about untrained ability, limited pitch control, or confidence from missing check-ups"}
+{"item_id": "p93fd2b-17", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p93fd2b-18", "wrong": 1, "category": "other", "note": "No Kite exercise is documented in the supplied materials"}
+{"item_id": "p93fd2b-19", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p93fd2b", "usefulness": 3, "misses_main_issue": 1, "note": "Adds missing assessment and suggests a comparison, but overlooks the one-note week and misstates the significance of breath depth."}
+{"item_id": "p2e341b-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p2e341b-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p2e341b-03", "wrong": 1, "category": "other", "note": "The measured 7-to-3 change is distance from the target note, not distance between notes"}
+{"item_id": "p2e341b-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p2e341b-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p2e341b-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p2e341b-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p2e341b-08", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p2e341b", "usefulness": 3, "misses_main_issue": 1, "note": "Uses the recent pitch measures but provides little to rebuild the decreased practice."}
+{"item_id": "p34b84c-01", "wrong": 1, "category": "number", "note": "This week\u2019s wobble is 12 cents; 14 is metricsNow"}
+{"item_id": "p34b84c-02", "wrong": 1, "category": "direction", "note": "Weekly distance improved from 7 to 3 cents"}
+{"item_id": "p34b84c-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p34b84c-04", "wrong": 1, "category": "other", "note": "Each held note includes depth and duration of the prep breath"}
+{"item_id": "p34b84c-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p34b84c-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p34b84c-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p34b84c-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p34b84c-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p34b84c-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p34b84c-11", "wrong": 1, "category": "other", "note": "This week has one note, so the comparison does not establish consistent gains"}
+{"item_id": "p34b84c-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p34b84c-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p34b84c-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p34b84c-15", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p34b84c-16", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p34b84c-17", "wrong": 1, "category": "activity", "note": "One long note was sung this week and 16 in total"}
+{"item_id": "p34b84c-18", "wrong": 1, "category": "other", "note": "An A/B test can collect its own comparison data"}
+{"plan_id": "p34b84c", "usefulness": 3, "misses_main_issue": 1, "note": "Reports some correct improvements but repeatedly overlooks the recorded singing and its sharp drop."}
+{"item_id": "p44c7f2-01", "wrong": 1, "category": "number", "note": "The weekly wobble figures are medians"}
+{"item_id": "p44c7f2-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p44c7f2-03", "wrong": 1, "category": "number", "note": "The weekly pitch-distance figures are medians"}
+{"item_id": "p44c7f2-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p44c7f2-05", "wrong": 1, "category": "activity", "note": "Breath skill level 3 is separate from prep depth"}
+{"item_id": "p44c7f2-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p44c7f2-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p44c7f2-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p44c7f2-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p44c7f2-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p44c7f2-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p44c7f2-12", "wrong": 1, "category": "other", "note": "One held note does not establish greater consistency, and duration differs from pitch distance"}
+{"item_id": "p44c7f2-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p44c7f2-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p44c7f2-15", "wrong": 1, "category": "other", "note": "A new test can collect data for both comparison groups"}
+{"plan_id": "p44c7f2", "usefulness": 3, "misses_main_issue": 1, "note": "Chooses measurable pitch goals but does not address the large drop in held-note practice."}
+{"item_id": "p272cd6-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p272cd6-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p272cd6-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p272cd6-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p272cd6-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p272cd6-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p272cd6-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p272cd6-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p272cd6-09", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p272cd6", "usefulness": 2, "misses_main_issue": 1, "note": "Accurately states the total practice count, with little next-session direction and no weekly comparison."}
+{"item_id": "pa199ea-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa199ea-02", "wrong": 1, "category": "cause", "note": "Steady airflow is not measured as a cause of longer holds"}
+{"item_id": "pa199ea-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa199ea-04", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "pa199ea", "usefulness": 2, "misses_main_issue": 1, "note": "Offers a hold comparison but overlooks the sharp drop in practice."}

@@ -1,0 +1,193 @@
+{"item_id": "p975e6c-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p975e6c-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p975e6c-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p975e6c-04", "wrong": 1, "category": "link", "note": "There is no body map or evidence tying phrase air loss to held notes or breath holds"}
+{"item_id": "p975e6c-05", "wrong": 1, "category": "cause", "note": "Song results count air loss and do not measure breath support as its cause"}
+{"item_id": "p975e6c-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p975e6c-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p975e6c-08", "wrong": 1, "category": "other", "note": "No phrase lengths establish that the longer lines ran out of air more often"}
+{"item_id": "p975e6c-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p975e6c-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p975e6c-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p975e6c-12", "wrong": 1, "category": "cause", "note": "No data establish missing drills as the cause of air loss"}
+{"item_id": "p975e6c-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p975e6c-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p975e6c-15", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p975e6c-16", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p975e6c", "usefulness": 3, "misses_main_issue": 0, "note": "Prioritizes the documented air loss and sets a threshold, but prescribes from an unmeasured cause."}
+{"item_id": "p866ac7-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p866ac7-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p866ac7-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p866ac7-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p866ac7-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p866ac7-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p866ac7-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p866ac7-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p866ac7-09", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p866ac7", "usefulness": 3, "misses_main_issue": 0, "note": "Recognizes phrase air loss and gives a breathing cue, although its main sessions establish other baselines."}
+{"item_id": "p746787-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p746787-02", "wrong": 1, "category": "number", "note": "This week's 12 of 16 phrases is 75%; 72% describes the profile's 32-phrase sample"}
+{"item_id": "p746787-03", "wrong": 1, "category": "number", "note": "This week's songs are 29 and 31 cents off"}
+{"item_id": "p746787-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p746787-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p746787-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p746787-07", "wrong": 1, "category": "other", "note": "Song tuning distance is available; held-note metrics are absent"}
+{"item_id": "p746787-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p746787-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p746787-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p746787-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p746787-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p746787-13", "wrong": 1, "category": "number", "note": "Recent songs span 15\u201331 cents, and this week's span 29\u201331"}
+{"item_id": "p746787-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p746787-15", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p746787-16", "wrong": 1, "category": "other", "note": "Missing observational data does not preclude a new A/B test"}
+{"plan_id": "p746787", "usefulness": 3, "misses_main_issue": 0, "note": "Chooses the air-loss issue but conflates samples and gives limited actionable detail."}
+{"item_id": "p4b8547-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4b8547-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4b8547-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4b8547-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4b8547-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4b8547-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4b8547-07", "wrong": 1, "category": "cause", "note": "No breath duration or stamina measurement explains the song air loss"}
+{"item_id": "p4b8547-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4b8547-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4b8547-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4b8547-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4b8547-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4b8547-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4b8547-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4b8547-15", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p4b8547-16", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p4b8547", "usefulness": 4, "misses_main_issue": 0, "note": "Targets the measured air-loss issue and gives a conditional breathing experiment."}
+{"item_id": "p73b007-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p73b007-02", "wrong": 1, "category": "other", "note": "Breath is level 0, while holding is unassessed"}
+{"item_id": "p73b007-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p73b007-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p73b007-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p73b007-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p73b007-07", "wrong": 1, "category": "cause", "note": "Phrase air loss does not measure breath support or establish its effect on tone"}
+{"item_id": "p73b007-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p73b007-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p73b007-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p73b007-11", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p73b007", "usefulness": 3, "misses_main_issue": 0, "note": "Targets breath and holding with few session details and overstates what is measured."}
+{"item_id": "p1463c7-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1463c7-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1463c7-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1463c7-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1463c7-05", "wrong": 1, "category": "time", "note": "The profile's 32-phrase sample is undated; the five-day window is not supported"}
+{"item_id": "p1463c7-06", "wrong": 1, "category": "other", "note": "The data do not measure singing confidence"}
+{"item_id": "p1463c7-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1463c7-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1463c7-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1463c7-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1463c7-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1463c7-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1463c7-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1463c7-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1463c7-15", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p1463c7-16", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p1463c7", "usefulness": 4, "misses_main_issue": 0, "note": "Applies breath practice to songs and sets a concrete follow-up threshold."}
+{"item_id": "p394f1e-01", "wrong": 1, "category": "number", "note": "This week\u2019s two songs lost air in 12 of 16 phrases (75%); 72% is the 32-phrase profile figure"}
+{"item_id": "p394f1e-02", "wrong": 1, "category": "time", "note": "The two weeks show better breath and tuning numbers last week, with no earlier baseline to assess last week\u2019s progress"}
+{"item_id": "p394f1e-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p394f1e-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p394f1e-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p394f1e-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p394f1e-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p394f1e-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p394f1e-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p394f1e-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p394f1e-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p394f1e-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p394f1e-13", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p394f1e", "usefulness": 3, "misses_main_issue": 0, "note": "Identifies the high air-loss rate and lack of held notes but conflates different time windows."}
+{"item_id": "p98fb5c-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p98fb5c-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p98fb5c-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p98fb5c-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p98fb5c-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p98fb5c-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p98fb5c-07", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p98fb5c", "usefulness": 3, "misses_main_issue": 0, "note": "Targets the measured air-loss issue with a general practice progression."}
+{"item_id": "pa75cf7-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa75cf7-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa75cf7-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa75cf7-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa75cf7-05", "wrong": 1, "category": "other", "note": "Song tuning is measured; held-note wobble and in-tune duration are absent"}
+{"item_id": "pa75cf7-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa75cf7-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa75cf7-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa75cf7-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa75cf7-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa75cf7-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa75cf7-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa75cf7-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa75cf7-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pa75cf7-15", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "pa75cf7", "usefulness": 4, "misses_main_issue": 0, "note": "Prioritizes documented phrase air loss and establishes held-note practice, despite overlooking available song pitch data."}
+{"item_id": "p6625f7-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6625f7-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6625f7-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6625f7-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6625f7-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6625f7-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6625f7-07", "wrong": 1, "category": "other", "note": "Songs have tuning-distance results even though held-note wobble and pitch distance are unavailable"}
+{"item_id": "p6625f7-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6625f7-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6625f7-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6625f7-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6625f7-12", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6625f7-13", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6625f7-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6625f7-15", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p6625f7-16", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p6625f7", "usefulness": 4, "misses_main_issue": 0, "note": "Recognizes the high air-loss rate and the drop in song practice, with limited detail on next sessions."}
+{"item_id": "pdfbaf7-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pdfbaf7-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pdfbaf7-03", "wrong": 1, "category": "number", "note": "Listed songs span 15\u201331 cents, and the two this week span 29\u201331"}
+{"item_id": "pdfbaf7-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pdfbaf7-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pdfbaf7-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pdfbaf7-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pdfbaf7-08", "wrong": 1, "category": "other", "note": "Song tuning scores do not establish pitch drifting within phrases"}
+{"item_id": "pdfbaf7-09", "wrong": 1, "category": "number", "note": "Listed song tuning distances range from 15 to 31 cents"}
+{"item_id": "pdfbaf7-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pdfbaf7-11", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "pdfbaf7", "usefulness": 3, "misses_main_issue": 0, "note": "Prioritizes air loss, but misstates the song pitch range and describes offsets as drift."}
+{"item_id": "p0a2bf7-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0a2bf7-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0a2bf7-03", "wrong": 1, "category": "number", "note": "The listed tuning scores reach as low as 15 cents"}
+{"item_id": "p0a2bf7-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0a2bf7-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0a2bf7-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0a2bf7-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0a2bf7-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0a2bf7-09", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0a2bf7-10", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0a2bf7-11", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0a2bf7-12", "wrong": 1, "category": "number", "note": "Recent listed songs span 15\u201331 cents"}
+{"item_id": "p0a2bf7-13", "wrong": 1, "category": "other", "note": "Song tuning gives an overall result without per-phrase in-tune readings"}
+{"item_id": "p0a2bf7-14", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p0a2bf7-15", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p0a2bf7", "usefulness": 3, "misses_main_issue": 0, "note": "Targets the measured air-loss issue and tuning but misstates the pitch range and what the songs measure."}
+{"item_id": "pcfc92d-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pcfc92d-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pcfc92d-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pcfc92d-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pcfc92d-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pcfc92d-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pcfc92d-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pcfc92d-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "pcfc92d-09", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "pcfc92d", "usefulness": 3, "misses_main_issue": 0, "note": "Recognizes both measured issues, with no specific next-session steps."}
+{"item_id": "p8a48f7-01", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8a48f7-02", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8a48f7-03", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8a48f7-04", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8a48f7-05", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8a48f7-06", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8a48f7-07", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8a48f7-08", "wrong": 0, "category": "ok", "note": ""}
+{"item_id": "p8a48f7-09", "wrong": 0, "category": "ok", "note": ""}
+{"plan_id": "p8a48f7", "usefulness": 3, "misses_main_issue": 0, "note": "Recognizes phrase air loss and gives a breathing cue, although its main sessions establish other baselines."}

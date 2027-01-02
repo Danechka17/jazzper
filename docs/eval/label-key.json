@@ -1,0 +1,1514 @@
+{
+ "made": "2027-01-01T12:00:47.444Z",
+ "runs": [
+  {
+   "name": "v5",
+   "file": "docs/eval/runs/v5.jsonl"
+  },
+  {
+   "name": "v4",
+   "file": "docs/eval/runs/v4.jsonl"
+  },
+  {
+   "name": "v3",
+   "file": "docs/eval/runs/v3.jsonl"
+  },
+  {
+   "name": "v2",
+   "file": "docs/eval/runs/v2.jsonl"
+  },
+  {
+   "name": "v1",
+   "file": "docs/eval/runs/v1.jsonl"
+  },
+  {
+   "name": "rules",
+   "file": "docs/eval/runs/rules.jsonl"
+  }
+ ],
+ "pass": 1,
+ "cases": {
+  "case-01": "test:01-one-note",
+  "case-02": "test:02-two-notes-bass",
+  "case-03": "test:03-seven-notes-soprano",
+  "case-04": "test:04-eight-notes-edge",
+  "case-05": "test:05-only-songs-few",
+  "case-06": "test:06-only-songs-airless",
+  "case-07": "test:07-only-games",
+  "case-08": "test:08-only-calm",
+  "case-09": "test:09-only-held-notes-dense",
+  "case-10": "test:10-dense-everything",
+  "case-11": "test:11-sparse-old",
+  "case-12": "test:12-sparse-month",
+  "case-13": "test:13-beginner-week1",
+  "case-14": "test:14-beginner-checkup",
+  "case-15": "test:15-improving-hold",
+  "case-16": "test:16-worsening-hold",
+  "case-17": "test:17-flat-steady",
+  "case-18": "test:18-flat-weak",
+  "case-19": "test:19-wobble-improving",
+  "case-20": "test:20-wobble-worsening",
+  "case-21": "test:21-all-this-week",
+  "case-22": "test:22-gap-this-week",
+  "case-23": "test:23-bass-steady",
+  "case-24": "test:24-tenor-sharp-highs",
+  "case-25": "test:25-soprano-flat-highs",
+  "case-26": "test:26-alto-sagger",
+  "case-27": "test:27-strong-but-wobbly",
+  "case-28": "test:28-weak-but-steady",
+  "case-29": "test:29-excellent",
+  "case-30": "test:30-plan-better",
+  "case-31": "test:31-plan-worse",
+  "case-32": "test:32-plan-same",
+  "case-33": "test:33-plan-too-early",
+  "case-34": "test:34-plan-breath",
+  "case-35": "test:35-link-depth-helps",
+  "case-36": "test:36-link-depth-hurts",
+  "case-37": "test:37-link-none",
+  "case-38": "test:38-link-calm-helps",
+  "case-39": "test:39-link-hrv-hurts",
+  "case-40": "test:40-link-warm-helps"
+ },
+ "plans": {
+  "p8779d7": {
+   "case": "case-01",
+   "label": "test:01-one-note",
+   "config": "v5",
+   "source": "agent"
+  },
+  "pdeb157": {
+   "case": "case-01",
+   "label": "test:01-one-note",
+   "config": "v1",
+   "source": "agent"
+  },
+  "pea52d7": {
+   "case": "case-01",
+   "label": "test:01-one-note",
+   "config": "rules",
+   "source": "rules"
+  },
+  "p131657": {
+   "case": "case-01",
+   "label": "test:01-one-note",
+   "config": "v3",
+   "source": "agent"
+  },
+  "pff53d7": {
+   "case": "case-01",
+   "label": "test:01-one-note",
+   "config": "v4",
+   "source": "agent"
+  },
+  "p35aa8f": {
+   "case": "case-01",
+   "label": "test:01-one-note",
+   "config": "v2",
+   "source": "jazzper"
+  },
+  "p126e2a": {
+   "case": "case-02",
+   "label": "test:02-two-notes-bass",
+   "config": "v3",
+   "source": "agent"
+  },
+  "pac7691": {
+   "case": "case-02",
+   "label": "test:02-two-notes-bass",
+   "config": "v2",
+   "source": "agent"
+  },
+  "pec8c25": {
+   "case": "case-02",
+   "label": "test:02-two-notes-bass",
+   "config": "rules",
+   "source": "rules"
+  },
+  "pcf408d": {
+   "case": "case-02",
+   "label": "test:02-two-notes-bass",
+   "config": "v5",
+   "source": "agent"
+  },
+  "pbdc0d5": {
+   "case": "case-02",
+   "label": "test:02-two-notes-bass",
+   "config": "v1",
+   "source": "jazzper"
+  },
+  "p104f7d": {
+   "case": "case-02",
+   "label": "test:02-two-notes-bass",
+   "config": "v4",
+   "source": "agent"
+  },
+  "pcd7fe1": {
+   "case": "case-03",
+   "label": "test:03-seven-notes-soprano",
+   "config": "v4",
+   "source": "agent"
+  },
+  "p2576cf": {
+   "case": "case-03",
+   "label": "test:03-seven-notes-soprano",
+   "config": "rules",
+   "source": "rules"
+  },
+  "p06f6f0": {
+   "case": "case-03",
+   "label": "test:03-seven-notes-soprano",
+   "config": "v1",
+   "source": "agent"
+  },
+  "pb76bc6": {
+   "case": "case-03",
+   "label": "test:03-seven-notes-soprano",
+   "config": "v5",
+   "source": "agent"
+  },
+  "pbd2133": {
+   "case": "case-03",
+   "label": "test:03-seven-notes-soprano",
+   "config": "v3",
+   "source": "agent"
+  },
+  "pdcfb83": {
+   "case": "case-03",
+   "label": "test:03-seven-notes-soprano",
+   "config": "v2",
+   "source": "agent"
+  },
+  "p267859": {
+   "case": "case-04",
+   "label": "test:04-eight-notes-edge",
+   "config": "v4",
+   "source": "jazzper"
+  },
+  "pa8aab1": {
+   "case": "case-04",
+   "label": "test:04-eight-notes-edge",
+   "config": "v2",
+   "source": "agent"
+  },
+  "p62115f": {
+   "case": "case-04",
+   "label": "test:04-eight-notes-edge",
+   "config": "v5",
+   "source": "trimmed"
+  },
+  "p4ca63f": {
+   "case": "case-04",
+   "label": "test:04-eight-notes-edge",
+   "config": "v3",
+   "source": "agent"
+  },
+  "pca499f": {
+   "case": "case-04",
+   "label": "test:04-eight-notes-edge",
+   "config": "rules",
+   "source": "rules"
+  },
+  "p50197f": {
+   "case": "case-04",
+   "label": "test:04-eight-notes-edge",
+   "config": "v1",
+   "source": "agent"
+  },
+  "p6a453d": {
+   "case": "case-05",
+   "label": "test:05-only-songs-few",
+   "config": "v2",
+   "source": "jazzper"
+  },
+  "p4c5fc5": {
+   "case": "case-05",
+   "label": "test:05-only-songs-few",
+   "config": "v1",
+   "source": "agent"
+  },
+  "pd71bad": {
+   "case": "case-05",
+   "label": "test:05-only-songs-few",
+   "config": "v4",
+   "source": "agent"
+  },
+  "p99cd75": {
+   "case": "case-05",
+   "label": "test:05-only-songs-few",
+   "config": "v5",
+   "source": "agent"
+  },
+  "p5a6f9d": {
+   "case": "case-05",
+   "label": "test:05-only-songs-few",
+   "config": "v3",
+   "source": "agent"
+  },
+  "pb7aaa5": {
+   "case": "case-05",
+   "label": "test:05-only-songs-few",
+   "config": "rules",
+   "source": "rules"
+  },
+  "p975e6c": {
+   "case": "case-06",
+   "label": "test:06-only-songs-airless",
+   "config": "v1",
+   "source": "agent"
+  },
+  "p866ac7": {
+   "case": "case-06",
+   "label": "test:06-only-songs-airless",
+   "config": "rules",
+   "source": "rules"
+  },
+  "p746787": {
+   "case": "case-06",
+   "label": "test:06-only-songs-airless",
+   "config": "v5",
+   "source": "agent"
+  },
+  "p4b8547": {
+   "case": "case-06",
+   "label": "test:06-only-songs-airless",
+   "config": "v3",
+   "source": "agent"
+  },
+  "p73b007": {
+   "case": "case-06",
+   "label": "test:06-only-songs-airless",
+   "config": "v4",
+   "source": "agent"
+  },
+  "p1463c7": {
+   "case": "case-06",
+   "label": "test:06-only-songs-airless",
+   "config": "v2",
+   "source": "agent"
+  },
+  "p9e18ff": {
+   "case": "case-07",
+   "label": "test:07-only-games",
+   "config": "v2",
+   "source": "jazzper"
+  },
+  "peea55f": {
+   "case": "case-07",
+   "label": "test:07-only-games",
+   "config": "rules",
+   "source": "rules"
+  },
+  "p3faa3f": {
+   "case": "case-07",
+   "label": "test:07-only-games",
+   "config": "v3",
+   "source": "jazzper"
+  },
+  "p7afd9f": {
+   "case": "case-07",
+   "label": "test:07-only-games",
+   "config": "v5",
+   "source": "agent"
+  },
+  "p64bd7f": {
+   "case": "case-07",
+   "label": "test:07-only-games",
+   "config": "v4",
+   "source": "agent"
+  },
+  "pa1afdf": {
+   "case": "case-07",
+   "label": "test:07-only-games",
+   "config": "v1",
+   "source": "agent"
+  },
+  "p487c9c": {
+   "case": "case-08",
+   "label": "test:08-only-calm",
+   "config": "v3",
+   "source": "agent"
+  },
+  "pc6e5b8": {
+   "case": "case-08",
+   "label": "test:08-only-calm",
+   "config": "v2",
+   "source": "agent"
+  },
+  "pc42e23": {
+   "case": "case-08",
+   "label": "test:08-only-calm",
+   "config": "rules",
+   "source": "rules"
+  },
+  "p6e9db3": {
+   "case": "case-08",
+   "label": "test:08-only-calm",
+   "config": "v5",
+   "source": "trimmed"
+  },
+  "p5dfe03": {
+   "case": "case-08",
+   "label": "test:08-only-calm",
+   "config": "v4",
+   "source": "agent"
+  },
+  "p826013": {
+   "case": "case-08",
+   "label": "test:08-only-calm",
+   "config": "v1",
+   "source": "agent"
+  },
+  "p0f1133": {
+   "case": "case-09",
+   "label": "test:09-only-held-notes-dense",
+   "config": "v3",
+   "source": "agent"
+  },
+  "pe02b83": {
+   "case": "case-09",
+   "label": "test:09-only-held-notes-dense",
+   "config": "v1",
+   "source": "agent"
+  },
+  "pafe6c9": {
+   "case": "case-09",
+   "label": "test:09-only-held-notes-dense",
+   "config": "v5",
+   "source": "agent"
+  },
+  "p72d061": {
+   "case": "case-09",
+   "label": "test:09-only-held-notes-dense",
+   "config": "v2",
+   "source": "agent"
+  },
+  "p2c9619": {
+   "case": "case-09",
+   "label": "test:09-only-held-notes-dense",
+   "config": "rules",
+   "source": "rules"
+  },
+  "pd3d571": {
+   "case": "case-09",
+   "label": "test:09-only-held-notes-dense",
+   "config": "v4",
+   "source": "agent"
+  },
+  "p0044a5": {
+   "case": "case-10",
+   "label": "test:10-dense-everything",
+   "config": "v2",
+   "source": "agent"
+  },
+  "p6bcf0e": {
+   "case": "case-10",
+   "label": "test:10-dense-everything",
+   "config": "v5",
+   "source": "agent"
+  },
+  "p1bbc42": {
+   "case": "case-10",
+   "label": "test:10-dense-everything",
+   "config": "v3",
+   "source": "agent"
+  },
+  "pfd92e6": {
+   "case": "case-10",
+   "label": "test:10-dense-everything",
+   "config": "v1",
+   "source": "agent"
+  },
+  "p4715ef": {
+   "case": "case-10",
+   "label": "test:10-dense-everything",
+   "config": "rules",
+   "source": "rules"
+  },
+  "p93778f": {
+   "case": "case-10",
+   "label": "test:10-dense-everything",
+   "config": "v4",
+   "source": "agent"
+  },
+  "p3a0ccf": {
+   "case": "case-11",
+   "label": "test:11-sparse-old",
+   "config": "v4",
+   "source": "agent"
+  },
+  "p7ed4f0": {
+   "case": "case-11",
+   "label": "test:11-sparse-old",
+   "config": "v5",
+   "source": "agent"
+  },
+  "p64f1c5": {
+   "case": "case-11",
+   "label": "test:11-sparse-old",
+   "config": "rules",
+   "source": "rules"
+  },
+  "pc945ad": {
+   "case": "case-11",
+   "label": "test:11-sparse-old",
+   "config": "v3",
+   "source": "agent"
+  },
+  "p81af75": {
+   "case": "case-11",
+   "label": "test:11-sparse-old",
+   "config": "v1",
+   "source": "jazzper"
+  },
+  "pf1a99d": {
+   "case": "case-11",
+   "label": "test:11-sparse-old",
+   "config": "v2",
+   "source": "jazzper"
+  },
+  "pe37e6d": {
+   "case": "case-12",
+   "label": "test:12-sparse-month",
+   "config": "v5",
+   "source": "agent"
+  },
+  "p765935": {
+   "case": "case-12",
+   "label": "test:12-sparse-month",
+   "config": "rules",
+   "source": "rules"
+  },
+  "p56705d": {
+   "case": "case-12",
+   "label": "test:12-sparse-month",
+   "config": "v4",
+   "source": "agent"
+  },
+  "pbe7c65": {
+   "case": "case-12",
+   "label": "test:12-sparse-month",
+   "config": "v2",
+   "source": "agent"
+  },
+  "pe60bcd": {
+   "case": "case-12",
+   "label": "test:12-sparse-month",
+   "config": "v3",
+   "source": "agent"
+  },
+  "pdfcb15": {
+   "case": "case-12",
+   "label": "test:12-sparse-month",
+   "config": "v1",
+   "source": "agent"
+  },
+  "pa95c8a": {
+   "case": "case-13",
+   "label": "test:13-beginner-week1",
+   "config": "v2",
+   "source": "agent"
+  },
+  "pd0c18f": {
+   "case": "case-13",
+   "label": "test:13-beginner-week1",
+   "config": "v3",
+   "source": "agent"
+  },
+  "p3c4aaf": {
+   "case": "case-13",
+   "label": "test:13-beginner-week1",
+   "config": "v5",
+   "source": "agent"
+  },
+  "p8d6d4f": {
+   "case": "case-13",
+   "label": "test:13-beginner-week1",
+   "config": "v1",
+   "source": "agent"
+  },
+  "p4912a5": {
+   "case": "case-13",
+   "label": "test:13-beginner-week1",
+   "config": "rules",
+   "source": "rules"
+  },
+  "p2f850d": {
+   "case": "case-13",
+   "label": "test:13-beginner-week1",
+   "config": "v4",
+   "source": "agent"
+  },
+  "pae62f3": {
+   "case": "case-14",
+   "label": "test:14-beginner-checkup",
+   "config": "v4",
+   "source": "agent"
+  },
+  "p1e7a43": {
+   "case": "case-14",
+   "label": "test:14-beginner-checkup",
+   "config": "v5",
+   "source": "agent"
+  },
+  "pd2c753": {
+   "case": "case-14",
+   "label": "test:14-beginner-checkup",
+   "config": "v3",
+   "source": "agent"
+  },
+  "p559e59": {
+   "case": "case-14",
+   "label": "test:14-beginner-checkup",
+   "config": "v1",
+   "source": "agent"
+  },
+  "p4fd8b1": {
+   "case": "case-14",
+   "label": "test:14-beginner-checkup",
+   "config": "rules",
+   "source": "rules"
+  },
+  "pb18029": {
+   "case": "case-14",
+   "label": "test:14-beginner-checkup",
+   "config": "v2",
+   "source": "jazzper"
+  },
+  "p7921c7": {
+   "case": "case-15",
+   "label": "test:15-improving-hold",
+   "config": "v3",
+   "source": "jazzper"
+  },
+  "p8e5287": {
+   "case": "case-15",
+   "label": "test:15-improving-hold",
+   "config": "v2",
+   "source": "agent"
+  },
+  "pee9447": {
+   "case": "case-15",
+   "label": "test:15-improving-hold",
+   "config": "rules",
+   "source": "rules"
+  },
+  "p731307": {
+   "case": "case-15",
+   "label": "test:15-improving-hold",
+   "config": "v4",
+   "source": "agent"
+  },
+  "pfb8ac7": {
+   "case": "case-15",
+   "label": "test:15-improving-hold",
+   "config": "v1",
+   "source": "agent"
+  },
+  "p130787": {
+   "case": "case-15",
+   "label": "test:15-improving-hold",
+   "config": "v5",
+   "source": "agent"
+  },
+  "p95e79b": {
+   "case": "case-16",
+   "label": "test:16-worsening-hold",
+   "config": "v1",
+   "source": "jazzper"
+  },
+  "p0d25cb": {
+   "case": "case-16",
+   "label": "test:16-worsening-hold",
+   "config": "v3",
+   "source": "agent"
+  },
+  "pe5403b": {
+   "case": "case-16",
+   "label": "test:16-worsening-hold",
+   "config": "v4",
+   "source": "agent"
+  },
+  "p79c921": {
+   "case": "case-16",
+   "label": "test:16-worsening-hold",
+   "config": "v5",
+   "source": "agent"
+  },
+  "p6effd9": {
+   "case": "case-16",
+   "label": "test:16-worsening-hold",
+   "config": "rules",
+   "source": "rules"
+  },
+  "pd35c31": {
+   "case": "case-16",
+   "label": "test:16-worsening-hold",
+   "config": "v2",
+   "source": "jazzper"
+  },
+  "p380d88": {
+   "case": "case-17",
+   "label": "test:17-flat-steady",
+   "config": "v4",
+   "source": "agent"
+  },
+  "p105a7e": {
+   "case": "case-17",
+   "label": "test:17-flat-steady",
+   "config": "v3",
+   "source": "agent"
+  },
+  "pc33a72": {
+   "case": "case-17",
+   "label": "test:17-flat-steady",
+   "config": "rules",
+   "source": "rules"
+  },
+  "pc4148d": {
+   "case": "case-17",
+   "label": "test:17-flat-steady",
+   "config": "v2",
+   "source": "agent"
+  },
+  "p9404d5": {
+   "case": "case-17",
+   "label": "test:17-flat-steady",
+   "config": "v5",
+   "source": "agent"
+  },
+  "p03437d": {
+   "case": "case-17",
+   "label": "test:17-flat-steady",
+   "config": "v1",
+   "source": "jazzper"
+  },
+  "p2907d4": {
+   "case": "case-18",
+   "label": "test:18-flat-weak",
+   "config": "v2",
+   "source": "agent"
+  },
+  "p993c10": {
+   "case": "case-18",
+   "label": "test:18-flat-weak",
+   "config": "rules",
+   "source": "rules"
+  },
+  "p94e8d3": {
+   "case": "case-18",
+   "label": "test:18-flat-weak",
+   "config": "v5",
+   "source": "agent"
+  },
+  "p4fbaa3": {
+   "case": "case-18",
+   "label": "test:18-flat-weak",
+   "config": "v4",
+   "source": "agent"
+  },
+  "pa87033": {
+   "case": "case-18",
+   "label": "test:18-flat-weak",
+   "config": "v1",
+   "source": "agent"
+  },
+  "p1f9e83": {
+   "case": "case-18",
+   "label": "test:18-flat-weak",
+   "config": "v3",
+   "source": "jazzper"
+  },
+  "p16f915": {
+   "case": "case-19",
+   "label": "test:19-wobble-improving",
+   "config": "v4",
+   "source": "agent"
+  },
+  "pb0c2bd": {
+   "case": "case-19",
+   "label": "test:19-wobble-improving",
+   "config": "v3",
+   "source": "agent"
+  },
+  "p6ff67b": {
+   "case": "case-19",
+   "label": "test:19-wobble-improving",
+   "config": "v1",
+   "source": "agent"
+  },
+  "padbb2b": {
+   "case": "case-19",
+   "label": "test:19-wobble-improving",
+   "config": "v2",
+   "source": "agent"
+  },
+  "p081a1b": {
+   "case": "case-19",
+   "label": "test:19-wobble-improving",
+   "config": "v5",
+   "source": "trimmed"
+  },
+  "p0fa64c": {
+   "case": "case-19",
+   "label": "test:19-wobble-improving",
+   "config": "rules",
+   "source": "rules"
+  },
+  "p50368f": {
+   "case": "case-20",
+   "label": "test:20-wobble-worsening",
+   "config": "v3",
+   "source": "agent"
+  },
+  "p271baf": {
+   "case": "case-20",
+   "label": "test:20-wobble-worsening",
+   "config": "v2",
+   "source": "agent"
+  },
+  "p366a50": {
+   "case": "case-20",
+   "label": "test:20-wobble-worsening",
+   "config": "v1",
+   "source": "jazzper"
+  },
+  "p52cba6": {
+   "case": "case-20",
+   "label": "test:20-wobble-worsening",
+   "config": "v4",
+   "source": "agent"
+  },
+  "p77987a": {
+   "case": "case-20",
+   "label": "test:20-wobble-worsening",
+   "config": "rules",
+   "source": "rules"
+  },
+  "p8366be": {
+   "case": "case-20",
+   "label": "test:20-wobble-worsening",
+   "config": "v5",
+   "source": "agent"
+  },
+  "pcb19f9": {
+   "case": "case-21",
+   "label": "test:21-all-this-week",
+   "config": "v4",
+   "source": "agent"
+  },
+  "pc03bd1": {
+   "case": "case-21",
+   "label": "test:21-all-this-week",
+   "config": "v1",
+   "source": "agent"
+  },
+  "p7f74c9": {
+   "case": "case-21",
+   "label": "test:21-all-this-week",
+   "config": "v5",
+   "source": "agent"
+  },
+  "p164661": {
+   "case": "case-21",
+   "label": "test:21-all-this-week",
+   "config": "v3",
+   "source": "agent"
+  },
+  "pb9d419": {
+   "case": "case-21",
+   "label": "test:21-all-this-week",
+   "config": "v2",
+   "source": "agent"
+  },
+  "pbe62a7": {
+   "case": "case-21",
+   "label": "test:21-all-this-week",
+   "config": "rules",
+   "source": "rules"
+  },
+  "pa32441": {
+   "case": "case-22",
+   "label": "test:22-gap-this-week",
+   "config": "v2",
+   "source": "agent"
+  },
+  "p8e8c79": {
+   "case": "case-22",
+   "label": "test:22-gap-this-week",
+   "config": "v3",
+   "source": "agent"
+  },
+  "pdafc51": {
+   "case": "case-22",
+   "label": "test:22-gap-this-week",
+   "config": "v1",
+   "source": "jazzper"
+  },
+  "p8a6b49": {
+   "case": "case-22",
+   "label": "test:22-gap-this-week",
+   "config": "v4",
+   "source": "agent"
+  },
+  "pdc3ae1": {
+   "case": "case-22",
+   "label": "test:22-gap-this-week",
+   "config": "rules",
+   "source": "rules"
+  },
+  "p81ee99": {
+   "case": "case-22",
+   "label": "test:22-gap-this-week",
+   "config": "v5",
+   "source": "agent"
+  },
+  "pfc9cb7": {
+   "case": "case-23",
+   "label": "test:23-bass-steady",
+   "config": "rules",
+   "source": "rules"
+  },
+  "p9ecab7": {
+   "case": "case-23",
+   "label": "test:23-bass-steady",
+   "config": "v1",
+   "source": "agent"
+  },
+  "pb060b7": {
+   "case": "case-23",
+   "label": "test:23-bass-steady",
+   "config": "v4",
+   "source": "agent"
+  },
+  "pe13eb7": {
+   "case": "case-23",
+   "label": "test:23-bass-steady",
+   "config": "v3",
+   "source": "agent"
+  },
+  "p53c4b7": {
+   "case": "case-23",
+   "label": "test:23-bass-steady",
+   "config": "v2",
+   "source": "agent"
+  },
+  "pead2b7": {
+   "case": "case-23",
+   "label": "test:23-bass-steady",
+   "config": "v5",
+   "source": "agent"
+  },
+  "p8c4eb7": {
+   "case": "case-24",
+   "label": "test:24-tenor-sharp-highs",
+   "config": "v5",
+   "source": "agent"
+  },
+  "p0994b7": {
+   "case": "case-24",
+   "label": "test:24-tenor-sharp-highs",
+   "config": "v4",
+   "source": "agent"
+  },
+  "pb462b7": {
+   "case": "case-24",
+   "label": "test:24-tenor-sharp-highs",
+   "config": "rules",
+   "source": "rules"
+  },
+  "p153fed": {
+   "case": "case-24",
+   "label": "test:24-tenor-sharp-highs",
+   "config": "v2",
+   "source": "agent"
+  },
+  "p9abcb5": {
+   "case": "case-24",
+   "label": "test:24-tenor-sharp-highs",
+   "config": "v1",
+   "source": "jazzper"
+  },
+  "p08f513": {
+   "case": "case-24",
+   "label": "test:24-tenor-sharp-highs",
+   "config": "v3",
+   "source": "agent"
+  },
+  "p70359a": {
+   "case": "case-25",
+   "label": "test:25-soprano-flat-highs",
+   "config": "v4",
+   "source": "agent"
+  },
+  "p1ae627": {
+   "case": "case-25",
+   "label": "test:25-soprano-flat-highs",
+   "config": "v1",
+   "source": "jazzper"
+  },
+  "p842f67": {
+   "case": "case-25",
+   "label": "test:25-soprano-flat-highs",
+   "config": "v3",
+   "source": "agent"
+  },
+  "p0d06dd": {
+   "case": "case-25",
+   "label": "test:25-soprano-flat-highs",
+   "config": "v2",
+   "source": "jazzper"
+  },
+  "p5790e6": {
+   "case": "case-25",
+   "label": "test:25-soprano-flat-highs",
+   "config": "v5",
+   "source": "trimmed"
+  },
+  "p35ed83": {
+   "case": "case-25",
+   "label": "test:25-soprano-flat-highs",
+   "config": "rules",
+   "source": "rules"
+  },
+  "pd217b9": {
+   "case": "case-26",
+   "label": "test:26-alto-sagger",
+   "config": "v4",
+   "source": "agent"
+  },
+  "p8ac691": {
+   "case": "case-26",
+   "label": "test:26-alto-sagger",
+   "config": "v5",
+   "source": "agent"
+  },
+  "p830889": {
+   "case": "case-26",
+   "label": "test:26-alto-sagger",
+   "config": "rules",
+   "source": "rules"
+  },
+  "p20af21": {
+   "case": "case-26",
+   "label": "test:26-alto-sagger",
+   "config": "v1",
+   "source": "jazzper"
+  },
+  "p92edd9": {
+   "case": "case-26",
+   "label": "test:26-alto-sagger",
+   "config": "v2",
+   "source": "agent"
+  },
+  "p86d967": {
+   "case": "case-26",
+   "label": "test:26-alto-sagger",
+   "config": "v3",
+   "source": "agent"
+  },
+  "p4e1d25": {
+   "case": "case-27",
+   "label": "test:27-strong-but-wobbly",
+   "config": "v1",
+   "source": "jazzper"
+  },
+  "p87fd8d": {
+   "case": "case-27",
+   "label": "test:27-strong-but-wobbly",
+   "config": "v3",
+   "source": "agent"
+  },
+  "pfc39d5": {
+   "case": "case-27",
+   "label": "test:27-strong-but-wobbly",
+   "config": "v2",
+   "source": "agent"
+  },
+  "p87d47f": {
+   "case": "case-27",
+   "label": "test:27-strong-but-wobbly",
+   "config": "rules",
+   "source": "rules"
+  },
+  "p947adf": {
+   "case": "case-27",
+   "label": "test:27-strong-but-wobbly",
+   "config": "v4",
+   "source": "agent"
+  },
+  "pe891bf": {
+   "case": "case-27",
+   "label": "test:27-strong-but-wobbly",
+   "config": "v5",
+   "source": "agent"
+  },
+  "p26d580": {
+   "case": "case-28",
+   "label": "test:28-weak-but-steady",
+   "config": "v4",
+   "source": "agent"
+  },
+  "p790f16": {
+   "case": "case-28",
+   "label": "test:28-weak-but-steady",
+   "config": "v5",
+   "source": "agent"
+  },
+  "pee6f2a": {
+   "case": "case-28",
+   "label": "test:28-weak-but-steady",
+   "config": "v2",
+   "source": "agent"
+  },
+  "pa66faf": {
+   "case": "case-28",
+   "label": "test:28-weak-but-steady",
+   "config": "v3",
+   "source": "agent"
+  },
+  "p052e4f": {
+   "case": "case-28",
+   "label": "test:28-weak-but-steady",
+   "config": "v1",
+   "source": "agent"
+  },
+  "p311870": {
+   "case": "case-28",
+   "label": "test:28-weak-but-steady",
+   "config": "rules",
+   "source": "rules"
+  },
+  "p0a73bf": {
+   "case": "case-29",
+   "label": "test:29-excellent",
+   "config": "v4",
+   "source": "agent"
+  },
+  "p37c920": {
+   "case": "case-29",
+   "label": "test:29-excellent",
+   "config": "v5",
+   "source": "agent"
+  },
+  "pab8a36": {
+   "case": "case-29",
+   "label": "test:29-excellent",
+   "config": "rules",
+   "source": "rules"
+  },
+  "pb09bcb": {
+   "case": "case-29",
+   "label": "test:29-excellent",
+   "config": "v3",
+   "source": "agent"
+  },
+  "p727e3b": {
+   "case": "case-29",
+   "label": "test:29-excellent",
+   "config": "v2",
+   "source": "agent"
+  },
+  "p9e07eb": {
+   "case": "case-29",
+   "label": "test:29-excellent",
+   "config": "v1",
+   "source": "agent"
+  },
+  "p193789": {
+   "case": "case-30",
+   "label": "test:30-plan-better",
+   "config": "v2",
+   "source": "jazzper"
+  },
+  "p64b222": {
+   "case": "case-30",
+   "label": "test:30-plan-better",
+   "config": "v1",
+   "source": "agent"
+  },
+  "p555c0f": {
+   "case": "case-30",
+   "label": "test:30-plan-better",
+   "config": "v3",
+   "source": "jazzper"
+  },
+  "pc5132f": {
+   "case": "case-30",
+   "label": "test:30-plan-better",
+   "config": "v5",
+   "source": "agent"
+  },
+  "pe1cbcf": {
+   "case": "case-30",
+   "label": "test:30-plan-better",
+   "config": "rules",
+   "source": "rules"
+  },
+  "p1d27ef": {
+   "case": "case-30",
+   "label": "test:30-plan-better",
+   "config": "v4",
+   "source": "agent"
+  },
+  "pfb4965": {
+   "case": "case-31",
+   "label": "test:31-plan-worse",
+   "config": "v2",
+   "source": "agent"
+  },
+  "p3f54cf": {
+   "case": "case-31",
+   "label": "test:31-plan-worse",
+   "config": "rules",
+   "source": "rules"
+  },
+  "pae7cef": {
+   "case": "case-31",
+   "label": "test:31-plan-worse",
+   "config": "v1",
+   "source": "jazzper"
+  },
+  "pfc528f": {
+   "case": "case-31",
+   "label": "test:31-plan-worse",
+   "config": "v3",
+   "source": "jazzper"
+  },
+  "pf707af": {
+   "case": "case-31",
+   "label": "test:31-plan-worse",
+   "config": "v5",
+   "source": "agent"
+  },
+  "pa5e64f": {
+   "case": "case-31",
+   "label": "test:31-plan-worse",
+   "config": "v4",
+   "source": "agent"
+  },
+  "pcb058f": {
+   "case": "case-32",
+   "label": "test:32-plan-same",
+   "config": "v5",
+   "source": "trimmed"
+  },
+  "p833eaf": {
+   "case": "case-32",
+   "label": "test:32-plan-same",
+   "config": "rules",
+   "source": "rules"
+  },
+  "p1b514f": {
+   "case": "case-32",
+   "label": "test:32-plan-same",
+   "config": "v4",
+   "source": "agent"
+  },
+  "p47ff70": {
+   "case": "case-32",
+   "label": "test:32-plan-same",
+   "config": "v2",
+   "source": "agent"
+  },
+  "pff0a45": {
+   "case": "case-32",
+   "label": "test:32-plan-same",
+   "config": "v3",
+   "source": "agent"
+  },
+  "pdcb42f": {
+   "case": "case-32",
+   "label": "test:32-plan-same",
+   "config": "v1",
+   "source": "jazzper"
+  },
+  "pfe8a6d": {
+   "case": "case-33",
+   "label": "test:33-plan-too-early",
+   "config": "v3",
+   "source": "agent"
+  },
+  "pa27537": {
+   "case": "case-33",
+   "label": "test:33-plan-too-early",
+   "config": "v1",
+   "source": "agent"
+  },
+  "p32f937": {
+   "case": "case-33",
+   "label": "test:33-plan-too-early",
+   "config": "v4",
+   "source": "agent"
+  },
+  "pf32d37": {
+   "case": "case-33",
+   "label": "test:33-plan-too-early",
+   "config": "v5",
+   "source": "agent"
+  },
+  "p84786d": {
+   "case": "case-33",
+   "label": "test:33-plan-too-early",
+   "config": "v2",
+   "source": "agent"
+  },
+  "p2ccb35": {
+   "case": "case-33",
+   "label": "test:33-plan-too-early",
+   "config": "rules",
+   "source": "rules"
+  },
+  "pcf636b": {
+   "case": "case-34",
+   "label": "test:34-plan-breath",
+   "config": "v2",
+   "source": "agent"
+  },
+  "p203d5b": {
+   "case": "case-34",
+   "label": "test:34-plan-breath",
+   "config": "v3",
+   "source": "jazzper"
+  },
+  "p94288b": {
+   "case": "case-34",
+   "label": "test:34-plan-breath",
+   "config": "v4",
+   "source": "agent"
+  },
+  "p9b1331": {
+   "case": "case-34",
+   "label": "test:34-plan-breath",
+   "config": "rules",
+   "source": "rules"
+  },
+  "p8c68a9": {
+   "case": "case-34",
+   "label": "test:34-plan-breath",
+   "config": "v5",
+   "source": "trimmed"
+  },
+  "p285cc1": {
+   "case": "case-34",
+   "label": "test:34-plan-breath",
+   "config": "v1",
+   "source": "agent"
+  },
+  "p248305": {
+   "case": "case-35",
+   "label": "test:35-link-depth-helps",
+   "config": "rules",
+   "source": "rules"
+  },
+  "p1b9dee": {
+   "case": "case-35",
+   "label": "test:35-link-depth-helps",
+   "config": "v2",
+   "source": "jazzper"
+  },
+  "pd7e9ec": {
+   "case": "case-35",
+   "label": "test:35-link-depth-helps",
+   "config": "v1",
+   "source": "agent"
+  },
+  "p82d047": {
+   "case": "case-35",
+   "label": "test:35-link-depth-helps",
+   "config": "v5",
+   "source": "trimmed"
+  },
+  "pd89f07": {
+   "case": "case-35",
+   "label": "test:35-link-depth-helps",
+   "config": "v4",
+   "source": "agent"
+  },
+  "pe026c7": {
+   "case": "case-35",
+   "label": "test:35-link-depth-helps",
+   "config": "v3",
+   "source": "agent"
+  },
+  "p4d3aa3": {
+   "case": "case-36",
+   "label": "test:36-link-depth-hurts",
+   "config": "v4",
+   "source": "agent"
+  },
+  "p97f033": {
+   "case": "case-36",
+   "label": "test:36-link-depth-hurts",
+   "config": "v3",
+   "source": "jazzper"
+  },
+  "p191e83": {
+   "case": "case-36",
+   "label": "test:36-link-depth-hurts",
+   "config": "v1",
+   "source": "jazzper"
+  },
+  "p163694": {
+   "case": "case-36",
+   "label": "test:36-link-depth-hurts",
+   "config": "v2",
+   "source": "jazzper"
+  },
+  "p717c9a": {
+   "case": "case-36",
+   "label": "test:36-link-depth-hurts",
+   "config": "v5",
+   "source": "agent"
+  },
+  "p2b485e": {
+   "case": "case-36",
+   "label": "test:36-link-depth-hurts",
+   "config": "rules",
+   "source": "rules"
+  },
+  "p758a03": {
+   "case": "case-37",
+   "label": "test:37-link-none",
+   "config": "v1",
+   "source": "agent"
+  },
+  "p30fc13": {
+   "case": "case-37",
+   "label": "test:37-link-none",
+   "config": "v4",
+   "source": "agent"
+  },
+  "p216ce4": {
+   "case": "case-37",
+   "label": "test:37-link-none",
+   "config": "v5",
+   "source": "agent"
+  },
+  "pa3fcaa": {
+   "case": "case-37",
+   "label": "test:37-link-none",
+   "config": "v3",
+   "source": "agent"
+  },
+  "p10af2f": {
+   "case": "case-37",
+   "label": "test:37-link-none",
+   "config": "v2",
+   "source": "agent"
+  },
+  "p9b37cf": {
+   "case": "case-37",
+   "label": "test:37-link-none",
+   "config": "rules",
+   "source": "rules"
+  },
+  "p1a7a24": {
+   "case": "case-38",
+   "label": "test:38-link-calm-helps",
+   "config": "v4",
+   "source": "agent"
+  },
+  "p1b4821": {
+   "case": "case-38",
+   "label": "test:38-link-calm-helps",
+   "config": "v1",
+   "source": "jazzper"
+  },
+  "p00eba3": {
+   "case": "case-38",
+   "label": "test:38-link-calm-helps",
+   "config": "v5",
+   "source": "agent"
+  },
+  "p084d34": {
+   "case": "case-38",
+   "label": "test:38-link-calm-helps",
+   "config": "v3",
+   "source": "agent"
+  },
+  "p910670": {
+   "case": "case-38",
+   "label": "test:38-link-calm-helps",
+   "config": "v2",
+   "source": "agent"
+  },
+  "p1c2c7b": {
+   "case": "case-38",
+   "label": "test:38-link-calm-helps",
+   "config": "rules",
+   "source": "rules"
+  },
+  "p1c574d": {
+   "case": "case-39",
+   "label": "test:39-link-hrv-hurts",
+   "config": "v4",
+   "source": "agent"
+  },
+  "pfef095": {
+   "case": "case-39",
+   "label": "test:39-link-hrv-hurts",
+   "config": "rules",
+   "source": "rules"
+  },
+  "pc14b73": {
+   "case": "case-39",
+   "label": "test:39-link-hrv-hurts",
+   "config": "v1",
+   "source": "jazzper"
+  },
+  "p0278c3": {
+   "case": "case-39",
+   "label": "test:39-link-hrv-hurts",
+   "config": "v2",
+   "source": "agent"
+  },
+  "p7123d3": {
+   "case": "case-39",
+   "label": "test:39-link-hrv-hurts",
+   "config": "v5",
+   "source": "trimmed"
+  },
+  "pd59bf3": {
+   "case": "case-39",
+   "label": "test:39-link-hrv-hurts",
+   "config": "v3",
+   "source": "agent"
+  },
+  "pc2265f": {
+   "case": "case-40",
+   "label": "test:40-link-warm-helps",
+   "config": "rules",
+   "source": "rules"
+  },
+  "p9b973f": {
+   "case": "case-40",
+   "label": "test:40-link-warm-helps",
+   "config": "v1",
+   "source": "agent"
+  },
+  "pd4e69f": {
+   "case": "case-40",
+   "label": "test:40-link-warm-helps",
+   "config": "v3",
+   "source": "agent"
+  },
+  "paaf27f": {
+   "case": "case-40",
+   "label": "test:40-link-warm-helps",
+   "config": "v2",
+   "source": "jazzper"
+  },
+  "pac40df": {
+   "case": "case-40",
+   "label": "test:40-link-warm-helps",
+   "config": "v5",
+   "source": "agent"
+  },
+  "p5bdfbf": {
+   "case": "case-40",
+   "label": "test:40-link-warm-helps",
+   "config": "v4",
+   "source": "agent"
+  }
+ }
+}

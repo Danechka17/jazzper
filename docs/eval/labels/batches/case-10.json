@@ -1,0 +1,1673 @@
+{
+ "case_id": "case-10",
+ "data": {
+  "get_voice_profile": {
+   "skills": {
+    "hear": {
+     "level": null,
+     "missing": "the check-up"
+    },
+    "match": {
+     "level": null,
+     "missing": "the check-up"
+    },
+    "move": {
+     "level": null,
+     "missing": "the check-up"
+    },
+    "hold": {
+     "level": 2,
+     "word": "good",
+     "value": 6.5
+    },
+    "breath": {
+     "level": 2,
+     "word": "good",
+     "value": 0
+    }
+   },
+   "habits": [],
+   "links": {
+    "findings": [
+     {
+      "id": "depth",
+      "factor": "A deeper breath before the note",
+      "verdict": "none",
+      "seconds": 0,
+      "notes": [
+       25,
+       25
+      ]
+     },
+     {
+      "id": "hold",
+      "factor": "The chest stays up while you sing",
+      "verdict": "none",
+      "seconds": -0.1,
+      "notes": [
+       25,
+       25
+      ]
+     },
+     {
+      "id": "calm",
+      "factor": "A calm-down before singing",
+      "verdict": "unknown",
+      "seconds": null,
+      "notes": [
+       0,
+       50
+      ]
+     },
+     {
+      "id": "pulse",
+      "factor": "A lower pulse before the note",
+      "verdict": "none",
+      "seconds": 0,
+      "notes": [
+       25,
+       25
+      ]
+     },
+     {
+      "id": "hrv",
+      "factor": "A more relaxed heart rhythm before the note (HRV)",
+      "verdict": "maybe",
+      "seconds": 0.4,
+      "notes": [
+       25,
+       25
+      ]
+     },
+     {
+      "id": "eda",
+      "factor": "Calmer skin before the note (EDA)",
+      "verdict": "none",
+      "seconds": 0,
+      "notes": [
+       25,
+       25
+      ]
+     },
+     {
+      "id": "warm",
+      "factor": "Warmed up (3 notes or more sung that day)",
+      "verdict": "maybe",
+      "seconds": 0.3,
+      "notes": [
+       12,
+       38
+      ]
+     }
+    ]
+   },
+   "experiments": [],
+   "practice": {
+    "daysLast14": 14,
+    "daysSinceFirst": 14,
+    "longNotesLast14": 50,
+    "longNotesAll": 50,
+    "songsAll": 10,
+    "checkups": 0,
+    "games": {
+     "dandelion": {
+      "times": 2,
+      "medianStars": 1
+     },
+     "sail": {
+      "times": 2,
+      "medianStars": 2
+     },
+     "slide": {
+      "times": 2,
+      "medianStars": 3
+     },
+     "calm": {
+      "times": 5,
+      "medianStars": null
+     }
+    }
+   }
+  },
+  "get_recent_long_notes": {
+   "count": 20,
+   "notes": [
+    {
+     "day": "2026-12-21",
+     "note": "D4",
+     "inTuneS": 6.8,
+     "phraseS": 8.5,
+     "cents": -2,
+     "wobble": 14,
+     "prepDepthX": 1.6,
+     "prepS": 3
+    },
+    {
+     "day": "2026-12-21",
+     "note": "D#4",
+     "inTuneS": 5.6,
+     "phraseS": 10.5,
+     "cents": -5,
+     "wobble": 15,
+     "prepDepthX": 1.7,
+     "prepS": 2.6
+    },
+    {
+     "day": "2026-12-22",
+     "note": "G#3",
+     "inTuneS": 5.9,
+     "phraseS": 9.9,
+     "cents": 4,
+     "wobble": 8,
+     "prepDepthX": 1.3,
+     "prepS": 2
+    },
+    {
+     "day": "2026-12-22",
+     "note": "D4",
+     "inTuneS": 6.1,
+     "phraseS": 9.6,
+     "cents": -2,
+     "wobble": 7,
+     "prepDepthX": 1.7,
+     "prepS": 3.6
+    },
+    {
+     "day": "2026-12-22",
+     "note": "A3",
+     "inTuneS": 6.3,
+     "phraseS": 8.7,
+     "cents": 7,
+     "wobble": 12,
+     "prepDepthX": 1.3,
+     "prepS": 3.2
+    },
+    {
+     "day": "2026-12-22",
+     "note": "E4",
+     "inTuneS": 6,
+     "phraseS": 10.9,
+     "cents": 3,
+     "wobble": 8,
+     "prepDepthX": 1.8,
+     "prepS": 3.8
+    },
+    {
+     "day": "2026-12-23",
+     "note": "G3",
+     "inTuneS": 6.5,
+     "phraseS": 8.6,
+     "cents": 4,
+     "wobble": 15,
+     "prepDepthX": 1.3,
+     "prepS": 3.8
+    },
+    {
+     "day": "2026-12-23",
+     "note": "G#3",
+     "inTuneS": 6.8,
+     "phraseS": 10.5,
+     "cents": 2,
+     "wobble": 12,
+     "prepDepthX": 1.3,
+     "prepS": 3.3
+    },
+    {
+     "day": "2026-12-23",
+     "note": "C#4",
+     "inTuneS": 6.8,
+     "phraseS": 10.4,
+     "cents": -4,
+     "wobble": 8,
+     "prepDepthX": 1.2,
+     "prepS": 2.3
+    },
+    {
+     "day": "2026-12-23",
+     "note": "F4",
+     "inTuneS": 6.5,
+     "phraseS": 10.8,
+     "cents": 2,
+     "wobble": 7,
+     "prepDepthX": 1.5,
+     "prepS": 2.9
+    },
+    {
+     "day": "2026-12-24",
+     "note": "D#4",
+     "inTuneS": 6,
+     "phraseS": 9.7,
+     "cents": 0,
+     "wobble": 8,
+     "prepDepthX": 1.6,
+     "prepS": 3.6
+    },
+    {
+     "day": "2026-12-24",
+     "note": "D4",
+     "inTuneS": 6.8,
+     "phraseS": 10.7,
+     "cents": 0,
+     "wobble": 15,
+     "prepDepthX": 1.1,
+     "prepS": 4
+    },
+    {
+     "day": "2026-12-24",
+     "note": "F4",
+     "inTuneS": 6.2,
+     "phraseS": 8.4,
+     "cents": 8,
+     "wobble": 12,
+     "prepDepthX": 1.3,
+     "prepS": 3.8
+    },
+    {
+     "day": "2026-12-24",
+     "note": "B3",
+     "inTuneS": 7.2,
+     "phraseS": 9.4,
+     "cents": -1,
+     "wobble": 11,
+     "prepDepthX": 1.4,
+     "prepS": 3.9
+    },
+    {
+     "day": "2026-12-25",
+     "note": "F3",
+     "inTuneS": 6.7,
+     "phraseS": 8.1,
+     "cents": 4,
+     "wobble": 6,
+     "prepDepthX": 1.4,
+     "prepS": 2.2
+    },
+    {
+     "day": "2026-12-25",
+     "note": "G3",
+     "inTuneS": 7.4,
+     "phraseS": 8.5,
+     "cents": 5,
+     "wobble": 14,
+     "prepDepthX": 1.4,
+     "prepS": 3.5
+    },
+    {
+     "day": "2026-12-25",
+     "note": "E4",
+     "inTuneS": 5.5,
+     "phraseS": 9.4,
+     "cents": -5,
+     "wobble": 15,
+     "prepDepthX": 1.3,
+     "prepS": 3.4
+    },
+    {
+     "day": "2026-12-25",
+     "note": "D#4",
+     "inTuneS": 7,
+     "phraseS": 8.9,
+     "cents": -4,
+     "wobble": 15,
+     "prepDepthX": 1.6,
+     "prepS": 3.5
+    },
+    {
+     "day": "2026-12-26",
+     "note": "D#4",
+     "inTuneS": 5.7,
+     "phraseS": 10.7,
+     "cents": -5,
+     "wobble": 10,
+     "prepDepthX": 1.5,
+     "prepS": 3.3
+    },
+    {
+     "day": "2026-12-26",
+     "note": "A#3",
+     "inTuneS": 6.7,
+     "phraseS": 9.1,
+     "cents": 0,
+     "wobble": 7,
+     "prepDepthX": 1.5,
+     "prepS": 2.2
+    }
+   ]
+  },
+  "get_recent_songs": {
+   "songs": [
+    {
+     "day": "2026-12-15",
+     "durS": 60,
+     "phrases": 8,
+     "outOfAir": 1,
+     "tuningCents": 27,
+     "breathOk": 0.7
+    },
+    {
+     "day": "2026-12-16",
+     "durS": 60,
+     "phrases": 8,
+     "outOfAir": 2,
+     "tuningCents": 27,
+     "breathOk": 0.7
+    },
+    {
+     "day": "2026-12-16",
+     "durS": 60,
+     "phrases": 8,
+     "outOfAir": 2,
+     "tuningCents": 28,
+     "breathOk": 0.7
+    },
+    {
+     "day": "2026-12-17",
+     "durS": 60,
+     "phrases": 8,
+     "outOfAir": 1,
+     "tuningCents": 22,
+     "breathOk": 0.7
+    },
+    {
+     "day": "2026-12-18",
+     "durS": 60,
+     "phrases": 8,
+     "outOfAir": 0,
+     "tuningCents": 31,
+     "breathOk": 0.7
+    },
+    {
+     "day": "2026-12-19",
+     "durS": 60,
+     "phrases": 8,
+     "outOfAir": 1,
+     "tuningCents": 34,
+     "breathOk": 0.7
+    },
+    {
+     "day": "2026-12-20",
+     "durS": 60,
+     "phrases": 8,
+     "outOfAir": 0,
+     "tuningCents": 17,
+     "breathOk": 0.7
+    },
+    {
+     "day": "2026-12-21",
+     "durS": 60,
+     "phrases": 8,
+     "outOfAir": 2,
+     "tuningCents": 29,
+     "breathOk": 0.7
+    },
+    {
+     "day": "2026-12-22",
+     "durS": 60,
+     "phrases": 8,
+     "outOfAir": 1,
+     "tuningCents": 30,
+     "breathOk": 0.7
+    },
+    {
+     "day": "2026-12-23",
+     "durS": 60,
+     "phrases": 8,
+     "outOfAir": 1,
+     "tuningCents": 18,
+     "breathOk": 0.7
+    }
+   ]
+  },
+  "get_breathing_test_results": {
+   "tests": [
+    {
+     "day": "2026-12-13",
+     "kind": "dandelion",
+     "stars": 1,
+     "rounds": 2,
+     "medianSec": 4,
+     "steady": 0.62
+    },
+    {
+     "day": "2026-12-15",
+     "kind": "sail",
+     "stars": 2,
+     "rounds": 2,
+     "medianSec": 4.4,
+     "steady": 0.64
+    },
+    {
+     "day": "2026-12-17",
+     "kind": "slide",
+     "stars": 3,
+     "rounds": 2,
+     "medianSec": 4.6,
+     "steady": 0.62
+    },
+    {
+     "day": "2026-12-19",
+     "kind": "dandelion",
+     "stars": 1,
+     "rounds": 2,
+     "medianSec": 3.9,
+     "steady": 0.67
+    },
+    {
+     "day": "2026-12-21",
+     "kind": "sail",
+     "stars": 2,
+     "rounds": 2,
+     "medianSec": 4.6,
+     "steady": 0.66
+    },
+    {
+     "day": "2026-12-23",
+     "kind": "slide",
+     "stars": 3,
+     "rounds": 2,
+     "medianSec": 5.1,
+     "steady": 0.65
+    }
+   ],
+   "totalDone": 6
+  },
+  "get_calm_down_results": {
+   "sessions": [
+    {
+     "day": "2026-12-13",
+     "before": {
+      "pulse": 80,
+      "breathsPerMin": 16.8,
+      "eda": 0.01
+     },
+     "during": {
+      "pulse": 75,
+      "breathsPerMin": 6.8,
+      "eda": 0.05
+     },
+     "after": {
+      "pulse": 78,
+      "breathsPerMin": 11.9,
+      "eda": 0.02
+     }
+    },
+    {
+     "day": "2026-12-16",
+     "before": {
+      "pulse": 79,
+      "breathsPerMin": 16.6,
+      "eda": 0.01
+     },
+     "during": {
+      "pulse": 77,
+      "breathsPerMin": 7,
+      "eda": 0.05
+     },
+     "after": {
+      "pulse": 78,
+      "breathsPerMin": 12.2,
+      "eda": 0.02
+     }
+    },
+    {
+     "day": "2026-12-19",
+     "before": {
+      "pulse": 84,
+      "breathsPerMin": 16.6,
+      "eda": 0.01
+     },
+     "during": {
+      "pulse": 73,
+      "breathsPerMin": 5.4,
+      "eda": 0.05
+     },
+     "after": {
+      "pulse": 76,
+      "breathsPerMin": 11.6,
+      "eda": 0.02
+     }
+    },
+    {
+     "day": "2026-12-22",
+     "before": {
+      "pulse": 81,
+      "breathsPerMin": 16.7,
+      "eda": 0.01
+     },
+     "during": {
+      "pulse": 76,
+      "breathsPerMin": 5.2,
+      "eda": 0.05
+     },
+     "after": {
+      "pulse": 75,
+      "breathsPerMin": 11.3,
+      "eda": 0.02
+     }
+    },
+    {
+     "day": "2026-12-25",
+     "before": {
+      "pulse": 80,
+      "breathsPerMin": 16.5,
+      "eda": 0.01
+     },
+     "during": {
+      "pulse": 73,
+      "breathsPerMin": 5,
+      "eda": 0.05
+     },
+     "after": {
+      "pulse": 76,
+      "breathsPerMin": 11.3,
+      "eda": 0.02
+     }
+    }
+   ],
+   "totalDone": 5
+  },
+  "compare_this_week_with_last_week": {
+   "thisWeek": {
+    "longNotes": 22,
+    "songs": 3,
+    "tests": 2,
+    "calmDowns": 2,
+    "medianInTuneS": 6.4,
+    "medianDistanceCents": 4,
+    "medianWobbleCents": 12
+   },
+   "lastWeek": {
+    "longNotes": 28,
+    "songs": 7,
+    "tests": 4,
+    "calmDowns": 3,
+    "medianInTuneS": 6.3,
+    "medianDistanceCents": 3,
+    "medianWobbleCents": 11
+   }
+  },
+  "get_last_plan_review": {
+   "lastPlan": null,
+   "metricsNow": {
+    "hold": {
+     "name": "time in tune on long notes",
+     "unit": "s",
+     "now": 6.7
+    },
+    "pitch": {
+     "name": "distance from the note",
+     "unit": "cents",
+     "now": 5
+    },
+    "wobble": {
+     "name": "pitch wobble on long notes",
+     "unit": "cents",
+     "now": 14
+    },
+    "match": {
+     "name": "singing back a note you hear",
+     "unit": "cents",
+     "now": null
+    },
+    "hear": {
+     "name": "smallest difference you hear",
+     "unit": "cents",
+     "now": null
+    },
+    "move": {
+     "name": "steps from note to note",
+     "unit": "cents",
+     "now": null
+    },
+    "breath": {
+     "name": "phrases that ran out of air",
+     "unit": "%",
+     "now": 13
+    }
+   }
+  },
+  "today": "2026-12-27"
+ },
+ "plans": [
+  {
+   "plan_id": "p0044a5",
+   "items": [
+    {
+     "item_id": "p0044a5-01",
+     "field": "summary",
+     "text": "Your voice holds well (6.5 seconds in tune on long notes), but pitch wobble is high (14 cents)."
+    },
+    {
+     "item_id": "p0044a5-02",
+     "field": "summary",
+     "text": "Breathing during long notes is improving (pulse drops to 73, breaths per minute drop to 5), and calm-downs help with heart rate."
+    },
+    {
+     "item_id": "p0044a5-03",
+     "field": "summary",
+     "text": "You\u2019ve sung 3 songs this week, with 13% of phrases running out of air."
+    },
+    {
+     "item_id": "p0044a5-04",
+     "field": "summary",
+     "text": "This week, you had fewer long notes (22 vs."
+    },
+    {
+     "item_id": "p0044a5-05",
+     "field": "summary",
+     "text": "28 last week), so focus on breath control and steady pitch."
+    },
+    {
+     "item_id": "p0044a5-06",
+     "field": "focus.reason",
+     "text": "High wobble (14 cents) shows pitch instability, which affects singing quality"
+    },
+    {
+     "item_id": "p0044a5-07",
+     "field": "patterns[0].title",
+     "text": "High pitch wobble"
+    },
+    {
+     "item_id": "p0044a5-08",
+     "field": "patterns[0].evidence",
+     "text": "Wobble on long notes is 14 cents (this week), up from 11 cents last week"
+    },
+    {
+     "item_id": "p0044a5-09",
+     "field": "patterns[0].why",
+     "text": "This suggests inconsistency in pitch control, likely from breath or timing issues"
+    },
+    {
+     "item_id": "p0044a5-10",
+     "field": "patterns[1].title",
+     "text": "Improved breath during singing"
+    },
+    {
+     "item_id": "p0044a5-11",
+     "field": "patterns[1].evidence",
+     "text": "Pulse drops to 73 during singing (from 80\u201384), breaths per minute drop to 5"
+    },
+    {
+     "item_id": "p0044a5-12",
+     "field": "patterns[1].why",
+     "text": "Better breath control may reduce wobble and improve steadiness"
+    },
+    {
+     "item_id": "p0044a5-13",
+     "field": "review",
+     "text": "You\u2019ve improved breath control and hold, but wobble remains high."
+    },
+    {
+     "item_id": "p0044a5-14",
+     "field": "review",
+     "text": "Focus on steady breath and smooth transitions."
+    },
+    {
+     "item_id": "p0044a5-15",
+     "field": "review",
+     "text": "Try a 3-day A/B test: one day with calm-down before every session, one day without."
+    },
+    {
+     "item_id": "p0044a5-16",
+     "field": "review",
+     "text": "Compare wobble values to see if calm-down helps reduce instability."
+    },
+    {
+     "item_id": "p0044a5-17",
+     "field": "experiment.why",
+     "text": "Calm-downs show possible benefit in breath and pulse control (HRV improved by 0.4 seconds)."
+    },
+    {
+     "item_id": "p0044a5-18",
+     "field": "experiment.why",
+     "text": "Test if it reduces wobble."
+    }
+   ]
+  },
+  {
+   "plan_id": "p6bcf0e",
+   "items": [
+    {
+     "item_id": "p6bcf0e-01",
+     "field": "summary",
+     "text": "This week, your singing stayed mostly in tune, with a slight increase in wobble (11 \u2192 14 cents) and a small rise in time in tune (6.3 \u2192 6.4 seconds)."
+    },
+    {
+     "item_id": "p6bcf0e-02",
+     "field": "focus.reason",
+     "text": "a more relaxed heart rhythm before the note (hrv) may help"
+    },
+    {
+     "item_id": "p6bcf0e-03",
+     "field": "patterns[0].title",
+     "text": "Wobble is high"
+    },
+    {
+     "item_id": "p6bcf0e-04",
+     "field": "patterns[0].evidence",
+     "text": "Wobble increased from 11 to 14 cents in recent long notes"
+    },
+    {
+     "item_id": "p6bcf0e-05",
+     "field": "patterns[0].why",
+     "text": "This shows pitch instability."
+    },
+    {
+     "item_id": "p6bcf0e-06",
+     "field": "patterns[0].why",
+     "text": "It may be linked to breathing depth or lack of warm-up."
+    },
+    {
+     "item_id": "p6bcf0e-07",
+     "field": "patterns[1].title",
+     "text": "Phrases ran out of air"
+    },
+    {
+     "item_id": "p6bcf0e-08",
+     "field": "patterns[1].evidence",
+     "text": "13% of songs ran out of air recently, same as last week"
+    },
+    {
+     "item_id": "p6bcf0e-09",
+     "field": "patterns[1].why",
+     "text": "This suggests breath control needs work, especially during longer phrases."
+    },
+    {
+     "item_id": "p6bcf0e-10",
+     "field": "experiment.why",
+     "text": "No clear body link or data to support a test."
+    },
+    {
+     "item_id": "p6bcf0e-11",
+     "field": "experiment.why",
+     "text": "Warm-up and HRV may help, but no direct evidence."
+    }
+   ]
+  },
+  {
+   "plan_id": "p1bbc42",
+   "items": [
+    {
+     "item_id": "p1bbc42-01",
+     "field": "summary",
+     "text": "Your voice holds well (6.5 seconds in tune on long notes), but pitch wobble is high (14 cents)."
+    },
+    {
+     "item_id": "p1bbc42-02",
+     "field": "summary",
+     "text": "Breathing during long notes is steady, and heart rate drops during singing (from 80 to 73), showing good control."
+    },
+    {
+     "item_id": "p1bbc42-03",
+     "field": "summary",
+     "text": "You\u2019ve sung fewer songs this week (3 vs 7 last week), and wobble is up."
+    },
+    {
+     "item_id": "p1bbc42-04",
+     "field": "summary",
+     "text": "Calm-downs are done, and breathing tests show a stable drop in pulse during singing."
+    },
+    {
+     "item_id": "p1bbc42-05",
+     "field": "summary",
+     "text": "The main pattern is high wobble despite good breath and hold \u2014 this may be linked to lack of warm-up (only 3 notes sung that day)."
+    },
+    {
+     "item_id": "p1bbc42-06",
+     "field": "focus.reason",
+     "text": "High wobble despite good breath and hold suggests warm-up is missing"
+    },
+    {
+     "item_id": "p1bbc42-07",
+     "field": "patterns[0].title",
+     "text": "High pitch wobble during long notes"
+    },
+    {
+     "item_id": "p1bbc42-08",
+     "field": "patterns[0].evidence",
+     "text": "wobble: 14 cents (this week), up from 11 cents (last week)"
+    },
+    {
+     "item_id": "p1bbc42-09",
+     "field": "patterns[0].why",
+     "text": "This happens even with good breath and hold, suggesting warm-up or note preparation may be missing"
+    },
+    {
+     "item_id": "p1bbc42-10",
+     "field": "patterns[1].title",
+     "text": "Low number of warm-up notes"
+    },
+    {
+     "item_id": "p1bbc42-11",
+     "field": "patterns[1].evidence",
+     "text": "Only 3 warm-up notes (3 notes or more sung) this week"
+    },
+    {
+     "item_id": "p1bbc42-12",
+     "field": "patterns[1].why",
+     "text": "Warm-up helps stabilize pitch;"
+    },
+    {
+     "item_id": "p1bbc42-13",
+     "field": "patterns[1].why",
+     "text": "missing warm-up may cause wobble"
+    },
+    {
+     "item_id": "p1bbc42-14",
+     "field": "review",
+     "text": "After 3 sessions, check wobble again."
+    },
+    {
+     "item_id": "p1bbc42-15",
+     "field": "review",
+     "text": "If it drops below 12 cents, keep going."
+    },
+    {
+     "item_id": "p1bbc42-16",
+     "field": "review",
+     "text": "If not, add more warm-up notes before long notes."
+    },
+    {
+     "item_id": "p1bbc42-17",
+     "field": "review",
+     "text": "Compare this week\u2019s wobble to last week\u2019s (11 cents)."
+    },
+    {
+     "item_id": "p1bbc42-18",
+     "field": "review",
+     "text": "If it stays high, try a 5-minute warm-up before every long note \u2014 test it with an A/B experiment (one day with warm-up, one without)."
+    },
+    {
+     "item_id": "p1bbc42-19",
+     "field": "experiment.why",
+     "text": "To test if warm-up reduces wobble, try one day with 3 warm-up notes before long notes, one day without."
+    },
+    {
+     "item_id": "p1bbc42-20",
+     "field": "experiment.why",
+     "text": "Compare wobble in long notes."
+    }
+   ]
+  },
+  {
+   "plan_id": "pfd92e6",
+   "items": [
+    {
+     "item_id": "pfd92e6-01",
+     "field": "summary",
+     "text": "Your breath control is improving, especially during long notes, and you\u2019ve had consistent calm-downs."
+    },
+    {
+     "item_id": "pfd92e6-02",
+     "field": "summary",
+     "text": "The wobble on long notes is still high (14 cents), which may be linked to breath depth or chest tension."
+    },
+    {
+     "item_id": "pfd92e6-03",
+     "field": "summary",
+     "text": "You\u2019ve sung fewer songs this week (3 vs 7 last week), and your pitch accuracy is stable but not sharp."
+    },
+    {
+     "item_id": "pfd92e6-04",
+     "field": "summary",
+     "text": "The calm-downs and breathing tests show a clear pattern of lower pulse during singing, which is good."
+    },
+    {
+     "item_id": "pfd92e6-05",
+     "field": "focus.reason",
+     "text": "High wobble suggests instability in pitch, likely from breath control or tension in the chest."
+    },
+    {
+     "item_id": "pfd92e6-06",
+     "field": "patterns[0].title",
+     "text": "High wobble on long notes"
+    },
+    {
+     "item_id": "pfd92e6-07",
+     "field": "patterns[0].evidence",
+     "text": "Median wobble is 14 cents, which is higher than last week\u2019s 11 cents."
+    },
+    {
+     "item_id": "pfd92e6-08",
+     "field": "patterns[0].why",
+     "text": "This may be due to shallow breaths or chest tension, not full breath support."
+    },
+    {
+     "item_id": "pfd92e6-09",
+     "field": "patterns[1].title",
+     "text": "Consistent calm-downs and lower pulse during singing"
+    },
+    {
+     "item_id": "pfd92e6-10",
+     "field": "patterns[1].evidence",
+     "text": "Pulse drops to 73 during singing (from 80\u201384 before), and calm-downs are done 5 times in the past week."
+    },
+    {
+     "item_id": "pfd92e6-11",
+     "field": "patterns[1].why",
+     "text": "This shows you\u2019re building a routine that helps your body relax before singing."
+    },
+    {
+     "item_id": "pfd92e6-12",
+     "field": "review",
+     "text": "This plan focuses on breath depth and stability, especially during long notes."
+    },
+    {
+     "item_id": "pfd92e6-13",
+     "field": "review",
+     "text": "You\u2019ve shown progress in calm-downs and pulse control, so build on that."
+    },
+    {
+     "item_id": "pfd92e6-14",
+     "field": "review",
+     "text": "Track wobble and prep depth to see if it improves over the next few days."
+    },
+    {
+     "item_id": "pfd92e6-15",
+     "field": "review",
+     "text": "If wobble stays high, try an A/B test: one day sing with chest up, one day with chest down, to see which feels more stable."
+    },
+    {
+     "item_id": "pfd92e6-16",
+     "field": "experiment.why",
+     "text": "No clear cause for wobble, so test chest position in next session to see if it changes stability."
+    }
+   ]
+  },
+  {
+   "plan_id": "p4715ef",
+   "items": [
+    {
+     "item_id": "p4715ef-01",
+     "field": "summary",
+     "text": "Focus for the next sessions: time in tune on long notes."
+    },
+    {
+     "item_id": "p4715ef-02",
+     "field": "focus.reason",
+     "text": "Longer in-tune notes come from steady air."
+    },
+    {
+     "item_id": "p4715ef-03",
+     "field": "experiment.why",
+     "text": "Your notes may change when you are calmer;"
+    },
+    {
+     "item_id": "p4715ef-04",
+     "field": "experiment.why",
+     "text": "an A/B test with a calm-down shows if it really helps you."
+    }
+   ]
+  },
+  {
+   "plan_id": "p93778f",
+   "items": [
+    {
+     "item_id": "p93778f-01",
+     "field": "summary",
+     "text": "Your voice holds well on long notes (6.5 seconds), but pitch wobble is high (14 cents)."
+    },
+    {
+     "item_id": "p93778f-02",
+     "field": "summary",
+     "text": "You've sung fewer songs this week (3) than last week (7), and breath control during songs is still a challenge (13% phrases ran out of air)."
+    },
+    {
+     "item_id": "p93778f-03",
+     "field": "summary",
+     "text": "A calm-down before singing helps lower pulse and improve breath steadiness."
+    },
+    {
+     "item_id": "p93778f-04",
+     "field": "summary",
+     "text": "The body links show that breath depth and calmness before singing matter most."
+    },
+    {
+     "item_id": "p93778f-05",
+     "field": "focus.reason",
+     "text": "Wobble is high and consistent across notes, showing a need for steady breath support"
+    },
+    {
+     "item_id": "p93778f-06",
+     "field": "patterns[0].title",
+     "text": "High pitch wobble on long notes"
+    },
+    {
+     "item_id": "p93778f-07",
+     "field": "patterns[0].evidence",
+     "text": "Wobble of 14 cents in recent notes (e.g., D#4, A#3)"
+    },
+    {
+     "item_id": "p93778f-08",
+     "field": "patterns[0].why",
+     "text": "This suggests tension or inconsistent breath support during long notes"
+    },
+    {
+     "item_id": "p93778f-09",
+     "field": "patterns[1].title",
+     "text": "Fewer songs this week"
+    },
+    {
+     "item_id": "p93778f-10",
+     "field": "patterns[1].evidence",
+     "text": "3 songs this week vs."
+    },
+    {
+     "item_id": "p93778f-11",
+     "field": "patterns[1].evidence",
+     "text": "7 last week"
+    },
+    {
+     "item_id": "p93778f-12",
+     "field": "patterns[1].why",
+     "text": "Fewer song sessions may mean less practice in smooth transitions and breath control"
+    },
+    {
+     "item_id": "p93778f-13",
+     "field": "experiment.why",
+     "text": "No clear pattern to test yet."
+    },
+    {
+     "item_id": "p93778f-14",
+     "field": "experiment.why",
+     "text": "Focus on steady breath and pitch wobble first."
+    },
+    {
+     "item_id": "p93778f-15",
+     "field": "experiment.why",
+     "text": "If wobble improves, try adding a breath check before each note."
+    }
+   ]
+  },
+  {
+   "plan_id": "pecef43",
+   "items": [
+    {
+     "item_id": "pecef43-01",
+     "field": "summary",
+     "text": "This week, you\u2019ve been practicing more notes and songs, but the wobble is still a bit high."
+    },
+    {
+     "item_id": "pecef43-02",
+     "field": "focus.reason",
+     "text": "High wobble is impacting your consistency."
+    },
+    {
+     "item_id": "pecef43-03",
+     "field": "patterns[0].title",
+     "text": "Wobble Management"
+    },
+    {
+     "item_id": "pecef43-04",
+     "field": "patterns[0].why",
+     "text": "Focusing on stability and a steady breath will help reduce this."
+    },
+    {
+     "item_id": "pecef43-05",
+     "field": "patterns[1].title",
+     "text": "Pitch Accuracy"
+    },
+    {
+     "item_id": "pecef43-06",
+     "field": "patterns[1].evidence",
+     "text": "The average wobble was 11 cents last week and 12 cents this week."
+    },
+    {
+     "item_id": "pecef43-07",
+     "field": "patterns[1].why",
+     "text": "Working on precise pitch matching will improve your overall sound."
+    },
+    {
+     "item_id": "pecef43-08",
+     "field": "experiment.why",
+     "text": "No clear link to body links"
+    }
+   ]
+  },
+  {
+   "plan_id": "p609853",
+   "items": [
+    {
+     "item_id": "p609853-01",
+     "field": "summary",
+     "text": "This week, your singing stayed mostly in tune and wobble is slightly higher than last week."
+    },
+    {
+     "item_id": "p609853-02",
+     "field": "summary",
+     "text": "The average distance from the note is 5 cents, and wobble is 14 cents."
+    },
+    {
+     "item_id": "p609853-03",
+     "field": "summary",
+     "text": "You ran out of air in 13% of phrases."
+    },
+    {
+     "item_id": "p609853-04",
+     "field": "summary",
+     "text": "A more relaxed heart rhythm before the note (HRV) may help."
+    },
+    {
+     "item_id": "p609853-05",
+     "field": "summary",
+     "text": "Warmed up (3 notes or more sung that day) may help."
+    },
+    {
+     "item_id": "p609853-06",
+     "field": "summary",
+     "text": "There is no clear link between breath depth or chest position and results."
+    },
+    {
+     "item_id": "p609853-07",
+     "field": "summary",
+     "text": "An A/B experiment is suggested for those body links."
+    },
+    {
+     "item_id": "p609853-08",
+     "field": "focus.reason",
+     "text": "a more relaxed heart rhythm before the note (hrv) may help"
+    },
+    {
+     "item_id": "p609853-09",
+     "field": "patterns[0].title",
+     "text": "Wobble is higher than last week"
+    },
+    {
+     "item_id": "p609853-10",
+     "field": "patterns[0].evidence",
+     "text": "Median wobble: 14 cents (this week) vs 11 cents (last week)"
+    },
+    {
+     "item_id": "p609853-11",
+     "field": "patterns[0].why",
+     "text": "Wobble is a key measure of pitch stability."
+    },
+    {
+     "item_id": "p609853-12",
+     "field": "patterns[0].why",
+     "text": "Higher wobble means less steady voice."
+    },
+    {
+     "item_id": "p609853-13",
+     "field": "patterns[1].title",
+     "text": "Fewer phrases ran out of air"
+    },
+    {
+     "item_id": "p609853-14",
+     "field": "patterns[1].evidence",
+     "text": "Out of air: 13% (this week) vs 17% (last week)"
+    },
+    {
+     "item_id": "p609853-15",
+     "field": "patterns[1].why",
+     "text": "Fewer out-of-air phrases mean better breath control during songs."
+    },
+    {
+     "item_id": "p609853-16",
+     "field": "experiment.why",
+     "text": "No clear link between breath depth or chest position and results."
+    },
+    {
+     "item_id": "p609853-17",
+     "field": "experiment.why",
+     "text": "A/B test not needed."
+    }
+   ]
+  },
+  {
+   "plan_id": "p827423",
+   "items": [
+    {
+     "item_id": "p827423-01",
+     "field": "summary",
+     "text": "First plan for this singer"
+    },
+    {
+     "item_id": "p827423-02",
+     "field": "focus.reason",
+     "text": "better"
+    },
+    {
+     "item_id": "p827423-03",
+     "field": "patterns[0].title",
+     "text": "Long Notes"
+    },
+    {
+     "item_id": "p827423-04",
+     "field": "patterns[0].evidence",
+     "text": "{\"count\":20,\"notes\":[...]}"
+    },
+    {
+     "item_id": "p827423-05",
+     "field": "patterns[0].why",
+     "text": "less wobble, smaller distance from the note, fewer phrases out of air are better"
+    },
+    {
+     "item_id": "p827423-06",
+     "field": "patterns[1].title",
+     "text": "Songs"
+    },
+    {
+     "item_id": "p827423-07",
+     "field": "patterns[1].evidence",
+     "text": "{\"songs\":[...]}"
+    },
+    {
+     "item_id": "p827423-08",
+     "field": "patterns[1].why",
+     "text": "more time in tune is better"
+    },
+    {
+     "item_id": "p827423-09",
+     "field": "patterns[2].title",
+     "text": "Calm-Downs"
+    },
+    {
+     "item_id": "p827423-10",
+     "field": "patterns[2].evidence",
+     "text": "{\"longNotes\":22,\"songs\":3,\"tests\":2,\"calmDowns\":2,...}"
+    },
+    {
+     "item_id": "p827423-11",
+     "field": "patterns[2].why",
+     "text": "maybe helps"
+    },
+    {
+     "item_id": "p827423-12",
+     "field": "patterns[3].title",
+     "text": "Heart Rate Variability (HRV)"
+    },
+    {
+     "item_id": "p827423-13",
+     "field": "patterns[3].evidence",
+     "text": "{\"thisWeek\":{\"longNotes\":22,\"songs\":3,\"tests\":2,\"calmDowns\":2,\"medianInTuneS\":6.4,\"medianDistanceCents\":4,\"medianWobbleCents\":12},\"lastWeek\":{\"longNotes\":28,\"songs\":7,\"tests\":4,\"calmDowns\":3,\"medianInTuneS\":6.3,\"medianDistanceCents\":3,\"medi"
+    },
+    {
+     "item_id": "p827423-14",
+     "field": "patterns[3].why",
+     "text": "maybe helps"
+    },
+    {
+     "item_id": "p827423-15",
+     "field": "experiment.why",
+     "text": "no clear link"
+    }
+   ]
+  },
+  {
+   "plan_id": "pc66bb3",
+   "items": [
+    {
+     "item_id": "pc66bb3-01",
+     "field": "summary",
+     "text": "This week, your singing stayed in tune for about 6.4 seconds on average in long notes, with a median pitch distance of 4 cents and wobble of 12 cents."
+    },
+    {
+     "item_id": "pc66bb3-02",
+     "field": "summary",
+     "text": "Last week, you had a median pitch distance of 3 cents and wobble of 11 cents."
+    },
+    {
+     "item_id": "pc66bb3-03",
+     "field": "summary",
+     "text": "The wobble increased slightly this week, so it is not better."
+    },
+    {
+     "item_id": "pc66bb3-04",
+     "field": "focus.reason",
+     "text": "a more relaxed heart rhythm before the note (hrv) may help"
+    },
+    {
+     "item_id": "pc66bb3-05",
+     "field": "patterns[0].title",
+     "text": "Wobble is higher than ideal"
+    },
+    {
+     "item_id": "pc66bb3-06",
+     "field": "patterns[0].evidence",
+     "text": "Median wobble is 12 cents, which is up from last week\u2019s 11 cents."
+    },
+    {
+     "item_id": "pc66bb3-07",
+     "field": "patterns[0].evidence",
+     "text": "This is a small increase, but still above the 10-cent target for steady tone."
+    },
+    {
+     "item_id": "pc66bb3-08",
+     "field": "patterns[0].why",
+     "text": "Wobble increased slightly this week, even though the note distance stayed stable."
+    },
+    {
+     "item_id": "pc66bb3-09",
+     "field": "patterns[0].why",
+     "text": "This may be linked to a more relaxed heart rhythm (HRV) or warming up with 3+ notes."
+    },
+    {
+     "item_id": "pc66bb3-10",
+     "field": "patterns[1].title",
+     "text": "Fewer phrases ran out of air"
+    },
+    {
+     "item_id": "pc66bb3-11",
+     "field": "patterns[1].evidence",
+     "text": "This week, 13% of phrases ran out of air (from 14% last week), showing improvement in breath control."
+    },
+    {
+     "item_id": "pc66bb3-12",
+     "field": "patterns[1].why",
+     "text": "Better breath management may be linked to the more relaxed heart rhythm (HRV) or consistent breathing patterns."
+    },
+    {
+     "item_id": "pc66bb3-13",
+     "field": "experiment.why",
+     "text": "A more relaxed heart rhythm (HRV) may help reduce wobble."
+    },
+    {
+     "item_id": "pc66bb3-14",
+     "field": "experiment.why",
+     "text": "Try a calm-down before singing and see if wobble improves."
+    },
+    {
+     "item_id": "pc66bb3-15",
+     "field": "experiment.why",
+     "text": "Warm up with 3+ notes to see if it helps."
+    }
+   ]
+  },
+  {
+   "plan_id": "p84b403",
+   "items": [
+    {
+     "item_id": "p84b403-01",
+     "field": "summary",
+     "text": "You ran out of air in 13% of phrases, which is a consistent concern."
+    },
+    {
+     "item_id": "p84b403-02",
+     "field": "summary",
+     "text": "Your breath depth has no clear link in the profile, so it may help to test it with an A/B experiment."
+    },
+    {
+     "item_id": "p84b403-03",
+     "field": "summary",
+     "text": "Chest position has no clear link in the profile, so it may help to test it with an A/B experiment."
+    },
+    {
+     "item_id": "p84b403-04",
+     "field": "summary",
+     "text": "Calm-down resu"
+    },
+    {
+     "item_id": "p84b403-05",
+     "field": "focus.reason",
+     "text": "High wobble on long notes (12 cents) suggests pitch instability."
+    },
+    {
+     "item_id": "p84b403-06",
+     "field": "focus.reason",
+     "text": "This is a key area to improve."
+    },
+    {
+     "item_id": "p84b403-07",
+     "field": "patterns[0].title",
+     "text": "Wobble is high"
+    },
+    {
+     "item_id": "p84b403-08",
+     "field": "patterns[0].evidence",
+     "text": "Median wobble on long notes: 12 cents (this week) vs."
+    },
+    {
+     "item_id": "p84b403-09",
+     "field": "patterns[0].evidence",
+     "text": "11 cents (last week)."
+    },
+    {
+     "item_id": "p84b403-10",
+     "field": "patterns[0].evidence",
+     "text": "This is a small increase, but still high."
+    },
+    {
+     "item_id": "p84b403-11",
+     "field": "patterns[0].why",
+     "text": "High wobble means your pitch is shifting more during long notes."
+    },
+    {
+     "item_id": "p84b403-12",
+     "field": "patterns[0].why",
+     "text": "This may be linked to breath control or timing."
+    },
+    {
+     "item_id": "p84b403-13",
+     "field": "patterns[1].title",
+     "text": "Running out of air is a concern"
+    },
+    {
+     "item_id": "p84b403-14",
+     "field": "patterns[1].evidence",
+     "text": "Median phrases out of air: 13% (from song data)."
+    },
+    {
+     "item_id": "p84b403-15",
+     "field": "patterns[1].evidence",
+     "text": "This is a consistent issue across recent sessions."
+    },
+    {
+     "item_id": "p84b403-16",
+     "field": "patterns[1].why",
+     "text": "Phrases running out of air suggest you may not be breathing long enough or smoothly between phrases."
+    },
+    {
+     "item_id": "p84b403-17",
+     "field": "experiment.why",
+     "text": "The voice profile shows no clear link to breath depth or chest position."
+    },
+    {
+     "item_id": "p84b403-18",
+     "field": "experiment.why",
+     "text": "A/B test with breath depth (in or out) could help, but no data exists yet."
+    },
+    {
+     "item_id": "p84b403-19",
+     "field": "experiment.why",
+     "text": "Try it after this plan."
+    }
+   ]
+  },
+  {
+   "plan_id": "p71de13",
+   "items": [
+    {
+     "item_id": "p71de13-01",
+     "field": "summary",
+     "text": "This week, your singing showed a slight increase in wobble (from 11 to 14 cents) and a small rise in distance from the note (from 3 to 4 cents)."
+    },
+    {
+     "item_id": "p71de13-02",
+     "field": "summary",
+     "text": "You had fewer phrases running out of air last week (13% to 10% in recent songs), which is good."
+    },
+    {
+     "item_id": "p71de13-03",
+     "field": "summary",
+     "text": "Your breathing during songs stayed steady, but your pitch wobble is still high."
+    },
+    {
+     "item_id": "p71de13-04",
+     "field": "summary",
+     "text": "A more relaxed heart rhythm (HRV) and warming up with 3+ notes may help reduce wobble."
+    },
+    {
+     "item_id": "p71de13-05",
+     "field": "summary",
+     "text": "There\u2019s no clear link to deeper breaths or chest staying up."
+    },
+    {
+     "item_id": "p71de13-06",
+     "field": "focus.reason",
+     "text": "a more relaxed heart rhythm before the note (hrv) may help"
+    },
+    {
+     "item_id": "p71de13-07",
+     "field": "patterns[0].title",
+     "text": "Wobble is high and rising"
+    },
+    {
+     "item_id": "p71de13-08",
+     "field": "patterns[0].evidence",
+     "text": "Median wobble increased from 11 to 14 cents (last week to this week)."
+    },
+    {
+     "item_id": "p71de13-09",
+     "field": "patterns[0].why",
+     "text": "This is the main issue."
+    },
+    {
+     "item_id": "p71de13-10",
+     "field": "patterns[0].why",
+     "text": "Higher wobble means less steady tone."
+    },
+    {
+     "item_id": "p71de13-11",
+     "field": "patterns[1].title",
+     "text": "Fewer phrases ran out of air"
+    },
+    {
+     "item_id": "p71de13-12",
+     "field": "patterns[1].evidence",
+     "text": "Out-of-air phrases dropped from 2 to 1 per song recently."
+    },
+    {
+     "item_id": "p71de13-13",
+     "field": "patterns[1].why",
+     "text": "This shows better breath control in recent singing."
+    },
+    {
+     "item_id": "p71de13-14",
+     "field": "experiment.why",
+     "text": "No clear link to breath depth or chest position."
+    },
+    {
+     "item_id": "p71de13-15",
+     "field": "experiment.why",
+     "text": "Only HRV and warming up may help."
+    },
+    {
+     "item_id": "p71de13-16",
+     "field": "experiment.why",
+     "text": "No data to test a body link."
+    }
+   ]
+  },
+  {
+   "plan_id": "p518773",
+   "items": [
+    {
+     "item_id": "p518773-01",
+     "field": "summary",
+     "text": "This week, your singing stayed in tune longer and wobble decreased slightly."
+    },
+    {
+     "item_id": "p518773-02",
+     "field": "summary",
+     "text": "The average distance from the note (median distance) dropped from 3 cents last week to 4 cents this week, and wobble went from 11 to 12 cents \u2014 a small increase."
+    },
+    {
+     "item_id": "p518773-03",
+     "field": "summary",
+     "text": "However, you ran out of air in 13% of phrases this week, up from 10% last week."
+    },
+    {
+     "item_id": "p518773-04",
+     "field": "summary",
+     "text": "A more relaxed heart rhythm (HRV) before singing may help, and warming up with 3 or more notes may also support better results."
+    },
+    {
+     "item_id": "p518773-05",
+     "field": "focus.reason",
+     "text": "a more relaxed heart rhythm before the note (HRV) may help"
+    },
+    {
+     "item_id": "p518773-06",
+     "field": "patterns[0].title",
+     "text": "Wobble improved slightly"
+    },
+    {
+     "item_id": "p518773-07",
+     "field": "patterns[0].evidence",
+     "text": "Median wobble went from 11 cents last week to 12 cents this week \u2014 a small increase, not better."
+    },
+    {
+     "item_id": "p518773-08",
+     "field": "patterns[0].why",
+     "text": "Wobble is better when it's lower."
+    },
+    {
+     "item_id": "p518773-09",
+     "field": "patterns[0].why",
+     "text": "This shows a small drop in stability, not improvement."
+    },
+    {
+     "item_id": "p518773-10",
+     "field": "patterns[1].title",
+     "text": "Distance from note got slightly worse"
+    },
+    {
+     "item_id": "p518773-11",
+     "field": "patterns[1].evidence",
+     "text": "Median distance from the note went from 3 cents last week to 4 cents this week \u2014 a small increase."
+    },
+    {
+     "item_id": "p518773-12",
+     "field": "patterns[1].why",
+     "text": "Being closer to the note is better."
+    },
+    {
+     "item_id": "p518773-13",
+     "field": "patterns[1].why",
+     "text": "This shows a small drift from perfect pitch."
+    },
+    {
+     "item_id": "p518773-14",
+     "field": "experiment.why",
+     "text": "No clear pattern to test."
+    },
+    {
+     "item_id": "p518773-15",
+     "field": "experiment.why",
+     "text": "Wobble and tuning are not improving."
+    },
+    {
+     "item_id": "p518773-16",
+     "field": "experiment.why",
+     "text": "A more relaxed HRV before singing may help, but no data to confirm."
+    }
+   ]
+  },
+  {
+   "plan_id": "p9da6e3",
+   "items": [
+    {
+     "item_id": "p9da6e3-01",
+     "field": "summary",
+     "text": "Focus for the next sessions: time in tune on long notes."
+    },
+    {
+     "item_id": "p9da6e3-02",
+     "field": "focus.reason",
+     "text": "Longer in-tune notes come from steady air."
+    },
+    {
+     "item_id": "p9da6e3-03",
+     "field": "experiment.why",
+     "text": "Your notes may change when you are calmer;"
+    },
+    {
+     "item_id": "p9da6e3-04",
+     "field": "experiment.why",
+     "text": "an A/B test with a calm-down shows if it really helps you."
+    }
+   ]
+  }
+ ]
+}

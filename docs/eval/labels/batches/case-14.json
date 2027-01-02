@@ -1,0 +1,1108 @@
+{
+ "case_id": "case-14",
+ "data": {
+  "get_voice_profile": {
+   "skills": {
+    "hear": {
+     "level": 1,
+     "word": "getting there",
+     "value": 90
+    },
+    "match": {
+     "level": 1,
+     "word": "getting there",
+     "value": 58
+    },
+    "move": {
+     "level": 0,
+     "word": "just starting",
+     "value": 80
+    },
+    "hold": {
+     "level": 0,
+     "word": "just starting",
+     "value": 1
+    },
+    "breath": {
+     "level": 3,
+     "word": "very good",
+     "value": 100
+    }
+   },
+   "habits": [
+    {
+     "id": "flat",
+     "title": "You tend to sing a little low (flat)",
+     "evidence": "89 % of 9 notes, by about 29 cents"
+    },
+    {
+     "id": "wobble",
+     "title": "The note wavers",
+     "evidence": "a typical wobble of 27 cents"
+    }
+   ],
+   "links": {
+    "notesNeeded": 3
+   },
+   "experiments": [],
+   "practice": {
+    "daysLast14": 5,
+    "daysSinceFirst": 4,
+    "longNotesLast14": 5,
+    "longNotesAll": 5,
+    "songsAll": 0,
+    "checkups": 1,
+    "games": {}
+   }
+  },
+  "get_recent_long_notes": {
+   "count": 5,
+   "notes": [
+    {
+     "day": "2026-12-23",
+     "note": "D4",
+     "inTuneS": 1.6,
+     "phraseS": 4.1,
+     "cents": -29,
+     "wobble": 28,
+     "prepDepthX": 1.7,
+     "prepS": 2.6
+    },
+    {
+     "day": "2026-12-24",
+     "note": "D4",
+     "inTuneS": 0.9,
+     "phraseS": 7,
+     "cents": -28,
+     "wobble": 25,
+     "prepDepthX": 1,
+     "prepS": 3.6
+    },
+    {
+     "day": "2026-12-25",
+     "note": "G#3",
+     "inTuneS": 2.3,
+     "phraseS": 4.9,
+     "cents": -26,
+     "wobble": 27,
+     "prepDepthX": 1.5,
+     "prepS": 3.5
+    },
+    {
+     "day": "2026-12-26",
+     "note": "G#3",
+     "inTuneS": 1,
+     "phraseS": 4.9,
+     "cents": -26,
+     "wobble": 26,
+     "prepDepthX": 1.7,
+     "prepS": 2.4
+    },
+    {
+     "day": "2026-12-26",
+     "note": "A3",
+     "inTuneS": 0.7,
+     "phraseS": 5,
+     "cents": -32,
+     "wobble": 34,
+     "prepDepthX": 1.7,
+     "prepS": 2.8
+    }
+   ]
+  },
+  "get_recent_songs": {
+   "songs": []
+  },
+  "get_breathing_test_results": {
+   "tests": [],
+   "totalDone": 0
+  },
+  "get_calm_down_results": {
+   "sessions": [],
+   "totalDone": 0
+  },
+  "compare_this_week_with_last_week": {
+   "thisWeek": {
+    "longNotes": 5,
+    "songs": 0,
+    "tests": 0,
+    "calmDowns": 0,
+    "medianInTuneS": 1,
+    "medianDistanceCents": 28,
+    "medianWobbleCents": 27
+   },
+   "lastWeek": {
+    "longNotes": 0,
+    "songs": 0,
+    "tests": 0,
+    "calmDowns": 0,
+    "medianInTuneS": null,
+    "medianDistanceCents": null,
+    "medianWobbleCents": null
+   }
+  },
+  "get_last_plan_review": {
+   "lastPlan": null,
+   "metricsNow": {
+    "hold": {
+     "name": "time in tune on long notes",
+     "unit": "s",
+     "now": 1
+    },
+    "pitch": {
+     "name": "distance from the note",
+     "unit": "cents",
+     "now": 28
+    },
+    "wobble": {
+     "name": "pitch wobble on long notes",
+     "unit": "cents",
+     "now": 27
+    },
+    "match": {
+     "name": "singing back a note you hear",
+     "unit": "cents",
+     "now": 58
+    },
+    "hear": {
+     "name": "smallest difference you hear",
+     "unit": "cents",
+     "now": 90
+    },
+    "move": {
+     "name": "steps from note to note",
+     "unit": "cents",
+     "now": 80
+    },
+    "breath": {
+     "name": "phrases that ran out of air",
+     "unit": "%",
+     "now": null
+    }
+   }
+  },
+  "today": "2026-12-27"
+ },
+ "plans": [
+  {
+   "plan_id": "pae62f3",
+   "items": [
+    {
+     "item_id": "pae62f3-01",
+     "field": "summary",
+     "text": "You consistently sing flat by about 29 cents and your notes waver by 27 cents."
+    },
+    {
+     "item_id": "pae62f3-02",
+     "field": "summary",
+     "text": "This week, you\u2019ve practiced long notes but not songs or breathing tests."
+    },
+    {
+     "item_id": "pae62f3-03",
+     "field": "summary",
+     "text": "The main patterns are flat pitch and wobble, which are linked to breath control and note holding."
+    },
+    {
+     "item_id": "pae62f3-04",
+     "field": "focus.reason",
+     "text": "Flat notes and wobble are both present and linked to breath and holding"
+    },
+    {
+     "item_id": "pae62f3-05",
+     "field": "patterns[0].title",
+     "text": "You sing flat by about 29 cents"
+    },
+    {
+     "item_id": "pae62f3-06",
+     "field": "patterns[0].evidence",
+     "text": "89% of 9 notes were flat, by an average of 29 cents"
+    },
+    {
+     "item_id": "pae62f3-07",
+     "field": "patterns[0].why",
+     "text": "This suggests a consistent pitch issue, likely tied to breathing or posture"
+    },
+    {
+     "item_id": "pae62f3-08",
+     "field": "patterns[1].title",
+     "text": "Your notes waver by 27 cents"
+    },
+    {
+     "item_id": "pae62f3-09",
+     "field": "patterns[1].evidence",
+     "text": "A typical wobble of 27 cents on long notes"
+    },
+    {
+     "item_id": "pae62f3-10",
+     "field": "patterns[1].why",
+     "text": "This shows instability in tone, possibly due to inconsistent breath support"
+    },
+    {
+     "item_id": "pae62f3-11",
+     "field": "experiment.why",
+     "text": "No A/B test is needed yet \u2014 the flat pitch and wobble are consistent and clear"
+    }
+   ]
+  },
+  {
+   "plan_id": "p1e7a43",
+   "items": [
+    {
+     "item_id": "p1e7a43-01",
+     "field": "summary",
+     "text": "You tend to sing flat by about 29 cents and your notes waver by 27 cents."
+    },
+    {
+     "item_id": "p1e7a43-02",
+     "field": "summary",
+     "text": "This week, your average distance from the note is 28 cents, and your average wobble is 27 cents."
+    },
+    {
+     "item_id": "p1e7a43-03",
+     "field": "summary",
+     "text": "You\u2019ve done 5 long notes this week, with the most recent one on A3, which was 32 cents flat and had a wobble of 34 cents."
+    },
+    {
+     "item_id": "p1e7a43-04",
+     "field": "summary",
+     "text": "There were no songs or breathing tests this week."
+    },
+    {
+     "item_id": "p1e7a43-05",
+     "field": "focus.reason",
+     "text": "You are consistently flat, and this affects how in tune your notes are."
+    },
+    {
+     "item_id": "p1e7a43-06",
+     "field": "patterns[0].title",
+     "text": "Pitch flatness"
+    },
+    {
+     "item_id": "p1e7a43-07",
+     "field": "patterns[0].evidence",
+     "text": "89% of notes are flat by about 29 cents"
+    },
+    {
+     "item_id": "p1e7a43-08",
+     "field": "patterns[0].why",
+     "text": "This is consistent across multiple notes, including D4 and G#3."
+    },
+    {
+     "item_id": "p1e7a43-09",
+     "field": "patterns[1].title",
+     "text": "High wobble"
+    },
+    {
+     "item_id": "p1e7a43-10",
+     "field": "patterns[1].evidence",
+     "text": "Average wobble on long notes is 27 cents"
+    },
+    {
+     "item_id": "p1e7a43-11",
+     "field": "patterns[1].why",
+     "text": "This is seen in all recent long notes, even when in tune, indicating instability in pitch control."
+    },
+    {
+     "item_id": "p1e7a43-12",
+     "field": "experiment.why",
+     "text": "No body links or experiments are available yet."
+    },
+    {
+     "item_id": "p1e7a43-13",
+     "field": "experiment.why",
+     "text": "Focus on consistent long notes and pitch matching."
+    }
+   ]
+  },
+  {
+   "plan_id": "pd2c753",
+   "items": [
+    {
+     "item_id": "pd2c753-01",
+     "field": "summary",
+     "text": "You consistently sing flat by about 29 cents and your notes waver by 27 cents."
+    },
+    {
+     "item_id": "pd2c753-02",
+     "field": "summary",
+     "text": "This week, you practiced long notes 5 times, but no songs."
+    },
+    {
+     "item_id": "pd2c753-03",
+     "field": "summary",
+     "text": "There\u2019s no breathing test data yet, and no calm-down sessions."
+    },
+    {
+     "item_id": "pd2c753-04",
+     "field": "summary",
+     "text": "The main pattern is flat pitch and wobble\u2014both linked to note stability and breath control."
+    },
+    {
+     "item_id": "pd2c753-05",
+     "field": "focus.reason",
+     "text": "Flat pitch and wobble are the biggest challenges in your singing"
+    },
+    {
+     "item_id": "pd2c753-06",
+     "field": "patterns[0].title",
+     "text": "Flat pitch"
+    },
+    {
+     "item_id": "pd2c753-07",
+     "field": "patterns[0].evidence",
+     "text": "89% of notes are flat by 29 cents"
+    },
+    {
+     "item_id": "pd2c753-08",
+     "field": "patterns[0].why",
+     "text": "This is the most consistent issue across days"
+    },
+    {
+     "item_id": "pd2c753-09",
+     "field": "patterns[1].title",
+     "text": "Note wobble"
+    },
+    {
+     "item_id": "pd2c753-10",
+     "field": "patterns[1].evidence",
+     "text": "Median wobble is 27 cents"
+    },
+    {
+     "item_id": "pd2c753-11",
+     "field": "patterns[1].why",
+     "text": "Wobble and flat pitch both show up in long notes, suggesting breath and support are key"
+    },
+    {
+     "item_id": "pd2c753-12",
+     "field": "experiment.why",
+     "text": "No clear improvement in wobble or pitch in last week\u2019s data."
+    },
+    {
+     "item_id": "pd2c753-13",
+     "field": "experiment.why",
+     "text": "A/B test with breath focus (dandelion/sail) vs."
+    },
+    {
+     "item_id": "pd2c753-14",
+     "field": "experiment.why",
+     "text": "pitch focus (long flight) would help see what works best."
+    }
+   ]
+  },
+  {
+   "plan_id": "p559e59",
+   "items": [
+    {
+     "item_id": "p559e59-01",
+     "field": "summary",
+     "text": "You consistently sing flat by about 29 cents and have a wobble of 27 cents on long notes."
+    },
+    {
+     "item_id": "p559e59-02",
+     "field": "summary",
+     "text": "This week, you practiced long notes 5 times, but no songs."
+    },
+    {
+     "item_id": "p559e59-03",
+     "field": "summary",
+     "text": "Your breath control is strong (100%), and your hearing is good (90 cents)."
+    },
+    {
+     "item_id": "p559e59-04",
+     "field": "summary",
+     "text": "The main patterns are flat pitch and wobble \u2014 both linked to note holding and preparation."
+    },
+    {
+     "item_id": "p559e59-05",
+     "field": "summary",
+     "text": "A/B test: try singing longer with deeper breath prep to see if it reduces flatness and wobble."
+    },
+    {
+     "item_id": "p559e59-06",
+     "field": "focus.reason",
+     "text": "Flatness and wobble are the top issues affecting tone and accuracy"
+    },
+    {
+     "item_id": "p559e59-07",
+     "field": "patterns[0].title",
+     "text": "Flat pitch"
+    },
+    {
+     "item_id": "p559e59-08",
+     "field": "patterns[0].evidence",
+     "text": "89% of notes are flat by 29 cents"
+    },
+    {
+     "item_id": "p559e59-09",
+     "field": "patterns[0].why",
+     "text": "This is a consistent issue across multiple days"
+    },
+    {
+     "item_id": "p559e59-10",
+     "field": "patterns[1].title",
+     "text": "Pitch wobble"
+    },
+    {
+     "item_id": "p559e59-11",
+     "field": "patterns[1].evidence",
+     "text": "Median wobble is 27 cents"
+    },
+    {
+     "item_id": "p559e59-12",
+     "field": "patterns[1].why",
+     "text": "This affects stability and tone, especially in long notes"
+    },
+    {
+     "item_id": "p559e59-13",
+     "field": "review",
+     "text": "After this plan, check if flatness and wobble improved."
+    },
+    {
+     "item_id": "p559e59-14",
+     "field": "review",
+     "text": "If not, try a new version with longer prep depth (X \u2265 2.0) in the next session."
+    },
+    {
+     "item_id": "p559e59-15",
+     "field": "review",
+     "text": "If wobble drops below 25 cents, keep that method."
+    },
+    {
+     "item_id": "p559e59-16",
+     "field": "review",
+     "text": "If flatness stays over 29 cents, try singing with a metronome to match rhythm and pitch more clearly."
+    },
+    {
+     "item_id": "p559e59-17",
+     "field": "experiment.why",
+     "text": "To test if deeper breath prep reduces flatness and wobble"
+    }
+   ]
+  },
+  {
+   "plan_id": "p4fd8b1",
+   "items": [
+    {
+     "item_id": "p4fd8b1-01",
+     "field": "summary",
+     "text": "Focus for the next sessions: distance from the note."
+    },
+    {
+     "item_id": "p4fd8b1-02",
+     "field": "focus.reason",
+     "text": "Your notes sit a little low."
+    },
+    {
+     "item_id": "p4fd8b1-03",
+     "field": "focus.reason",
+     "text": "Hearing the start note first and aiming slightly higher usually fixes it."
+    },
+    {
+     "item_id": "p4fd8b1-04",
+     "field": "patterns[0].title",
+     "text": "You tend to sing a little low (flat)"
+    },
+    {
+     "item_id": "p4fd8b1-05",
+     "field": "patterns[0].evidence",
+     "text": "89 % of 9 notes, by about 29 cents"
+    },
+    {
+     "item_id": "p4fd8b1-06",
+     "field": "patterns[0].why",
+     "text": "Your notes sit a little low."
+    },
+    {
+     "item_id": "p4fd8b1-07",
+     "field": "patterns[0].why",
+     "text": "Hearing the start note first and aiming slightly higher usually fixes it."
+    },
+    {
+     "item_id": "p4fd8b1-08",
+     "field": "patterns[1].title",
+     "text": "The note wavers"
+    },
+    {
+     "item_id": "p4fd8b1-09",
+     "field": "patterns[1].evidence",
+     "text": "a typical wobble of 27 cents"
+    },
+    {
+     "item_id": "p4fd8b1-10",
+     "field": "patterns[1].why",
+     "text": "The pitch wavers."
+    },
+    {
+     "item_id": "p4fd8b1-11",
+     "field": "patterns[1].why",
+     "text": "A steady flow of air steadies the note."
+    },
+    {
+     "item_id": "p4fd8b1-12",
+     "field": "experiment.why",
+     "text": "The camera sees belly and chest breathing;"
+    },
+    {
+     "item_id": "p4fd8b1-13",
+     "field": "experiment.why",
+     "text": "an A/B test shows which one goes with your longer notes."
+    }
+   ]
+  },
+  {
+   "plan_id": "pb18029",
+   "items": [
+    {
+     "item_id": "pb18029-01",
+     "field": "summary",
+     "text": "Focus for the next sessions: distance from the note."
+    },
+    {
+     "item_id": "pb18029-02",
+     "field": "focus.reason",
+     "text": "Your notes sit a little low."
+    },
+    {
+     "item_id": "pb18029-03",
+     "field": "focus.reason",
+     "text": "Hearing the start note first and aiming slightly higher usually fixes it."
+    },
+    {
+     "item_id": "pb18029-04",
+     "field": "patterns[0].title",
+     "text": "You tend to sing a little low (flat)"
+    },
+    {
+     "item_id": "pb18029-05",
+     "field": "patterns[0].evidence",
+     "text": "89 % of 9 notes, by about 29 cents"
+    },
+    {
+     "item_id": "pb18029-06",
+     "field": "patterns[0].why",
+     "text": "Your notes sit a little low."
+    },
+    {
+     "item_id": "pb18029-07",
+     "field": "patterns[0].why",
+     "text": "Hearing the start note first and aiming slightly higher usually fixes it."
+    },
+    {
+     "item_id": "pb18029-08",
+     "field": "patterns[1].title",
+     "text": "The note wavers"
+    },
+    {
+     "item_id": "pb18029-09",
+     "field": "patterns[1].evidence",
+     "text": "a typical wobble of 27 cents"
+    },
+    {
+     "item_id": "pb18029-10",
+     "field": "patterns[1].why",
+     "text": "The pitch wavers."
+    },
+    {
+     "item_id": "pb18029-11",
+     "field": "patterns[1].why",
+     "text": "A steady flow of air steadies the note."
+    },
+    {
+     "item_id": "pb18029-12",
+     "field": "experiment.why",
+     "text": "The camera sees belly and chest breathing;"
+    },
+    {
+     "item_id": "pb18029-13",
+     "field": "experiment.why",
+     "text": "an A/B test shows which one goes with your longer notes."
+    }
+   ]
+  },
+  {
+   "plan_id": "p0cf25e",
+   "items": [
+    {
+     "item_id": "p0cf25e-01",
+     "field": "summary",
+     "text": "You tend to sing flat by about 29 cents and your notes waver by 27 cents."
+    },
+    {
+     "item_id": "p0cf25e-02",
+     "field": "summary",
+     "text": "This week, your average distance from the note is 28 cents, and your average wobble is 27 cents."
+    },
+    {
+     "item_id": "p0cf25e-03",
+     "field": "summary",
+     "text": "There is no previous plan, so no review is available."
+    },
+    {
+     "item_id": "p0cf25e-04",
+     "field": "focus.reason",
+     "text": "flat notes (29 cents) and wobble (27 cents) are the main issues"
+    },
+    {
+     "item_id": "p0cf25e-05",
+     "field": "patterns[0].title",
+     "text": "Flat pitch"
+    },
+    {
+     "item_id": "p0cf25e-06",
+     "field": "patterns[0].evidence",
+     "text": "89% of notes are flat by about 29 cents"
+    },
+    {
+     "item_id": "p0cf25e-07",
+     "field": "patterns[0].why",
+     "text": "This is a consistent pattern in your long notes"
+    },
+    {
+     "item_id": "p0cf25e-08",
+     "field": "patterns[1].title",
+     "text": "High wobble"
+    },
+    {
+     "item_id": "p0cf25e-09",
+     "field": "patterns[1].evidence",
+     "text": "Average wobble is 27 cents"
+    },
+    {
+     "item_id": "p0cf25e-10",
+     "field": "patterns[1].why",
+     "text": "This shows instability in pitch during long notes"
+    },
+    {
+     "item_id": "p0cf25e-11",
+     "field": "experiment.why",
+     "text": "No A/B test is needed yet \u2014 the patterns are clear and consistent."
+    }
+   ]
+  },
+  {
+   "plan_id": "pd624d2",
+   "items": [
+    {
+     "item_id": "pd624d2-01",
+     "field": "summary",
+     "text": "You tend to sing flat by about 29 cents and your notes wobble by 27 cents."
+    },
+    {
+     "item_id": "pd624d2-02",
+     "field": "summary",
+     "text": "Recently, your time in tune on long notes has been low (median 1 second), and your pitch is off by 28 cents on average."
+    },
+    {
+     "item_id": "pd624d2-03",
+     "field": "summary",
+     "text": "You\u2019ve done 5 long notes this week, but no songs or breathing tests."
+    },
+    {
+     "item_id": "pd624d2-04",
+     "field": "focus.reason",
+     "text": "your notes are flat by 29 cents"
+    },
+    {
+     "item_id": "pd624d2-05",
+     "field": "patterns[0].title",
+     "text": "Pitch is consistently flat"
+    },
+    {
+     "item_id": "pd624d2-06",
+     "field": "patterns[0].evidence",
+     "text": "89% of notes are flat by about 29 cents"
+    },
+    {
+     "item_id": "pd624d2-07",
+     "field": "patterns[0].why",
+     "text": "This is a consistent pattern across multiple days"
+    },
+    {
+     "item_id": "pd624d2-08",
+     "field": "patterns[1].title",
+     "text": "Wobble is high"
+    },
+    {
+     "item_id": "pd624d2-09",
+     "field": "patterns[1].evidence",
+     "text": "Median wobble is 27 cents"
+    },
+    {
+     "item_id": "pd624d2-10",
+     "field": "patterns[1].why",
+     "text": "This is the typical wobble on long notes"
+    },
+    {
+     "item_id": "pd624d2-11",
+     "field": "experiment.why",
+     "text": "No body links or experiments are available yet"
+    }
+   ]
+  },
+  {
+   "plan_id": "p13e635",
+   "items": [
+    {
+     "item_id": "p13e635-01",
+     "field": "summary",
+     "text": "Butterfly"
+    },
+    {
+     "item_id": "p13e635-02",
+     "field": "focus.reason",
+     "text": "27 cents"
+    },
+    {
+     "item_id": "p13e635-03",
+     "field": "patterns[0].title",
+     "text": "Flat"
+    },
+    {
+     "item_id": "p13e635-04",
+     "field": "patterns[0].evidence",
+     "text": "89 % of 9 notes, by about 29 cents"
+    },
+    {
+     "item_id": "p13e635-05",
+     "field": "patterns[0].why",
+     "text": "My voice tends to sing a little low (flat)"
+    },
+    {
+     "item_id": "p13e635-06",
+     "field": "patterns[1].title",
+     "text": "Wobble"
+    },
+    {
+     "item_id": "p13e635-07",
+     "field": "patterns[1].evidence",
+     "text": "a typical wobble of 27 cents"
+    },
+    {
+     "item_id": "p13e635-08",
+     "field": "patterns[1].why",
+     "text": "The note wavers"
+    },
+    {
+     "item_id": "p13e635-09",
+     "field": "experiment.why",
+     "text": "no data"
+    }
+   ]
+  },
+  {
+   "plan_id": "p61795e",
+   "items": [
+    {
+     "item_id": "p61795e-01",
+     "field": "summary",
+     "text": "You tend to sing flat by about 29 cents and your notes waver by 27 cents."
+    },
+    {
+     "item_id": "p61795e-02",
+     "field": "summary",
+     "text": "This week, your average distance from the note is 28 cents, and your average wobble is 27 cents."
+    },
+    {
+     "item_id": "p61795e-03",
+     "field": "summary",
+     "text": "You\u2019ve practiced 5 long notes this week, with the longest note at 4.9 seconds in tune."
+    },
+    {
+     "item_id": "p61795e-04",
+     "field": "summary",
+     "text": "No songs have been sung yet."
+    },
+    {
+     "item_id": "p61795e-05",
+     "field": "summary",
+     "text": "Breath prep depth and phrases running out of air have no data."
+    },
+    {
+     "item_id": "p61795e-06",
+     "field": "focus.reason",
+     "text": "flat pitch"
+    },
+    {
+     "item_id": "p61795e-07",
+     "field": "patterns[0].title",
+     "text": "Flat pitch"
+    },
+    {
+     "item_id": "p61795e-08",
+     "field": "patterns[0].evidence",
+     "text": "89% of notes are flat by about 29 cents"
+    },
+    {
+     "item_id": "p61795e-09",
+     "field": "patterns[0].why",
+     "text": "This is consistent across multiple notes (D4, G#3, A3)."
+    },
+    {
+     "item_id": "p61795e-10",
+     "field": "patterns[1].title",
+     "text": "High wobble"
+    },
+    {
+     "item_id": "p61795e-11",
+     "field": "patterns[1].evidence",
+     "text": "Average wobble is 27 cents"
+    },
+    {
+     "item_id": "p61795e-12",
+     "field": "patterns[1].why",
+     "text": "This is the typical wobble in your long notes."
+    },
+    {
+     "item_id": "p61795e-13",
+     "field": "experiment.why",
+     "text": "No body links data available."
+    },
+    {
+     "item_id": "p61795e-14",
+     "field": "experiment.why",
+     "text": "No A/B test needed."
+    }
+   ]
+  },
+  {
+   "plan_id": "p12789b",
+   "items": [
+    {
+     "item_id": "p12789b-01",
+     "field": "summary",
+     "text": "You tend to sing a little low (flat) by about 29 cents, and your notes waver by 27 cents."
+    },
+    {
+     "item_id": "p12789b-02",
+     "field": "summary",
+     "text": "This week, your average distance from the note is 28 cents, and wobble is 27 cents."
+    },
+    {
+     "item_id": "p12789b-03",
+     "field": "summary",
+     "text": "You have sung 5 long notes this week, with only 1 second of time in tune on average."
+    },
+    {
+     "item_id": "p12789b-04",
+     "field": "summary",
+     "text": "No songs have been practiced yet."
+    },
+    {
+     "item_id": "p12789b-05",
+     "field": "focus.reason",
+     "text": "flatness"
+    },
+    {
+     "item_id": "p12789b-06",
+     "field": "patterns[0].title",
+     "text": "Pitch flatness"
+    },
+    {
+     "item_id": "p12789b-07",
+     "field": "patterns[0].evidence",
+     "text": "89% of 9 notes were flat by about 29 cents"
+    },
+    {
+     "item_id": "p12789b-08",
+     "field": "patterns[0].why",
+     "text": "This is consistent across multiple notes, including D4 and G#3"
+    },
+    {
+     "item_id": "p12789b-09",
+     "field": "patterns[1].title",
+     "text": "High wobble"
+    },
+    {
+     "item_id": "p12789b-10",
+     "field": "patterns[1].evidence",
+     "text": "A typical wobble of 27 cents on long notes"
+    },
+    {
+     "item_id": "p12789b-11",
+     "field": "patterns[1].why",
+     "text": "This is the same across all recent long notes"
+    },
+    {
+     "item_id": "p12789b-12",
+     "field": "experiment.why",
+     "text": "No body links or experiments are available yet."
+    },
+    {
+     "item_id": "p12789b-13",
+     "field": "experiment.why",
+     "text": "Focus on steady pitch and reducing wobble."
+    }
+   ]
+  },
+  {
+   "plan_id": "p44e2cc",
+   "items": [
+    {
+     "item_id": "p44e2cc-01",
+     "field": "summary",
+     "text": "You tend to sing flat by about 29 cents and your notes wobble by 27 cents."
+    },
+    {
+     "item_id": "p44e2cc-02",
+     "field": "summary",
+     "text": "Recently, your time in tune on long notes has been low (median 1 second), and your pitch distance is 28 cents."
+    },
+    {
+     "item_id": "p44e2cc-03",
+     "field": "summary",
+     "text": "You have not sung any songs yet, and no breathing tests or calm-downs have been done recently."
+    },
+    {
+     "item_id": "p44e2cc-04",
+     "field": "focus.reason",
+     "text": "flatness in long notes"
+    },
+    {
+     "item_id": "p44e2cc-05",
+     "field": "patterns[0].title",
+     "text": "Flat pitch"
+    },
+    {
+     "item_id": "p44e2cc-06",
+     "field": "patterns[0].evidence",
+     "text": "89% of 9 notes were flat by about 29 cents"
+    },
+    {
+     "item_id": "p44e2cc-07",
+     "field": "patterns[0].why",
+     "text": "This is consistent across recent long notes"
+    },
+    {
+     "item_id": "p44e2cc-08",
+     "field": "patterns[1].title",
+     "text": "High wobble"
+    },
+    {
+     "item_id": "p44e2cc-09",
+     "field": "patterns[1].evidence",
+     "text": "Median wobble on long notes is 27 cents"
+    },
+    {
+     "item_id": "p44e2cc-10",
+     "field": "patterns[1].why",
+     "text": "This is the typical wobble from recent notes"
+    },
+    {
+     "item_id": "p44e2cc-11",
+     "field": "experiment.why",
+     "text": "No body links or breathing data to support experiments"
+    }
+   ]
+  },
+  {
+   "plan_id": "p19e071",
+   "items": [
+    {
+     "item_id": "p19e071-01",
+     "field": "summary",
+     "text": "You\u2019re doing well with your breath, and have some wobble."
+    },
+    {
+     "item_id": "p19e071-02",
+     "field": "summary",
+     "text": "Let\u2019s focus on bringing the notes more in tune and reducing the wobble."
+    },
+    {
+     "item_id": "p19e071-03",
+     "field": "focus.reason",
+     "text": "Reducing the wobble will make your singing sound clearer."
+    },
+    {
+     "item_id": "p19e071-04",
+     "field": "patterns[0].title",
+     "text": "Breath and Note Accuracy"
+    },
+    {
+     "item_id": "p19e071-05",
+     "field": "patterns[0].evidence",
+     "text": "Your breath is very good, but you tend to sing a little low and the notes wobble."
+    },
+    {
+     "item_id": "p19e071-06",
+     "field": "patterns[0].why",
+     "text": "We'll work on keeping your breath steady while improving your pitch accuracy."
+    },
+    {
+     "item_id": "p19e071-07",
+     "field": "experiment.why",
+     "text": "Let's see how your breath and note accuracy changes."
+    }
+   ]
+  },
+  {
+   "plan_id": "p7b1f6d",
+   "items": [
+    {
+     "item_id": "p7b1f6d-01",
+     "field": "summary",
+     "text": "Focus for the next sessions: distance from the note."
+    },
+    {
+     "item_id": "p7b1f6d-02",
+     "field": "focus.reason",
+     "text": "Your notes sit a little low."
+    },
+    {
+     "item_id": "p7b1f6d-03",
+     "field": "focus.reason",
+     "text": "Hearing the start note first and aiming slightly higher usually fixes it."
+    },
+    {
+     "item_id": "p7b1f6d-04",
+     "field": "patterns[0].title",
+     "text": "You tend to sing a little low (flat)"
+    },
+    {
+     "item_id": "p7b1f6d-05",
+     "field": "patterns[0].evidence",
+     "text": "89 % of 9 notes, by about 29 cents"
+    },
+    {
+     "item_id": "p7b1f6d-06",
+     "field": "patterns[0].why",
+     "text": "Your notes sit a little low."
+    },
+    {
+     "item_id": "p7b1f6d-07",
+     "field": "patterns[0].why",
+     "text": "Hearing the start note first and aiming slightly higher usually fixes it."
+    },
+    {
+     "item_id": "p7b1f6d-08",
+     "field": "patterns[1].title",
+     "text": "The note wavers"
+    },
+    {
+     "item_id": "p7b1f6d-09",
+     "field": "patterns[1].evidence",
+     "text": "a typical wobble of 27 cents"
+    },
+    {
+     "item_id": "p7b1f6d-10",
+     "field": "patterns[1].why",
+     "text": "The pitch wavers."
+    },
+    {
+     "item_id": "p7b1f6d-11",
+     "field": "patterns[1].why",
+     "text": "A steady flow of air steadies the note."
+    },
+    {
+     "item_id": "p7b1f6d-12",
+     "field": "experiment.why",
+     "text": "The camera sees belly and chest breathing;"
+    },
+    {
+     "item_id": "p7b1f6d-13",
+     "field": "experiment.why",
+     "text": "an A/B test shows which one goes with your longer notes."
+    }
+   ]
+  }
+ ]
+}
